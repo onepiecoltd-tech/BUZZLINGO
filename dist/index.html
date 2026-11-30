@@ -51,6 +51,7 @@
           <ol class="activity-week" id="activityWeek" aria-label="Hoạt động học trong 7 ngày gần nhất"></ol>
         </section>
         <div class="goal" role="group" aria-label="Mục tiêu hôm nay"><div class="goalhead"><b>Mục tiêu hôm nay</b><span id="goalText"></span></div><div class="meterbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mục tiêu hôm nay"><i id="goalBar"></i></div></div>
+        <div class="profile-card foundation-entry"><span class="eyebrow">Dành cho người mới</span><h2>Nghe trước · ghép âm · nói thành câu</h2><p>6 bài nhập môn: âm tiết → thanh mẫu → vận mẫu → thanh điệu → nhịp câu → cụm có nghĩa.</p><button class="primary" data-go="sounds" type="button">Học phát âm từ gốc →</button></div>
         <div class="section-head"><h2>Luyện nhanh</h2><button data-go="path">Xem lộ trình</button></div>
         <div class="quick-grid">
           <button class="quick" data-skill="listen"><span class="icon" aria-hidden="true">🎧</span><b>Nghe</b><small>Nghe & chọn</small></button>
@@ -58,10 +59,27 @@
           <button class="quick" data-skill="read"><span class="icon" aria-hidden="true">📖</span><b>Đọc</b><small>Hanzi & Pinyin</small></button>
           <button class="quick" data-skill="write"><span class="icon" aria-hidden="true">✍️</span><b>Viết</b><small>Kiểm tra nét chữ</small></button>
           <button class="quick wide" data-skill="produce"><span class="icon" aria-hidden="true">🧠</span><span><b>Tự đặt câu · Phản biện</b><small>Tự viết, được hỏi ngược để tự sửa</small></span></button>
+          <button class="quick wide" data-skill="shadow"><span class="icon" aria-hidden="true">🎧</span><span><b>Shadowing từng nấc</b><small>Hiểu mẫu → nhắc lại → bám âm → tự nhớ</small></span></button>
           <button class="quick wide" id="chatBtn" data-skill="chat" hidden><span class="icon" aria-hidden="true">💬</span><span><b>Trò chuyện với Blu (AI)</b><small>Luyện hội thoại, không chấm điểm</small></span></button>
         </div>
         <div class="section-head"><h2>Ôn đúng lúc</h2><button data-go="review">Mở bộ thẻ</button></div>
         <div class="review-card" id="reviewCard"></div>
+      </section>
+
+      <section id="sounds" class="screen" aria-label="Nền tảng phát âm">
+        <button class="linkbtn" type="button" data-go="home">← Hôm nay</button>
+        <div class="path-head"><h1>Nền tảng tiếng Trung từ âm đến câu</h1><p>Nghe và bắt chước, hiểu cách ghép âm, rồi dùng trong tình huống. Mỗi bài có giải thích, câu hỏi nhớ lại và luyện nói từng nấc.</p><b id="foundationCount"></b></div>
+        <p class="hint">Đây là 6 bài thử nghiệm mở đầu, chưa bao phủ mọi thanh mẫu và vận mẫu. Mẫu hiện dùng giọng thiết bị; kết quả nói là tự đánh giá. Cần giáo viên duyệt nội dung và âm mẫu trước khi phát hành chính thức.</p>
+        <div id="foundationList"></div>
+        <div class="profile-card"><h2>Bước tiếp theo</h2><p>Sau phần nhập môn, học từ và câu trong tình huống rồi ôn cách quãng. Các cặp j/q/x, zh/ch/sh, âm cuối n/ng và quy tắc biến điệu đầy đủ sẽ cần bài luyện riêng.</p><button class="secondary" type="button" data-go="path">Mở lộ trình giao tiếp →</button></div>
+      </section>
+
+      <section id="connections" class="screen" aria-label="Học với tài khoản AI của bạn">
+        <button class="linkbtn" type="button" data-go="me">← Cá nhân</button>
+        <div class="path-head"><h1>Học trong ChatGPT hoặc Claude</h1><p>Đăng nhập trên dịch vụ bạn đang dùng, thêm BUZZLINGO làm kết nối rồi học ngay trong cuộc trò chuyện. Không cần nhập API key vào BUZZLINGO.</p></div>
+        <div class="profile-card"><h2>1. Thêm kết nối BUZZLINGO</h2><p id="mcpStatus" role="status">Connector chưa được triển khai.</p><label>Địa chỉ connector<input id="mcpAddress" readonly aria-describedby="mcpStatus"></label><button class="secondary" id="copyMcp" type="button" disabled>Sao chép địa chỉ</button><p class="hint">Trong ChatGPT, mở Plugins → thêm MCP tùy chỉnh. Trong Claude, mở Customize → Connectors → thêm Web connector. Dán địa chỉ trên và chọn không xác thực cho bộ bài công khai này. Tài khoản hoặc quản trị viên workspace phải cho phép thêm connector.</p><div class="method-actions"><a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><a class="secondary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Mở Claude ↗</a></div></div>
+        <div class="profile-card"><h2>2. Bắt đầu bài học</h2><p>Gửi trong cuộc trò chuyện đã bật connector:</p><blockquote>Hãy dùng BUZZLINGO dạy tôi tiếng Trung từ âm và vần. Bắt đầu bài nhập môn đầu tiên, giải thích bằng tiếng Việt và hỏi từng câu một. Chờ tôi trả lời rồi mới đưa đáp án.</blockquote><p class="hint">Bản đầu cung cấp 6 bài nhập môn và phản hồi trắc nghiệm. Chưa đồng bộ XP, lịch ôn hay tiến độ với app; connector không phát âm thanh hoặc chấm giọng nói. Hạn mức AI do ChatGPT/Claude quản lý trong tài khoản của bạn.</p></div>
+        <div class="profile-card"><h2>Kết nối trực tiếp trong app</h2><p>Sign in with ChatGPT cho bản thương mại đang được chuẩn bị, chưa kích hoạt. Chưa có kết nối dùng chung hạn mức Claude, Gemini hoặc Muse trong BUZZLINGO.</p><p class="hint">Mở trang ChatGPT/Claude không có nghĩa là đã kết nối. Bạn cần thêm connector và kiểm tra lấy được bài học.</p></div>
       </section>
 
       <section id="path" class="screen" aria-label="Lộ trình">
@@ -97,11 +115,12 @@
 
       <section id="me" class="screen" aria-label="Cá nhân">
         <h1 class="plain">Cá nhân</h1>
+        <div class="profile-card"><h2>Học với tài khoản AI của bạn</h2><p>Thêm BUZZLINGO vào ChatGPT/Claude để học trong cuộc trò chuyện, không cần nhập API key.</p><button class="secondary" type="button" data-go="connections">Xem cách kết nối →</button></div>
         <form class="profile-card form" id="profileForm" autocomplete="off">
           <label>Tên gọi<input name="name" maxlength="30" placeholder="Bạn muốn Bắp & Blu gọi là gì?"></label>
           <label>Mục tiêu<select name="goal"><option value="talk">Giao tiếp hằng ngày</option><option value="travel">Du lịch</option><option value="study">Học tập / công việc</option><option value="hsk">Thi HSK</option></select></label>
           <label>Thời gian mỗi ngày<select name="minutes"><option value="5">5 phút (8 câu)</option><option value="10">10 phút (16 câu)</option><option value="15">15 phút (24 câu)</option></select></label>
-          <label class="check"><input type="checkbox" name="coach"><span>Bật trợ lý AI Bắp/Blu</span></label>
+          <label class="check"><input type="checkbox" name="coach"><span>Bật trợ lý AI Bắp/Blu qua máy chủ BUZZLINGO</span></label>
           <p class="hint" id="coachState"></p>
           <button class="primary" type="submit">Lưu cài đặt</button>
         </form>
@@ -199,6 +218,8 @@
   <script src="js/plan.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/foundations.js"></script>
+  <script src="js/shadowing.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/qbank.js"></script>
@@ -209,6 +230,7 @@
   <script src="vendor/hanzi-data.js"></script>
   <script src="js/renderers.js"></script>
   <script src="js/coach.js"></script>
+  <script src="js/connections.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

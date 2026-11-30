@@ -71,7 +71,7 @@
       const fb = $('#fb', ui.stage);
       const info = ui.finish({ correct: ok, hintUsed, degraded: degradedFn(), answer: step.options[selected][0] });
       fb.className = `feedback show ${ok ? 'ok' : 'no'}`;
-      fb.innerHTML = ok ? `<b>✓ Đúng rồi.</b> ${esc(step.explain)}` : `<b>Chưa đúng.</b> Đáp án là <b${zhAttr(step.options[step.answer][0])}>${esc(step.options[step.answer][0])}</b>. ${esc(step.explain)}${info && info.willRetry ? ' <br>Câu này sẽ quay lại sau ít câu, và thẻ ôn được xếp cho ngày mai.' : ''}`;
+      fb.innerHTML = ok ? `<b>✓ Đúng rồi.</b> ${esc(step.explain)}` : `<b>Chưa đúng.</b> Đáp án là <b${zhAttr(step.options[step.answer][0])}>${esc(step.options[step.answer][0])}</b>. ${esc(step.explain)}${info && info.willRetry ? ` <br>Câu này sẽ quay lại trong lượt luyện.${info.scheduled ? ' Thẻ ôn được xếp cho ngày mai.' : ''}` : ''}`;
       if (B.Coach) B.Coach.attachExplain(ui, step, { ok, correct: step.options[step.answer][0], answer: step.options[selected][0] });
     };
   }
@@ -117,13 +117,14 @@
     const item = C.items[step.itemId];
     ui.useFooter(false);
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2><p class="lead">${esc(step.prompt)}</p>
-      <div class="skill-card"><div class="skill-hanzi" lang="zh-Hans">${esc(step.hanzi)}</div><div class="pinyin">${esc(step.pinyin)}</div>
+      ${step.recall ? '<button class="secondary" id="revealSpeech" type="button" aria-expanded="false" aria-controls="speechModel">Xem lại mẫu để đối chiếu</button><p class="hint">Thử nói khi chưa nhìn mẫu. Có thể mở gợi ý bất cứ lúc nào; đây vẫn là tự luyện, không phải bài chấm phát âm.</p>' : ''}
+      <div class="skill-card" id="speechModel" ${step.recall ? 'hidden' : ''}><div class="skill-hanzi" lang="zh-Hans">${esc(step.hanzi)}</div><div class="pinyin">${esc(step.pinyin)}</div>
         <div class="audio-row"><button class="audio-btn" id="playAudio" aria-label="Nghe mẫu">🔊</button><button class="audio-btn slow" id="playSlow" aria-label="Nghe mẫu chậm">🐢</button></div>
         <ul class="tips">${step.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
       <div class="skill-card"><p class="hint" id="micNote">Bản ghi chỉ nằm trong bộ nhớ trình duyệt và mất khi bạn đóng bài${B.Coach && B.Coach.enabled() ? ', trừ khi bạn bấm gửi cho AI nghe' : ', không tải lên máy chủ'}. BuzzLingo <b>chưa chấm phát âm tự động</b>: đây là bước tự nghe và tự đánh giá.</p>
         <button class="record-btn" id="recBtn" aria-label="Bắt đầu ghi âm">🎙️</button>
         <div class="meter" aria-hidden="true"><i id="meter"></i></div>
-        <p class="hint" id="recStatus" role="status">Chạm micro, nói “${esc(step.pinyin)}”, chạm lần nữa để dừng (tối đa 5 giây).</p>
+        <p class="hint" id="recStatus" role="status">${step.recall ? 'Tự nhớ câu vừa luyện, chạm micro để ghi âm, chạm lần nữa để dừng (tối đa 10 giây).' : `Chạm micro, nói “${esc(step.pinyin)}”, chạm lần nữa để dừng (tối đa 5 giây).`}</p>
         <div id="playback" hidden><audio id="player" controls aria-label="Nghe lại bản ghi của bạn"></audio>${B.Coach && B.Coach.enabled() ? `<div class="ai-wrap"><button class="linkbtn" id="aiHear" type="button">🐾 Gửi bản ghi cho ${step.coach === 'blu' ? 'Blu' : 'Bắp'} nghe và sửa (AI)</button><div class="ai-box" id="aiHearBox" role="status" aria-live="polite" hidden></div></div>` : ''}</div></div>
       ${B.Speech && B.Speech.canRecognize() ? `<div class="skill-card sr-card" id="srCard"><p class="lead sm"><b>🗣️ Nói để máy nghe và chỉ chỗ sai</b></p>
         <button class="secondary" id="srBtn" type="button">🎤 Nói câu này</button>
@@ -133,35 +134,50 @@
       <div id="selfAssess" hidden><p class="lead"><b>So với mẫu, bạn thấy mình nói…</b></p><div class="assess" role="group" aria-label="Tự đánh giá"><button class="answer" data-v="same"><b>Giống mẫu</b><small>Thanh và âm khá khớp</small></button><button class="answer" data-v="near"><b>Gần giống</b><small>Còn lệch một chút</small></button><button class="answer" data-v="no"><b>Chưa giống</b><small>Mình sẽ luyện thêm</small></button></div></div>
       <button class="linkbtn" id="skipSpeak" type="button">Học không dùng micro → bỏ qua bước nói</button>
       <div class="feedback" id="fb" role="status"></div>`;
-    const rate = (r) => () => A.play(step.audio, r).then((ok) => { if (!ok) $('#recStatus', ui.stage).textContent = 'Thiết bị chưa có giọng Mandarin để phát mẫu. Bạn vẫn có thể ghi âm theo Pinyin hiển thị.'; });
+    const rate = (r) => () => { if (recording || starting || disposed) return; return A.play(step.audio, r).then((ok) => { if (!disposed && !ok) $('#recStatus', ui.stage).textContent = 'Chưa phát được mẫu Mandarin. Thử lại hoặc bỏ qua bước nói.'; }); };
     $('#playAudio', ui.stage).onclick = rate(0.85); $('#playSlow', ui.stage).onclick = rate(0.55);
     $('#skipSpeak', ui.stage).onclick = () => ui.finish({ skipped: true });
+    let revealed = !step.recall;
+    const reveal = $('#revealSpeech', ui.stage);
+    if (reveal) reveal.onclick = () => {
+      revealed = true; $('#speechModel', ui.stage).hidden = false;
+      reveal.setAttribute('aria-expanded', 'true'); reveal.disabled = true;
+      if (lastBlob) $('#selfAssess', ui.stage).hidden = false;
+    };
 
     const recBtn = $('#recBtn', ui.stage), status = $('#recStatus', ui.stage), meter = $('#meter', ui.stage);
-    let stream = null, rec = null, ac = null, raf = 0, timer = 0, chunks = [], voicedFrames = 0, url = null, recording = false, lastBlob = null;
+    let stream = null, rec = null, ac = null, raf = 0, timer = 0, chunks = [], voicedFrames = 0, url = null, recording = false, lastBlob = null, disposed = false;
     const cleanupAudio = () => {
       cancelAnimationFrame(raf); clearTimeout(timer);
       if (stream) stream.getTracks().forEach((t) => t.stop());
       if (ac && ac.state !== 'closed') ac.close().catch(() => {});
       stream = null; ac = null;
     };
-    ui.onDispose(() => { recording = false; cleanupAudio(); if (url) URL.revokeObjectURL(url); });
+    ui.onDispose(() => { disposed = true; recording = false; if (rec) { rec.onstop = rec.ondataavailable = null; if (rec.state === 'recording') rec.stop(); } cleanupAudio(); if (url) URL.revokeObjectURL(url); });
 
     let starting = false;
     async function start() {
-      if (starting) return; // chạm hai lần khi micro đang mở: bỏ qua
+      if (starting || disposed) return; // chạm hai lần khi micro đang mở: bỏ qua
       starting = true;
       try {
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) throw new Error('unsupported');
         stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        if (disposed) { stream.getTracks().forEach((t) => t.stop()); stream = null; starting = false; return; }
       } catch (e) {
+        if (disposed) return;
         const fb = $('#fb', ui.stage);
         fb.className = 'feedback show no';
         fb.innerHTML = '<b>Chưa dùng được micro.</b> Hãy cho phép micro trong trình duyệt, hoặc chọn “Học không dùng micro” bên dưới.';
         starting = false;
         return;
       }
-      chunks = []; voicedFrames = 0;
+      chunks = []; voicedFrames = 0; lastBlob = null;
+      A.stop(); // không để mẫu phát lẫn vào bản ghi tự nói
+      $('#player', ui.stage).pause();
+      $('#playback', ui.stage).hidden = true;
+      $('#selfAssess', ui.stage).hidden = true;
+      if (url) { URL.revokeObjectURL(url); url = null; }
+      try {
       rec = new MediaRecorder(stream);
       rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = onStop;
@@ -185,10 +201,16 @@
       recording = true; starting = false;
       recBtn.classList.add('recording'); recBtn.textContent = '■'; recBtn.setAttribute('aria-label', 'Dừng ghi âm');
       status.textContent = 'Đang ghi… hãy nói rồi chạm để dừng.';
-      timer = setTimeout(stop, 5000);
+      timer = setTimeout(stop, step.recall ? 10000 : 5000);
+      } catch (_) {
+        if (rec) { rec.onstop = rec.ondataavailable = null; if (rec.state === 'recording') rec.stop(); }
+        cleanupAudio(); starting = recording = false;
+        status.textContent = 'Chưa ghi âm được trên thiết bị này. Thử lại hoặc bỏ qua bước nói.';
+      }
     }
     function stop() { if (rec && rec.state === 'recording') rec.stop(); }
     function onStop() {
+      if (disposed) return;
       recording = false;
       const voiced = voicedFrames >= 8;
       cleanupAudio();
@@ -203,8 +225,8 @@
       url = URL.createObjectURL(blob);
       $('#player', ui.stage).src = url;
       $('#playback', ui.stage).hidden = false;
-      $('#selfAssess', ui.stage).hidden = false;
-      status.textContent = 'Đã ghi được giọng bạn. Nghe lại, rồi so với mẫu.';
+      $('#selfAssess', ui.stage).hidden = !revealed;
+      status.textContent = revealed ? 'Đã ghi được giọng bạn. Nghe lại, rồi so với mẫu.' : 'Đã ghi được âm thanh. Nghe lại, rồi mở mẫu để đối chiếu và tự đánh giá.';
     }
     recBtn.onclick = () => (recording ? stop() : start());
 
@@ -267,7 +289,7 @@
       const m = map[b.dataset.v];
       const fb = $('#fb', ui.stage);
       fb.className = `feedback show ${m.correct ? 'ok' : 'no'}`;
-      fb.innerHTML = m.correct ? '<b>Đã ghi nhận.</b> Đây là điểm tự đánh giá, chưa phải kết quả chấm tự động.' : '<b>Đã ghi nhận.</b> Chỗ này sẽ quay lại trong bộ ôn để bạn luyện thêm.';
+      fb.innerHTML = '<b>Đã ghi nhận tự đánh giá.</b> Bạn có thể mở lại bài để luyện thêm. Điểm này chưa phải kết quả chấm phát âm tự động.';
       ui.finish({ ...m, answer: b.dataset.v, verified: false });
     }));
   }
@@ -554,7 +576,7 @@
   /* ---------- ghi chú ngữ pháp ---------- */
   function note(step, ui) {
     const g = step.grammar;
-    ui.stage.innerHTML = `${coachLine(step, ui.retry)}<span class="eyebrow note-eye">Ngữ pháp</span><h2 id="stepTitle" tabindex="-1">${esc(g.title)}</h2>
+    ui.stage.innerHTML = `${coachLine(step, ui.retry)}<span class="eyebrow note-eye">${esc(step.category || 'Ngữ pháp')}</span><h2 id="stepTitle" tabindex="-1">${esc(g.title)}</h2>
       <div class="note-card"><p>${esc(g.note)}</p>
       ${g.ex && g.ex.length ? `<ul class="ex-list">${g.ex.map((e) => `<li><div><b lang="zh-Hans">${esc(e.zh)}</b>${playBtn(e.zh)}</div><div class="pinyin">${esc(e.py)}</div><div class="hint">${esc(e.vi)}</div></li>`).join('')}</ul>` : ''}</div>`;
     bindSay(ui.stage);
@@ -651,6 +673,6 @@
     return `<div class="story-end">${sceneHtml(st, st.close, true, ' mini')}${st.next ? `<p class="next-ep"><span aria-hidden="true">📺</span> <span><b>Tập sau:</b> ${storyText(st.next)}</span></p>` : ''}</div>`;
   }
 
-  B.Render = { choice, order, speak, write, flip, compose, learn, note, dialogue, story, storyEnd };
+  B.Render = { choice, order, speak, shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
   B.Story = { storyFace, SPEAKER_WHO };
 })();

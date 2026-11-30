@@ -1,5 +1,20 @@
 # BuzzLingo prototype
 
+## Kết nối ChatGPT/Claude qua MCP
+
+Connector thử nghiệm dùng bộ 6 bài nhập môn, không gọi API mô hình và không yêu cầu người học lấy API key. Chưa deploy hoặc kết nối tài khoản thật. Cá nhân có hướng dẫn kết nối, chỉ hiện URL khi đã cấu hình `mcpEndpoint`.
+
+- [Hướng dẫn MCP và hồ sơ Sign in with ChatGPT thương mại](docs/ACCOUNT-CONNECTIONS-2026-11-30.md).
+- [Kết quả kiểm chứng và giới hạn](docs/VALIDATION-METHODS-MCP-2026-11-30.md).
+- `npm run test:mcp`; `npm run serve:mcp` để kiểm tra endpoint cục bộ.
+
+## Âm–vần–thanh và Shadowing — 30/11/2026
+
+Thêm 6 bài phát âm nhập môn và Shadowing bốn nấc: hiểu mẫu → echo → nói bám mẫu → che mẫu tự nói, ghi âm để tự đối chiếu. Chưa có chấm phát âm tự động; đây là nội dung thử nghiệm cần giáo viên duyệt.
+
+- [Nghiên cứu phương pháp, giáo trình và phạm vi đã làm](docs/LEARNING-METHODS-2026-11-30.md).
+- `npm run test:methods`: kiểm thử luồng luyện, audio và vòng đời microphone bằng các đối tượng giả trong Node.
+
 ## Cải tiến vòng học ngày 30/11/2026
 
 Kế hoạch hôm nay ưu tiên bài dở và thẻ đến hạn, lượt ôn 4/6/8 thẻ theo mục tiêu 5/10/15 phút, lịch hoạt động 7 ngày và điểm dừng khi đủ mục tiêu. Sửa tổng XP sau giới hạn 3.000 lượt và không ghi hoàn thành khi bỏ qua mọi bài tập. Đây là bản đề xuất chưa triển khai production.

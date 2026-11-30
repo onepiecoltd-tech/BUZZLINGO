@@ -52,9 +52,14 @@
   }
   const QB = B.QBank.create(C);
   const LG = B.LessonGen.create(C);
+  const foundations = B.Foundations.create();
+  Object.assign(C.items, foundations.items);
+  Object.assign(C.lessons, foundations.lessons);
+  foundations.steps.forEach((step) => { C.steps.push(step); C.stepById[step.id] = step; });
   B.store = store;
   /* đồng bộ đám mây (Supabase) — chỉ bật khi config.js có supabaseUrl + khoá công khai */
   const CFG = window.BuzzConfig || {};
+  B.Connections.mount(CFG, document, navigator.clipboard);
   const cloud = B.Cloud ? B.Cloud.createCloud({ url: CFG.supabaseUrl, anonKey: CFG.supabaseAnonKey, store, storage: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   const cloudOn = !!(cloud && cloud.configured);
   B.cloud = cloud;
@@ -116,7 +121,7 @@
     if (run && run.lessonId) active.add(run.lessonId);
     if (store.state.session) active.add(store.state.session.lessonId);
     const seen = new Set(store.state.attempts.map((a) => a.itemId));
-    const ids = Object.values(C.items).filter((it) => (active.has(it.lesson) || seen.has(it.id)) && it.kind !== 'name').map((it) => it.id);
+    const ids = Object.values(C.items).filter((it) => (active.has(it.lesson) || seen.has(it.id)) && !['name', 'phonetic'].includes(it.kind)).map((it) => it.id);
     return ids.length ? ids : Object.values(C.items).filter((it) => it.lesson === C.lessonOrder[0]).map((it) => it.id);
   }
   B.knownItems = () => learnedPool().map((id) => C.items[id]);
@@ -127,7 +132,7 @@
   function show(id, { focus = true, push = true } = {}) {
     if (!document.getElementById(id)) id = 'home';
     screens.forEach((s) => s.classList.toggle('active', s.id === id));
-    const navId = id === 'blueprint' ? 'me' : id;
+    const navId = ['blueprint', 'connections'].includes(id) ? 'me' : id === 'sounds' ? 'home' : id;
     navBtns.forEach((n) => { const on = n.dataset.screen === navId; n.classList.toggle('active', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
     if (push) history.replaceState(null, '', `#${id}`);
     refresh();
@@ -155,7 +160,7 @@
     const doneCount = C.lessonOrder.filter(lessonDone).length;
     let eyebrow, h2, p, cta;
     if (sess && lesson && sess.lessonId === nextId) {
-      eyebrow = `Bài ${lesson.n} · đang học dở · câu ${Math.min(sess.index + 1, sess.queue.length)}/${sess.queue.length}`; h2 = lesson.title; p = 'Bạn đã dừng giữa chừng. Mình giữ nguyên vị trí và kết quả các câu đã làm.'; cta = 'Tiếp tục bài →';
+      eyebrow = `${lesson.foundation ? 'Nền tảng' : 'Bài'} ${lesson.n} · đang học dở · câu ${Math.min(sess.index + 1, sess.queue.length)}/${sess.queue.length}`; h2 = lesson.title; p = 'Bạn đã dừng giữa chừng. Mình giữ nguyên vị trí và kết quả các câu đã làm.'; cta = 'Tiếp tục bài →';
     } else if (lesson) {
       eyebrow = `HSK ${levelOf(nextId)} · Bài ${lesson.n} · ${lesson.minutes} phút${doneCount ? ` · đã xong ${doneCount}/${C.lessonOrder.length}` : ''}`; h2 = lesson.title; p = lessonIntro(lesson); cta = st.attempts ? `Bắt đầu bài ${lesson.n} →` : 'Học ngay →';
     } else {
@@ -196,6 +201,16 @@
     else if (plan.kind === 'practice') startRoom('mix');
     else startLesson();
   };
+
+  function renderFoundations() {
+    const next = B.Foundations.next(store.state.lessons);
+    $('#foundationCount').textContent = `${foundations.order.filter(lessonDone).length}/${foundations.order.length} bài nhập môn`;
+    $('#foundationList').innerHTML = foundations.order.map((id) => {
+      const L = C.lessons[id], done = lessonDone(id);
+      return `<article class="profile-card foundation-lesson"><span class="tag">${done ? 'Đã làm bài' : id === next ? 'Gợi ý học tiếp' : 'Có thể học thử'}</span><h2>${L.n}. ${esc(L.title)}</h2><p>${esc(L.intro)}</p><button class="${id === next ? 'primary' : 'secondary'}" type="button" data-foundation="${id}">${done ? 'Ôn lại' : 'Bắt đầu'} · khoảng ${L.minutes} phút</button></article>`;
+    }).join('');
+    document.querySelectorAll('[data-foundation]').forEach((b) => { b.onclick = () => startLesson(b.dataset.foundation); });
+  }
 
   let pathLevel = null; const openUnits = new Set();
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
@@ -257,7 +272,7 @@
 
   /** Các cặp item×kỹ năng hay sai: sai trong 60 lượt kiểm tra gần nhất, hoặc thẻ đã quên ít nhất một lần. */
   function mistakePairs() {
-    const recent = store.state.attempts.filter((a) => a.verified && CHOICE_SKILLS.includes(a.skill)).slice(-60);
+    const recent = store.state.attempts.filter((a) => a.verified && C.items[a.itemId]?.kind !== 'phonetic' && CHOICE_SKILLS.includes(a.skill)).slice(-60);
     const last = new Map();
     recent.forEach((a) => last.set(`${a.itemId}:${a.skill}`, a));
     const keys = new Set([...last.entries()].filter(([, a]) => !a.correct).map(([k]) => k));
@@ -313,7 +328,7 @@
     f.name.value = p.name || ''; f.minutes.value = String(p.minutes || 10); f.goal.value = p.goal || 'talk';
     const hasAi = !!(B.Coach && B.Coach.endpoint());
     f.coach.checked = !!p.coachConsent && hasAi; f.coach.disabled = !hasAi;
-    $('#coachState').textContent = hasAi ? 'Mặc định tắt. Khi bật, câu hỏi và câu tự viết bạn gõ cho Bắp/Blu được gửi tới máy chủ AI để trả lời. AI chỉ giải thích, không chấm điểm.' : 'Trợ lý AI chưa được cấu hình cho bản này.';
+    $('#coachState').textContent = hasAi ? 'Mặc định tắt. Đây là trợ lý qua máy chủ BUZZLINGO, không dùng hạn mức tài khoản ChatGPT/Claude của bạn. Khi bật, nội dung bạn gửi cho Bắp/Blu được chuyển tới máy chủ AI. AI chỉ giải thích, không chấm điểm.' : 'Trợ lý AI chưa được cấu hình cho bản này.';
     const cs = cloudOn ? cloud.status() : null;
     $('#storageState').innerHTML = cs && cs.signedIn
       ? `✓ Tiến độ được lưu trên thiết bị này và trong tài khoản <b>${esc(cs.email)}</b>.`
@@ -323,7 +338,7 @@
     renderCloud();
   }
 
-  function refresh() { renderChrome(); renderHome(); renderPath(); renderReview(); renderProgress(); renderProfile(); }
+  function refresh() { renderChrome(); renderHome(); renderFoundations(); renderPath(); renderReview(); renderProgress(); renderProfile(); }
   store.subscribe(() => { if (!run) refresh(); });
 
   /* ---------- runner: bài học, luyện nhanh, ôn tập ---------- */
@@ -450,7 +465,7 @@
       run.index++; showStep();
       return {};
     }
-    const res = { sid: step.id, itemId: step.itemId, skill: step.skill, title: step.title || C.skillLabels[step.skill], retry: !!entry.retry, skipped: !!r.skipped, correct: !!r.correct };
+    const res = { sid: step.id, itemId: step.itemId, skill: step.skill, title: step.title || C.skillLabels[step.skill], retry: !!entry.retry, skipped: !!r.skipped, correct: !!r.correct, verified: r.verified !== false };
     if (!r.skipped) {
       const sc = scoreResult(entry, r);
       store.recordAttempt({
@@ -469,6 +484,7 @@
         const at = Math.min(run.queue.length, run.index + 2 + Math.floor(Math.random() * 3)); // quay lại sau 2–4 mục
         run.queue.splice(at, 0, { sid: step.id, retry: true });
         info.willRetry = true;
+        info.scheduled = !run.noSchedule;
       }
       if (run.kind === 'review' && sc.grade === 1 && !entry.again) run.queue.push({ ...entry, again: true });
     }
@@ -516,13 +532,15 @@
     }
     const tomorrow = store.dueTomorrowCount();
     const ratio = total ? ok / total : 0;
-    const head = !total ? 'Bạn đã bỏ qua hết các bước' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
-    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. Phần sai đã được xếp ôn lại, đừng lo.`;
+    const selfRated = own.filter((r) => r.verified === false || r.skill === 'speak').length;
+    const head = !total ? 'Bạn đã bỏ qua hết các bước' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
+    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `Có ${selfRated} lượt tự đánh giá trong ${total} lượt làm bài. Kết quả này chưa xác nhận bạn phát âm đúng; hãy nghe lại và luyện thêm.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
     bar.style.width = '100%'; bar.parentElement.setAttribute('aria-valuenow', 100);
     $('#lessonCount').textContent = '';
     setFooter('hidden');
     const name = profile().name || 'bạn';
-    const next = run.kind === 'lesson' ? nextLessonId() : null;
+    const wasFoundation = !!C.lessons[run.lessonId]?.foundation;
+    const next = run.kind === 'lesson' ? (wasFoundation ? B.Foundations.next(store.state.lessons) : nextLessonId()) : null;
     const nextL = next && next !== run.lessonId ? C.lessons[next] : null;
     const doneL = run.kind === 'lesson' ? C.lessons[run.lessonId] : null;
     const storyEnd = doneL && doneL.story && R.storyEnd ? R.storyEnd(doneL.story) : '';
@@ -531,7 +549,7 @@
     stage.innerHTML = `<div class="complete"><div class="burst" aria-hidden="true">${ratio >= 0.7 ? '🎉' : '💪'}</div><h2 id="stepTitle" tabindex="-1">${total ? `${head}, ${esc(name)}!` : head}</h2><p class="lead">${sub}</p>
       ${verdict}
       ${storyEnd}
-      <div class="complete-card"><div><strong>+${run.xp}</strong><small>XP từ bài làm</small></div><div><strong>${ok}/${total}</strong><small>đúng ngay lần đầu</small></div><div><strong>${tomorrow}</strong><small>thẻ ôn ngày mai</small></div></div>
+      <div class="complete-card"><div><strong>+${run.xp}</strong><small>XP từ bài làm</small></div><div><strong>${ok}/${total}</strong><small>${selfRated ? 'đạt / tổng (có tự đánh giá)' : 'đúng ngay lần đầu'}</small></div><div><strong>${tomorrow}</strong><small>thẻ ôn ngày mai</small></div></div>
       <p class="return-note">${returnNote}</p>
       ${skipped ? `<p class="hint">${skipped} bước đã bỏ qua và không được tính điểm.</p>` : ''}
       ${mistakes.length ? `<div class="mistakes"><h3>Cần ôn lại</h3><ul>${mistakes.map((m) => `<li><b>${esc(m.title)}</b>${m.correctLabel ? `<span>Đáp án: <b${zhAttr(m.correctLabel)}>${esc(m.correctLabel)}</b></span>` : ''}</li>`).join('')}</ul></div>` : ''}
@@ -551,14 +569,14 @@
     if (!id) return startRoom('mix');
     const sess = store.state.session, lesson = C.lessons[id];
     if (sess && sess.lessonId === id) {
-      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: sess.queue, index: sess.index, results: sess.results, xp: sess.xp, startedAt: sess.startedAt });
+      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: sess.queue, index: sess.index, results: sess.results, xp: sess.xp, startedAt: sess.startedAt, noSchedule: !!lesson.foundation });
     } else {
       if (sess) { // người học chủ động chọn bài khác: bỏ phần dở của bài cũ và nói rõ
         const old = C.lessons[sess.lessonId];
         store.clearSession();
         if (old) toast(`Đã bỏ phần đang dở của Bài ${old.n}. Kết quả các câu đã làm vẫn được giữ.`);
       }
-      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: ensureLessonSteps(id).map((sid) => ({ sid })) });
+      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: ensureLessonSteps(id).map((sid) => ({ sid })), noSchedule: !!lesson.foundation });
     }
   }
   function startCheckpoint(unit) {
@@ -580,6 +598,11 @@
     return ids.map((sid) => C.stepById[sid] || generated.get(sid)).filter((st) => st && st.type === type);
   });
   const ROOMS = {
+    shadow: { title: 'Shadowing có hướng dẫn', noSchedule: true, build: (pool) => {
+      const known = openLessonSteps('speak').filter((step) => pool.includes(step.itemId));
+      const source = (known.length ? shuffle(known) : openLessonSteps('speak').slice(0, 1))[0];
+      return source ? [remember(B.Shadowing.asStep(source, C.items[source.itemId]?.vi))] : [];
+    } },
     listen: { title: 'Phòng Nghe', build: (pool) => QB.set(pool, ['audio', 'tone'], 6).map(remember) },
     read: { title: 'Phòng Đọc', build: (pool) => QB.set(pool, ['meaning', 'read'], 6).map(remember) },
     mix: { title: 'Luyện tổng hợp', build: (pool) => QB.set(pool, CHOICE_SKILLS, 10).map(remember) },

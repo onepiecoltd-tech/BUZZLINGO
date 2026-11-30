@@ -1,0 +1,224 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const F = require('../dist/js/foundations.js');
+const Shadow = require('../dist/js/shadowing.js');
+const source = name => fs.readFileSync(path.join(__dirname, '../dist/js', name), 'utf8');
+const flush = () => new Promise(resolve => setImmediate(resolve));
+
+// Minimal DOM double for event/state checks; this does not test browser layout or media hardware.
+function stageDouble() {
+  let html = '', nodes = [];
+  const root = {
+    set innerHTML(value) {
+      html = value;
+      nodes = [...value.matchAll(/<([\w-]+)\b([^>]*)>/g)].map(([, tag, attrs]) => {
+        const values = Object.fromEntries([...attrs.matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
+        const classes = new Set((values.class || '').split(' '));
+        return { tag, ...values, dataset: Object.fromEntries(Object.entries(values).filter(([k]) => k.startsWith('data-')).map(([k, v]) => [k.slice(5), v])),
+          hidden: /(?:^|\s)hidden(?:\s|$)/.test(attrs), disabled: /(?:^|\s)disabled(?:\s|$)/.test(attrs), style: {}, textContent: '',
+          classList: { add: v => classes.add(v), remove: v => classes.delete(v) },
+          setAttribute(k, v) { this[k] = v; }, focus() {}, pause() {},
+          click() { if (!this.disabled) return this.onclick?.(); },
+        };
+      });
+    },
+    get innerHTML() { return html; },
+    querySelector(s) { return this.querySelectorAll(s)[0] || null; },
+    querySelectorAll(s) { return nodes.filter(n => s.startsWith('#') ? n.id === s.slice(1) : s.startsWith('[') ? s.slice(1, -1) in n : (n.class || '').split(' ').includes(s.slice(1))); },
+  };
+  return root;
+}
+function uiDouble() {
+  const dispose = [], finishes = [];
+  return { stage: stageDouble(), finishes, useFooter() {}, onDispose: f => dispose.push(f), dispose: () => dispose.forEach(f => f()), finish: r => finishes.push(r) };
+}
+const sample = F.create().steps.find(s => s.type === 'shadow');
+function shadowHarness() {
+  const ui = uiDouble(), plays = [], recalls = [];
+  const B = { U: { esc: x => String(x), $: (s, r) => r.querySelector(s) }, Audio: { play: (...args) => new Promise(resolve => plays.push({ resolve, args })), stop() {} }, Render: { speak: s => recalls.push(s) } };
+  Shadow.mount(sample, ui, B);
+  return { ui, plays, recalls, el: id => ui.stage.querySelector('#' + id) };
+}
+
+test('foundation graph has valid unique references and remains separate from HSK', () => {
+  const f = F.create(), ids = f.steps.map(s => s.id);
+  assert.equal(new Set(ids).size, ids.length);
+  const c = { window: {} }; vm.runInNewContext(source('content.js'), c);
+  const C = c.window.Buzz.Content;
+  for (const id of f.order) {
+    assert.equal(C.lessons[id], undefined);
+    assert.ok(!C.lessonOrder.includes(id));
+    assert.equal(f.lessons[id].foundation, true);
+    for (const sid of f.lessons[id].stepIds) {
+      const s = f.steps.find(x => x.id === sid);
+      assert.ok(s && f.items[s.itemId]);
+      if (s.type === 'choice') {
+        assert.ok(s.options[s.answer]);
+        assert.equal(new Set(s.options.map(x => x[0])).size, s.options.length);
+      }
+      if (s.audio) assert.match(s.audio.text, /[\u4e00-\u9fff]/, 'TTS gets Hanzi, never isolated Latin letter names');
+    }
+  }
+});
+test('foundation progression resumes first unfinished lesson and ends without looping', () => {
+  const progress = {};
+  for (const id of F.order) { assert.equal(F.next(progress), id); progress[id] = { status: 'done' }; }
+  assert.equal(F.next(progress), null);
+  progress[F.order[2]].status = 'in-progress';
+  assert.equal(F.next(progress), F.order[2]);
+});
+test('shadow adapter preserves source and does not share mutable audio', () => {
+  const original = { id: 's', type: 'speak', audio: { text: '你好' } };
+  const s = Shadow.asStep(original, 'xin chào'); s.audio.text = '谢谢';
+  assert.equal(original.audio.text, '你好'); assert.equal(original.type, 'speak');
+  assert.equal(s.meaning, 'xin chào'); assert.equal(s.type, 'shadow');
+});
+test('shadow gates each stage on audio completion, then delegates hidden-model recall without awarding preparation XP', async () => {
+  const h = shadowHarness();
+  for (let i = 0; i < 3; i++) {
+    assert.equal(h.el('shadowNext').disabled, true);
+    h.el('shadowNext').onclick(); assert.equal(h.recalls.length, 0);
+    const p = h.el('shadowPlay').click();
+    assert.equal(h.plays[i].args[2].wait, true);
+    assert.equal(h.el('shadowNext').disabled, true);
+    h.plays[i].resolve(true); await p;
+    assert.equal(h.el('shadowNext').disabled, false);
+    h.el('shadowNext').click();
+  }
+  assert.equal(h.ui.finishes.length, 0);
+  assert.equal(h.recalls.length, 1); assert.equal(h.recalls[0].recall, true);
+  assert.equal(h.recalls[0].meaning, sample.meaning);
+});
+test('shadow failed audio does not unlock a stage; skip is unscored', async () => {
+  const h = shadowHarness();
+  const p = h.el('shadowSlow').click(); h.plays[0].resolve(false); await p;
+  assert.equal(h.el('shadowNext').disabled, true);
+  assert.match(h.el('shadowStatus').textContent, /Chưa phát/);
+  h.el('shadowSkip').click(); assert.deepEqual(h.ui.finishes, [{ skipped: true }]);
+});
+test('shadow ignores late playback after disposal', async () => {
+  const h = shadowHarness(); const p = h.el('shadowPlay').click();
+  h.ui.dispose(); h.plays[0].resolve(true); await p;
+  assert.equal(h.el('shadowNext').disabled, true);
+  assert.equal(h.ui.finishes.length, 0);
+});
+test('shadow back navigation ignores completion from the abandoned stage', async () => {
+  const h = shadowHarness(); let p = h.el('shadowPlay').click(); h.plays[0].resolve(true); await p;
+  h.el('shadowNext').click(); p = h.el('shadowPlay').click();
+  h.el('shadowBack').click(); h.plays[1].resolve(true); await p;
+  h.el('shadowNext').click();
+  assert.equal(h.el('shadowNext').disabled, true, 'stage 2 must still be practiced');
+});
+
+function audioHarness({ voices = [{ lang: 'zh-CN' }], rejectMedia = false } = {}) {
+  const utterances = [], media = [], timers = new Map(), listeners = {}; let serial = 0;
+  const synth = { getVoices: () => voices, addEventListener() {}, cancel() {}, speak: u => utterances.push(u) };
+  class Utterance { constructor(text) { this.text = text; } }
+  class Audio { constructor(src) { this.src = src; this.paused = false; media.push(this); } play() { return rejectMedia ? Promise.reject(Error('missing')) : Promise.resolve(); } pause() { this.paused = true; } }
+  const document = { hidden: false, addEventListener: (key, fn) => { listeners[key] = fn; } };
+  const c = { window: { speechSynthesis: synth, SpeechSynthesisUtterance: Utterance }, speechSynthesis: synth, SpeechSynthesisUtterance: Utterance, document, Audio,
+    setTimeout: (fn, ms) => { timers.set(++serial, { fn, ms }); return serial; }, clearTimeout: id => timers.delete(id) };
+  vm.runInNewContext(source('audio.js'), c);
+  return { api: c.window.Buzz.Audio, utterances, media, timers, synth, document, listeners };
+}
+test('audio wait resolves only on end, not start', async () => {
+  const h = audioHarness(); let settled = false;
+  const p = h.api.play({ text: '你好' }, .85, { wait: true }).then(ok => { settled = true; return ok; });
+  h.utterances[0].onstart(); await flush(); assert.equal(settled, false);
+  h.utterances[0].onend(); assert.equal(await p, true); assert.equal(h.timers.size, 0);
+});
+test('audio error and timeout cannot masquerade as completion', async () => {
+  const h = audioHarness(); let p = h.api.play({ text: '你好' }, .85, { wait: true });
+  h.utterances[0].onerror(); assert.equal(await p, false);
+  p = h.api.play({ text: '你好' }, .85, { wait: true });
+  [...h.timers.values()].find(x => x.ms === 30000).fn();
+  assert.equal(await p, false); assert.equal(h.timers.size, 0);
+});
+test('audio replacement cancels previous wait; stale callbacks do not end new playback', async () => {
+  const h = audioHarness(); const first = h.api.play({ text: '你好' }, .85, { wait: true });
+  const second = h.api.play({ text: '谢谢' }, .85, { wait: true });
+  assert.equal(await first, false); h.utterances[0].onend();
+  h.utterances[1].onend(); assert.equal(await second, true);
+});
+test('audio file stop pauses media and resolves cancelled wait', async () => {
+  const h = audioHarness(); const p = h.api.play({ src: 'clip.mp3', text: '你好' }, .85, { wait: true });
+  await flush(); h.api.stop(); assert.equal(await p, false); assert.equal(h.media[0].paused, true);
+});
+test('audio file error falls back to TTS and waits for its end', async () => {
+  const h = audioHarness({ rejectMedia: true });
+  const p = h.api.play({ src: 'missing.mp3', text: '你好' }, .85, { wait: true });
+  await flush(); assert.equal(h.utterances.length, 1); assert.equal(h.media[0].paused, true);
+  h.utterances[0].onend(); assert.equal(await p, true);
+});
+test('hidden document cancels pending playback and delayed launch', async () => {
+  const h = audioHarness(); h.synth.speaking = true;
+  const p = h.api.play({ text: '你好' }, .85, { wait: true });
+  assert.ok([...h.timers.values()].some(t => t.ms === 80));
+  h.document.hidden = true; h.listeners.visibilitychange();
+  assert.equal(await p, false); assert.equal(h.timers.size, 0); assert.equal(h.utterances.length, 0);
+});
+test('audio does not label Cantonese-only voice inventories as Mandarin', async () => {
+  const h = audioHarness({ voices: [{ lang: 'zh-HK' }, { lang: 'yue-HK' }] });
+  assert.equal(h.api.voiceState(), 'no');
+  assert.equal(await h.api.play({ text: '你好' }, .85, { wait: true }), false);
+});
+
+function speakHarness({ getUserMedia, failRecorder = false } = {}) {
+  const ui = uiDouble(), records = [], tracks = [], revoked = [], timers = new Map(); let serial = 0;
+  class Recorder {
+    constructor(stream) { if (failRecorder) throw Error('unsupported codec'); this.state = 'inactive'; this.mimeType = 'audio/webm'; records.push(this); }
+    start() { this.state = 'recording'; }
+    stop() { this.state = 'inactive'; this.ondataavailable?.({ data: new Blob(['voice']) }); this.onstop?.(); }
+  }
+  const makeStream = () => { const track = { stopped: false, stop() { this.stopped = true; } }; tracks.push(track); return { getTracks: () => [track] }; };
+  const B = { Content: { items: {} }, Audio: { stop() {}, play: () => Promise.resolve(true) }, SRS: {} };
+  const c = { document: { addEventListener() {} }, window: { Buzz: B, MediaRecorder: Recorder }, navigator: { mediaDevices: { getUserMedia: getUserMedia || (async () => makeStream()) } }, MediaRecorder: Recorder, Blob,
+    URL: { createObjectURL: () => 'blob:local', revokeObjectURL: u => revoked.push(u) },
+    setTimeout: (fn, ms) => { timers.set(++serial, { fn, ms }); return serial; }, clearTimeout: id => timers.delete(id), cancelAnimationFrame() {},
+  };
+  vm.runInNewContext(source('renderers.js'), c);
+  B.Render.speak({ ...sample, recall: true, title: 'Recall', prompt: 'Nói từ trí nhớ' }, ui);
+  return { ui, records, tracks, revoked, timers, makeStream, el: id => ui.stage.querySelector('#' + id) };
+}
+test('recall hides model, requires recording and reveal before self-assessment, and records unverified result', async () => {
+  const h = speakHarness(); assert.equal(h.el('speechModel').hidden, true);
+  await h.el('recBtn').click();
+  assert.equal([...h.timers.values()][0].ms, 10000);
+  h.el('recBtn').click();
+  assert.equal(h.el('playback').hidden, false); assert.equal(h.el('selfAssess').hidden, true);
+  h.el('revealSpeech').click(); assert.equal(h.el('selfAssess').hidden, false);
+  h.ui.stage.querySelectorAll('[data-v]')[0].click();
+  assert.equal(h.ui.finishes[0].verified, false); assert.equal(h.ui.finishes[0].answer, 'same');
+  h.ui.dispose(); assert.deepEqual(h.revoked, ['blob:local']); assert.equal(h.tracks[0].stopped, true);
+});
+test('record-again clears the old clip and assessment until a new clip exists', async () => {
+  const h = speakHarness(); h.el('revealSpeech').click();
+  await h.el('recBtn').click(); h.el('recBtn').click();
+  await h.el('recBtn').click();
+  assert.equal(h.el('playback').hidden, true); assert.equal(h.el('selfAssess').hidden, true);
+  h.ui.dispose(); assert.equal(h.records[1].state, 'inactive'); assert.equal(h.tracks[1].stopped, true);
+});
+test('microphone permission resolving after navigation releases acquired tracks', async () => {
+  let resolve; const h = speakHarness({ getUserMedia: () => new Promise(r => { resolve = r; }) });
+  const p = h.el('recBtn').click(); h.ui.dispose(); resolve(h.makeStream()); await p;
+  assert.equal(h.tracks[0].stopped, true); assert.equal(h.records.length, 0);
+});
+test('recorder setup failure cleans up stream and allows a safe retry', async () => {
+  const h = speakHarness({ failRecorder: true }); await h.el('recBtn').click();
+  assert.equal(h.tracks[0].stopped, true); assert.match(h.el('recStatus').textContent, /Chưa ghi âm/);
+  await h.el('recBtn').click(); assert.equal(h.tracks.length, 2); assert.equal(h.tracks[1].stopped, true);
+});
+
+const Connections = require('../dist/js/connections.js');
+test('connection setup rejects unsafe URLs and never claims sign-in from a configured endpoint', async () => {
+  for (const url of ['javascript:alert(1)', 'http://localhost/mcp', 'https://user:password@example.com/mcp', 'https://example.com/mcp?token=secret']) assert.equal(Connections.endpoint(url), '');
+  const nodes = Object.fromEntries(['mcpAddress', 'mcpStatus', 'copyMcp'].map(id => [id, { focus() {}, select() { this.selected = true; } }]));
+  const document = { querySelector: s => nodes[s.slice(1)] };
+  Connections.mount({}, document); assert.equal(nodes.copyMcp.disabled, true); assert.match(nodes.mcpStatus.textContent, /Chưa thể/);
+  Connections.mount({ mcpEndpoint: 'https://example.com/api/learning-mcp' }, document);
+  assert.equal(nodes.copyMcp.disabled, false); assert.match(nodes.mcpStatus.textContent, /thử lấy bài học/);
+  await nodes.copyMcp.onclick(); assert.equal(nodes.mcpAddress.selected, true);
+});

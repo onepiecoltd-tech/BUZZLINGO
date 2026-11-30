@@ -5,6 +5,7 @@
  * Khoá này là khoá công khai, an toàn khi đã chạy supabase/schema.sql (bật Row Level Security). Không dán khoá secret / service_role.
  * Để trống = tắt đồng bộ, app chỉ lưu trên máy. Có thể điền bằng lệnh: node tools/set-supabase.mjs <url> <anon-key> */
 window.BuzzConfig = Object.assign({
+  mcpEndpoint: '', // Điền HTTPS /api/learning-mcp sau khi triển khai và kiểm thử connector.
   coachEndpoint: 'https://peppy-faun-a6f96c.netlify.app/api/coach',
   supabaseUrl: 'https://bjqombrikmoqmntulutr.supabase.co',
   supabaseAnonKey: 'sb_publishable_lNDGzhhXurCXHoC2lBUsvw_pwsDIQWn',

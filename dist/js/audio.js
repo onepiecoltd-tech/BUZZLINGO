@@ -27,12 +27,12 @@
     refresh();
     if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', refresh);
     // quay lại từ nền: xoá hàng đợi có thể đang kẹt
-    document.addEventListener('visibilitychange', () => { if (document.hidden) { try { speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } } });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
   }
 
   const zhVoice = () => {
     if (!voices.length) refresh();
-    return voices.find((v) => /^zh[-_]CN/i.test(v.lang)) || voices.find((v) => /^zh/i.test(v.lang)) || null;
+    return voices.find((v) => /^zh[-_]CN/i.test(v.lang)) || voices.find((v) => /^(?:cmn(?:[-_]|$)|zh(?:$|[-_](?:TW|SG)$))/i.test(v.lang)) || null;
   };
   /** 'yes' có giọng Mandarin · 'no' có danh sách giọng nhưng không có tiếng Trung · 'unknown' chưa đọc được danh sách. */
   function voiceState() {
@@ -53,57 +53,70 @@
     });
   }
 
-  /** Trả Promise<boolean>: có thực sự phát hay không. opts.wait = chờ đọc xong mới resolve (dùng cho "Nghe cả đoạn"). */
-  function speak(text, rate, opts) {
-    const wait = !!(opts && opts.wait);
-    const state = voiceState();
-    if (state === 'no') return Promise.resolve(false);
-    const ss = speechSynthesis;
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'zh-CN';
-    const v = zhVoice();
-    if (v) u.voice = v;
-    u.rate = rate || 0.85;
-    current = u;
-    const result = new Promise((resolve) => {
-      if (state === 'yes' && wait) {
-        // chờ onend; nếu trình duyệt không bắn sự kiện thì ước lượng theo độ dài câu
-        const guard = setTimeout(() => resolve(true), 2500 + [...text].length * 450 / (u.rate || 1));
-        u.onend = u.onerror = () => { clearTimeout(guard); if (current === u) current = null; resolve(true); };
-        return;
-      }
-      if (state === 'yes') { u.onend = u.onerror = () => { if (current === u) current = null; }; return resolve(true); }
-      // chưa biết danh sách giọng: chỉ báo đã phát khi bộ đọc thật sự bắt đầu
-      const t = setTimeout(() => resolve(false), 2500);
-      u.onstart = () => { clearTimeout(t); if (!wait) resolve(true); else setTimeout(() => resolve(true), 2500 + [...text].length * 450 / (u.rate || 1)); };
-      u.onerror = () => { clearTimeout(t); if (current === u) current = null; resolve(false); };
-      u.onend = () => { if (current === u) current = null; if (wait) resolve(true); };
+  let active = null;
+  function stop() {
+    if (active) active.cancel();
+    if (hasTTS) { try { speechSynthesis.cancel(); } catch (_) {} }
+  }
+
+  /** wait=true chỉ thành công khi mẫu kết thúc; lỗi/timeout/huỷ không mở chặng luyện. */
+  function play(spec, rate = 0.85, opts = {}) {
+    let wasBusy = false;
+    try { wasBusy = hasTTS && (speechSynthesis.speaking || speechSynthesis.pending); } catch (_) {}
+    stop();
+    return new Promise((resolve) => {
+      let closed = false, settled = false, media = null, guard, delayed;
+      const settle = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+      const finish = (ok) => {
+        if (closed) return;
+        closed = true; clearTimeout(guard); clearTimeout(delayed);
+        if (active === task) active = null;
+        current = null;
+        settle(ok);
+      };
+      const task = { cancel() {
+        if (media) { media.onended = media.onerror = null; try { media.pause(); } catch (_) {} }
+        finish(false);
+      } };
+      active = task;
+      guard = setTimeout(() => { task.cancel(); if (hasTTS) { try { speechSynthesis.cancel(); } catch (_) {} } }, 30000);
+      const tts = () => {
+        if (closed) return;
+        if (voiceState() === 'no' || !spec?.text) return finish(false);
+        const u = new SpeechSynthesisUtterance(spec.text);
+        current = u; u.lang = 'zh-CN'; u.rate = rate;
+        const v = zhVoice(); if (v) u.voice = v;
+        u.onstart = () => { if (!closed && !opts.wait) settle(true); };
+        u.onend = () => finish(true);
+        u.onerror = () => finish(false);
+        const launch = () => {
+          if (closed) return;
+          try {
+            if (speechSynthesis.paused && speechSynthesis.resume) speechSynthesis.resume();
+            speechSynthesis.speak(u);
+            // Giữ tương thích bước cũ; shadowing luôn chờ sự kiện kết thúc.
+            if (!opts.wait && voiceState() === 'yes') settle(true);
+          } catch (_) { finish(false); }
+        };
+        if (wasBusy) delayed = setTimeout(launch, 80); else launch();
+      };
+      if (spec?.src) {
+        let fallback = false;
+        const useTts = () => {
+          if (closed || fallback) return;
+          fallback = true;
+          if (media) { media.onended = media.onerror = null; try { media.pause(); } catch (_) {} }
+          tts();
+        };
+        try {
+          media = new Audio(spec.src); media.playbackRate = rate < 0.8 ? 0.75 : 1;
+          media.onended = () => finish(true); media.onerror = useTts;
+          Promise.resolve(media.play()).then(() => { if (!closed && !opts.wait) settle(true); }).catch(useTts);
+        } catch (_) { useTts(); }
+      } else tts();
     });
-    let busy = false;
-    try {
-      busy = !!(ss.speaking || ss.pending);
-      if (busy) ss.cancel();
-      if (ss.paused && ss.resume) ss.resume();
-    } catch (e) { /* bỏ qua */ }
-    if (busy) setTimeout(() => ss.speak(u), 80); else ss.speak(u);
-    return result;
   }
-
-  /** spec: { text, src? }. Trả Promise<boolean> = có thực sự phát hay không. */
-  function play(spec, rate, opts) {
-    const wait = !!(opts && opts.wait);
-    if (spec && spec.src) {
-      return new Promise((resolve) => {
-        const a = new Audio(spec.src);
-        a.playbackRate = rate && rate < 0.8 ? 0.75 : 1;
-        a.onerror = () => resolve(speak(spec.text, rate, opts));
-        if (wait) a.onended = () => resolve(true);
-        a.play().then(() => { if (!wait) resolve(true); }).catch(() => resolve(speak(spec.text, rate, opts)));
-      });
-    }
-    return speak(spec.text, rate, opts);
-  }
-
+  const speak = (text, rate, opts) => play({ text }, rate, opts);
   window.Buzz = window.Buzz || {};
-  window.Buzz.Audio = { canSpeak, voiceState, whenReady, speak, play, stop: () => { if (hasTTS) { try { speechSynthesis.cancel(); } catch (e) { /* bỏ qua */ } } } };
+  window.Buzz.Audio = { canSpeak, voiceState, whenReady, speak, play, stop };
 })();

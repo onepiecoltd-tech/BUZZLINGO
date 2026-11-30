@@ -60,6 +60,27 @@ h1.plain{font-size:24px;margin:4px 0 14px}
 .ring:after{content:'';position:absolute;inset:5px;background:#fff;border-radius:50%}.ring span{position:relative;z-index:1;font-size:12px}
 .grow{flex:1;min-width:0}.review-card b{display:block}.review-card small{color:var(--muted)}
 
+/* Kế hoạch cá nhân: lượt ôn ngắn + hoạt động thật trong 7 ngày. */
+.daily-plan{background:#f0f8f5;border:1px solid #c9ded5;border-radius:24px;padding:20px;margin-top:18px}
+.plan-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.plan-heading .eyebrow{color:var(--teal-ink);letter-spacing:.06em}
+.daily-plan h2{font-size:21px;line-height:1.4;margin:14px 0 7px}
+.daily-plan p{font-size:13px;line-height:1.65;margin:8px 0 16px}
+.daily-plan .wide{width:100%}
+.daily-plan .hint{margin:14px 0;color:#405e59}
+.activity-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:14px 0 0;border-top:1px solid #c9ded5}
+.activity-week li{display:grid;justify-items:center;gap:5px;color:#53645f}
+.day-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid #c9ded5;font-weight:800}
+.activity-week .active .day-dot{background:#167267;border-color:#167267;color:white}
+.activity-week .today .day-dot{outline:2px solid #193940;outline-offset:2px}
+.activity-week small{font-size:10px}.activity-week .today small{font-weight:800;color:var(--ink)}
+.return-note{padding:16px;background:#f0f8f5;border:1px solid #c9ded5;border-radius:16px;line-height:1.65;font-size:14px}
+.foundation-entry{margin-top:18px;background:#fff6db}.foundation-entry .eyebrow{color:#785318}
+.foundation-entry h2,.foundation-lesson h2{font-size:19px;line-height:1.45}
+.foundation-entry p,.foundation-lesson p{font-size:14px;line-height:1.65}
+.foundation-lesson{margin-bottom:14px}.method-actions{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.method-actions button{flex:1;min-width:130px}
+
 /* ---- lộ trình ---- */
 .path-head{background:#e8f5f2;border-radius:24px;padding:19px;margin-bottom:20px}.path-head h1{margin:4px 0;font-size:24px}.path-head p{margin:0;color:#3f5c5d;font-size:13px}
 .unit{display:flex;gap:15px;position:relative;padding-bottom:22px}
@@ -359,3 +380,6 @@ fieldset{border:0;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}legend{
 .cloud-msg:empty{display:none}
 .ob-login{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;padding:8px;cursor:pointer;justify-self:center}
 .ob-cloud .skill-actions .primary{width:100%}
+
+#connections input { display:block; width:100%; box-sizing:border-box; padding:12px; margin:8px 0; font-size:.85rem; }
+#connections .method-actions a { text-decoration:none; text-align:center; }

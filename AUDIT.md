@@ -1,5 +1,7 @@
 # Thẩm định dự án BuzzLingo
 
+> **Bổ sung 30/11/2026:** các điểm số bên dưới là đánh giá lịch sử, không phải chấm lại mã hiện tại. Đã kiểm tra mã có HSK 1–6, SRS, lưu local và đồng bộ; đã bổ sung kế hoạch học ngày và sửa XP tích lũy. Xem [đánh giá thương mại mới](docs/COMMERCIAL-REVIEW-2026-11-30.md) và [kết quả kiểm thử](docs/VALIDATION-2026-11-30.md). Chưa có dữ liệu chứng minh retention, doanh thu hoặc hiệu quả học ở production.
+
 ## Kết luận
 
 BuzzLingo hiện là **prototype kiểm chứng ý tưởng và UX**, chưa phải learning MVP có thể chứng minh người học tiến bộ.

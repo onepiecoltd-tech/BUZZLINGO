@@ -155,25 +155,30 @@
       setSession(session) { state.session = session; state.sessionAt = now(); save(); },
       clearSession() { state.session = null; state.sessionAt = now(); save(); },
       completeLesson(lessonId, summary) {
+        // Đi hết màn hình nhưng bỏ qua mọi bài tập không phải hoàn thành bài.
+        if (!Number.isFinite(summary.total) || summary.total <= 0) return false;
         const prev = state.lessons[lessonId] || {};
         state.lessons[lessonId] = {
           status: 'done', completedAt: now(), runs: (prev.runs || 0) + 1,
           bestScore: Math.max(prev.bestScore || 0, summary.score), lastScore: summary.score, total: summary.total,
         };
         save();
+        return true;
       },
 
       stats(ts = now()) {
         const attempts = state.attempts;
-        const totalXp = attempts.reduce((s, a) => s + a.xp, 0);
+        // attempts chỉ giữ 3.000 lượt gần nhất; days giữ tổng XP trọn lịch sử.
+        const totalXp = Object.values(state.days).reduce((s, d) => s + (d.xp || 0), 0);
         const today = state.days[dayKey(ts)] || { xp: 0, attempts: 0, correct: 0 };
         // streak: chuỗi ngày liên tiếp có ít nhất một attempt, tính tới hôm nay (hoặc hôm qua nếu hôm nay chưa học)
         let streak = 0;
-        let cursor = ts;
-        if (!state.days[dayKey(cursor)]) cursor -= SRS.DAY;
-        while (state.days[dayKey(cursor)] && state.days[dayKey(cursor)].attempts > 0) { streak++; cursor -= SRS.DAY; }
+        const cursor = new Date(ts);
+        const active = (d) => (state.days[dayKey(d)]?.attempts || 0) > 0;
+        if (!active(cursor)) cursor.setDate(cursor.getDate() - 1);
+        while (active(cursor)) { streak++; cursor.setDate(cursor.getDate() - 1); }
         let weekDays = 0;
-        for (let i = 0; i < 7; i++) if (state.days[dayKey(ts - i * SRS.DAY)]) weekDays++;
+        for (let i = 0; i < 7; i++) { const d = new Date(ts); d.setDate(d.getDate() - i); if (active(d)) weekDays++; }
         // độ chính xác theo kỹ năng: 20 attempt hợp lệ gần nhất (bỏ qua tự đánh giá và thiết bị không phát được âm)
         const skills = {};
         for (const [group, keys] of Object.entries(SKILL_GROUPS)) {

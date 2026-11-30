@@ -1,5 +1,7 @@
 # BuzzLingo — Project Source of Truth
 
+> **Trạng thái mã ngày 30/11/2026:** repository đã có lộ trình HSK 1–6, SRS, bộ sinh bài, trợ lý/nhận dạng giọng nói tùy chọn và đồng bộ Supabase. Các mục dưới đây mô tả nhiều mốc prototype cũ; câu “chỉ có Bài 1” hoặc “chưa có đồng bộ” không còn phản ánh mã hiện tại. Bản cải tiến mới thêm kế hoạch ngày và sửa độ tin cậy tiến độ, chưa triển khai production. Xem [đánh giá hiện tại](docs/COMMERCIAL-REVIEW-2026-11-30.md) và [kiểm thử](docs/VALIDATION-2026-11-30.md).
+
 > Tài liệu này là bản tóm tắt chuẩn của toàn bộ dự án BuzzLingo. Khi thiết kế, viết nội dung, tạo hình hoặc phát triển app, ưu tiên tài liệu này cùng với [`AUDIT.md`](AUDIT.md).
 
 ## 1. Tổng quan

@@ -1,5 +1,13 @@
 # BuzzLingo prototype
 
+## Cải tiến vòng học ngày 30/11/2026
+
+Kế hoạch hôm nay ưu tiên bài dở và thẻ đến hạn, lượt ôn 4/6/8 thẻ theo mục tiêu 5/10/15 phút, lịch hoạt động 7 ngày và điểm dừng khi đủ mục tiêu. Sửa tổng XP sau giới hạn 3.000 lượt và không ghi hoàn thành khi bỏ qua mọi bài tập. Đây là bản đề xuất chưa triển khai production.
+
+- [Đánh giá thương mại và kế hoạch 90 ngày](docs/COMMERCIAL-REVIEW-2026-11-30.md).
+- [Kết quả kiểm thử và giới hạn bàn giao](docs/VALIDATION-2026-11-30.md).
+- `npm test` bao gồm kiểm thử kế hoạch, XP và ngày lịch. `npm run test:e2e:plan` kiểm thử luồng mới bằng Playwright; có thể đặt `PLAYWRIGHT_PATH` và `CHROMIUM_PATH` theo môi trường.
+
 > Tài liệu chuẩn toàn dự án, bao gồm hình ảnh, sản phẩm, nội dung và kiến trúc: [`PROJECT_SOURCE.md`](PROJECT_SOURCE.md). Trạng thái thẩm định và tiêu chí nghiệm thu: [`AUDIT.md`](AUDIT.md).
 
 Prototype mobile-first cho người Việt bắt đầu học Mandarin (chữ giản thể + Pinyin). Bản này là HTML/CSS/JS không cần build, dùng để kiểm chứng UX trước khi chuyển sang React Native Expo.

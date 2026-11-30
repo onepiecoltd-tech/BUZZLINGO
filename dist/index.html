@@ -42,6 +42,14 @@
           <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h1 id="heroTitle"></h1><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
           <img class="mascots" src="assets/mascots-640.webp" srcset="assets/mascots-640.webp 640w, assets/mascots-1000.webp 1000w" sizes="(max-width:760px) 70vw, 420px" width="640" height="451" alt="Bắp và Blu cùng học chữ 你" />
         </article>
+        <section class="daily-plan" aria-labelledby="planTitle">
+          <div class="plan-heading"><span class="eyebrow" id="planPurpose"></span><span class="tag" id="planBudget"></span></div>
+          <h2 id="planTitle">Bước nhỏ hôm nay</h2>
+          <p id="planDetail"></p>
+          <button class="primary wide" id="planCta" type="button"></button>
+          <p class="hint" id="planStatus" role="status"></p>
+          <ol class="activity-week" id="activityWeek" aria-label="Hoạt động học trong 7 ngày gần nhất"></ol>
+        </section>
         <div class="goal" role="group" aria-label="Mục tiêu hôm nay"><div class="goalhead"><b>Mục tiêu hôm nay</b><span id="goalText"></span></div><div class="meterbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mục tiêu hôm nay"><i id="goalBar"></i></div></div>
         <div class="section-head"><h2>Luyện nhanh</h2><button data-go="path">Xem lộ trình</button></div>
         <div class="quick-grid">
@@ -118,7 +126,7 @@
           <div class="confirm" id="resetBox" hidden role="alertdialog" aria-labelledby="resetQ"><p id="resetQ"><b>Xoá toàn bộ tiến độ, thẻ ôn và cài đặt?</b> Không thể hoàn tác.</p><div class="skill-actions"><button class="secondary" id="resetNo" type="button">Giữ lại</button><button class="primary danger" id="resetYes" type="button">Xoá hết</button></div></div>
         </div>
         <div class="section-head"><h2>Về dự án</h2></div>
-        <div class="profile-card"><p>BuzzLingo vẫn là bản thử nghiệm học tập: 3 bài đầu đã có đủ nghe, nói, đọc, viết và tự đặt câu; các bài còn lại đang được soạn.</p><button class="secondary" id="bpLink" type="button">Xem blueprint sản phẩm →</button>
+        <div class="profile-card"><p>BuzzLingo là bản thử nghiệm tiếng Trung cho người Việt, có lộ trình HSK 1–6. Nội dung HSK 2–6 là bản nháp AI cần giáo viên duyệt; hoàn thành bài chưa đồng nghĩa với đạt chứng chỉ HSK. Luyện nói có ghi âm và tự đánh giá.</p><button class="secondary" id="bpLink" type="button">Xem blueprint sản phẩm →</button>
           <p class="hint">Ghi công: Hanzi Writer (MIT) · dữ liệu nét chữ Make Me a Hanzi (Arphic Public License) · phông Be Vietnam Pro, Noto Sans SC.</p></div>
       </section>
 
@@ -188,6 +196,7 @@
   <script src="js/config.js"></script>
   <script src="js/srs.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/plan.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
   <script src="js/audio.js"></script>

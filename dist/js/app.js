@@ -62,7 +62,7 @@
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* bỏ qua */ }
   B.debug = { get run() { return run; }, get step() { return curStep; } }; // chỉ để kiểm thử tự động
 
-  const GOALS = { 5: 8, 10: 16, 15: 24 }; // số lượt làm bài mỗi ngày theo thời lượng chọn
+  const GOALS = B.Plan.GOALS; // số lượt làm bài mỗi ngày theo thời lượng chọn
   const shell = $('.shell'), bottomNav = $('.bottom-nav');
   const WEEKDAYS = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
   const CHOICE_SKILLS = ['audio', 'tone', 'meaning', 'read'];
@@ -167,12 +167,35 @@
     $('#goalBar').style.width = `${pct(td, goal)}%`;
     $('#goalBar').parentElement.setAttribute('aria-valuenow', pct(td, goal));
     const due = store.dueCards(), cards = store.allCards().length, rc = $('#reviewCard');
+    renderDailyPlan();
     if (!cards) {
       rc.innerHTML = '<div class="ring" style="--p:0"><span>—</span></div><div class="grow"><b>Chưa có thẻ ôn</b><small>Hoàn thành bài 1 để BuzzLingo bắt đầu lên lịch ôn cho bạn.</small></div>';
     } else {
       rc.innerHTML = `<div class="ring" style="--p:${st.retention || 0}" role="img" aria-label="Độ nhớ ước tính ${st.retention == null ? 'chưa có' : st.retention + '%'}"><span>${st.retention == null ? '—' : st.retention + '%'}</span></div><div class="grow"><b>${due.length ? `${due.length} thẻ đến hạn` : 'Chưa có thẻ nào đến hạn'}</b><small>${due.length ? due.slice(0, 3).map(itemLabel).join(' · ') : `Mai có ${store.dueTomorrowCount()} thẻ cần ôn`}</small></div><button class="secondary" data-go="review">${due.length ? 'Ôn' : 'Xem lịch'}</button>`;
     }
   }
+
+  function dailyPlan() {
+    const id = nextLessonId();
+    return B.Plan.daily({ state: store.state, dueCount: store.dueCards().length, nextLesson: id ? C.lessons[id] : null });
+  }
+  function renderDailyPlan() {
+    const plan = dailyPlan();
+    $('#planPurpose').textContent = plan.purpose;
+    $('#planBudget').textContent = `Mục tiêu ${plan.minutes} phút/ngày`;
+    $('#planTitle').textContent = plan.done ? 'Đủ một bước tiến hôm nay!' : plan.title;
+    $('#planDetail').textContent = plan.done ? `Bạn đã làm ${plan.attempts} câu hôm nay. Có thể nghỉ và quay lại ngày mai; nếu muốn học thêm: ${plan.title.toLocaleLowerCase('vi')}.` : plan.detail;
+    $('#planCta').textContent = plan.done ? 'Học thêm nếu bạn muốn →' : plan.cta;
+    $('#planCta').className = `${plan.done ? 'secondary' : 'primary'} wide`;
+    $('#planStatus').textContent = plan.done ? 'Đã đạt mục tiêu ngày. Mỗi lần quay lại đều có giá trị.' : plan.attempts ? 'Bạn đã có hoạt động học hôm nay. Mục tiêu số câu là một bước thêm, không phải điều kiện giữ chuỗi.' : 'Chỉ cần bắt đầu một lượt luyện để tạo nhịp học hôm nay.';
+    $('#activityWeek').innerHTML = plan.days.map((d) => `<li class="${d.active ? 'active' : ''} ${d.today ? 'today' : ''}"${d.today ? ' aria-current="date"' : ''}><span class="sr-only">${d.label}: ${d.active ? 'đã học' : 'chưa học'}</span><span class="day-dot" aria-hidden="true">${d.active ? '✓' : '·'}</span><small aria-hidden="true">${d.today ? 'Nay' : d.label}</small></li>`).join('');
+  }
+  $('#planCta').onclick = () => {
+    const plan = dailyPlan();
+    if (plan.kind === 'review') startReview(plan.reviewLimit);
+    else if (plan.kind === 'practice') startRoom('mix');
+    else startLesson();
+  };
 
   let pathLevel = null; const openUnits = new Set();
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
@@ -503,18 +526,23 @@
     const nextL = next && next !== run.lessonId ? C.lessons[next] : null;
     const doneL = run.kind === 'lesson' ? C.lessons[run.lessonId] : null;
     const storyEnd = doneL && doneL.story && R.storyEnd ? R.storyEnd(doneL.story) : '';
+    const plan = dailyPlan();
+    const returnNote = !total ? 'Chưa có bài tập được làm nên bài này chưa được ghi nhận hoàn thành. Bạn có thể thử lại khi sẵn sàng.' : plan.done ? 'Đã đạt mục tiêu hôm nay. Nghỉ một chút nhé — ngày mai quay lại ôn để nhớ lâu hơn.' : `Hôm nay bạn đã làm ${plan.attempts}/${plan.target} câu theo mục tiêu. Có thể học thêm hoặc dừng tại đây và quay lại ngày mai.`;
     stage.innerHTML = `<div class="complete"><div class="burst" aria-hidden="true">${ratio >= 0.7 ? '🎉' : '💪'}</div><h2 id="stepTitle" tabindex="-1">${total ? `${head}, ${esc(name)}!` : head}</h2><p class="lead">${sub}</p>
       ${verdict}
       ${storyEnd}
       <div class="complete-card"><div><strong>+${run.xp}</strong><small>XP từ bài làm</small></div><div><strong>${ok}/${total}</strong><small>đúng ngay lần đầu</small></div><div><strong>${tomorrow}</strong><small>thẻ ôn ngày mai</small></div></div>
+      <p class="return-note">${returnNote}</p>
       ${skipped ? `<p class="hint">${skipped} bước đã bỏ qua và không được tính điểm.</p>` : ''}
       ${mistakes.length ? `<div class="mistakes"><h3>Cần ôn lại</h3><ul>${mistakes.map((m) => `<li><b>${esc(m.title)}</b>${m.correctLabel ? `<span>Đáp án: <b${zhAttr(m.correctLabel)}>${esc(m.correctLabel)}</b></span>` : ''}</li>`).join('')}</ul></div>` : ''}
       <p class="hint">${store.isPersistent() ? '✓ Kết quả đã được lưu trên thiết bị này.' : '⚠ Trình duyệt đang chặn lưu trữ nên kết quả này chỉ tồn tại trong phiên hiện tại.'}</p>
-      ${nextL ? `<button class="primary wide" id="nextLesson">Học tiếp Bài ${nextL.n}: ${esc(nextL.title)} →</button>` : ''}
-      <button class="${nextL ? 'secondary' : 'primary'} wide" id="finishRun">Về trang chính</button></div>`;
+      ${!total && doneL ? '<button class="primary wide" id="retryLesson">Thử lại bài này →</button>' : ''}
+      ${nextL ? `<button class="${plan.done ? 'secondary' : 'primary'} wide" id="nextLesson">Học tiếp Bài ${nextL.n}: ${esc(nextL.title)} →</button>` : ''}
+      <button class="${plan.done || !nextL ? 'primary' : 'secondary'} wide" id="finishRun">Về trang chính</button></div>`;
     $('#stepTitle', stage).focus();
     $('#finishRun').onclick = () => { closeRun({ silent: true }); show('home'); };
     const nb = $('#nextLesson'); if (nb) nb.onclick = () => { closeRun({ silent: true }); startLesson(next); };
+    const retry = $('#retryLesson'); if (retry) retry.onclick = () => { const id = run.lessonId; closeRun({ silent: true }); startLesson(id); };
   }
 
   /* ---------- các điểm vào ---------- */
@@ -567,8 +595,9 @@
     if (!queue.length) return toast(key === 'mistakes' ? 'Chưa có câu sai nào để luyện. Tuyệt!' : 'Chưa có câu nào cho phòng này.');
     openRun({ kind: 'practice', room: key, title: room.title, queue, noSchedule: !!room.noSchedule });
   }
-  function startReview() {
-    const due = store.dueCards().slice(0, 20);
+  function startReview(limit = 20) {
+    const count = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 20) : 20;
+    const due = store.dueCards().slice(0, count);
     if (!due.length) return toast('Chưa có thẻ nào đến hạn.');
     openRun({ kind: 'review', title: 'Ôn tập', queue: due.map((c) => ({ cardKey: c.key })) });
   }
@@ -589,7 +618,7 @@
     store.setProfile({ name: f.name.value.trim().slice(0, 30) || 'bạn', goal: f.goal.value, minutes: +f.minutes.value, level: f.level.value });
     closeOnboarding();
     refresh();
-    toast(f.level.value === 'some' ? `Đã mở cả ${C.lessonOrder.length} bài để bạn tự chọn. Bài chẩn đoán đang được soạn.` : 'Sẵn sàng rồi, mình học thôi!');
+    toast(f.level.value === 'some' ? 'Đã mở các bài HSK 1 để bạn tự chọn. Bạn có thể thi vượt cấp trong Lộ trình.' : 'Sẵn sàng rồi, mình học thôi!');
     const h = $('#home h1, #home h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   };
 
@@ -699,6 +728,8 @@
     window.addEventListener('online', () => { if (cloud.status().dirty) cloud.sync(); });
   }
   function renderProfileStorage() { if (!($('#profileForm').contains(document.activeElement))) renderProfile(); }
+  // Tab có thể mở qua nửa đêm: cập nhật mục tiêu/lịch khi người học quay lại.
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !run) refresh(); });
 
   /* ---------- khởi động ---------- */
   function start() {

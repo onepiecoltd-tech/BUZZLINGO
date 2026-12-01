@@ -248,7 +248,7 @@ async function answerStep(page, plan, log) {
     ok(/buzzlingo-du-lieu-.*\.json/.test(dl.suggestedFilename()), 'Xuất dữ liệu tạo file JSON');
     const json = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
     ok(json.data.attempts.length > 10, 'File xuất chứa attempts thật');
-    await page.click('#bpLink'); ok(await page.isVisible('#blueprint'), 'Blueprint mở được từ Cá nhân');
+    await page.click('#bpLink'); ok(await page.isVisible('#blueprint'), 'Hướng dẫn học mở được từ Cá nhân');
     ok(!(await page.locator('.bottom-nav button:has-text("Blueprint")').count()), 'Blueprint không còn trong thanh điều hướng người học');
     await page.click('.bottom-nav [data-screen=me]');
     await page.click('#resetBtn'); await page.click('#resetYes');

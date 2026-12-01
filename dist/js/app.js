@@ -189,7 +189,8 @@
     $('#planDetail').textContent = plan.done ? `Bạn đã làm ${plan.attempts} câu hôm nay. Có thể nghỉ và quay lại ngày mai; nếu muốn học thêm: ${plan.title.toLocaleLowerCase('vi')}.` : plan.detail;
     $('#planCta').textContent = plan.done ? 'Học thêm nếu bạn muốn →' : plan.cta;
     $('#planCta').className = `${plan.done ? 'secondary' : 'primary'} wide`;
-    $('#planStatus').textContent = plan.done ? 'Đã đạt mục tiêu ngày. Mỗi lần quay lại đều có giá trị.' : plan.attempts ? 'Bạn đã có hoạt động học hôm nay. Mục tiêu số câu là một bước thêm, không phải điều kiện giữ chuỗi.' : 'Chỉ cần bắt đầu một lượt luyện để tạo nhịp học hôm nay.';
+    $('#planStatus').textContent = plan.done ? 'Đã đạt mục tiêu hôm nay.' : '';
+    $('#planStatus').hidden = !plan.done;
     $('#activityWeek').innerHTML = plan.days.map((d) => `<li class="${d.active ? 'active' : ''} ${d.today ? 'today' : ''}"${d.today ? ' aria-current="date"' : ''}><span class="sr-only">${d.label}: ${d.active ? 'đã học' : 'chưa học'}</span><span class="day-dot" aria-hidden="true">${d.active ? '✓' : '·'}</span><small aria-hidden="true">${d.today ? 'Nay' : d.label}</small></li>`).join('');
   }
   $('#planCta').onclick = () => {
@@ -232,7 +233,7 @@
     $('#journeyMap').innerHTML = `<div class="map-origin"><img src="assets/bap-avatar-128.webp" alt="Bắp"><div><b>Bắp & Blu</b><small>Bạn là người đồng hành thứ ba</small></div><img src="assets/blu-avatar-128.webp" alt="Blu"></div><div class="map-branches">${[0, 1, 2].map((act) => `<section class="map-branch"><h2>${esc(B.Journey.places[act * 3].act)}</h2>${B.Journey.places.slice(act * 3, act * 3 + 3).map((p) => `<button type="button" data-destination="${p.level}" aria-pressed="${p.level === pathLevel}" class="map-node ${p.level === pathLevel ? 'selected' : ''}"><span class="node-symbol" lang="zh-Hans">${p.icon}</span><span><small>HSK ${p.level}${levelDone(p.level) ? ' · Đã học xong bài hiện có' : ''}</small><b>${esc(p.title)}</b><span class="node-place">${esc(p.place)}</span></span><span class="node-end" aria-hidden="true">${levelDone(p.level) ? '✓' : '○'}</span></button>`).join('')}</section>`).join('')}</div><div class="map-foundation"><span>Khởi hành từ số 0?</span><button class="linkbtn" type="button" id="mapSounds">Âm tiết · thanh mẫu · vận mẫu · thanh điệu</button></div>`;
     document.querySelectorAll('[data-destination]').forEach((button) => { button.onclick = () => selectJourney(Number(button.dataset.destination)); });
     $('#mapSounds').onclick = () => show('sounds');
-    $('#journeyDetail').innerHTML = `<div class="destination-title"><span class="destination-symbol" lang="zh-Hans">${place.icon}</span><div><span class="eyebrow">ĐIỂM ĐẾN CỦA BẠN · HSK ${place.level}</span><h2>${esc(place.title)}</h2><p>${esc(place.place)}</p></div></div><p>${esc(place.story)}</p><div class="destination-mission"><img src="assets/blu-avatar-128.webp" width="48" height="48" alt="Blu"><div><b>Nhiệm vụ của bạn</b><p>${esc(place.goal)}</p></div></div>${place.level >= 7 ? '<p class="content-status">HSK 7–9 dùng chung 5.636 mục từ. Ba hành trình nâng cao là cách tổ chức của BUZZLINGO; mỗi hành trình hiện có 3 bài thực hành song ngữ đang chờ giáo viên duyệt, chưa phải khóa luyện thi đầy đủ.</p>' : '<p class="content-status">Nội dung từ vựng theo GF0025-2021. Hội thoại và nghĩa Việt là nội dung học của BUZZLINGO; cần đối chiếu đề cương áp dụng nếu bạn chuẩn bị thi.</p>'}`;
+    $('#journeyDetail').innerHTML = `<div class="destination-title"><span class="destination-symbol" lang="zh-Hans">${place.icon}</span><div><span class="eyebrow">ĐIỂM ĐẾN CỦA BẠN · HSK ${place.level}</span><h2>${esc(place.title)}</h2><p>${esc(place.place)}</p></div></div><p>${esc(place.story)}</p><div class="destination-mission"><img src="assets/blu-avatar-128.webp" width="48" height="48" alt="Blu"><div><b>Nhiệm vụ của bạn</b><p>${esc(place.goal)}</p></div></div>${place.level >= 7 ? '<p class="content-status">3 bài thực hành · Kho từ chung HSK 7–9 · Nội dung đang biên soạn</p>' : ''}`;
   }
   $('#toggleMap').onclick = () => {
     mapVisible = !mapVisible;
@@ -244,8 +245,8 @@
     if (!catalog) return;
     const matches = B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value);
     const shown = matches.slice(0, catalogLimit);
-    $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}. Nghĩa Việt chưa có sẽ được ghi rõ.`;
-    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi)}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p><small>${esc(w.id)} · ${esc(w.pos || '—')}</small></li>`).join('') : '<li>Không tìm thấy. Thử chữ Hán hoặc pinyin không dấu.</li>';
+    $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
+    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi)}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p></li>`).join('') : '<li>Không tìm thấy. Thử chữ Hán hoặc pinyin không dấu.</li>';
     $('#catalogMore').hidden = matches.length <= catalogLimit;
   }
   $('#loadCatalog').onclick = async () => {
@@ -352,7 +353,7 @@
       ${mist ? `<div class="mistake-card"><div><b>Luyện câu hay sai</b><small>${mist} mục bạn từng làm sai · câu hỏi mới mỗi lần, không ảnh hưởng lịch ôn</small></div><button class="secondary" id="startMistakes">Luyện →</button></div>` : ''}
       <div class="section-head"><h3>Lịch ôn của bạn</h3></div>
       <ul class="sched">${cards.map((c) => { const r = SRS.currentRetrievability(c, now); return `<li><span class="sk">${itemLabel(c)}</span><span class="when ${c.dueAt <= now ? 'due' : ''}">${dueLabel(c, now)}</span><span class="rr" title="Xác suất nhớ ước tính">${r == null ? '—' : Math.round(r * 100) + '%'}</span></li>`; }).join('')}</ul>
-      <p class="hint">Mỗi kỹ năng của mỗi mục có lịch riêng (thuật toán FSRS). Khi ôn, bạn trả lời câu hỏi được sinh mới từ chính mục đó, nên lịch dựa trên kết quả kiểm tra thật.</p>`;
+      <p class="hint">Thử nhớ trước khi xem đáp án. Những mục còn nhầm sẽ được nhắc ôn lại.</p>`;
     const sb = $('#startReview'); if (sb) sb.onclick = () => startReview(sb);
     const mb = $('#startMistakes'); if (mb) mb.onclick = () => startRoom('mistakes');
   }
@@ -387,12 +388,12 @@
     f.name.value = p.name || ''; f.minutes.value = String(p.minutes || 10); f.goal.value = p.goal || 'talk';
     const hasAi = !!(B.Coach && B.Coach.endpoint());
     f.coach.checked = !!p.coachConsent && hasAi; f.coach.disabled = !hasAi;
-    $('#coachState').textContent = hasAi ? 'Mặc định tắt. Đây là trợ lý qua máy chủ BUZZLINGO, không dùng hạn mức tài khoản ChatGPT/Claude của bạn. Khi bật, nội dung bạn gửi cho Bắp/Blu được chuyển tới máy chủ AI. AI chỉ giải thích, không chấm điểm.' : 'Trợ lý AI chưa được cấu hình cho bản này.';
+    $('#coachState').textContent = hasAi ? 'Khi bật, nội dung bạn gửi được chuyển cho AI để giải thích, không chấm điểm. Trợ lý này không dùng hạn mức ChatGPT/Claude của bạn.' : 'Trợ lý AI hiện chưa khả dụng.';
     const cs = cloudOn ? cloud.status() : null;
     $('#storageState').innerHTML = cs && cs.signedIn
       ? `✓ Tiến độ được lưu trên thiết bị này và trong tài khoản <b>${esc(cs.email)}</b>.`
       : store.isPersistent()
-        ? `✓ Tiến độ được lưu trên thiết bị này (trình duyệt). Chưa đồng bộ lên tài khoản nào.${cloudOn ? ' Lưu ý: Safari có thể tự xoá dữ liệu nếu bạn không mở app trong 7 ngày, hãy đăng nhập ở trên để giữ tiến độ.' : ''}`
+        ? `✓ Tiến độ đang lưu trên thiết bị này.${cloudOn ? ' Đăng nhập để đồng bộ và tránh mất tiến độ khi dữ liệu trình duyệt bị xóa.' : ''}`
         : '⚠ Trình duyệt đang chặn lưu trữ nên tiến độ chỉ tồn tại trong phiên này.';
     renderCloud();
   }
@@ -587,13 +588,13 @@
     if (run.kind === 'placement') {
       const pass = total && ok / total >= 0.8;
       if (pass) { store.setProfile({ placed: Object.assign({}, profile().placed, { [run.level]: true }) }); if (run.level < MAX_LEVEL) ensurePack(run.level + 1).then(() => { if (!run) refresh(); }); }
-      verdict = pass ? `<p class="lead"><b>✓ Bạn đã đạt bài tự kiểm tra HSK ${run.level}!</b> Bạn có thể tiếp tục luyện ở bất kỳ cấp nào. Đây là bài tự kiểm tra trong ứng dụng, không phải kết quả thi HSK chính thức.</p>` : `<p class="lead">Cần đúng từ 80% (${Math.ceil(total * 0.8)}/${total}) để đạt bài tự kiểm tra. Bạn có thể học theo lộ trình — các bài sẽ đi nhanh với những gì bạn đã biết.</p>`;
+      verdict = pass ? `<p class="lead"><b>✓ Bạn đã đạt bài tự kiểm tra HSK ${run.level}!</b> Bạn có thể ôn lại hoặc chọn một hành trình khác.</p>` : `<p class="lead">Cần đúng từ 80% (${Math.ceil(total * 0.8)}/${total}) để đạt bài tự kiểm tra. Bạn có thể học theo lộ trình — các bài sẽ đi nhanh với những gì bạn đã biết.</p>`;
     }
     const tomorrow = store.dueTomorrowCount();
     const ratio = total ? ok / total : 0;
     const selfRated = own.filter((r) => r.verified === false || r.skill === 'speak').length;
     const head = !total ? 'Bạn đã bỏ qua hết các bước' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
-    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `Có ${selfRated} lượt tự đánh giá trong ${total} lượt làm bài. Kết quả này chưa xác nhận bạn phát âm đúng; hãy nghe lại và luyện thêm.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
+    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Nghe lại bản ghi để so sánh với mẫu.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
     bar.style.width = '100%'; bar.parentElement.setAttribute('aria-valuenow', 100);
     $('#lessonCount').textContent = '';
     setFooter('hidden');

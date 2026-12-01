@@ -47,7 +47,7 @@ const wrongFirst = async (page) => { await page.click('#heroCta'); await skipSto
     ok(await page.isHidden('#chatBtn'), 'Nút trò chuyện AI ẩn khi chưa cấu hình');
     await page.click('.bottom-nav [data-screen=me]');
     ok(await page.isDisabled('#profileForm input[name=coach]'), 'Ô bật AI bị khoá khi chưa có endpoint');
-    ok(/chưa được cấu hình/.test(await page.textContent('#coachState')), 'Nói rõ là chưa cấu hình');
+    ok(/chưa khả dụng/.test(await page.textContent('#coachState')), 'Nói rõ là chưa cấu hình');
     await page.click('.bottom-nav [data-screen=home]'); await wrongFirst(page);
     eq(await page.locator('#aiAsk').count(), 0, 'Không có nút hỏi AI');
     eq(calls.length, 0, 'Không có request mạng nào');

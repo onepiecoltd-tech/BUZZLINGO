@@ -217,8 +217,8 @@ test('connection setup rejects unsafe URLs and never claims sign-in from a confi
   for (const url of ['javascript:alert(1)', 'http://localhost/mcp', 'https://user:password@example.com/mcp', 'https://example.com/mcp?token=secret']) assert.equal(Connections.endpoint(url), '');
   const nodes = Object.fromEntries(['mcpAddress', 'mcpStatus', 'copyMcp'].map(id => [id, { focus() {}, select() { this.selected = true; } }]));
   const document = { querySelector: s => nodes[s.slice(1)] };
-  Connections.mount({}, document); assert.equal(nodes.copyMcp.disabled, true); assert.match(nodes.mcpStatus.textContent, /Chưa thể/);
+  Connections.mount({}, document); assert.equal(nodes.copyMcp.disabled, true); assert.match(nodes.mcpStatus.textContent, /chưa khả dụng/);
   Connections.mount({ mcpEndpoint: 'https://example.com/api/learning-mcp' }, document);
-  assert.equal(nodes.copyMcp.disabled, false); assert.match(nodes.mcpStatus.textContent, /thử lấy bài học/);
+  assert.equal(nodes.copyMcp.disabled, false); assert.match(nodes.mcpStatus.textContent, /thử yêu cầu một bài học/);
   await nodes.copyMcp.onclick(); assert.equal(nodes.mcpAddress.selected, true);
 });

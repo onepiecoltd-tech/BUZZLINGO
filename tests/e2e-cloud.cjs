@@ -53,7 +53,7 @@ const toastText = (page) => page.textContent('#toast');
     await page.evaluate(() => { Buzz.store.recordAttempt({ itemId: '你', skill: 'meaning', correct: true, xp: 10 }); Buzz.store.completeLesson('h1-01', { score: 8, total: 10 }); });
     await page.click('.bottom-nav [data-screen=me]');
     ok(await page.isVisible('#cloudCard'), 'Hiện thẻ Tài khoản & đồng bộ');
-    ok(/7 ngày/.test(await page.textContent('#storageState')), 'Nhắc Safari có thể xoá dữ liệu khi chưa đăng nhập');
+    ok(/Đăng nhập để đồng bộ/.test(await page.textContent('#storageState')), 'Hướng dẫn đăng nhập để đồng bộ tiến độ');
     const f = '#cloudOut form';
     await page.fill(`${f} input[name=email]`, 'sai'); await page.fill(`${f} input[name=password]`, 'abcdef');
     await page.click(`${f} button[data-mode=up]`);

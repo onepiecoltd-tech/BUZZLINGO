@@ -64,3 +64,7 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .shell .due-card,.shell .sched li,.shell .empty,.shell .principle,.shell .flow span{background:#1b1d17;border-color:#3c3f30;color:#f1efdf}
 .shell .metric{background:#24271c}.shell .review-hero p,.shell .plainlist.small li{color:#bdbdad}.shell .confirm{background:#35231e;color:#f5d7c7;border-color:#785244}
 .shell .stack{background:#20281d}.shell .stack code{color:#d8ca91}.shell .skillrow small{font-size:14px}
+/* Optional reference information stays out of the main learning flow. */
+.info-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.info-details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--teal-ink);font-size:14px;font-weight:600}
+.learning-guide{padding-left:26px;max-width:760px}.learning-guide li{padding:8px 0 18px 8px}.learning-guide h2{font-size:20px}.learning-guide p{color:var(--muted);line-height:1.8}

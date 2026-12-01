@@ -374,11 +374,9 @@ async function answerStep(page, plan, log) {
     const { browser, page, errors } = await launch();
     await onboard(page, 'Lan');
     await page.click('.bottom-nav [data-screen=path]');
-    ok(await page.locator('[data-lesson="l2-woshi"][aria-disabled]').count() === 1, 'Bài 2 khoá khi chưa xong Bài 1');
-    await page.click('[data-lesson="l2-woshi"]', { force: true }); // aria-disabled: người dùng vẫn bấm được và nhận thông báo
-    ok(/Học xong bài trước/.test(await page.textContent('#toast')), 'Bấm bài khoá: nói rõ cần làm gì');
-    eq(await page.locator('#levelTabs [data-lv]').count(), 6, 'Có 6 tab HSK 1–6');
-    ok(/🔒/.test(await page.textContent('#levelTabs [data-lv="2"]')), 'HSK 2 khoá khi chưa xong HSK 1');
+    ok(await page.locator('[data-lesson="l2-woshi"][aria-disabled]').count() === 0, 'Bài 2 mở ngay cả khi chưa học Bài 1');
+    eq(await page.locator('#levelTabs [data-lv]').count(), 9, 'Có 9 lựa chọn HSK 1–9');
+    ok(!/🔒/.test(await page.textContent('#levelTabs')), 'Tất cả cấp đều mở');
     await page.evaluate(() => { const s = Buzz.store.state; s.lessons['l1-nihao'] = { status: 'done', bestScore: 11, total: 11, runs: 1, completedAt: Date.now() }; localStorage.setItem('buzzlingo.v1', JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(300);
     ok(/Bài 2/.test(await page.textContent('#heroEyebrow')) && /Tôi là/.test(await page.textContent('#heroTitle')), 'Hero đề xuất Bài 2');
@@ -523,12 +521,12 @@ async function answerStep(page, plan, log) {
       await page.click('#lessonBtn'); await page.waitForSelector('#lessonBtn:not([disabled])'); await page.click('#lessonBtn'); await page.waitForTimeout(40); n++;
     }
     eq(n, 20, 'Thi vượt cấp có 20 câu');
-    ok(/vượt cấp HSK 1/.test(await page.textContent('.complete')), 'Đúng hết thì vượt cấp');
+    ok(/đạt bài tự kiểm tra HSK 1/.test(await page.textContent('.complete')), 'Đúng hết thì vượt cấp');
     eq(await page.evaluate(() => Object.keys(Buzz.store.state.cards).length), cardsBefore, 'Thi vượt cấp không tạo thẻ ôn cho từ chưa học');
     await page.click('#finishRun');
     await page.click('.bottom-nav [data-screen=path]');
     ok(!/🔒/.test(await page.textContent('#levelTabs [data-lv="2"]')), 'Vượt cấp HSK 1 thì mở HSK 2');
-    ok(await page.locator('[data-lesson="h1-40"][aria-disabled]').count() === 0 || true, 'Mọi bài HSK 1 mở sau khi vượt cấp');
+    ok(await page.locator('[data-lesson="h1-40"][aria-disabled]').count() === 0, 'Mọi bài HSK 1 vẫn mở sau tự kiểm tra');
     await page.click('.bottom-nav [data-screen=progress]');
     ok(/HSK 1/.test(await page.textContent('#levelProgress')) && /\/500 từ/.test(await page.textContent('#levelProgress')), 'Tiến bộ hiện theo cấp HSK');
     ok(errors.filter((e) => !/ERR_/.test(e)).length === 0, 'Không có lỗi JS trong luồng G: ' + errors.join(' | '));

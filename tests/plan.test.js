@@ -62,7 +62,7 @@ test('XP tích luỹ không mất sau giới hạn 3.000 lượt, reload hoặc 
   loaded.replaceState(mergeStates(s.state, s.state));
   assert.equal(createStore({ storage }).stats().totalXp, 30100);
 });
-test('Bỏ qua mọi bước không mở khoá bài tiếp theo; làm sai vẫn được ghi tiến độ', () => {
+test('Bỏ qua mọi bước không đánh dấu hoàn thành; làm sai vẫn được ghi tiến độ', () => {
   const s = createStore({ now: () => T });
   assert.equal(s.completeLesson('l1', { score: 0, total: 0 }), false);
   assert.equal(s.state.lessons.l1, undefined);

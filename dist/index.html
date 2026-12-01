@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#fffaf1" />
+  <meta name="theme-color" content="#10110f" />
   <title>BuzzLingo — Học tiếng Trung từ số 0</title>
   <meta name="description" content="Học tiếng Trung cho người Việt: Pinyin, thanh điệu, nghe nói đọc viết, chữ Hán và ôn tập SRS." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/journey.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="BuzzLingo" />
@@ -22,7 +23,7 @@
       <div class="brand"><span class="brand-dot" aria-hidden="true">蜂</span> BuzzLingo</div>
       <nav class="nav" aria-label="Điều hướng chính">
         <button class="active" data-screen="home" aria-current="page"><span aria-hidden="true">⌂</span> Hôm nay</button>
-        <button data-screen="path"><span aria-hidden="true">⌁</span> Lộ trình</button>
+        <button data-screen="path"><span aria-hidden="true">⌁</span> Bản đồ HSK</button>
         <button data-screen="review"><span aria-hidden="true">◫</span> Ôn tập</button>
         <button data-screen="progress"><span aria-hidden="true">◎</span> Tiến bộ</button>
         <button data-screen="me"><span aria-hidden="true">☺</span> Cá nhân</button>
@@ -38,8 +39,9 @@
       </header>
 
       <section id="home" class="screen active" aria-label="Hôm nay">
+        <div class="world-intro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="sounds">Bắt đầu từ âm & vần</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
         <article class="hero">
-          <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h1 id="heroTitle"></h1><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
+          <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h2 id="heroTitle"></h2><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
           <img class="mascots" src="assets/mascots-640.webp" srcset="assets/mascots-640.webp 640w, assets/mascots-1000.webp 1000w" sizes="(max-width:760px) 70vw, 420px" width="640" height="451" alt="Bắp và Blu cùng học chữ 你" />
         </article>
         <section class="daily-plan" aria-labelledby="planTitle">
@@ -83,10 +85,15 @@
       </section>
 
       <section id="path" class="screen" aria-label="Lộ trình">
-        <div class="path-head"><span class="eyebrow" style="color:#0d756d">Chuẩn HSK 3.0 · cấp 1–6</span><h1>Lộ trình giao tiếp</h1><p>Mỗi chương là một tình huống giao tiếp. Mỗi bài có từ mới, ngữ pháp và một đoạn hội thoại chỉ dùng những từ bạn đã học.</p></div>
+        <div class="path-head"><span class="eyebrow">BẮP & BLU · HÀNH TRÌNH HSK 1–9</span><h1>Một bản đồ.<br><em>Chín cánh cửa cuộc sống.</em></h1><p>Chọn bất kỳ điểm đến nào. Mỗi nhánh dẫn tới một tình huống, một câu chuyện và những điều bạn có thể nói ngoài đời.</p></div>
+        <div class="map-toolbar"><span class="map-key">Tất cả điểm đến đều mở</span><button class="secondary sm" id="toggleMap" type="button" aria-expanded="true" aria-controls="journeyMap">Ẩn bản đồ</button></div>
+        <div id="journeyMap" class="journey-map" aria-label="Bản đồ hành trình tiếng Trung"></div>
+        <article id="journeyDetail" class="journey-detail" aria-live="polite"></article>
         <div class="level-tabs" id="levelTabs" role="tablist" aria-label="Cấp HSK"></div>
         <div id="levelHead"></div>
-        <div id="units"></div>
+        <div class="section-head"><h2>Các chặng trong hành trình</h2><span class="hint">Chọn chương để xem bài</span></div>
+        <div id="units" class="chapter-map"></div>
+        <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · GF0025-2021. HSK 7–9 dùng chung danh mục nâng cao. Đây là chuẩn năng lực 2021, khác danh mục trong đề cương thi mới.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><ul id="catalogResults" class="catalog-results"></ul><button id="catalogMore" class="secondary" type="button" hidden>Xem thêm 40 từ</button></div><p class="hint">Nguồn: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Đối chiếu kỳ thi tại <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Chinese Test Service</a>.</p></section>
       </section>
 
       <section id="review" class="screen" aria-label="Ôn tập">
@@ -218,6 +225,7 @@
   <script src="js/plan.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/journey.js"></script>
   <script src="js/foundations.js"></script>
   <script src="js/shadowing.js"></script>
   <script src="js/audio.js"></script>

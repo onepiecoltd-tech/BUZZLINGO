@@ -648,7 +648,7 @@
 
   function story(step, ui) {
     const st = step.story, lines = st.open || [];
-    ui.stage.innerHTML = `<span class="eyebrow ep-eye">🎬 Mùa 1${st.ep ? ` · Tập ${st.ep}` : ''}</span><h2 id="stepTitle" tabindex="-1">${esc(st.epTitle || step.lessonTitle || 'Câu chuyện')}</h2>
+    ui.stage.innerHTML = `<span class="eyebrow ep-eye">🎬 Mùa ${esc(st.season || 1)}${st.ep ? ` · Tập ${st.ep}` : ''}</span><h2 id="stepTitle" tabindex="-1">${esc(st.epTitle || step.lessonTitle || 'Câu chuyện')}</h2>
       <p class="hint story-sub">Bài: ${esc(step.lessonTitle || '')} · chạm để xem tiếp</p>
       ${sceneHtml(st, lines, false)}
       <div class="mission" id="mission" hidden><span aria-hidden="true">🎯</span><div><b>Nhiệm vụ</b><p>${storyText(st.mission || '')}</p></div></div>`;

@@ -648,7 +648,7 @@
 
   function story(step, ui) {
     const st = step.story, lines = st.open || [];
-    ui.stage.innerHTML = `<span class="eyebrow ep-eye">🎬 Mùa 1${st.ep ? ` · Tập ${st.ep}` : ''}</span><h2 id="stepTitle" tabindex="-1">${esc(st.epTitle || step.lessonTitle || 'Câu chuyện')}</h2>
+    ui.stage.innerHTML = `<span class="eyebrow ep-eye">🎬 Mùa ${esc(st.season || 1)}${st.ep ? ` · Tập ${st.ep}` : ''}</span><h2 id="stepTitle" tabindex="-1">${esc(st.epTitle || step.lessonTitle || 'Câu chuyện')}</h2>
       <p class="hint story-sub">Bài: ${esc(step.lessonTitle || '')} · chạm để xem tiếp</p>
       ${sceneHtml(st, lines, false)}
       <div class="mission" id="mission" hidden><span aria-hidden="true">🎯</span><div><b>Nhiệm vụ</b><p>${storyText(st.mission || '')}</p></div></div>`;
@@ -673,6 +673,6 @@
     return `<div class="story-end">${sceneHtml(st, st.close, true, ' mini')}${st.next ? `<p class="next-ep"><span aria-hidden="true">📺</span> <span><b>Tập sau:</b> ${storyText(st.next)}</span></p>` : ''}</div>`;
   }
 
-  B.Render = { choice, order, speak, shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
+  B.Render = { choice, order, speak, contrast: (step, ui) => B.Pronunciation.mount(step, ui, B), shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
   B.Story = { storyFace, SPEAKER_WHO };
 })();

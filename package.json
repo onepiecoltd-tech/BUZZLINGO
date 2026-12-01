@@ -3,7 +3,7 @@
   "private": true,
   "description": "BuzzLingo: học tiếng Trung cho người Việt (prototype HTML/CSS/JS, không cần build).",
   "scripts": {
-    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs",
+    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js",
     "test:e2e:plan": "node tests/e2e-plan.cjs",
     "build:content": "node tools/build-content.mjs",
     "eval:mock": "node eval/run-eval.mjs --mock good",
@@ -16,6 +16,8 @@
     "set-supabase": "node tools/set-supabase.mjs",
     "test:methods": "node --test tests/methods.test.js",
     "test:mcp": "node --test tests/mcp.test.mjs",
-    "serve:mcp": "node tools/serve-learning-mcp.mjs"
+    "serve:mcp": "node tools/serve-learning-mcp.mjs",
+    "build:advanced": "node tools/build-advanced.mjs",
+    "build:catalog": "python3 tools/build-hsk-catalog.py"
   }
 }

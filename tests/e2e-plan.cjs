@@ -69,7 +69,7 @@ const url = 'file://' + path.resolve(__dirname, '../dist/index.html');
     fs.mkdirSync(path.resolve(__dirname, '../.shots'), { recursive: true });
     await page.screenshot({ path: path.resolve(__dirname, '../.shots/daily-plan-mobile.png'), fullPage: true });
 
-    // Phiên cũ đã bỏ qua mọi bước không được mở khóa bài sau.
+    // Phiên cũ đã bỏ qua mọi bước không được tính hoàn thành bài.
     await page.evaluate(() => {
       Buzz.store.reset(); Buzz.store.setProfile({ name: 'Lan', minutes: 5 });
       Buzz.store.setSession({ kind: 'lesson', lessonId: 'l1-nihao', queue: [], index: 0, results: [{ skipped: true }], xp: 0 });

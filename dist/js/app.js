@@ -4,12 +4,13 @@
   const B = window.Buzz, C = B.Content, SRS = B.SRS, R = B.Render, { esc, zhAttr, $ } = B.U;
   const store = B.Store.createStore({ storage: (() => { try { return window.localStorage; } catch (e) { return null; } })(), idMap: C.legacyIds });
   /* ---------- gói nội dung HSK: gộp vào C, dựng thứ tự bài toàn khoá ---------- */
-  const LEVELS = [1, 2, 3, 4, 5, 6], MAX_LEVEL = LEVELS[LEVELS.length - 1];
-  // số từ chuẩn HSK 3.0 mỗi cấp: hiện đúng tổng ngay cả khi gói cấp đó chưa tải
-  const LEVEL_WORDS = { 1: 500, 2: 772, 3: 973, 4: 1000, 5: 1071, 6: 1140 };
-  const loadedLevels = new Set();
+  const LEVELS = B.Journey.places.map((p) => p.level), MAX_LEVEL = LEVELS[LEVELS.length - 1];
+  // Vocabulary slots in authored packs; advanced official catalogue remains shared.
+  const LEVEL_WORDS = { 1: 500, 2: 772, 3: 973, 4: 1000, 5: 1071, 6: 1140, 7: 9, 8: 9, 9: 9 };
+  const loadedLevels = new Set(), packErrors = new Set();
   function mergePack(pack) {
     if (loadedLevels.has(pack.level)) return;
+    B.Journey.enrich(pack);
     loadedLevels.add(pack.level);
     for (const [id, it] of Object.entries(pack.items)) C.items[id] = Object.assign({}, it, C.items[id] || {});
     for (const [id, l] of Object.entries(pack.lessons)) C.lessons[id] = Object.assign({ generated: true }, l);
@@ -37,14 +38,17 @@
     return (pending[level] = new Promise((resolve) => {
       const sc = document.createElement('script');
       sc.src = `content/hsk${level}.js`;
-      sc.onload = () => resolve(loadedLevels.has(level));
-      sc.onerror = () => { delete pending[level]; resolve(false); };
+      sc.onload = () => { const ok = loadedLevels.has(level); if (!ok) { delete pending[level]; packErrors.add(level); } else packErrors.delete(level); resolve(ok); };
+      sc.onerror = () => { delete pending[level]; packErrors.add(level); sc.remove(); resolve(false); };
       document.head.appendChild(sc);
     }));
   }
   // cấp cần có ngay khi mở app: đã học bài của cấp đó, có thẻ ôn tập thuộc cấp đó, hoặc vừa thi vượt cấp trước
   function neededLevels() {
     const s = store.state, need = new Set();
+    if (s.profile && B.Journey.canSelect(s.profile.hskLevel)) need.add(Number(s.profile.hskLevel));
+    const sessionLevel = /^h(\d)-/.exec(s.session && s.session.lessonId || '');
+    if (sessionLevel) need.add(Number(sessionLevel[1]));
     Object.keys(s.lessons || {}).forEach((id) => { const m = /^h(\d)-/.exec(id); if (m) need.add(+m[1]); });
     Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
     Object.keys((s.profile && s.profile.placed) || {}).forEach((lv) => need.add(Math.min(MAX_LEVEL, +lv + 1)));
@@ -56,6 +60,7 @@
   Object.assign(C.items, foundations.items);
   Object.assign(C.lessons, foundations.lessons);
   foundations.steps.forEach((step) => { C.steps.push(step); C.stepById[step.id] = step; });
+  Object.assign(C.items, B.Pronunciation.items());
   B.store = store;
   /* đồng bộ đám mây (Supabase) — chỉ bật khi config.js có supabaseUrl + khoá công khai */
   const CFG = window.BuzzConfig || {};
@@ -94,23 +99,16 @@
   const levelLessons = (lv) => C.lessonOrder.filter((id) => levelOf(id) === lv);
   const placed = (lv) => !!(profile().placed && profile().placed[lv]);
   const levelDone = (lv) => { const ls = levelLessons(lv); return ls.length > 0 && ls.every(lessonDone); };
-  /** Cấp mở khi: cấp 1, hoặc xong / thi vượt cấp trước đó. */
-  const levelOpen = (lv) => lv <= 1 || placed(lv - 1) || levelDone(lv - 1) || placed(lv);
-  function isUnlocked(id) {
-    const lv = levelOf(id);
-    if (!levelOpen(lv)) return false;
-    if (placed(lv)) return true;
-    if (lv === 1 && profile().level === 'some') return true; // người đã biết một ít: mở hết HSK 1 để tự chọn
-    const i = C.lessonOrder.indexOf(id);
-    if (i <= 0) return true;
-    const prev = C.lessonOrder[i - 1];
-    return lessonDone(prev) || levelOf(prev) !== lv;
-  }
+  // All levels and lessons are open; placement is an optional practice check.
+  const levelOpen = B.Journey.canSelect;
+  const isUnlocked = (id) => !!C.lessons[id];
   /** Bài nên học tiếp: bài đang dở, rồi bài đầu tiên chưa xong đã mở khoá. null nếu đã xong hết. */
   function nextLessonId() {
     const sess = store.state.session;
     if (sess && C.lessons[sess.lessonId]) return sess.lessonId;
     const open = (id) => !lessonDone(id) && isUnlocked(id);
+    const preferred = C.lessonOrder.find((id) => open(id) && levelOf(id) === Number(profile().hskLevel));
+    if (preferred) return preferred;
     // đã thi vượt cấp thì đề xuất bài của cấp chưa vượt trước (vẫn mở lại được bài cũ ở Lộ trình)
     return C.lessonOrder.find((id) => open(id) && !placed(levelOf(id))) || C.lessonOrder.find(open) || null;
   }
@@ -139,7 +137,11 @@
     if (focus) { window.scrollTo({ top: 0 }); const h = $(`#${id} h1, #${id} h2`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   navBtns.forEach((n) => (n.onclick = () => show(n.dataset.screen)));
-  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go);
+    const jump = e.target.closest('[data-practice-target]');
+    if (jump) { const heading = document.getElementById(jump.dataset.practiceTarget); if (heading) { heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: 'start' }); } }
+  });
 
   /* ---------- các màn hình ---------- */
   function renderChrome() {
@@ -156,6 +158,11 @@
   function renderHome() {
     $('#chatBtn').hidden = !(B.Coach && B.Coach.enabled());
     const st = store.stats(), sess = store.state.session;
+    const returning = B.Plan.isReturning(store.state);
+    $('#worldIntro').hidden = returning;
+    $('#lessonHero').hidden = returning;
+    $('#planMascots').hidden = !returning;
+    $('#home').classList.toggle('returning-learner', returning);
     const nextId = nextLessonId(), lesson = nextId && C.lessons[nextId];
     const doneCount = C.lessonOrder.filter(lessonDone).length;
     let eyebrow, h2, p, cta;
@@ -192,7 +199,8 @@
     $('#planDetail').textContent = plan.done ? `Bạn đã làm ${plan.attempts} câu hôm nay. Có thể nghỉ và quay lại ngày mai; nếu muốn học thêm: ${plan.title.toLocaleLowerCase('vi')}.` : plan.detail;
     $('#planCta').textContent = plan.done ? 'Học thêm nếu bạn muốn →' : plan.cta;
     $('#planCta').className = `${plan.done ? 'secondary' : 'primary'} wide`;
-    $('#planStatus').textContent = plan.done ? 'Đã đạt mục tiêu ngày. Mỗi lần quay lại đều có giá trị.' : plan.attempts ? 'Bạn đã có hoạt động học hôm nay. Mục tiêu số câu là một bước thêm, không phải điều kiện giữ chuỗi.' : 'Chỉ cần bắt đầu một lượt luyện để tạo nhịp học hôm nay.';
+    $('#planStatus').textContent = plan.done ? 'Đã đạt mục tiêu hôm nay.' : '';
+    $('#planStatus').hidden = !plan.done;
     $('#activityWeek').innerHTML = plan.days.map((d) => `<li class="${d.active ? 'active' : ''} ${d.today ? 'today' : ''}"${d.today ? ' aria-current="date"' : ''}><span class="sr-only">${d.label}: ${d.active ? 'đã học' : 'chưa học'}</span><span class="day-dot" aria-hidden="true">${d.active ? '✓' : '·'}</span><small aria-hidden="true">${d.today ? 'Nay' : d.label}</small></li>`).join('');
   }
   $('#planCta').onclick = () => {
@@ -209,27 +217,100 @@
       const L = C.lessons[id], done = lessonDone(id);
       return `<article class="profile-card foundation-lesson"><span class="tag">${done ? 'Đã làm bài' : id === next ? 'Gợi ý học tiếp' : 'Có thể học thử'}</span><h2>${L.n}. ${esc(L.title)}</h2><p>${esc(L.intro)}</p><button class="${id === next ? 'primary' : 'secondary'}" type="button" data-foundation="${id}">${done ? 'Ôn lại' : 'Bắt đầu'} · khoảng ${L.minutes} phút</button></article>`;
     }).join('');
+
+    $('#contrastList').innerHTML = B.Pronunciation.groups.map(g => `<article class="profile-card"><span class="tag">${esc(g.category)}</span><h3>${esc(g.title)}</h3><p>${esc(g.goal)}</p><button class="secondary" type="button" data-contrast="${g.id}">Luyện nghe ${esc(g.title)}</button></article>`).join('');
+    $('#shadowLibrary').innerHTML = B.Pronunciation.sentences.map(s => `<article class="profile-card"><span class="tag">${esc(s.place)}</span><h3>${esc(s.meaning)}</h3><p lang="zh-Hans">${esc(s.hanzi)}</p><button class="secondary" type="button" data-shadow-sentence="${s.id}">Luyện nói: ${esc(s.place)}</button></article>`).join('');
+    document.querySelectorAll('[data-contrast]').forEach(b => { b.onclick = () => {
+      const g = B.Pronunciation.groups.find(g => g.id === b.dataset.contrast);
+      openRun({ kind: 'practice', title: `Nghe rõ · ${g.title}`, queue: B.Pronunciation.build(g.id).map(remember), noSchedule: true });
+    }; });
+    document.querySelectorAll('[data-shadow-sentence]').forEach(b => { b.onclick = () => {
+      const s = B.Pronunciation.sentences.find(s => s.id === b.dataset.shadowSentence);
+      openRun({ kind: 'practice', title: `Shadowing · ${s.place}`, queue: [remember(B.Shadowing.asStep(s, s.meaning))], noSchedule: true });
+    }; });
     document.querySelectorAll('[data-foundation]').forEach((b) => { b.onclick = () => startLesson(b.dataset.foundation); });
   }
 
   let pathLevel = null; const openUnits = new Set();
+  let mapVisible = true, catalog = null, catalogLimit = 40, catalogLoading = false;
+  async function selectJourney(level) {
+    if (!B.Journey.canSelect(level)) return;
+    pathLevel = level;
+    catalogLimit = 40;
+    packErrors.delete(level);
+    renderPath();
+    renderCatalog();
+    const ok = await ensurePack(level);
+    // A late response must not switch the user's newer destination.
+    if (pathLevel !== level) return;
+    if (ok) store.setProfile({ hskLevel: level });
+    renderPath(); renderHome();
+    const tab = document.querySelector(`#levelTabs [data-lv="${level}"]`);
+    if (tab) tab.focus({ preventScroll: true });
+  }
+  function renderJourney() {
+    const place = B.Journey.get(pathLevel);
+    $('#journeyMap').hidden = !mapVisible;
+    $('#journeyMap').innerHTML = `<div class="map-origin"><img src="assets/bap-avatar-128.webp" alt="Bắp"><div><b>Bắp & Blu</b><small>Bạn là người đồng hành thứ ba</small></div><img src="assets/blu-avatar-128.webp" alt="Blu"></div><div class="map-branches">${[0, 1, 2].map((act) => `<section class="map-branch"><h2>${esc(B.Journey.places[act * 3].act)}</h2>${B.Journey.places.slice(act * 3, act * 3 + 3).map((p) => `<button type="button" data-destination="${p.level}" aria-pressed="${p.level === pathLevel}" class="map-node ${p.level === pathLevel ? 'selected' : ''}"><span class="node-symbol" lang="zh-Hans">${p.icon}</span><span><small>HSK ${p.level}${levelDone(p.level) ? ' · Đã học xong bài hiện có' : ''}</small><b>${esc(p.title)}</b><span class="node-place">${esc(p.place)}</span></span><span class="node-end" aria-hidden="true">${levelDone(p.level) ? '✓' : '○'}</span></button>`).join('')}</section>`).join('')}</div><div class="map-foundation"><span>Khởi hành từ số 0?</span><button class="linkbtn" type="button" id="mapSounds">Âm tiết · thanh mẫu · vận mẫu · thanh điệu</button></div>`;
+    document.querySelectorAll('[data-destination]').forEach((button) => { button.onclick = () => selectJourney(Number(button.dataset.destination)); });
+    $('#mapSounds').onclick = () => show('sounds');
+    $('#journeyDetail').innerHTML = `<div class="destination-title"><span class="destination-symbol" lang="zh-Hans">${place.icon}</span><div><span class="eyebrow">ĐIỂM ĐẾN CỦA BẠN · HSK ${place.level}</span><h2>${esc(place.title)}</h2><p>${esc(place.place)}</p></div></div><p>${esc(place.story)}</p><div class="destination-mission"><img src="assets/blu-avatar-128.webp" width="48" height="48" alt="Blu"><div><b>Nhiệm vụ của bạn</b><p>${esc(place.goal)}</p></div></div>${place.level >= 7 ? '<p class="content-status">3 bài thực hành · Kho từ chung HSK 7–9 · Nội dung đang biên soạn</p>' : ''}`;
+  }
+  $('#toggleMap').onclick = () => {
+    mapVisible = !mapVisible;
+    $('#journeyMap').hidden = !mapVisible;
+    $('#toggleMap').setAttribute('aria-expanded', String(mapVisible));
+    $('#toggleMap').textContent = mapVisible ? 'Ẩn bản đồ' : 'Hiện bản đồ';
+  };
+  function renderCatalog() {
+    if (!catalog) return;
+    const matches = B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value);
+    const shown = matches.slice(0, catalogLimit);
+    $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
+    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi)}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p></li>`).join('') : '<li>Không tìm thấy. Thử chữ Hán hoặc pinyin không dấu.</li>';
+    $('#catalogMore').hidden = matches.length <= catalogLimit;
+  }
+  $('#loadCatalog').onclick = async () => {
+    if (catalogLoading) return;
+    if (catalog) { $('#catalogControls').hidden = false; $('#catalogSearch').focus(); return; }
+    catalogLoading = true;
+    $('#loadCatalog').disabled = true;
+    $('#loadCatalog').textContent = 'Đang tải…';
+    try {
+      const response = await fetch('content/hsk-catalog.json');
+      if (!response.ok) throw new Error('catalog');
+      const data = await response.json();
+      if (!Array.isArray(data.words) || data.words.length !== 11092) throw new Error('catalog schema');
+      catalog = data;
+      $('#catalogControls').hidden = false;
+      $('#loadCatalog').textContent = 'Tìm từ';
+      renderCatalog(); $('#catalogSearch').focus();
+    } catch (_) {
+      $('#loadCatalog').textContent = 'Thử tải lại';
+      toast('Chưa tải được kho từ. Kiểm tra kết nối và thử lại.');
+    } finally { catalogLoading = false; $('#loadCatalog').disabled = false; }
+  };
+  $('#catalogSearch').oninput = () => { catalogLimit = 40; renderCatalog(); };
+  $('#catalogMore').onclick = () => { catalogLimit += 40; renderCatalog(); };
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
   function renderPath() {
     const sess = store.state.session, ls = store.state.lessons;
     const nextId = nextLessonId();
-    if (!pathLevel) pathLevel = nextId ? levelOf(nextId) : 1;
+    if (!pathLevel) pathLevel = B.Journey.canSelect(profile().hskLevel) ? Number(profile().hskLevel) : nextId ? levelOf(nextId) : 1;
+    renderJourney();
     $('#levelTabs').innerHTML = LEVELS.map((lv) => `<button role="tab" type="button" data-lv="${lv}" aria-selected="${lv === pathLevel}" class="${lv === pathLevel ? 'on' : ''}">HSK ${lv}${levelDone(lv) ? ' ✓' : !levelOpen(lv) ? ' 🔒' : ''}</button>`).join('');
-    document.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => { pathLevel = +b.dataset.lv; ensurePack(pathLevel).then(renderPath); renderPath(); }));
+    document.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => selectJourney(+b.dataset.lv)));
     const lv = pathLevel;
     const units = (C.hskUnits || []).filter((u) => u.level === lv);
     const head = $('#levelHead');
     if (!units.length) {
-      head.innerHTML = `<div class="level-card"><b>HSK ${lv}</b><p class="hint">${loadedLevels.has(lv) ? 'Cấp này đang được soạn.' : 'Đang tải nội dung…'}</p></div>`;
-      $('#units').innerHTML = '';
+      head.innerHTML = `<div class="level-card"><b>HSK ${lv}</b><p class="hint">${packErrors.has(lv) ? 'Chưa tải được nội dung. Kiểm tra kết nối rồi thử lại.' : loadedLevels.has(lv) ? 'Cấp này đang được soạn.' : 'Đang tải nội dung…'}</p></div>`;
+      $('#units').innerHTML = packErrors.has(lv) ? '<button class=secondary id=retryPack type=button>Thử tải lại</button>' : '';
+      if ($('#retryPack')) $('#retryPack').onclick = () => selectJourney(lv);
       return;
     }
     const lessons = levelLessons(lv), done = lessons.filter(lessonDone).length, total = C.levelWords[lv] || LEVEL_WORDS[lv] || 0, seen = wordsSeen(lv);
-    head.innerHTML = `<div class="level-card"><div class="lc-row"><div><b>HSK ${lv}</b> <small>${done}/${lessons.length} bài · ${seen}/${total} từ đã gặp</small></div>${!levelDone(lv) && !placed(lv) && levelOpen(lv) ? `<button class="secondary sm" id="placeBtn" type="button">Thi vượt cấp</button>` : placed(lv) ? '<span class="tag">Đã thi vượt cấp</span>' : ''}</div>
+    head.innerHTML = `<div class="level-card"><div class="lc-row"><div><b>HSK ${lv}</b> <small>${done}/${lessons.length} bài · ${seen}/${total} ${lv >= 7 ? 'từ trong bài thực hành đã gặp' : 'từ đã gặp'}</small></div>${lv <= 6 && !levelDone(lv) && !placed(lv) && levelOpen(lv) ? `<button class="secondary sm" id="placeBtn" type="button">Tự kiểm tra</button>` : placed(lv) ? '<span class="tag">Đã đạt bài tự kiểm tra</span>' : ''}</div>
       <div class="meterbar"><i style="width:${pct(done, lessons.length)}%"></i></div>${!levelOpen(lv) ? `<p class="hint">Học xong HSK ${lv - 1} hoặc thi vượt cấp HSK ${lv - 1} để mở cấp này.</p>` : ''}</div>`;
     const pb = $('#placeBtn'); if (pb) pb.onclick = () => startPlacement(lv);
     const nextUnit = units.find((u) => u.lessonIds.includes(nextId));
@@ -245,7 +326,7 @@
         const tag = d ? `${ls[id].bestScore}/${ls[id].total}` : sess && sess.lessonId === id ? 'đang dở' : `${L.minutes} phút`;
         return `<li class="${d ? 'done' : ''} ${cur ? 'cur' : ''} ${unlocked ? '' : 'locked'}"><button type="button" data-lesson="${id}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="st" aria-hidden="true">${st}</span><span class="lt"><small>Bài ${L.n}</small>${esc(L.title)}</span><span class="tag">${tag}</span></button></li>`;
       }).join('');
-      return `<section class="unit-card ${allDone ? 'done' : ''}"><button class="unit-h" type="button" data-unit="${u.id}" aria-expanded="${open}"><span class="un">${allDone ? '✓' : ''}</span><span class="ut">${u.story ? `<span class="ep-tag">🎬 Tập ${u.story.ep} · ${esc(u.story.title)}</span>` : ''}<b>${esc(u.title)}</b><small>${esc(u.goal || '')}</small></span><span class="up">${ud}/${ids.length}</span></button>
+      return `<section class="unit-card ${allDone ? 'done' : ''} ${open ? 'expanded' : ''}"><button class="unit-h" type="button" data-unit="${u.id}" aria-expanded="${open}"><span class="un">${allDone ? '✓' : units.indexOf(u) + 1}</span><span class="ut">${u.story ? `<span class="ep-tag">🎬 Tập ${u.story.ep} · ${esc(u.story.title)}</span>` : ''}<b>${esc(u.title)}</b><small>${esc(u.goal || '')}</small></span><span class="up">${ud}/${ids.length}</span></button>
         <div class="unit-body" ${open ? '' : 'hidden'}><ol class="lesson-rows">${rows}</ol>
         <button class="check-row" type="button" data-check="${u.id}" ${ud ? '' : 'aria-disabled="true"'}>🏁 Kiểm tra chương${chk ? ` · đạt ${chk.bestScore}/${chk.total}` : ud ? '' : ' (học ít nhất một bài trước)'}</button></div></section>`;
     }).join('');
@@ -293,7 +374,7 @@
       ${mist ? `<div class="mistake-card"><div><b>Luyện câu hay sai</b><small>${mist} mục bạn từng làm sai · câu hỏi mới mỗi lần, không ảnh hưởng lịch ôn</small></div><button class="secondary" id="startMistakes">Luyện →</button></div>` : ''}
       <div class="section-head"><h3>Lịch ôn của bạn</h3></div>
       <ul class="sched">${cards.map((c) => { const r = SRS.currentRetrievability(c, now); return `<li><span class="sk">${itemLabel(c)}</span><span class="when ${c.dueAt <= now ? 'due' : ''}">${dueLabel(c, now)}</span><span class="rr" title="Xác suất nhớ ước tính">${r == null ? '—' : Math.round(r * 100) + '%'}</span></li>`; }).join('')}</ul>
-      <p class="hint">Mỗi kỹ năng của mỗi mục có lịch riêng (thuật toán FSRS). Khi ôn, bạn trả lời câu hỏi được sinh mới từ chính mục đó, nên lịch dựa trên kết quả kiểm tra thật.</p>`;
+      <p class="hint">Thử nhớ trước khi xem đáp án. Những mục còn nhầm sẽ được nhắc ôn lại.</p>`;
     const sb = $('#startReview'); if (sb) sb.onclick = () => startReview(sb);
     const mb = $('#startMistakes'); if (mb) mb.onclick = () => startRoom('mistakes');
   }
@@ -304,7 +385,7 @@
     const lvTotal = LEVELS.reduce((n, lv) => n + (C.levelWords[lv] || LEVEL_WORDS[lv] || 0), 0), lvSeen = LEVELS.reduce((n, lv) => n + wordsSeen(lv), 0);
     $('#pItems').textContent = `${lvSeen}/${lvTotal || '—'}`;
     $('#levelProgress').innerHTML = LEVELS.map((lv) => { const tot = C.levelWords[lv] || LEVEL_WORDS[lv]; const ls = levelLessons(lv); const d = ls.filter(lessonDone).length;
-      return `<div class="skillrow"><div class="skillhead"><b>HSK ${lv}</b><span>${tot ? `${wordsSeen(lv)}/${tot} từ` : 'đang soạn'}</span></div><div class="meterbar"><i style="width:${tot ? pct(wordsSeen(lv), tot) : 0}%;background:var(--teal)"></i></div><small>${ls.length ? `${d}/${ls.length} bài${placed(lv) ? ' · đã thi vượt cấp' : ''}` : levelOpen(lv) ? 'Mở tab HSK ' + lv + ' ở Lộ trình để bắt đầu' : 'Mở khi xong hoặc thi vượt HSK ' + (lv - 1)}</small></div>`; }).join('');
+      return `<div class="skillrow"><div class="skillhead"><b>HSK ${lv}</b><span>${tot ? `${wordsSeen(lv)}/${tot} ${lv >= 7 ? 'từ thực hành' : 'từ'}` : 'chưa tải'}</span></div><div class="meterbar"><i style="width:${tot ? pct(wordsSeen(lv), tot) : 0}%;background:var(--teal)"></i></div><small>${ls.length ? `${d}/${ls.length} bài${placed(lv) ? ' · đã đạt tự kiểm tra' : ''}` : levelOpen(lv) ? 'Mở tab HSK ' + lv + ' ở Lộ trình để bắt đầu' : 'Mở khi xong hoặc thi vượt HSK ' + (lv - 1)}</small></div>`; }).join('');
     $('#pRet').textContent = st.retention == null ? '—' : `${st.retention}%`;
     const names = { listen: ['Nghe', 'var(--teal)'], speak: ['Nói', 'var(--coral)'], read: ['Đọc', 'var(--blue)'], write: ['Viết', '#9b6bc7'] };
     $('#skillBars').innerHTML = Object.entries(names).map(([k, [label, color]]) => {
@@ -328,12 +409,12 @@
     f.name.value = p.name || ''; f.minutes.value = String(p.minutes || 10); f.goal.value = p.goal || 'talk';
     const hasAi = !!(B.Coach && B.Coach.endpoint());
     f.coach.checked = !!p.coachConsent && hasAi; f.coach.disabled = !hasAi;
-    $('#coachState').textContent = hasAi ? 'Mặc định tắt. Đây là trợ lý qua máy chủ BUZZLINGO, không dùng hạn mức tài khoản ChatGPT/Claude của bạn. Khi bật, nội dung bạn gửi cho Bắp/Blu được chuyển tới máy chủ AI. AI chỉ giải thích, không chấm điểm.' : 'Trợ lý AI chưa được cấu hình cho bản này.';
+    $('#coachState').textContent = hasAi ? 'Khi bật, nội dung bạn gửi được chuyển cho AI để giải thích, không chấm điểm. Trợ lý này không dùng hạn mức ChatGPT/Claude của bạn.' : 'Trợ lý AI hiện chưa khả dụng.';
     const cs = cloudOn ? cloud.status() : null;
     $('#storageState').innerHTML = cs && cs.signedIn
       ? `✓ Tiến độ được lưu trên thiết bị này và trong tài khoản <b>${esc(cs.email)}</b>.`
       : store.isPersistent()
-        ? `✓ Tiến độ được lưu trên thiết bị này (trình duyệt). Chưa đồng bộ lên tài khoản nào.${cloudOn ? ' Lưu ý: Safari có thể tự xoá dữ liệu nếu bạn không mở app trong 7 ngày, hãy đăng nhập ở trên để giữ tiến độ.' : ''}`
+        ? `✓ Tiến độ đang lưu trên thiết bị này.${cloudOn ? ' Đăng nhập để đồng bộ và tránh mất tiến độ khi dữ liệu trình duyệt bị xóa.' : ''}`
         : '⚠ Trình duyệt đang chặn lưu trữ nên tiến độ chỉ tồn tại trong phiên này.';
     renderCloud();
   }
@@ -396,7 +477,7 @@
     run = null; curStep = null;
     lessonEl.hidden = true; shell.inert = false; bottomNav.inert = false; document.body.classList.remove('noscroll');
     refresh();
-    if (r.opener && document.contains(r.opener)) r.opener.focus(); else { const h = $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
+    if (r.opener && document.contains(r.opener) && r.opener.getClientRects().length) r.opener.focus(); else { const h = $('#home.active #planCta') || $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
   }
 
   function dispose() {
@@ -528,13 +609,13 @@
     if (run.kind === 'placement') {
       const pass = total && ok / total >= 0.8;
       if (pass) { store.setProfile({ placed: Object.assign({}, profile().placed, { [run.level]: true }) }); if (run.level < MAX_LEVEL) ensurePack(run.level + 1).then(() => { if (!run) refresh(); }); }
-      verdict = pass ? `<p class="lead"><b>✓ Bạn đã vượt cấp HSK ${run.level}!</b> Mọi bài HSK ${run.level} đã mở để bạn ôn khi cần${run.level < MAX_LEVEL ? `, và HSK ${run.level + 1} đã mở khoá` : ''}.</p>` : `<p class="lead">Cần đúng từ 80% (${Math.ceil(total * 0.8)}/${total}) để vượt cấp. Bạn có thể học theo lộ trình — các bài sẽ đi nhanh với những gì bạn đã biết.</p>`;
+      verdict = pass ? `<p class="lead"><b>✓ Bạn đã đạt bài tự kiểm tra HSK ${run.level}!</b> Bạn có thể ôn lại hoặc chọn một hành trình khác.</p>` : `<p class="lead">Cần đúng từ 80% (${Math.ceil(total * 0.8)}/${total}) để đạt bài tự kiểm tra. Bạn có thể học theo lộ trình — các bài sẽ đi nhanh với những gì bạn đã biết.</p>`;
     }
     const tomorrow = store.dueTomorrowCount();
     const ratio = total ? ok / total : 0;
     const selfRated = own.filter((r) => r.verified === false || r.skill === 'speak').length;
     const head = !total ? 'Bạn đã bỏ qua hết các bước' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
-    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `Có ${selfRated} lượt tự đánh giá trong ${total} lượt làm bài. Kết quả này chưa xác nhận bạn phát âm đúng; hãy nghe lại và luyện thêm.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
+    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Nghe lại bản ghi để so sánh với mẫu.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
     bar.style.width = '100%'; bar.parentElement.setAttribute('aria-valuenow', 100);
     $('#lessonCount').textContent = '';
     setFooter('hidden');
@@ -588,7 +669,7 @@
     ensurePack(level).then((ok) => {
       if (!ok) return toast('Chưa tải được nội dung cấp này.');
       const qs = LG.placement(level, { n: 20 });
-      openRun({ kind: 'placement', level, title: `Thi vượt cấp HSK ${level}`, queue: qs.map(remember), noSchedule: true });
+      openRun({ kind: 'placement', level, title: `Tự kiểm tra HSK ${level}`, queue: qs.map(remember), noSchedule: true });
     });
   }
 
@@ -641,7 +722,7 @@
     store.setProfile({ name: f.name.value.trim().slice(0, 30) || 'bạn', goal: f.goal.value, minutes: +f.minutes.value, level: f.level.value });
     closeOnboarding();
     refresh();
-    toast(f.level.value === 'some' ? 'Đã mở các bài HSK 1 để bạn tự chọn. Bạn có thể thi vượt cấp trong Lộ trình.' : 'Sẵn sàng rồi, mình học thôi!');
+    toast(f.level.value === 'some' ? 'Cả chín cấp HSK đều mở. Chọn điểm đến trong Bản đồ HSK.' : 'Sẵn sàng rồi, mình học thôi!');
     const h = $('#home h1, #home h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
   };
 
@@ -760,9 +841,8 @@
     if (cloudOn && cloud.status().signedIn) cloud.sync();
     if (!store.state.profile) openOnboarding();
     else if (store.state.attempts.length) toast('Mừng bạn quay lại! Tiến độ của bạn vẫn còn nguyên.');
-    // nạp nền các cấp đã mở và cấp ngay sau đó (để biết khoá/mở); cấp xa hơn chỉ tải khi chạm tab ở Lộ trình
-    const bgLevels = () => { let top = 1; LEVELS.forEach((lv) => { if (levelOpen(lv)) top = lv; }); return LEVELS.filter((lv) => lv <= Math.min(MAX_LEVEL, top + 1)); };
-    setTimeout(() => Promise.all(bgLevels().map(ensurePack)).then(() => Promise.all(bgLevels().map(ensurePack))).then(() => { if (!run && ['path', 'progress', 'home'].includes((location.hash || '#home').slice(1))) refresh(); }), 1200);
+    // Open access must not download all nine packs at startup.
+    // Restore progress packs above; fetch other destinations only when selected.
   }
   const need = neededLevels();
   if (need.length) Promise.all(need.map(ensurePack)).then(start); else start();

@@ -62,7 +62,7 @@ test('XP tích luỹ không mất sau giới hạn 3.000 lượt, reload hoặc 
   loaded.replaceState(mergeStates(s.state, s.state));
   assert.equal(createStore({ storage }).stats().totalXp, 30100);
 });
-test('Bỏ qua mọi bước không mở khoá bài tiếp theo; làm sai vẫn được ghi tiến độ', () => {
+test('Bỏ qua mọi bước không đánh dấu hoàn thành; làm sai vẫn được ghi tiến độ', () => {
   const s = createStore({ now: () => T });
   assert.equal(s.completeLesson('l1', { score: 0, total: 0 }), false);
   assert.equal(s.state.lessons.l1, undefined);
@@ -80,4 +80,17 @@ test('Streak và lịch không lặp/mất ngày qua DST', () => {
     assert.equal(s.stats().streak, 3); assert.equal(s.stats().weekDays, 3);
     assert.equal(new Set(recentDays(s.state.days, now).map(d => d.key)).size, 7);`;
   execFileSync(process.execPath, ['-e', script], { cwd: require('node:path').resolve(__dirname, '..'), env: { ...process.env, TZ: 'America/New_York' } });
+});
+
+test('Returning home uses learning state, including old activity, but not a profile alone', () => {
+  const { isReturning } = require('../dist/js/plan.js');
+  const state = emptyState(); state.profile = { name: 'Lan' };
+  assert.equal(isReturning(state), false);
+  for (const patch of [{ session: { lessonId: 'l1' } }, { attempts: [{}] }, { lessons: { l1: { status: 'done' } } }, { cards: { c: {} } }, { days: { '2020-01-01': { attempts: 1 } } }]) {
+    assert.equal(isReturning({ ...state, ...patch }), true);
+  }
+  assert.equal(isReturning(emptyState()), false);
+});
+test('Foundation suggestions do not masquerade as HSK lessons', () => {
+  assert.match(plan(emptyState(), { nextLesson: { ...lesson, foundation: true } }).detail, /Nền tảng phát âm/);
 });

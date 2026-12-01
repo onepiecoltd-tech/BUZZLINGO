@@ -10,10 +10,10 @@
   function mount(config, document, clipboard) {
     const url = endpoint(config.mcpEndpoint), address = document.querySelector('#mcpAddress'), status = document.querySelector('#mcpStatus'), copy = document.querySelector('#copyMcp');
     address.value = url; copy.disabled = !url;
-    status.textContent = url ? 'Địa chỉ đã được cấu hình. Thêm vào dịch vụ rồi thử lấy bài học để xác nhận kết nối.' : 'Connector chưa được triển khai và cấu hình. Chưa thể kết nối bằng màn hình này.';
+    status.textContent = url ? 'Sao chép địa chỉ, thêm kết nối rồi thử yêu cầu một bài học.' : 'Kết nối hiện chưa khả dụng.';
     copy.onclick = async () => {
       if (!url) return;
-      try { if (!clipboard?.writeText) throw Error('clipboard unavailable'); await clipboard.writeText(url); status.textContent = 'Đã sao chép địa chỉ. Dán vào màn hình thêm connector.'; }
+      try { if (!clipboard?.writeText) throw Error('clipboard unavailable'); await clipboard.writeText(url); status.textContent = 'Đã sao chép. Dán vào ô địa chỉ kết nối.'; }
       catch (_) { address.focus(); address.select(); status.textContent = 'Hãy sao chép địa chỉ đang được chọn rồi dán vào dịch vụ.'; }
     };
   }

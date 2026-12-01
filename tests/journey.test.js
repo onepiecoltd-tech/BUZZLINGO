@@ -1,0 +1,70 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const Journey = require('../dist/js/journey.js');
+const LessonGen = require('../dist/js/lessongen.js');
+const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const catalogue = JSON.parse(read('dist/content/hsk-catalog.json'));
+
+test('nine destinations are open without prerequisites; invalid levels rejected', () => {
+  assert.deepEqual(Journey.places.map((p) => p.level), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  for (let level = 1; level <= 9; level++) assert.equal(Journey.canSelect(level), true);
+  for (const level of [0, -1, 10, null, undefined, 'garbage']) assert.equal(Journey.canSelect(level), false);
+});
+
+test('catalogue preserves official 2021 counts and a single advanced band', () => {
+  assert.equal(catalogue.standard, 'GF0025-2021');
+  assert.equal(catalogue.words.length, 11092);
+  assert.equal(new Set(catalogue.words.map((w) => w.id)).size, 11092);
+  assert.deepEqual(Object.fromEntries(Object.keys(catalogue.counts).map((band) => [band, catalogue.words.filter((w) => w.band === band).length])), catalogue.counts);
+  for (const level of [7, 8, 9]) assert.equal(Journey.search(catalogue.words, level, '').length, 5636);
+  assert.equal(Journey.search(catalogue.words, 1, '').length, 500);
+  assert.ok(Journey.search(catalogue.words, 9, 'gongshi').some((w) => w.hanzi === '共识'));
+  assert.ok(Journey.search(catalogue.words, 8, '假设').some((w) => w.hanzi === '假设'));
+  assert.equal(Journey.search(catalogue.words, 8, '<script>').length, 0);
+});
+
+test('all new scenarios generate playable, scored lessons, with Vietnamese and pinyin', () => {
+  const ctx = { window: { BuzzPacks: [] } };
+  vm.createContext(ctx);
+  for (const level of [7, 8, 9]) vm.runInContext(read(`dist/content/hsk${level}.js`), ctx);
+  const C = { items: {}, lessons: {} };
+  for (const pack of ctx.window.BuzzPacks) {
+    Journey.enrich(pack);
+    assert.equal(pack.complete, false);
+    assert.equal(Object.keys(pack.lessons).length, 3);
+    Object.assign(C.items, pack.items);
+    Object.assign(C.lessons, pack.lessons);
+  }
+  const generator = LessonGen.create(C);
+  for (const lesson of Object.values(C.lessons)) {
+    const steps = generator.stepsFor(lesson);
+    const types = new Set(steps.map((s) => s.type));
+    for (const type of ['story', 'learn', 'note', 'choice', 'dialogue', 'speak', 'compose']) assert.ok(types.has(type), `${lesson.id}: ${type}`);
+    assert.equal(new Set(steps.map((s) => s.id)).size, steps.length);
+    assert.ok(steps.some((s) => !s.unscored && s.type === 'choice'));
+    for (const line of lesson.dialogue) assert.ok(line.zh && line.py && line.vi);
+    for (const id of lesson.words) {
+      assert.ok(C.items[id].vi && C.items[id].pinyin);
+      assert.ok(catalogue.words.some((w) => w.id === C.items[id].sourceId));
+      assert.ok(!id.includes(':'), 'word IDs must not collide with skill key separators');
+    }
+    for (const step of steps.filter((s) => s.type === 'choice')) {
+      assert.ok(step.answer >= 0 && step.answer < step.options.length);
+      assert.equal(new Set(step.options.map((o) => o[0])).size, step.options.length);
+    }
+  }
+});
+
+test('enrichment preserves authored story and is idempotent', () => {
+  const authored = { mission: 'Keep this story' };
+  const pack = { level: 2, units: [{ title: 'Market', lessonIds: ['a', 'b'] }], lessons: { a: { title: 'A', story: authored }, b: { title: 'B' } } };
+  Journey.enrich(pack);
+  const first = JSON.stringify(pack);
+  Journey.enrich(pack);
+  assert.equal(pack.lessons.a.story, authored);
+  assert.ok(pack.lessons.b.story.open.length);
+  assert.equal(JSON.stringify(pack), first);
+});

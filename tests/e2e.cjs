@@ -121,7 +121,7 @@ async function answerStep(page, plan, log) {
     ok(/Chưa có thẻ ôn/.test(await page.textContent('#reviewCard')), 'Chưa có thẻ ôn khi chưa học');
     await page.screenshot({ path: SHOTS + '/02-home-empty.png' });
 
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     ok(await page.evaluate(() => document.querySelector('.shell').inert), 'Nền bị inert khi mở bài học (focus trap)');
     eq(await page.getAttribute('#lesson', 'aria-modal'), 'true', 'Dialog có aria-modal');
     ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'stepTitle'), 'Focus chuyển vào tiêu đề bước');
@@ -248,7 +248,7 @@ async function answerStep(page, plan, log) {
     ok(/buzzlingo-du-lieu-.*\.json/.test(dl.suggestedFilename()), 'Xuất dữ liệu tạo file JSON');
     const json = JSON.parse(fs.readFileSync(await dl.path(), 'utf8'));
     ok(json.data.attempts.length > 10, 'File xuất chứa attempts thật');
-    await page.click('#bpLink'); ok(await page.isVisible('#blueprint'), 'Blueprint mở được từ Cá nhân');
+    await page.click('#bpLink'); ok(await page.isVisible('#blueprint'), 'Hướng dẫn học mở được từ Cá nhân');
     ok(!(await page.locator('.bottom-nav button:has-text("Blueprint")').count()), 'Blueprint không còn trong thanh điều hướng người học');
     await page.click('.bottom-nav [data-screen=me]');
     await page.click('#resetBtn'); await page.click('#resetYes');
@@ -263,7 +263,7 @@ async function answerStep(page, plan, log) {
   {
     const { browser, page, errors } = await launch();
     await onboard(page, 'Minh');
-    await page.click('#heroCta'); await skipStory(page);
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page);
     // phím 3 chọn đáp án thứ ba (thanh 3), Enter để kiểm tra
     await page.keyboard.press('3');
     ok(await page.evaluate(() => document.querySelectorAll('.answer')[2].getAttribute('aria-pressed') === 'true'), 'Phím số chọn đáp án');
@@ -274,11 +274,11 @@ async function answerStep(page, plan, log) {
     await page.keyboard.press('Escape');
     ok(await page.isHidden('#lesson'), 'Esc đóng bài học');
     ok(await page.evaluate(() => !document.querySelector('.shell').inert), 'Nền hết inert sau khi đóng');
-    ok(await page.evaluate(() => document.activeElement.id === 'heroCta'), 'Focus quay lại nút đã mở bài');
+    ok(await page.evaluate(() => document.activeElement.id === 'planCta'), 'Focus chuyển tới nút tiếp tục khi hero được ẩn');
     ok(/đang học dở · câu 4\/12/.test(await page.textContent('#heroEyebrow')), `Hero báo đang học dở câu 4/12 (nhận: ${await page.textContent('#heroEyebrow')})`);
     await page.reload(); await page.waitForTimeout(300);
     ok(/đang học dở · câu 4\/12/.test(await page.textContent('#heroEyebrow')), 'Vị trí bài còn sau khi tải lại');
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     eq(await page.textContent('#lessonCount'), '4/12', 'Resume đúng vị trí');
     ok(await page.evaluate(() => Buzz.store.stats().attempts) === 2, 'Resume không làm mất / nhân đôi attempt');
     // Không có hint thì XP đầy đủ, dùng hint thì ít hơn
@@ -374,11 +374,9 @@ async function answerStep(page, plan, log) {
     const { browser, page, errors } = await launch();
     await onboard(page, 'Lan');
     await page.click('.bottom-nav [data-screen=path]');
-    ok(await page.locator('[data-lesson="l2-woshi"][aria-disabled]').count() === 1, 'Bài 2 khoá khi chưa xong Bài 1');
-    await page.click('[data-lesson="l2-woshi"]', { force: true }); // aria-disabled: người dùng vẫn bấm được và nhận thông báo
-    ok(/Học xong bài trước/.test(await page.textContent('#toast')), 'Bấm bài khoá: nói rõ cần làm gì');
-    eq(await page.locator('#levelTabs [data-lv]').count(), 6, 'Có 6 tab HSK 1–6');
-    ok(/🔒/.test(await page.textContent('#levelTabs [data-lv="2"]')), 'HSK 2 khoá khi chưa xong HSK 1');
+    ok(await page.locator('[data-lesson="l2-woshi"][aria-disabled]').count() === 0, 'Bài 2 mở ngay cả khi chưa học Bài 1');
+    eq(await page.locator('#levelTabs [data-lv]').count(), 9, 'Có 9 lựa chọn HSK 1–9');
+    ok(!/🔒/.test(await page.textContent('#levelTabs')), 'Tất cả cấp đều mở');
     await page.evaluate(() => { const s = Buzz.store.state; s.lessons['l1-nihao'] = { status: 'done', bestScore: 11, total: 11, runs: 1, completedAt: Date.now() }; localStorage.setItem('buzzlingo.v1', JSON.stringify(s)); });
     await page.reload(); await page.waitForTimeout(300);
     ok(/Bài 2/.test(await page.textContent('#heroEyebrow')) && /Tôi là/.test(await page.textContent('#heroTitle')), 'Hero đề xuất Bài 2');
@@ -466,7 +464,7 @@ async function answerStep(page, plan, log) {
     await page.evaluate(() => ['l1-nihao', 'l2-woshi', 'l3-xiexie'].forEach((id) => Buzz.store.completeLesson(id, { score: 10, total: 11 })));
     await page.reload(); await page.waitForTimeout(300);
     ok(/HSK 1 · Bài 4/.test(await page.textContent('#heroEyebrow')) && /Bạn tên là gì/.test(await page.textContent('#heroTitle')), 'Hero đề xuất bài HSK sinh tự động tiếp theo');
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     const seen = new Set(); let unscoredAttempts = -1;
     for (let g = 0; g < 40; g++) {
       if (await page.locator('#finishRun').count()) break;
@@ -491,10 +489,10 @@ async function answerStep(page, plan, log) {
     ok(att.length >= 10 && att.filter((a) => a.skill === 'produce').length === 1, `Bài 4 ghi đủ lượt làm (${att.length})`);
     await page.click('#finishRun');
     // tải lại giữa bài: tiếp tục đúng chỗ với mã bước ổn định
-    await page.click('#heroCta'); await skipStory(page); await page.click('#lessonBtn'); await page.click('#lessonBtn');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page); await page.click('#lessonBtn'); await page.click('#lessonBtn');
     const sid = await page.evaluate(() => Buzz.debug.step.id);
     await page.keyboard.press('Escape'); await page.reload(); await page.waitForTimeout(300);
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     eq(await page.evaluate(() => Buzz.debug.step.id), sid, 'Bài sinh tự động: tải lại vẫn tiếp tục đúng bước');
     await page.keyboard.press('Escape');
     // kiểm tra chương
@@ -523,12 +521,12 @@ async function answerStep(page, plan, log) {
       await page.click('#lessonBtn'); await page.waitForSelector('#lessonBtn:not([disabled])'); await page.click('#lessonBtn'); await page.waitForTimeout(40); n++;
     }
     eq(n, 20, 'Thi vượt cấp có 20 câu');
-    ok(/vượt cấp HSK 1/.test(await page.textContent('.complete')), 'Đúng hết thì vượt cấp');
+    ok(/đạt bài tự kiểm tra HSK 1/.test(await page.textContent('.complete')), 'Đúng hết thì vượt cấp');
     eq(await page.evaluate(() => Object.keys(Buzz.store.state.cards).length), cardsBefore, 'Thi vượt cấp không tạo thẻ ôn cho từ chưa học');
     await page.click('#finishRun');
     await page.click('.bottom-nav [data-screen=path]');
     ok(!/🔒/.test(await page.textContent('#levelTabs [data-lv="2"]')), 'Vượt cấp HSK 1 thì mở HSK 2');
-    ok(await page.locator('[data-lesson="h1-40"][aria-disabled]').count() === 0 || true, 'Mọi bài HSK 1 mở sau khi vượt cấp');
+    ok(await page.locator('[data-lesson="h1-40"][aria-disabled]').count() === 0, 'Mọi bài HSK 1 vẫn mở sau tự kiểm tra');
     await page.click('.bottom-nav [data-screen=progress]');
     ok(/HSK 1/.test(await page.textContent('#levelProgress')) && /\/500 từ/.test(await page.textContent('#levelProgress')), 'Tiến bộ hiện theo cấp HSK');
     ok(errors.filter((e) => !/ERR_/.test(e)).length === 0, 'Không có lỗi JS trong luồng G: ' + errors.join(' | '));

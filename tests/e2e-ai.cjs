@@ -38,7 +38,7 @@ async function enableAi(page) {
   await page.click('.bottom-nav [data-screen=home]');
 }
 const skipStory = async (page) => { for (let i = 0; i < 12; i++) { if (await page.evaluate(() => Buzz.debug.step && Buzz.debug.step.type) !== 'story') return; await page.click('#lessonBtn'); await page.waitForTimeout(60); } };
-const wrongFirst = async (page) => { await page.click('#heroCta'); await skipStory(page); await page.click('.answer[data-i="0"]'); await page.click('#lessonBtn'); };
+const wrongFirst = async (page) => { await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page); await page.click('.answer[data-i="0"]'); await page.click('#lessonBtn'); };
 
 (async () => {
   console.log('1. Không cấu hình endpoint → AI tắt hoàn toàn');
@@ -47,7 +47,7 @@ const wrongFirst = async (page) => { await page.click('#heroCta'); await skipSto
     ok(await page.isHidden('#chatBtn'), 'Nút trò chuyện AI ẩn khi chưa cấu hình');
     await page.click('.bottom-nav [data-screen=me]');
     ok(await page.isDisabled('#profileForm input[name=coach]'), 'Ô bật AI bị khoá khi chưa có endpoint');
-    ok(/chưa được cấu hình/.test(await page.textContent('#coachState')), 'Nói rõ là chưa cấu hình');
+    ok(/chưa khả dụng/.test(await page.textContent('#coachState')), 'Nói rõ là chưa cấu hình');
     await page.click('.bottom-nav [data-screen=home]'); await wrongFirst(page);
     eq(await page.locator('#aiAsk').count(), 0, 'Không có nút hỏi AI');
     eq(calls.length, 0, 'Không có request mạng nào');

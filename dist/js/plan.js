@@ -17,6 +17,10 @@
     });
   }
 
+  function isReturning(state) {
+    return !!(state.session || state.attempts?.length || Object.keys(state.lessons || {}).length || Object.keys(state.cards || {}).length || Object.values(state.days || {}).some(d => d.attempts > 0));
+  }
+
   function daily({ state, dueCount = 0, nextLesson = null, now = Date.now() }) {
     const profile = state.profile || {}, minutes = GOALS[profile.minutes] ? profile.minutes : 10;
     const today = state.days[Store.dayKey(now)] || {};
@@ -29,11 +33,11 @@
     } else if (dueCount > 0) {
       action = { kind: 'review', title: `Ôn ${reviewCount} thẻ đến hạn`, detail: `${dueCount} thẻ đang chờ. Bắt đầu một lượt ngắn, không cần ôn hết hôm nay.`, cta: `Ôn ${reviewCount} thẻ →` };
     } else if (nextLesson) {
-      action = { kind: 'lesson', title: nextLesson.title, detail: `HSK ${nextLesson.level || 1} · Khoảng ${nextLesson.minutes} phút · Có thể dừng và học tiếp sau.`, cta: attempts || Object.keys(state.lessons).length ? 'Học bài tiếp theo →' : 'Bắt đầu bài đầu tiên →' };
+      action = { kind: 'lesson', title: nextLesson.title, detail: `${nextLesson.foundation ? 'Nền tảng phát âm' : `HSK ${nextLesson.level || 1}`} · Khoảng ${nextLesson.minutes} phút · Có thể dừng và học tiếp sau.`, cta: attempts || Object.keys(state.lessons).length ? 'Học bài tiếp theo →' : 'Bắt đầu bài đầu tiên →' };
     } else {
       action = { kind: 'practice', title: 'Củng cố những gì đã học', detail: 'Một lượt luyện tổng hợp từ những nội dung bạn đã gặp.', cta: 'Luyện tổng hợp →' };
     }
     return { ...action, minutes, target, attempts, done, reviewLimit, purpose: PURPOSES[profile.goal] || PURPOSES.talk, days: recentDays(state.days, now) };
   }
-  return { daily, recentDays, GOALS, REVIEW_LIMITS };
+  return { daily, recentDays, isReturning, GOALS, REVIEW_LIMITS };
 });

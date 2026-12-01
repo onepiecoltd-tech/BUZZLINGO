@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#fffaf1" />
+  <meta name="theme-color" content="#10110f" />
   <title>BuzzLingo — Học tiếng Trung từ số 0</title>
   <meta name="description" content="Học tiếng Trung cho người Việt: Pinyin, thanh điệu, nghe nói đọc viết, chữ Hán và ôn tập SRS." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/journey.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="BuzzLingo" />
@@ -22,7 +23,7 @@
       <div class="brand"><span class="brand-dot" aria-hidden="true">蜂</span> BuzzLingo</div>
       <nav class="nav" aria-label="Điều hướng chính">
         <button class="active" data-screen="home" aria-current="page"><span aria-hidden="true">⌂</span> Hôm nay</button>
-        <button data-screen="path"><span aria-hidden="true">⌁</span> Lộ trình</button>
+        <button data-screen="path"><span aria-hidden="true">⌁</span> Bản đồ HSK</button>
         <button data-screen="review"><span aria-hidden="true">◫</span> Ôn tập</button>
         <button data-screen="progress"><span aria-hidden="true">◎</span> Tiến bộ</button>
         <button data-screen="me"><span aria-hidden="true">☺</span> Cá nhân</button>
@@ -38,11 +39,13 @@
       </header>
 
       <section id="home" class="screen active" aria-label="Hôm nay">
-        <article class="hero">
-          <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h1 id="heroTitle"></h1><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
+        <div class="world-intro" id="worldIntro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="sounds">Bắt đầu từ âm & vần</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
+        <article class="hero" id="lessonHero">
+          <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h2 id="heroTitle"></h2><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
           <img class="mascots" src="assets/mascots-640.webp" srcset="assets/mascots-640.webp 640w, assets/mascots-1000.webp 1000w" sizes="(max-width:760px) 70vw, 420px" width="640" height="451" alt="Bắp và Blu cùng học chữ 你" />
         </article>
         <section class="daily-plan" aria-labelledby="planTitle">
+          <img id="planMascots" class="plan-mascots" src="assets/mascots-640.webp" width="640" height="451" alt="Bắp và Blu đồng hành cùng bạn" hidden>
           <div class="plan-heading"><span class="eyebrow" id="planPurpose"></span><span class="tag" id="planBudget"></span></div>
           <h2 id="planTitle">Bước nhỏ hôm nay</h2>
           <p id="planDetail"></p>
@@ -59,7 +62,7 @@
           <button class="quick" data-skill="read"><span class="icon" aria-hidden="true">📖</span><b>Đọc</b><small>Hanzi & Pinyin</small></button>
           <button class="quick" data-skill="write"><span class="icon" aria-hidden="true">✍️</span><b>Viết</b><small>Kiểm tra nét chữ</small></button>
           <button class="quick wide" data-skill="produce"><span class="icon" aria-hidden="true">🧠</span><span><b>Tự đặt câu · Phản biện</b><small>Tự viết, được hỏi ngược để tự sửa</small></span></button>
-          <button class="quick wide" data-skill="shadow"><span class="icon" aria-hidden="true">🎧</span><span><b>Shadowing từng nấc</b><small>Hiểu mẫu → nhắc lại → bám âm → tự nhớ</small></span></button>
+          <button class="quick wide" data-go="sounds"><span class="icon" aria-hidden="true">🎧</span><span><b>Nghe & nói theo cụm</b><small>Phân biệt âm · Shadowing đời sống</small></span></button>
           <button class="quick wide" id="chatBtn" data-skill="chat" hidden><span class="icon" aria-hidden="true">💬</span><span><b>Trò chuyện với Blu (AI)</b><small>Luyện hội thoại, không chấm điểm</small></span></button>
         </div>
         <div class="section-head"><h2>Ôn đúng lúc</h2><button data-go="review">Mở bộ thẻ</button></div>
@@ -69,35 +72,49 @@
       <section id="sounds" class="screen" aria-label="Nền tảng phát âm">
         <button class="linkbtn" type="button" data-go="home">← Hôm nay</button>
         <div class="path-head"><h1>Nền tảng tiếng Trung từ âm đến câu</h1><p>Nghe và bắt chước, hiểu cách ghép âm, rồi dùng trong tình huống. Mỗi bài có giải thích, câu hỏi nhớ lại và luyện nói từng nấc.</p><b id="foundationCount"></b></div>
-        <p class="hint">Đây là 6 bài thử nghiệm mở đầu, chưa bao phủ mọi thanh mẫu và vận mẫu. Mẫu hiện dùng giọng thiết bị; kết quả nói là tự đánh giá. Cần giáo viên duyệt nội dung và âm mẫu trước khi phát hành chính thức.</p>
+        <p class="hint">Nghe mẫu, ghi âm rồi nghe lại để tự so sánh. Giọng mẫu phụ thuộc thiết bị của bạn.</p>
+        <div class="method-actions" role="group" aria-label="Chọn cách luyện"><button class="secondary" type="button" data-practice-target="foundationHeading">Âm & vần</button><button class="secondary" type="button" data-practice-target="contrastHeading">Phân biệt âm</button><button class="secondary" type="button" data-practice-target="shadowHeading">Shadowing</button></div>
+        <div class="section-head"><h2 id="foundationHeading" tabindex="-1">Học từ gốc</h2></div>
         <div id="foundationList"></div>
-        <div class="profile-card"><h2>Bước tiếp theo</h2><p>Sau phần nhập môn, học từ và câu trong tình huống rồi ôn cách quãng. Các cặp j/q/x, zh/ch/sh, âm cuối n/ng và quy tắc biến điệu đầy đủ sẽ cần bài luyện riêng.</p><button class="secondary" type="button" data-go="path">Mở lộ trình giao tiếp →</button></div>
+        <div class="section-head"><h2 id="contrastHeading" tabindex="-1">Nghe rõ những âm dễ nhầm</h2></div>
+        <p class="hint">Nghe hai mẫu để làm quen, rồi chọn âm bạn nghe được. Mỗi lượt 6 câu.</p>
+        <div id="contrastList" class="practice-library"></div>
+        <div class="section-head"><h2 id="shadowHeading" tabindex="-1">Shadowing trong đời sống</h2></div>
+        <p class="hint">Nghe cả câu, nhắc từng cụm, nối lại rồi tự nói khi đã che mẫu.</p>
+        <div id="shadowLibrary" class="practice-library"></div>
+        
+        <div class="profile-card"><h2>Bước tiếp theo</h2><p>Thử dùng những âm vừa học để chào hỏi, giới thiệu bản thân và gọi món.</p><button class="secondary" type="button" data-go="path">Mở lộ trình giao tiếp →</button></div>
       </section>
 
       <section id="connections" class="screen" aria-label="Học với tài khoản AI của bạn">
         <button class="linkbtn" type="button" data-go="me">← Cá nhân</button>
-        <div class="path-head"><h1>Học trong ChatGPT hoặc Claude</h1><p>Đăng nhập trên dịch vụ bạn đang dùng, thêm BUZZLINGO làm kết nối rồi học ngay trong cuộc trò chuyện. Không cần nhập API key vào BUZZLINGO.</p></div>
-        <div class="profile-card"><h2>1. Thêm kết nối BUZZLINGO</h2><p id="mcpStatus" role="status">Connector chưa được triển khai.</p><label>Địa chỉ connector<input id="mcpAddress" readonly aria-describedby="mcpStatus"></label><button class="secondary" id="copyMcp" type="button" disabled>Sao chép địa chỉ</button><p class="hint">Trong ChatGPT, mở Plugins → thêm MCP tùy chỉnh. Trong Claude, mở Customize → Connectors → thêm Web connector. Dán địa chỉ trên và chọn không xác thực cho bộ bài công khai này. Tài khoản hoặc quản trị viên workspace phải cho phép thêm connector.</p><div class="method-actions"><a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><a class="secondary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Mở Claude ↗</a></div></div>
-        <div class="profile-card"><h2>2. Bắt đầu bài học</h2><p>Gửi trong cuộc trò chuyện đã bật connector:</p><blockquote>Hãy dùng BUZZLINGO dạy tôi tiếng Trung từ âm và vần. Bắt đầu bài nhập môn đầu tiên, giải thích bằng tiếng Việt và hỏi từng câu một. Chờ tôi trả lời rồi mới đưa đáp án.</blockquote><p class="hint">Bản đầu cung cấp 6 bài nhập môn và phản hồi trắc nghiệm. Chưa đồng bộ XP, lịch ôn hay tiến độ với app; connector không phát âm thanh hoặc chấm giọng nói. Hạn mức AI do ChatGPT/Claude quản lý trong tài khoản của bạn.</p></div>
-        <div class="profile-card"><h2>Kết nối trực tiếp trong app</h2><p>Sign in with ChatGPT cho bản thương mại đang được chuẩn bị, chưa kích hoạt. Chưa có kết nối dùng chung hạn mức Claude, Gemini hoặc Muse trong BUZZLINGO.</p><p class="hint">Mở trang ChatGPT/Claude không có nghĩa là đã kết nối. Bạn cần thêm connector và kiểm tra lấy được bài học.</p></div>
+        <div class="path-head"><h1>Học trong ChatGPT hoặc Claude</h1><p>Thêm BUZZLINGO vào ChatGPT hoặc Claude để học ngay trong cuộc trò chuyện.</p></div>
+        <div class="profile-card"><h2>1. Thêm kết nối BUZZLINGO</h2><p id="mcpStatus" role="status">Đang kiểm tra địa chỉ kết nối…</p><label>Địa chỉ kết nối<input id="mcpAddress" readonly aria-describedby="mcpStatus"></label><button class="secondary" id="copyMcp" type="button" disabled>Sao chép địa chỉ</button><p class="hint">Trong ChatGPT, mở Plugins → thêm MCP tùy chỉnh. Trong Claude, mở Customize → Connectors → thêm Web connector. Dán địa chỉ trên và chọn không xác thực cho bộ bài công khai này. Tài khoản hoặc quản trị viên workspace phải cho phép thêm connector.</p><div class="method-actions"><a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><a class="secondary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Mở Claude ↗</a></div></div>
+        <div class="profile-card"><h2>2. Bắt đầu bài học</h2><p>Gửi trong cuộc trò chuyện đã bật connector:</p><blockquote>Hãy dùng BUZZLINGO dạy tôi tiếng Trung từ âm và vần. Bắt đầu bài nhập môn đầu tiên, giải thích bằng tiếng Việt và hỏi từng câu một. Chờ tôi trả lời rồi mới đưa đáp án.</blockquote><p class="hint">Kết nối hỗ trợ 6 bài nhập môn bằng văn bản, dùng hạn mức ChatGPT/Claude của bạn. Tiến độ không đồng bộ về ứng dụng; luyện nghe và ghi âm trong BUZZLINGO.</p></div>
+
       </section>
 
       <section id="path" class="screen" aria-label="Lộ trình">
-        <div class="path-head"><span class="eyebrow" style="color:#0d756d">Chuẩn HSK 3.0 · cấp 1–6</span><h1>Lộ trình giao tiếp</h1><p>Mỗi chương là một tình huống giao tiếp. Mỗi bài có từ mới, ngữ pháp và một đoạn hội thoại chỉ dùng những từ bạn đã học.</p></div>
+        <div class="path-head"><span class="eyebrow">BẮP & BLU · HÀNH TRÌNH HSK 1–9</span><h1>Một bản đồ.<br><em>Chín cánh cửa cuộc sống.</em></h1><p>Chọn bất kỳ điểm đến nào. Mỗi nhánh dẫn tới một tình huống, một câu chuyện và những điều bạn có thể nói ngoài đời.</p></div>
+        <div class="map-toolbar"><span class="map-key">Tất cả điểm đến đều mở</span><button class="secondary sm" id="toggleMap" type="button" aria-expanded="true" aria-controls="journeyMap">Ẩn bản đồ</button></div>
+        <div id="journeyMap" class="journey-map" aria-label="Bản đồ hành trình tiếng Trung"></div>
+        <article id="journeyDetail" class="journey-detail" aria-live="polite"></article>
         <div class="level-tabs" id="levelTabs" role="tablist" aria-label="Cấp HSK"></div>
         <div id="levelHead"></div>
-        <div id="units"></div>
+        <div class="section-head"><h2>Các chặng trong hành trình</h2><span class="hint">Chọn chương để xem bài</span></div>
+        <div id="units" class="chapter-map"></div>
+        <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · Chuẩn năng lực 2021 · Kho chung cho HSK 7–9.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><ul id="catalogResults" class="catalog-results"></ul><button id="catalogMore" class="secondary" type="button" hidden>Xem thêm 40 từ</button></div><details class="info-details"><summary>Nguồn từ vựng & phiên bản</summary><p class="hint">Danh mục theo GF0025-2021, khác danh mục trong đề cương thi mới.</p><p class="hint">Nguồn: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Đối chiếu kỳ thi tại <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Chinese Test Service</a>.</p></details></section>
       </section>
 
       <section id="review" class="screen" aria-label="Ôn tập">
-        <div class="review-hero"><h1>Ôn tập thông minh</h1><p>Mỗi kỹ năng của mỗi mục có lịch ôn riêng, tính từ kết quả thật của bạn.</p></div>
+        <div class="review-hero"><h1>Ôn tập thông minh</h1><p>Ôn những từ đến hạn để nhớ lâu hơn.</p></div>
         <div id="reviewBody"></div>
       </section>
 
       <section id="progress" class="screen" aria-label="Tiến bộ">
         <h1 class="plain">Tiến bộ của bạn</h1>
         <div class="profile-card"><div class="progress-grid">
-          <div class="metric"><strong id="pXp">0</strong><small>XP từ bài làm thật</small></div>
+          <div class="metric"><strong id="pXp">0</strong><small>XP tích lũy</small></div>
           <div class="metric"><strong id="pStreak">0</strong><small>ngày liên tiếp</small></div>
           <div class="metric"><strong id="pItems">0</strong><small>từ HSK đã gặp</small></div>
           <div class="metric"><strong id="pRet">—</strong><small>độ nhớ ước tính (SRS)</small></div></div></div>
@@ -110,7 +127,7 @@
         <ul class="plainlist profile-card" id="weakList"></ul>
         <div class="section-head"><h2>Lỗi gần đây</h2></div>
         <ul class="plainlist profile-card" id="wrongList"></ul>
-        <p class="hint">Tỉ lệ đúng chỉ tính các câu được hệ thống kiểm tra, trong 20 lượt gần nhất. Bước nói hiện là tự đánh giá nên không tính vào phần trăm.</p>
+        <p class="hint">Tỉ lệ đúng tính trên 20 lượt gần nhất. Phần nói được theo dõi bằng tự đánh giá.</p>
       </section>
 
       <section id="me" class="screen" aria-label="Cá nhân">
@@ -127,7 +144,7 @@
         <div class="section-head" id="cloudHead" hidden><h2>Tài khoản & đồng bộ</h2></div>
         <div class="profile-card" id="cloudCard" hidden>
           <div id="cloudOut">
-            <p class="hint">Đăng nhập để lưu tiến độ lên đám mây: Safari có xoá dữ liệu hay bạn đổi sang máy khác thì chỉ cần đăng nhập lại.</p>
+            <p class="hint">Đăng nhập để lưu tiến độ và học tiếp trên thiết bị khác.</p>
             <div class="cloud-slot" data-cloud-form></div>
           </div>
           <div id="cloudIn" hidden>
@@ -140,28 +157,21 @@
         <div class="section-head"><h2>Dữ liệu & quyền riêng tư</h2></div>
         <div class="profile-card">
           <p id="storageState" class="hint"></p>
-          <ul class="plainlist small"><li>Micro chỉ dùng ở bước Nói và khi trò chuyện bằng giọng. Bản ghi nằm trong bộ nhớ trình duyệt và mất khi bạn đóng bài; chỉ được gửi đi khi bạn bấm “Gửi bản ghi cho AI”.</li><li>Nút 🎤 “Nói để máy nghe” dùng dịch vụ nhận dạng giọng nói của trình duyệt (Chrome: Google, Safari: Apple).</li><li>Bạn có thể học không cần micro: bỏ qua bước nói bất cứ lúc nào.</li><li>BuzzLingo không dùng giọng của bạn để huấn luyện mô hình.</li><li>Trợ lý AI (nếu bật) nhận chữ bạn gõ hoặc nói, và bản ghi giọng khi bạn chủ động gửi; không gửi tên hay dữ liệu học tập.</li><li>Phần “Tự đặt câu” được kiểm tra ngay trên máy, không gửi đi đâu (trừ khi bạn bấm nhờ AI phản biện).</li></ul>
+          <details class="info-details"><summary>Micro, bản ghi & dữ liệu gửi cho AI</summary><ul class="plainlist small"><li>Bản thu j/q được tải từ Wikimedia khi bạn bấm nghe.</li><li>Micro chỉ dùng ở bước Nói và khi trò chuyện bằng giọng. Bản ghi nằm trong bộ nhớ trình duyệt và mất khi bạn đóng bài; chỉ được gửi đi khi bạn bấm “Gửi bản ghi cho AI”.</li><li>Nút 🎤 “Nói để máy nghe” dùng dịch vụ nhận dạng giọng nói của trình duyệt (Chrome: Google, Safari: Apple).</li><li>Bạn có thể học không cần micro: bỏ qua bước nói bất cứ lúc nào.</li><li>BuzzLingo không dùng giọng của bạn để huấn luyện mô hình.</li><li>Trợ lý AI (nếu bật) nhận chữ bạn gõ hoặc nói, và bản ghi giọng khi bạn chủ động gửi; không gửi tên hay dữ liệu học tập.</li><li>Phần “Tự đặt câu” được kiểm tra ngay trên máy, không gửi đi đâu (trừ khi bạn bấm nhờ AI phản biện).</li></ul></details>
           <div class="skill-actions"><button class="secondary" id="exportBtn" type="button">Xuất dữ liệu (JSON)</button><button class="secondary danger" id="resetBtn" type="button">Xoá dữ liệu…</button></div>
           <div class="confirm" id="resetBox" hidden role="alertdialog" aria-labelledby="resetQ"><p id="resetQ"><b>Xoá toàn bộ tiến độ, thẻ ôn và cài đặt?</b> Không thể hoàn tác.</p><div class="skill-actions"><button class="secondary" id="resetNo" type="button">Giữ lại</button><button class="primary danger" id="resetYes" type="button">Xoá hết</button></div></div>
         </div>
-        <div class="section-head"><h2>Về dự án</h2></div>
-        <div class="profile-card"><p>BuzzLingo là bản thử nghiệm tiếng Trung cho người Việt, có lộ trình HSK 1–6. Nội dung HSK 2–6 là bản nháp AI cần giáo viên duyệt; hoàn thành bài chưa đồng nghĩa với đạt chứng chỉ HSK. Luyện nói có ghi âm và tự đánh giá.</p><button class="secondary" id="bpLink" type="button">Xem blueprint sản phẩm →</button>
-          <p class="hint">Ghi công: Hanzi Writer (MIT) · dữ liệu nét chữ Make Me a Hanzi (Arphic Public License) · phông Be Vietnam Pro, Noto Sans SC.</p></div>
+        <div class="section-head"><h2>Về BUZZLINGO</h2></div>
+        <div class="profile-card"><p>Học tiếng Trung cùng Bắp và Blu, từ âm vần đến giao tiếp hằng ngày.</p><button class="secondary" id="bpLink" type="button">Cách học cùng Bắp & Blu</button>
+          <details class="info-details"><summary>Về nội dung HSK</summary><p class="hint">Từ vựng theo chuẩn năng lực GF0025-2021, khác danh mục của đề cương thi mới. HSK 7–9 dùng chung kho từ; mỗi hành trình nâng cao hiện có 3 bài thực hành, chưa phải khóa luyện thi đầy đủ. Kho từ chưa có nghĩa Việt cho mọi mục.</p><p class="hint">Nội dung HSK 2–9 và các bài phát âm đang chờ giáo viên duyệt. Sáu bài phát âm chưa bao phủ mọi thanh mẫu và vận mẫu. Hoàn thành bài trong ứng dụng không thay thế chứng chỉ HSK.</p><a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Xem đề cương thi HSK</a></details>
+          <details class="info-details"><summary>Nguồn & ghi công</summary><p class="hint">Từ vựng: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Hanzi Writer (MIT) · dữ liệu nét chữ Make Me a Hanzi (Arphic Public License) · phông Be Vietnam Pro, Noto Sans SC.</p></details></div>
       </section>
 
-      <section id="blueprint" class="screen blueprint" aria-label="Blueprint">
-        <button class="linkbtn" data-go="me" type="button">← Quay lại Cá nhân</button>
-        <span class="eyebrow" style="color:#0d756d;display:block;margin-top:10px">Product blueprint · MVP</span><h1 class="plain">Học đủ sâu, nhưng mỗi ngày thật nhẹ</h1>
-        <p class="lead">BuzzLingo dành cho người Việt từ số 0: giải thích ngắn bằng tiếng Việt, luôn nối <b>âm → nghĩa → chữ</b>, và đưa người học vào một tình huống dùng được ngay.</p>
-        <div class="section-head"><h2>4 nguyên tắc UX</h2></div>
-        <div class="principles"><div class="principle"><b>① Âm trước, chữ sau</b><small>Tuần đầu ưu tiên Pinyin và thanh điệu; Hanzi xuất hiện theo lớp, không gây ngợp.</small></div><div class="principle"><b>② Hiểu rồi mới chơi</b><small>Mỗi bài có phần giải thích tiếng Việt ngắn trước khi luyện.</small></div><div class="principle"><b>③ Lỗi là dữ liệu</b><small>Không phạt vì phát âm sai; câu sai quay lại sau vài câu và được xếp ôn ngày mai.</small></div><div class="principle"><b>④ Hai bạn đồng hành</b><small>Bắp dẫn đường và khích lệ; Blu đặt câu hỏi, gợi ý mẹo nhớ.</small></div></div>
-        <div class="section-head"><h2>Flow cốt lõi</h2></div>
-        <div class="flow"><span>Onboarding</span><i>→</i><span>Bài 6–12 phút</span><i>→</i><span>Câu sai quay lại</span><i>→</i><span>Thẻ SRS theo kỹ năng</span><i>→</i><span>Ôn ngày mai</span></div>
-        <div class="section-head"><h2>Nội dung MVP · 4 tuần</h2></div>
-        <div class="profile-card"><b>Tuần 1</b> Pinyin, 4 thanh + thanh nhẹ, chào hỏi, tôi/bạn.<hr><b>Tuần 2</b> số đếm, tuổi, quốc tịch, 是/不/吗.<hr><b>Tuần 3</b> gia đình, sở thích, 有/没有, lượng từ 个.<hr><b>Tuần 4</b> ăn uống, gọi món, hội thoại tổng hợp, checkpoint HSK 1.</div>
-        <div class="section-head"><h2>Kiến trúc mục tiêu</h2></div>
-        <div class="stack"><b>React Native + Expo Router</b><code>UI: NativeWind/Tamagui · State: Zustand · Audio · Haptics · SQLite offline</code><code>Backend: Supabase Auth + Postgres + Storage + Edge Functions</code><code>Speech v1: dịch vụ pronunciation assessment qua Edge Function; chấm theo âm tiết + thanh, không chấm theo Hanzi đồng âm.</code><code>Content: JSON có version (đã có ở prototype) · FSRS theo user × item × skill (đã có ở prototype).</code></div>
-        <p class="assumptions"><b>Giả định:</b> Mandarin phổ thông, chữ giản thể, Pinyin; nội dung theo HSK 3.0 cấp 1–6 (HSK 2–6 là bản nháp AI, cần giáo viên duyệt); freemium không quảng cáo; dùng được offline sau khi tải bài; chấm phát âm là dịch vụ ngoài và cần kiểm thử riêng với giọng người Việt.</p>
+      <section id="blueprint" class="screen" aria-label="Hướng dẫn học">
+        <button class="linkbtn" data-go="me" type="button">Quay lại Cá nhân</button>
+        <div class="path-head"><h1>Cách học cùng Bắp & Blu</h1><p>Chọn một việc nhỏ bạn muốn làm được bằng tiếng Trung, rồi luyện theo bốn bước.</p></div>
+        <ol class="learning-guide"><li><h2>Nghe trước, nhìn chữ sau</h2><p>Nghe một câu ngắn. Thử nhắc lại rồi mới xem pinyin và nghĩa Việt.</p></li><li><h2>Bắt chước theo từng cụm</h2><p>Nghe lại, dừng để nhắc theo, rồi nói cùng mẫu. Ghi âm và so sánh nhịp câu.</p></li><li><h2>Tự nói trong tình huống mới</h2><p>Đổi tên, món ăn hoặc địa điểm trong câu vừa học. Thử nói mà không nhìn mẫu.</p></li><li><h2>Quay lại ôn</h2><p>Mở mục Ôn tập để luyện các từ đến hạn. Nếu quên, xem lại nghĩa rồi thử thêm lần nữa.</p></li></ol>
+        <div class="method-actions"><button class="primary" data-go="sounds" type="button">Luyện âm & vần</button><button class="secondary" data-go="path" type="button">Chọn hành trình HSK</button></div>
       </section>
     </main>
   </div>
@@ -218,8 +228,10 @@
   <script src="js/plan.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
+  <script src="js/journey.js"></script>
   <script src="js/foundations.js"></script>
   <script src="js/shadowing.js"></script>
+  <script src="js/pronunciation.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/qbank.js"></script>

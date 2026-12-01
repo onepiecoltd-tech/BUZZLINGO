@@ -1,0 +1,508 @@
+{
+  "status": "editorial-draft",
+  "note": "Original BUZZLINGO practice paths; not official separate HSK 7, 8, 9 word lists or full exam preparation.",
+  "lessons": [
+    {
+      "level": 7,
+      "title": "Lắng nghe khu phố",
+      "mission": "Hỏi ý kiến cư dân trước khi thay đổi phòng sinh hoạt.",
+      "words": [
+        {
+          "hanzi": "共识",
+          "pinyin": "gòngshí",
+          "vi": "đồng thuận",
+          "sourceId": "L7-1388",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "可行",
+          "pinyin": "kěxíng",
+          "vi": "khả thi",
+          "sourceId": "L7-2393",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "反馈",
+          "pinyin": "fǎnkuì",
+          "vi": "phản hồi",
+          "sourceId": "L7-1056",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "只有…才…",
+        "note": "Nêu điều kiện cần: chỉ khi… thì mới…"
+      },
+      "dialogue": [
+        {
+          "sp": "Blu",
+          "zh": "我们先听听居民的反馈。",
+          "py": "Wǒmen xiān tīngting jūmín de fǎnkuì.",
+          "vi": "Mình nghe phản hồi của cư dân trước nhé.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "只有充分沟通，才能形成共识。",
+          "py": "Zhǐyǒu chōngfèn gōutōng, cái néng xíngchéng gòngshí.",
+          "vi": "Chỉ khi trao đổi đầy đủ mới hình thành được đồng thuận.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "这个方案可行吗？",
+          "py": "Zhège fāng’àn kěxíng ma?",
+          "vi": "Phương án này có khả thi không?",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "先试一周，再根据反馈调整。",
+          "py": "Xiān shì yì zhōu, zài gēnjù fǎnkuì tiáozhěng.",
+          "vi": "Thử một tuần trước, rồi điều chỉnh theo phản hồi.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "title": "Đề xuất có trách nhiệm",
+      "mission": "Cân nhắc an toàn và nhu cầu sinh hoạt chung.",
+      "words": [
+        {
+          "hanzi": "倡议",
+          "pinyin": "chàngyì",
+          "vi": "đề xướng; lời kêu gọi",
+          "sourceId": "L7-0403",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "隐患",
+          "pinyin": "yǐnhuàn",
+          "vi": "nguy cơ tiềm ẩn",
+          "sourceId": "L7-4996",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "权衡",
+          "pinyin": "quánhéng",
+          "vi": "cân nhắc",
+          "sourceId": "L7-3391",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "既要…也要…",
+        "note": "Kết hợp hai yêu cầu cần được đáp ứng đồng thời."
+      },
+      "dialogue": [
+        {
+          "sp": "Bắp",
+          "zh": "我们发起一个共享空间的倡议吧。",
+          "py": "Wǒmen fāqǐ yí gè gòngxiǎng kōngjiān de chàngyì ba.",
+          "vi": "Mình đề xướng một không gian dùng chung nhé.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "既要方便居民，也要注意安全。",
+          "py": "Jì yào fāngbiàn jūmín, yě yào zhùyì ānquán.",
+          "vi": "Vừa phải thuận tiện cho cư dân, vừa phải chú ý an toàn.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "先排查隐患，再权衡各种方案。",
+          "py": "Xiān páichá yǐnhuàn, zài quánhéng gè zhǒng fāng’àn.",
+          "vi": "Trước tiên kiểm tra nguy cơ tiềm ẩn, rồi cân nhắc các phương án.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "title": "Từ ý kiến đến hành động",
+      "mission": "Thống nhất một việc nhỏ có thể thực hiện tuần này.",
+      "words": [
+        {
+          "hanzi": "协商",
+          "pinyin": "xiéshāng",
+          "vi": "hiệp thương; bàn bạc",
+          "sourceId": "L6-0895",
+          "sourceBand": "6"
+        },
+        {
+          "hanzi": "采纳",
+          "pinyin": "cǎinà",
+          "vi": "tiếp thu; chấp nhận",
+          "sourceId": "L6-0076",
+          "sourceBand": "6"
+        },
+        {
+          "hanzi": "落实",
+          "pinyin": "luòshí",
+          "vi": "triển khai; thực hiện",
+          "sourceId": "L5-0488",
+          "sourceBand": "5"
+        }
+      ],
+      "grammar": {
+        "title": "与其…不如…",
+        "note": "So sánh lựa chọn: thay vì… thì thà…"
+      },
+      "dialogue": [
+        {
+          "sp": "Blu",
+          "zh": "大家的意见不一样，怎么办？",
+          "py": "Dàjiā de yìjiàn bù yíyàng, zěnme bàn?",
+          "vi": "Ý kiến mọi người khác nhau, làm thế nào đây?",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "与其争论，不如一起协商。",
+          "py": "Yǔqí zhēnglùn, bùrú yìqǐ xiéshāng.",
+          "vi": "Thay vì tranh cãi, chi bằng cùng bàn bạc.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "我们采纳这个建议，下周落实。",
+          "py": "Wǒmen cǎinà zhège jiànyì, xià zhōu luòshí.",
+          "vi": "Mình tiếp thu đề xuất này và triển khai tuần sau.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "title": "Đặt câu hỏi trước con số",
+      "mission": "Kiểm tra khảo sát về góc đọc sách trong khu phố.",
+      "words": [
+        {
+          "hanzi": "假设",
+          "pinyin": "jiǎshè",
+          "vi": "giả thuyết; giả định",
+          "sourceId": "L7-1948",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "样本",
+          "pinyin": "yàngběn",
+          "vi": "mẫu khảo sát",
+          "sourceId": "L7-4824",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "偏差",
+          "pinyin": "piānchā",
+          "vi": "sai lệch",
+          "sourceId": "L7-3110",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "即使…也…",
+        "note": "Nêu kết quả vẫn đúng dù có một điều kiện bất lợi."
+      },
+      "dialogue": [
+        {
+          "sp": "Blu",
+          "zh": "我们的假设是：居民更喜欢晚上来。",
+          "py": "Wǒmen de jiǎshè shì: jūmín gèng xǐhuan wǎnshang lái.",
+          "vi": "Giả thuyết của mình là cư dân thích đến buổi tối hơn.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "样本只有十个人，可能有偏差。",
+          "py": "Yàngběn zhǐ yǒu shí gè rén, kěnéng yǒu piānchā.",
+          "vi": "Mẫu chỉ có mười người, có thể bị sai lệch.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "即使结果很好，也不能马上下结论。",
+          "py": "Jíshǐ jiéguǒ hěn hǎo, yě bù néng mǎshàng xià jiélùn.",
+          "vi": "Dù kết quả tốt cũng không thể kết luận ngay.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "title": "Bằng chứng nói được gì",
+      "mission": "Phân biệt điều đã quan sát với điều đang suy luận.",
+      "words": [
+        {
+          "hanzi": "验证",
+          "pinyin": "yànzhèng",
+          "vi": "kiểm chứng",
+          "sourceId": "L7-4809",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "论证",
+          "pinyin": "lùnzhèng",
+          "vi": "lập luận; chứng minh",
+          "sourceId": "L7-2750",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "推断",
+          "pinyin": "tuīduàn",
+          "vi": "suy luận",
+          "sourceId": "L7-4190",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "并不意味着…",
+        "note": "Giới hạn một suy luận: không có nghĩa là…"
+      },
+      "dialogue": [
+        {
+          "sp": "Bắp",
+          "zh": "一次成功并不意味着假设已经得到验证。",
+          "py": "Yí cì chénggōng bìng bù yìwèizhe jiǎshè yǐjīng dédào yànzhèng.",
+          "vi": "Một lần thành công không có nghĩa giả thuyết đã được kiểm chứng.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "这个推断还需要更多证据。",
+          "py": "Zhège tuīduàn hái xūyào gèng duō zhèngjù.",
+          "vi": "Suy luận này còn cần thêm bằng chứng.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "请把论证过程写清楚。",
+          "py": "Qǐng bǎ lùnzhèng guòchéng xiě qīngchu.",
+          "vi": "Hãy viết rõ quá trình lập luận.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "title": "Trình bày giới hạn",
+      "mission": "Viết báo cáo để người đọc hiểu đúng kết quả thử nghiệm.",
+      "words": [
+        {
+          "hanzi": "严谨",
+          "pinyin": "yánjǐn",
+          "vi": "chặt chẽ; cẩn trọng",
+          "sourceId": "L7-4769",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "局限",
+          "pinyin": "júxiàn",
+          "vi": "giới hạn; hạn chế",
+          "sourceId": "L7-2270",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "客观",
+          "pinyin": "kèguān",
+          "vi": "khách quan",
+          "sourceId": "L3-0418",
+          "sourceBand": "3"
+        }
+      ],
+      "grammar": {
+        "title": "在…的前提下",
+        "note": "Nêu tiền đề để một kết luận hoặc hành động có giá trị."
+      },
+      "dialogue": [
+        {
+          "sp": "Blu",
+          "zh": "报告要客观，也要说明研究的局限。",
+          "py": "Bàogào yào kèguān, yě yào shuōmíng yánjiū de júxiàn.",
+          "vi": "Báo cáo cần khách quan và cũng cần nêu giới hạn nghiên cứu.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "严谨不等于说得复杂。",
+          "py": "Yánjǐn bù děngyú shuō de fùzá.",
+          "vi": "Chặt chẽ không có nghĩa là diễn đạt phức tạp.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "在保护隐私的前提下，我们可以继续调查。",
+          "py": "Zài bǎohù yǐnsī de qiántí xià, wǒmen kěyǐ jìxù diàochá.",
+          "vi": "Với điều kiện bảo vệ quyền riêng tư, mình có thể tiếp tục khảo sát.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "title": "Giữ ý nghĩa khi chuyển ngữ",
+      "mission": "Giới thiệu câu chuyện khu phố cho khách Việt–Trung.",
+      "words": [
+        {
+          "hanzi": "阐述",
+          "pinyin": "chǎnshù",
+          "vi": "trình bày; giải thích rõ",
+          "sourceId": "L7-0385",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "内涵",
+          "pinyin": "nèihán",
+          "vi": "nội hàm; ý nghĩa bên trong",
+          "sourceId": "L7-2982",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "兼顾",
+          "pinyin": "jiāngù",
+          "vi": "đồng thời chú ý đến",
+          "sourceId": "L7-1983",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "不仅…更…",
+        "note": "Nhấn mạnh tầng ý nghĩa bổ sung: không chỉ… mà còn hơn thế…"
+      },
+      "dialogue": [
+        {
+          "sp": "Bắp",
+          "zh": "请用一个生活中的例子阐述这个观点。",
+          "py": "Qǐng yòng yí gè shēnghuó zhōng de lìzi chǎnshù zhège guāndiǎn.",
+          "vi": "Hãy dùng một ví dụ đời sống để trình bày quan điểm này.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "翻译不仅要准确，更要传达文化内涵。",
+          "py": "Fānyì bùjǐn yào zhǔnquè, gèng yào chuándá wénhuà nèihán.",
+          "vi": "Dịch không chỉ cần chính xác mà còn cần truyền tải ý nghĩa văn hóa.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "我们要兼顾原意和听众的理解。",
+          "py": "Wǒmen yào jiāngù yuányì hé tīngzhòng de lǐjiě.",
+          "vi": "Mình cần chú ý cả ý gốc lẫn cách người nghe hiểu.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "title": "Đối thoại khi bất đồng",
+      "mission": "Điều phối cuộc trao đổi về tương lai không gian chung.",
+      "words": [
+        {
+          "hanzi": "分歧",
+          "pinyin": "fēnqí",
+          "vi": "bất đồng",
+          "sourceId": "L7-1123",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "妥协",
+          "pinyin": "tuǒxié",
+          "vi": "thỏa hiệp",
+          "sourceId": "L7-4221",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "立场",
+          "pinyin": "lìchǎng",
+          "vi": "lập trường",
+          "sourceId": "L5-0468",
+          "sourceBand": "5"
+        }
+      ],
+      "grammar": {
+        "title": "尽管…仍然…",
+        "note": "Thừa nhận trở ngại nhưng giữ nguyên kết quả hoặc thái độ."
+      },
+      "dialogue": [
+        {
+          "sp": "Blu",
+          "zh": "双方的立场不同，分歧很明显。",
+          "py": "Shuāngfāng de lìchǎng bùtóng, fēnqí hěn míngxiǎn.",
+          "vi": "Lập trường hai bên khác nhau, bất đồng rất rõ.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "尽管存在分歧，我们仍然可以寻找共同点。",
+          "py": "Jǐnguǎn cúnzài fēnqí, wǒmen réngrán kěyǐ xúnzhǎo gòngtóngdiǎn.",
+          "vi": "Dù tồn tại bất đồng, mình vẫn có thể tìm điểm chung.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "妥协不意味着放弃所有原则。",
+          "py": "Tuǒxié bù yìwèizhe fàngqì suǒyǒu yuánzé.",
+          "vi": "Thỏa hiệp không có nghĩa là từ bỏ mọi nguyên tắc.",
+          "tokens": []
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "title": "Kể câu chuyện ngày mai",
+      "mission": "Kết thúc diễn đàn bằng một lời hẹn có thể thực hiện.",
+      "words": [
+        {
+          "hanzi": "凝聚",
+          "pinyin": "níngjù",
+          "vi": "ngưng tụ; gắn kết",
+          "sourceId": "L7-3016",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "展望",
+          "pinyin": "zhǎnwàng",
+          "vi": "nhìn về triển vọng",
+          "sourceId": "L7-5242",
+          "sourceBand": "7-9"
+        },
+        {
+          "hanzi": "共识",
+          "pinyin": "gòngshí",
+          "vi": "đồng thuận",
+          "sourceId": "L7-1388",
+          "sourceBand": "7-9"
+        }
+      ],
+      "grammar": {
+        "title": "无论…都…",
+        "note": "Khẳng định điều không thay đổi trong nhiều hoàn cảnh."
+      },
+      "dialogue": [
+        {
+          "sp": "Bắp",
+          "zh": "这个项目凝聚了大家的努力。",
+          "py": "Zhège xiàngmù níngjù le dàjiā de nǔlì.",
+          "vi": "Dự án này kết tinh nỗ lực của mọi người.",
+          "tokens": []
+        },
+        {
+          "sp": "Blu",
+          "zh": "展望未来，我们希望把共识变成行动。",
+          "py": "Zhǎnwàng wèilái, wǒmen xīwàng bǎ gòngshí biàn chéng xíngdòng.",
+          "vi": "Nhìn về tương lai, mình mong biến đồng thuận thành hành động.",
+          "tokens": []
+        },
+        {
+          "sp": "Bắp",
+          "zh": "无论来自哪里，我们都可以从一件小事开始。",
+          "py": "Wúlùn láizì nǎlǐ, wǒmen dōu kěyǐ cóng yí jiàn xiǎoshì kāishǐ.",
+          "vi": "Dù đến từ đâu, mình đều có thể bắt đầu bằng một việc nhỏ.",
+          "tokens": []
+        }
+      ]
+    }
+  ]
+}

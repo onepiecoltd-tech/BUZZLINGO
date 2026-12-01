@@ -68,3 +68,22 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .info-details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 .info-details summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--teal-ink);font-size:14px;font-weight:600}
 .learning-guide{padding-left:26px;max-width:760px}.learning-guide li{padding:8px 0 18px 8px}.learning-guide h2{font-size:20px}.learning-guide p{color:var(--muted);line-height:1.8}
+/* Returning learners land directly on their next useful action. */
+.returning-learner .daily-plan{margin-top:0;border-color:#73613c;padding:26px}
+.plan-mascots{float:right;width:150px;height:auto;margin:0 0 10px 18px;object-fit:contain}
+.returning-learner .daily-plan h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em}
+.returning-learner .daily-plan .plan-heading{display:block}.returning-learner .plan-heading .tag{display:table;margin-top:10px}
+.returning-learner .daily-plan .wide,.returning-learner .activity-week{clear:both}
+.practice-library{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.practice-library .profile-card{margin:0;padding:22px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.practice-library h3{font-size:21px;margin:14px 0 0}.practice-library p{font-size:16px;flex:1}.practice-library button{width:100%;font-size:15px}
+.contrast-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:24px 0}
+.contrast-options button{min-height:80px;font-size:28px;padding:16px;display:flex;align-items:center;flex-direction:column;gap:8px}
+.contrast-options small{font-size:16px;font-weight:400}.contrast-options span{font-size:22px}
+.audio-credits{margin-top:24px;font-size:14px;line-height:1.7}.audio-credits summary{cursor:pointer;min-height:44px;padding-top:10px}
+.chunk-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.chunk-nav span{font-size:14px;color:#53615b}
+.chunk-nav button{font-size:14px;min-height:44px}
+@media(max-width:760px){.practice-library{grid-template-columns:1fr}.plan-mascots{width:100px;margin-left:10px}.returning-learner .daily-plan{padding:20px}.returning-learner .daily-plan .plan-heading .eyebrow{font-size:12px}.chunk-nav{gap:8px}.chunk-nav span{order:-1;width:100%;text-align:center}.chunk-nav button{flex:1}}
+@media(max-width:360px){.plan-mascots{width:78px}.returning-learner .daily-plan{padding:16px}}
+
+#sounds h2[id]{scroll-margin-top:24px}

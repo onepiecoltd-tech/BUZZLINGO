@@ -673,6 +673,6 @@
     return `<div class="story-end">${sceneHtml(st, st.close, true, ' mini')}${st.next ? `<p class="next-ep"><span aria-hidden="true">📺</span> <span><b>Tập sau:</b> ${storyText(st.next)}</span></p>` : ''}</div>`;
   }
 
-  B.Render = { choice, order, speak, shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
+  B.Render = { choice, order, speak, contrast: (step, ui) => B.Pronunciation.mount(step, ui, B), shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
   B.Story = { storyFace, SPEAKER_WHO };
 })();

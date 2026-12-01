@@ -39,12 +39,13 @@
       </header>
 
       <section id="home" class="screen active" aria-label="Hôm nay">
-        <div class="world-intro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="sounds">Bắt đầu từ âm & vần</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
-        <article class="hero">
+        <div class="world-intro" id="worldIntro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="sounds">Bắt đầu từ âm & vần</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
+        <article class="hero" id="lessonHero">
           <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h2 id="heroTitle"></h2><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
           <img class="mascots" src="assets/mascots-640.webp" srcset="assets/mascots-640.webp 640w, assets/mascots-1000.webp 1000w" sizes="(max-width:760px) 70vw, 420px" width="640" height="451" alt="Bắp và Blu cùng học chữ 你" />
         </article>
         <section class="daily-plan" aria-labelledby="planTitle">
+          <img id="planMascots" class="plan-mascots" src="assets/mascots-640.webp" width="640" height="451" alt="Bắp và Blu đồng hành cùng bạn" hidden>
           <div class="plan-heading"><span class="eyebrow" id="planPurpose"></span><span class="tag" id="planBudget"></span></div>
           <h2 id="planTitle">Bước nhỏ hôm nay</h2>
           <p id="planDetail"></p>
@@ -61,7 +62,7 @@
           <button class="quick" data-skill="read"><span class="icon" aria-hidden="true">📖</span><b>Đọc</b><small>Hanzi & Pinyin</small></button>
           <button class="quick" data-skill="write"><span class="icon" aria-hidden="true">✍️</span><b>Viết</b><small>Kiểm tra nét chữ</small></button>
           <button class="quick wide" data-skill="produce"><span class="icon" aria-hidden="true">🧠</span><span><b>Tự đặt câu · Phản biện</b><small>Tự viết, được hỏi ngược để tự sửa</small></span></button>
-          <button class="quick wide" data-skill="shadow"><span class="icon" aria-hidden="true">🎧</span><span><b>Shadowing từng nấc</b><small>Hiểu mẫu → nhắc lại → bám âm → tự nhớ</small></span></button>
+          <button class="quick wide" data-go="sounds"><span class="icon" aria-hidden="true">🎧</span><span><b>Nghe & nói theo cụm</b><small>Phân biệt âm · Shadowing đời sống</small></span></button>
           <button class="quick wide" id="chatBtn" data-skill="chat" hidden><span class="icon" aria-hidden="true">💬</span><span><b>Trò chuyện với Blu (AI)</b><small>Luyện hội thoại, không chấm điểm</small></span></button>
         </div>
         <div class="section-head"><h2>Ôn đúng lúc</h2><button data-go="review">Mở bộ thẻ</button></div>
@@ -72,7 +73,16 @@
         <button class="linkbtn" type="button" data-go="home">← Hôm nay</button>
         <div class="path-head"><h1>Nền tảng tiếng Trung từ âm đến câu</h1><p>Nghe và bắt chước, hiểu cách ghép âm, rồi dùng trong tình huống. Mỗi bài có giải thích, câu hỏi nhớ lại và luyện nói từng nấc.</p><b id="foundationCount"></b></div>
         <p class="hint">Nghe mẫu, ghi âm rồi nghe lại để tự so sánh. Giọng mẫu phụ thuộc thiết bị của bạn.</p>
+        <div class="method-actions" role="group" aria-label="Chọn cách luyện"><button class="secondary" type="button" data-practice-target="foundationHeading">Âm & vần</button><button class="secondary" type="button" data-practice-target="contrastHeading">Phân biệt âm</button><button class="secondary" type="button" data-practice-target="shadowHeading">Shadowing</button></div>
+        <div class="section-head"><h2 id="foundationHeading" tabindex="-1">Học từ gốc</h2></div>
         <div id="foundationList"></div>
+        <div class="section-head"><h2 id="contrastHeading" tabindex="-1">Nghe rõ những âm dễ nhầm</h2></div>
+        <p class="hint">Nghe hai mẫu để làm quen, rồi chọn âm bạn nghe được. Mỗi lượt 6 câu.</p>
+        <div id="contrastList" class="practice-library"></div>
+        <div class="section-head"><h2 id="shadowHeading" tabindex="-1">Shadowing trong đời sống</h2></div>
+        <p class="hint">Nghe cả câu, nhắc từng cụm, nối lại rồi tự nói khi đã che mẫu.</p>
+        <div id="shadowLibrary" class="practice-library"></div>
+        
         <div class="profile-card"><h2>Bước tiếp theo</h2><p>Thử dùng những âm vừa học để chào hỏi, giới thiệu bản thân và gọi món.</p><button class="secondary" type="button" data-go="path">Mở lộ trình giao tiếp →</button></div>
       </section>
 
@@ -147,7 +157,7 @@
         <div class="section-head"><h2>Dữ liệu & quyền riêng tư</h2></div>
         <div class="profile-card">
           <p id="storageState" class="hint"></p>
-          <details class="info-details"><summary>Micro, bản ghi & dữ liệu gửi cho AI</summary><ul class="plainlist small"><li>Micro chỉ dùng ở bước Nói và khi trò chuyện bằng giọng. Bản ghi nằm trong bộ nhớ trình duyệt và mất khi bạn đóng bài; chỉ được gửi đi khi bạn bấm “Gửi bản ghi cho AI”.</li><li>Nút 🎤 “Nói để máy nghe” dùng dịch vụ nhận dạng giọng nói của trình duyệt (Chrome: Google, Safari: Apple).</li><li>Bạn có thể học không cần micro: bỏ qua bước nói bất cứ lúc nào.</li><li>BuzzLingo không dùng giọng của bạn để huấn luyện mô hình.</li><li>Trợ lý AI (nếu bật) nhận chữ bạn gõ hoặc nói, và bản ghi giọng khi bạn chủ động gửi; không gửi tên hay dữ liệu học tập.</li><li>Phần “Tự đặt câu” được kiểm tra ngay trên máy, không gửi đi đâu (trừ khi bạn bấm nhờ AI phản biện).</li></ul></details>
+          <details class="info-details"><summary>Micro, bản ghi & dữ liệu gửi cho AI</summary><ul class="plainlist small"><li>Bản thu j/q được tải từ Wikimedia khi bạn bấm nghe.</li><li>Micro chỉ dùng ở bước Nói và khi trò chuyện bằng giọng. Bản ghi nằm trong bộ nhớ trình duyệt và mất khi bạn đóng bài; chỉ được gửi đi khi bạn bấm “Gửi bản ghi cho AI”.</li><li>Nút 🎤 “Nói để máy nghe” dùng dịch vụ nhận dạng giọng nói của trình duyệt (Chrome: Google, Safari: Apple).</li><li>Bạn có thể học không cần micro: bỏ qua bước nói bất cứ lúc nào.</li><li>BuzzLingo không dùng giọng của bạn để huấn luyện mô hình.</li><li>Trợ lý AI (nếu bật) nhận chữ bạn gõ hoặc nói, và bản ghi giọng khi bạn chủ động gửi; không gửi tên hay dữ liệu học tập.</li><li>Phần “Tự đặt câu” được kiểm tra ngay trên máy, không gửi đi đâu (trừ khi bạn bấm nhờ AI phản biện).</li></ul></details>
           <div class="skill-actions"><button class="secondary" id="exportBtn" type="button">Xuất dữ liệu (JSON)</button><button class="secondary danger" id="resetBtn" type="button">Xoá dữ liệu…</button></div>
           <div class="confirm" id="resetBox" hidden role="alertdialog" aria-labelledby="resetQ"><p id="resetQ"><b>Xoá toàn bộ tiến độ, thẻ ôn và cài đặt?</b> Không thể hoàn tác.</p><div class="skill-actions"><button class="secondary" id="resetNo" type="button">Giữ lại</button><button class="primary danger" id="resetYes" type="button">Xoá hết</button></div></div>
         </div>
@@ -221,6 +231,7 @@
   <script src="js/journey.js"></script>
   <script src="js/foundations.js"></script>
   <script src="js/shadowing.js"></script>
+  <script src="js/pronunciation.js"></script>
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/qbank.js"></script>

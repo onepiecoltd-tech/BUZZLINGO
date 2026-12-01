@@ -36,10 +36,10 @@ function uiDouble() {
   return { stage: stageDouble(), finishes, useFooter() {}, onDispose: f => dispose.push(f), dispose: () => dispose.forEach(f => f()), finish: r => finishes.push(r) };
 }
 const sample = F.create().steps.find(s => s.type === 'shadow');
-function shadowHarness() {
+function shadowHarness(shadowStep = sample) {
   const ui = uiDouble(), plays = [], recalls = [];
   const B = { U: { esc: x => String(x), $: (s, r) => r.querySelector(s) }, Audio: { play: (...args) => new Promise(resolve => plays.push({ resolve, args })), stop() {} }, Render: { speak: s => recalls.push(s) } };
-  Shadow.mount(sample, ui, B);
+  Shadow.mount(shadowStep, ui, B);
   return { ui, plays, recalls, el: id => ui.stage.querySelector('#' + id) };
 }
 
@@ -221,4 +221,92 @@ test('connection setup rejects unsafe URLs and never claims sign-in from a confi
   Connections.mount({ mcpEndpoint: 'https://example.com/api/learning-mcp' }, document);
   assert.equal(nodes.copyMcp.disabled, false); assert.match(nodes.mcpStatus.textContent, /thử yêu cầu một bài học/);
   await nodes.copyMcp.onclick(); assert.equal(nodes.mcpAddress.selected, true);
+});
+
+const Pronunciation = require('../dist/js/pronunciation.js');
+function contrastHarness({ intro = false } = {}) {
+  const ui = uiDouble(), plays = [], step = { ...Pronunciation.build('j-q', () => 0.5)[0], intro };
+  const B = { U: { esc: x => String(x), $: (s, r) => r.querySelector(s) }, Audio: { play: (...args) => new Promise(resolve => plays.push({ resolve, args })), stop() {} } };
+  Pronunciation.mount(step, ui, B);
+  return { ui, plays, step, el: id => ui.stage.querySelector('#' + id) };
+}
+test('contrast sets are balanced, have valid item IDs and do not modify HSK items', () => {
+  const items = Pronunciation.items();
+  for (const g of Pronunciation.groups) {
+    const steps = Pronunciation.build(g.id, () => 0.25);
+    assert.equal(steps.length, 6);
+    assert.equal(steps.filter(s => s.answer === 0).length, 3);
+    assert.equal(steps.filter(s => s.answer === 1).length, 3);
+    assert.equal(new Set(steps.map(s => s.id)).size, 6);
+    for (const s of steps) { assert.equal(items[s.itemId].kind, 'phonetic'); assert.equal(s.options[s.answer][1], items[s.itemId].hanzi); }
+  }
+  assert.deepEqual(Pronunciation.build('unknown'), []);
+});
+test('contrast requires finished playback, scores once, and never grants points for skips', async () => {
+  const h = contrastHarness();
+  h.el('contrastAnswer0').onclick(); assert.equal(h.ui.finishes.length, 0);
+  let p = h.el('contrastPlay').click();
+  assert.equal(h.plays[0].args[2].wait, true);
+  h.plays[0].resolve(false); await p;
+  assert.equal(h.el('contrastAnswer0').disabled, true);
+  p = h.el('contrastSlow').click(); assert.equal(h.plays[1].args[1], 0.7);
+  h.plays[1].resolve(true); await p;
+  assert.equal(h.el('contrastAnswer0').disabled, false);
+  h.el(`contrastAnswer${h.step.answer}`).onclick(); h.el('contrastAnswer0').onclick();
+  assert.equal(h.ui.finishes.length, 1); assert.equal(h.ui.finishes[0].correct, true);
+  const skipped = contrastHarness(); p = skipped.el('contrastPlay').click(); skipped.el('contrastSkip').click();
+  skipped.plays[0].resolve(true); await p;
+  assert.deepEqual(skipped.ui.finishes, [{ skipped: true }]);
+  assert.equal(skipped.el('contrastAnswer0').disabled, true);
+});
+test('contrast introduction needs both samples; stale or disposed playback cannot unlock a trial', async () => {
+  const h = contrastHarness({ intro: true });
+  let p = h.el('contrastSample0').click(); h.plays[0].resolve(true); await p;
+  assert.equal(h.el('contrastBegin').disabled, true);
+  p = h.el('contrastSample1').click(); h.plays[1].resolve(true); await p;
+  h.el('contrastBegin').click(); assert.ok(h.el('contrastPlay'));
+  p = h.el('contrastPlay').click();
+  const newer = h.el('contrastSlow').click(); h.plays[2].resolve(true); await p;
+  assert.equal(h.el('contrastAnswer0').disabled, true);
+  h.ui.dispose(); h.plays[3].resolve(true); await newer;
+  assert.equal(h.el('contrastAnswer0').disabled, true); assert.equal(h.ui.finishes.length, 0);
+});
+test('contrast labels the actual playback source when recording falls back to device speech', async () => {
+  const h = contrastHarness(), p = h.el('contrastPlay').click();
+  const onSource = h.plays[0].args[2].onSource;
+  onSource('recording'); assert.match(h.el('contrastSource').textContent, /Bản thu/);
+  onSource('device'); assert.match(h.el('contrastSource').textContent, /thiết bị/);
+  h.plays[0].resolve(true); await p;
+});
+test('curated shadow chunks cover the whole utterance and every chunk gates the next stage', async () => {
+  for (const s of Pronunciation.sentences) assert.ok(Shadow.chunksFor(s).length >= 2);
+  const s = Pronunciation.sentences[0], h = shadowHarness(Shadow.asStep(s, s.meaning));
+  let p = h.el('shadowPlay').click(); h.plays[0].resolve(true); await p; h.el('shadowNext').click();
+  assert.match(h.ui.stage.innerHTML, /我想要/);
+  p = h.el('shadowSlow').click(); assert.equal(h.plays[1].args[0].text, '我想要'); h.plays[1].resolve(true); await p;
+  assert.equal(h.el('shadowNext').disabled, true);
+  h.el('shadowChunkNext').click();
+  p = h.el('shadowPlay').click(); assert.equal(h.plays[2].args[0].text, '一碗面'); h.plays[2].resolve(true); await p;
+  assert.equal(h.el('shadowNext').disabled, false); h.el('shadowNext').click();
+  p = h.el('shadowPlay').click(); assert.equal(h.plays[3].args[0].text, s.hanzi); h.plays[3].resolve(true); await p;
+  h.el('shadowNext').click(); assert.equal(h.recalls[0].recall, true); assert.equal(h.ui.finishes.length, 0);
+  assert.equal(Shadow.chunksFor({ ...s, chunks: [{ hanzi: '错', pinyin: 'cuò' }] }).length, 1, 'mismatched boundaries fall back to the full sentence');
+});
+test('changing a shadow chunk cancels its pending completion', async () => {
+  const h = shadowHarness(Shadow.asStep(Pronunciation.sentences[0], 'mì'));
+  let p = h.el('shadowPlay').click(); h.plays[0].resolve(true); await p; h.el('shadowNext').click();
+  p = h.el('shadowPlay').click(); h.el('shadowChunkNext').click(); h.plays[1].resolve(true); await p;
+  p = h.el('shadowPlay').click(); h.plays[2].resolve(true); await p;
+  assert.equal(h.el('shadowNext').disabled, true, 'abandoned first chunk remains unheard');
+});
+test('recorded audio honors normal/slow rates, preserves pitch, and reports fallback source', async () => {
+  const h = audioHarness(), sources = [];
+  let p = h.api.play({ src: 'clip.ogg', text: '七' }, 0.7, { wait: true, onSource: s => sources.push(s) });
+  await flush(); assert.equal(h.media[0].playbackRate, 0.7); assert.equal(h.media[0].preservesPitch, true);
+  assert.deepEqual(sources, ['recording']); h.media[0].onended(); assert.equal(await p, true);
+  p = h.api.play({ src: 'clip.ogg', text: '七' }, 1, { wait: true }); await flush();
+  assert.equal(h.media[1].playbackRate, 1); h.api.stop(); assert.equal(await p, false);
+  const fail = audioHarness({ rejectMedia: true });
+  p = fail.api.play({ src: 'missing.ogg', text: '七' }, 1, { wait: true, onSource: s => sources.push(s) });
+  await flush(); assert.equal(sources.at(-1), 'device'); fail.utterances[0].onend(); assert.equal(await p, true);
 });

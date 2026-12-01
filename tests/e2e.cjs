@@ -121,7 +121,7 @@ async function answerStep(page, plan, log) {
     ok(/Chưa có thẻ ôn/.test(await page.textContent('#reviewCard')), 'Chưa có thẻ ôn khi chưa học');
     await page.screenshot({ path: SHOTS + '/02-home-empty.png' });
 
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     ok(await page.evaluate(() => document.querySelector('.shell').inert), 'Nền bị inert khi mở bài học (focus trap)');
     eq(await page.getAttribute('#lesson', 'aria-modal'), 'true', 'Dialog có aria-modal');
     ok(await page.evaluate(() => document.activeElement && document.activeElement.id === 'stepTitle'), 'Focus chuyển vào tiêu đề bước');
@@ -263,7 +263,7 @@ async function answerStep(page, plan, log) {
   {
     const { browser, page, errors } = await launch();
     await onboard(page, 'Minh');
-    await page.click('#heroCta'); await skipStory(page);
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page);
     // phím 3 chọn đáp án thứ ba (thanh 3), Enter để kiểm tra
     await page.keyboard.press('3');
     ok(await page.evaluate(() => document.querySelectorAll('.answer')[2].getAttribute('aria-pressed') === 'true'), 'Phím số chọn đáp án');
@@ -274,11 +274,11 @@ async function answerStep(page, plan, log) {
     await page.keyboard.press('Escape');
     ok(await page.isHidden('#lesson'), 'Esc đóng bài học');
     ok(await page.evaluate(() => !document.querySelector('.shell').inert), 'Nền hết inert sau khi đóng');
-    ok(await page.evaluate(() => document.activeElement.id === 'heroCta'), 'Focus quay lại nút đã mở bài');
+    ok(await page.evaluate(() => document.activeElement.id === 'planCta'), 'Focus chuyển tới nút tiếp tục khi hero được ẩn');
     ok(/đang học dở · câu 4\/12/.test(await page.textContent('#heroEyebrow')), `Hero báo đang học dở câu 4/12 (nhận: ${await page.textContent('#heroEyebrow')})`);
     await page.reload(); await page.waitForTimeout(300);
     ok(/đang học dở · câu 4\/12/.test(await page.textContent('#heroEyebrow')), 'Vị trí bài còn sau khi tải lại');
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     eq(await page.textContent('#lessonCount'), '4/12', 'Resume đúng vị trí');
     ok(await page.evaluate(() => Buzz.store.stats().attempts) === 2, 'Resume không làm mất / nhân đôi attempt');
     // Không có hint thì XP đầy đủ, dùng hint thì ít hơn
@@ -464,7 +464,7 @@ async function answerStep(page, plan, log) {
     await page.evaluate(() => ['l1-nihao', 'l2-woshi', 'l3-xiexie'].forEach((id) => Buzz.store.completeLesson(id, { score: 10, total: 11 })));
     await page.reload(); await page.waitForTimeout(300);
     ok(/HSK 1 · Bài 4/.test(await page.textContent('#heroEyebrow')) && /Bạn tên là gì/.test(await page.textContent('#heroTitle')), 'Hero đề xuất bài HSK sinh tự động tiếp theo');
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     const seen = new Set(); let unscoredAttempts = -1;
     for (let g = 0; g < 40; g++) {
       if (await page.locator('#finishRun').count()) break;
@@ -489,10 +489,10 @@ async function answerStep(page, plan, log) {
     ok(att.length >= 10 && att.filter((a) => a.skill === 'produce').length === 1, `Bài 4 ghi đủ lượt làm (${att.length})`);
     await page.click('#finishRun');
     // tải lại giữa bài: tiếp tục đúng chỗ với mã bước ổn định
-    await page.click('#heroCta'); await skipStory(page); await page.click('#lessonBtn'); await page.click('#lessonBtn');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page); await page.click('#lessonBtn'); await page.click('#lessonBtn');
     const sid = await page.evaluate(() => Buzz.debug.step.id);
     await page.keyboard.press('Escape'); await page.reload(); await page.waitForTimeout(300);
-    await page.click('#heroCta');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
     eq(await page.evaluate(() => Buzz.debug.step.id), sid, 'Bài sinh tự động: tải lại vẫn tiếp tục đúng bước');
     await page.keyboard.press('Escape');
     // kiểm tra chương

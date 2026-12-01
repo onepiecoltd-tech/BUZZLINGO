@@ -38,7 +38,7 @@ async function enableAi(page) {
   await page.click('.bottom-nav [data-screen=home]');
 }
 const skipStory = async (page) => { for (let i = 0; i < 12; i++) { if (await page.evaluate(() => Buzz.debug.step && Buzz.debug.step.type) !== 'story') return; await page.click('#lessonBtn'); await page.waitForTimeout(60); } };
-const wrongFirst = async (page) => { await page.click('#heroCta'); await skipStory(page); await page.click('.answer[data-i="0"]'); await page.click('#lessonBtn'); };
+const wrongFirst = async (page) => { await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta'); await skipStory(page); await page.click('.answer[data-i="0"]'); await page.click('#lessonBtn'); };
 
 (async () => {
   console.log('1. Không cấu hình endpoint → AI tắt hoàn toàn');

@@ -60,6 +60,7 @@
   Object.assign(C.items, foundations.items);
   Object.assign(C.lessons, foundations.lessons);
   foundations.steps.forEach((step) => { C.steps.push(step); C.stepById[step.id] = step; });
+  Object.assign(C.items, B.Pronunciation.items());
   B.store = store;
   /* đồng bộ đám mây (Supabase) — chỉ bật khi config.js có supabaseUrl + khoá công khai */
   const CFG = window.BuzzConfig || {};
@@ -136,7 +137,11 @@
     if (focus) { window.scrollTo({ top: 0 }); const h = $(`#${id} h1, #${id} h2`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   navBtns.forEach((n) => (n.onclick = () => show(n.dataset.screen)));
-  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go); });
+  document.addEventListener('click', (e) => {
+    const g = e.target.closest('[data-go]'); if (g) show(g.dataset.go);
+    const jump = e.target.closest('[data-practice-target]');
+    if (jump) { const heading = document.getElementById(jump.dataset.practiceTarget); if (heading) { heading.focus({ preventScroll: true }); heading.scrollIntoView({ block: 'start' }); } }
+  });
 
   /* ---------- các màn hình ---------- */
   function renderChrome() {
@@ -153,6 +158,11 @@
   function renderHome() {
     $('#chatBtn').hidden = !(B.Coach && B.Coach.enabled());
     const st = store.stats(), sess = store.state.session;
+    const returning = B.Plan.isReturning(store.state);
+    $('#worldIntro').hidden = returning;
+    $('#lessonHero').hidden = returning;
+    $('#planMascots').hidden = !returning;
+    $('#home').classList.toggle('returning-learner', returning);
     const nextId = nextLessonId(), lesson = nextId && C.lessons[nextId];
     const doneCount = C.lessonOrder.filter(lessonDone).length;
     let eyebrow, h2, p, cta;
@@ -207,6 +217,17 @@
       const L = C.lessons[id], done = lessonDone(id);
       return `<article class="profile-card foundation-lesson"><span class="tag">${done ? 'Đã làm bài' : id === next ? 'Gợi ý học tiếp' : 'Có thể học thử'}</span><h2>${L.n}. ${esc(L.title)}</h2><p>${esc(L.intro)}</p><button class="${id === next ? 'primary' : 'secondary'}" type="button" data-foundation="${id}">${done ? 'Ôn lại' : 'Bắt đầu'} · khoảng ${L.minutes} phút</button></article>`;
     }).join('');
+
+    $('#contrastList').innerHTML = B.Pronunciation.groups.map(g => `<article class="profile-card"><span class="tag">${esc(g.category)}</span><h3>${esc(g.title)}</h3><p>${esc(g.goal)}</p><button class="secondary" type="button" data-contrast="${g.id}">Luyện nghe ${esc(g.title)}</button></article>`).join('');
+    $('#shadowLibrary').innerHTML = B.Pronunciation.sentences.map(s => `<article class="profile-card"><span class="tag">${esc(s.place)}</span><h3>${esc(s.meaning)}</h3><p lang="zh-Hans">${esc(s.hanzi)}</p><button class="secondary" type="button" data-shadow-sentence="${s.id}">Luyện nói: ${esc(s.place)}</button></article>`).join('');
+    document.querySelectorAll('[data-contrast]').forEach(b => { b.onclick = () => {
+      const g = B.Pronunciation.groups.find(g => g.id === b.dataset.contrast);
+      openRun({ kind: 'practice', title: `Nghe rõ · ${g.title}`, queue: B.Pronunciation.build(g.id).map(remember), noSchedule: true });
+    }; });
+    document.querySelectorAll('[data-shadow-sentence]').forEach(b => { b.onclick = () => {
+      const s = B.Pronunciation.sentences.find(s => s.id === b.dataset.shadowSentence);
+      openRun({ kind: 'practice', title: `Shadowing · ${s.place}`, queue: [remember(B.Shadowing.asStep(s, s.meaning))], noSchedule: true });
+    }; });
     document.querySelectorAll('[data-foundation]').forEach((b) => { b.onclick = () => startLesson(b.dataset.foundation); });
   }
 
@@ -456,7 +477,7 @@
     run = null; curStep = null;
     lessonEl.hidden = true; shell.inert = false; bottomNav.inert = false; document.body.classList.remove('noscroll');
     refresh();
-    if (r.opener && document.contains(r.opener)) r.opener.focus(); else { const h = $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
+    if (r.opener && document.contains(r.opener) && r.opener.getClientRects().length) r.opener.focus(); else { const h = $('#home.active #planCta') || $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
   }
 
   function dispose() {

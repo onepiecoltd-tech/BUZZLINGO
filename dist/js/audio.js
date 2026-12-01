@@ -83,6 +83,7 @@
       const tts = () => {
         if (closed) return;
         if (voiceState() === 'no' || !spec?.text) return finish(false);
+        opts.onSource?.('device');
         const u = new SpeechSynthesisUtterance(spec.text);
         current = u; u.lang = 'zh-CN'; u.rate = rate;
         const v = zhVoice(); if (v) u.voice = v;
@@ -109,9 +110,10 @@
           tts();
         };
         try {
-          media = new Audio(spec.src); media.playbackRate = rate < 0.8 ? 0.75 : 1;
+          media = new Audio(spec.src); media.playbackRate = Math.max(0.5, Math.min(1.5, rate));
+          media.preservesPitch = true;
           media.onended = () => finish(true); media.onerror = useTts;
-          Promise.resolve(media.play()).then(() => { if (!closed && !opts.wait) settle(true); }).catch(useTts);
+          Promise.resolve(media.play()).then(() => { if (!closed && !fallback) { opts.onSource?.('recording'); if (!opts.wait) settle(true); } }).catch(useTts);
         } catch (_) { useTts(); }
       } else tts();
     });

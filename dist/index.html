@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/journey.css" />
+  <link rel="stylesheet" href="css/street.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="BuzzLingo" />
@@ -53,6 +54,10 @@
           <p class="hint" id="planStatus" role="status"></p>
           <ol class="activity-week" id="activityWeek" aria-label="Hoạt động học trong 7 ngày gần nhất"></ol>
         </section>
+        <article class="street-entry">
+          <div class="street-entry-art" aria-hidden="true"><img src="assets/mascots-640.webp" width="640" height="451" alt="" loading="lazy"></div>
+          <div class="street-entry-copy"><span class="eyebrow">HSK 1 · CÙNG BẮP & BLU</span><h2>Một lời chào.<br>Mở ra một câu chuyện.</h2><p>Ghé khu phố nhỏ, làm quen bạn mới và cùng ăn sáng.</p><button class="primary" type="button" data-go="street">Ghé phố chào hỏi</button><span class="street-entry-progress" id="streetEntryProgress"></span></div>
+        </article>
         <div class="goal" role="group" aria-label="Mục tiêu hôm nay"><div class="goalhead"><b>Mục tiêu hôm nay</b><span id="goalText"></span></div><div class="meterbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mục tiêu hôm nay"><i id="goalBar"></i></div></div>
         <div class="profile-card foundation-entry"><span class="eyebrow">Dành cho người mới</span><h2>Nghe trước · ghép âm · nói thành câu</h2><p>6 bài nhập môn: âm tiết → thanh mẫu → vận mẫu → thanh điệu → nhịp câu → cụm có nghĩa.</p><button class="primary" data-go="sounds" type="button">Học phát âm từ gốc →</button></div>
         <div class="section-head"><h2>Luyện nhanh</h2><button data-go="path">Xem lộ trình</button></div>
@@ -104,6 +109,28 @@
         <div class="section-head"><h2>Các chặng trong hành trình</h2><span class="hint">Chọn chương để xem bài</span></div>
         <div id="units" class="chapter-map"></div>
         <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · Chuẩn năng lực 2021 · Kho chung cho HSK 7–9.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><ul id="catalogResults" class="catalog-results"></ul><button id="catalogMore" class="secondary" type="button" hidden>Xem thêm 40 từ</button></div><details class="info-details"><summary>Nguồn từ vựng & phiên bản</summary><p class="hint">Danh mục theo GF0025-2021, khác danh mục trong đề cương thi mới.</p><p class="hint">Nguồn: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Đối chiếu kỳ thi tại <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Chinese Test Service</a>.</p></details></section>
+      </section>
+
+      <section id="street" class="screen" aria-labelledby="streetTitle">
+        <div class="street-breadcrumb"><button class="linkbtn" type="button" data-go="path">Bản đồ HSK 1–9</button><span aria-hidden="true">/</span><span>Phố chào hỏi</span></div>
+        <header class="street-header"><div><span class="eyebrow">BẮP & BLU · HSK 1</span><h1 id="streetTitle">Phố <em>chào hỏi.</em></h1><p>Một buổi sáng ở Bắc Kinh. Ba nơi ghé lại, ba điều bạn có thể nói.</p></div><div class="street-progress"><span id="streetProgress">0/3 bài đã hoàn thành</span><progress id="streetMeter" max="3" value="0" aria-label="Tiến độ ba bài trong phố chào hỏi"></progress></div></header>
+        <div class="street-layout">
+          <div class="street-map-column">
+            <div class="street-map" role="group" aria-label="Chọn điểm học trên phố chào hỏi">
+              <img class="street-background" src="assets/street/neighborhood-640.webp" srcset="assets/street/neighborhood-640.webp 640w, assets/street/neighborhood-1120.webp 1120w" sizes="(max-width:760px) calc(100vw - 36px), (max-width:1100px) 65vw, 580px" width="1120" height="1400" alt="Khu phố Bắc Kinh với cổng nhà, sân nhỏ dưới cây hoa và quán bánh bao bên lối đi nắng vàng." loading="lazy" decoding="async">
+              <div class="street-map-stamp"><span lang="zh-Hans">你好</span><span>BẮC KINH<br><b>Buổi sáng đầu tiên</b></span></div>
+              <div id="streetNodes" class="street-nodes"></div>
+              <div class="street-companions"><div class="street-speech">Mình đi cùng nhau nhé!</div><img src="assets/mascots-640.webp" width="640" height="451" alt="Bắp và Blu đang chào bạn" decoding="async"></div>
+              <span class="street-leaf leaf-one" aria-hidden="true"></span><span class="street-leaf leaf-two" aria-hidden="true"></span>
+            </div>
+            <p class="street-map-caption" id="streetSummary">Chọn một nơi trên phố để bắt đầu câu chuyện.</p>
+          </div>
+          <div class="street-sidebar">
+            <article id="streetMission" class="street-mission" aria-labelledby="streetMissionTitle" aria-live="polite"></article>
+            <section class="street-itinerary" aria-labelledby="streetStopsTitle"><h2 id="streetStopsTitle">Hẹn nhau ở ba nơi</h2><ol id="streetStops"></ol></section>
+            <button class="street-foundation" type="button" data-go="sounds"><span lang="zh-Hans" aria-hidden="true">声</span><span><b>Chưa quen âm tiếng Trung?</b><small>Ghé bài âm & vần trước khi vào phố</small></span></button>
+          </div>
+        </div>
       </section>
 
       <section id="review" class="screen" aria-label="Ôn tập">
@@ -229,6 +256,7 @@
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
   <script src="js/journey.js"></script>
+  <script src="js/street.js"></script>
   <script src="js/foundations.js"></script>
   <script src="js/shadowing.js"></script>
   <script src="js/pronunciation.js"></script>

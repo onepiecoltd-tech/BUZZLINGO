@@ -19,7 +19,7 @@ function stageDouble() {
         const classes = new Set((values.class || '').split(' '));
         return { tag, ...values, dataset: Object.fromEntries(Object.entries(values).filter(([k]) => k.startsWith('data-')).map(([k, v]) => [k.slice(5), v])),
           hidden: /(?:^|\s)hidden(?:\s|$)/.test(attrs), disabled: /(?:^|\s)disabled(?:\s|$)/.test(attrs), style: {}, textContent: '',
-          classList: { add: v => classes.add(v), remove: v => classes.delete(v) },
+          classList: { add: v => classes.add(v), remove: v => classes.delete(v), toggle: (v, on) => on ? classes.add(v) : classes.delete(v) },
           setAttribute(k, v) { this[k] = v; }, focus() {}, pause() {},
           click() { if (!this.disabled) return this.onclick?.(); },
         };
@@ -130,12 +130,72 @@ test('audio wait resolves only on end, not start', async () => {
   h.utterances[0].onstart(); await flush(); assert.equal(settled, false);
   h.utterances[0].onend(); assert.equal(await p, true); assert.equal(h.timers.size, 0);
 });
+test('workshop listening requires completed playback; switching speed cannot reveal the transcript', async () => {
+  const ui = uiDouble(), plays = [];
+  let ready = false;
+  ui.setReady = (value) => { ready = !!value; };
+  const Audio = {
+    whenReady: () => Promise.resolve(), voiceState: () => 'yes',
+    play: (spec, rate, opts) => new Promise(resolve => plays.push({ opts, resolve })),
+  };
+  const c = { window: { Buzz: { Audio } }, document: { addEventListener() {} } };
+  vm.runInNewContext(source('renderers.js'), c);
+  c.window.Buzz.Render.choice({
+    title: 'Nghe', prompt: 'Chọn đáp án', options: [['A'], ['B']], answer: 0,
+    audio: { text: '原文' }, transcript: '原文', requireAudio: true,
+  }, ui);
+  const el = id => ui.stage.querySelector('#' + id);
+  ui.stage.querySelector('.answer').click();
+  assert.equal(ready, false);
+  ui.onCheck();
+  assert.equal(ui.finishes.length, 0);
+  const first = el('playAudio').click();
+  const second = el('playSlow').click();
+  assert.ok(plays.every(p => p.opts.wait));
+  plays[0].resolve(false); await first;
+  assert.equal(ready, false);
+  assert.equal(el('workshopTranscript').hidden, true);
+  plays[1].resolve(true); await second;
+  assert.equal(ready, true);
+  ui.onCheck();
+  assert.equal(ui.finishes[0].correct, true);
+  assert.equal(el('workshopTranscript').hidden, false);
+});
 test('audio error and timeout cannot masquerade as completion', async () => {
   const h = audioHarness(); let p = h.api.play({ text: '你好' }, .85, { wait: true });
   h.utterances[0].onerror(); assert.equal(await p, false);
   p = h.api.play({ text: '你好' }, .85, { wait: true });
   [...h.timers.values()].find(x => x.ms === 30000).fn();
   assert.equal(await p, false); assert.equal(h.timers.size, 0);
+});
+test('a long slow passage can play beyond 30 seconds and still requires its end event', async () => {
+  const h = audioHarness({ voices: [{ lang: 'zh-Hans-CN' }] });
+  assert.equal(h.api.voiceState(), 'yes');
+  const p = h.api.play({ text: '邻里关系'.repeat(40) }, .55, { wait: true });
+  assert.deepEqual([...h.timers.values()].map(t => t.ms), [30000]);
+  h.utterances[0].onstart();
+  assert.equal(h.timers.size, 1);
+  assert.ok([...h.timers.values()][0].ms > 60000);
+  h.utterances[0].onend();
+  assert.equal(await p, true);
+  assert.equal(h.timers.size, 0);
+});
+test('a restored workshop draft counts only Han characters and remains editable', () => {
+  const c = { window: { Buzz: {} }, document: { addEventListener() {} } };
+  vm.runInNewContext(source('renderers.js'), c);
+  const ui = uiDouble();
+  let saved = '申请 HSK 9。';
+  ui.draft = { read: () => saved, write: value => { saved = value; } };
+  c.window.Buzz.Render.extendedResponse({ criteria: [], model: '申请。' }, ui);
+  const el = id => ui.stage.querySelector('#' + id);
+  assert.equal(el('workshopDraft').value, saved);
+  assert.equal(el('workshopLength').textContent, '2 chữ Hán');
+  assert.equal(el('workshopCompare').disabled, false);
+  el('workshopDraft').value = 'HSK 9';
+  el('workshopDraft').oninput();
+  assert.equal(el('workshopCompare').disabled, true);
+  assert.equal(el('workshopLength').textContent, '0 chữ Hán');
+  assert.equal(saved, 'HSK 9');
 });
 test('audio replacement cancels previous wait; stale callbacks do not end new playback', async () => {
   const h = audioHarness(); const first = h.api.play({ text: '你好' }, .85, { wait: true });

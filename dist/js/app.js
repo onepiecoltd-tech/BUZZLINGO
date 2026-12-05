@@ -3,6 +3,27 @@
   'use strict';
   const B = window.Buzz, C = B.Content, SRS = B.SRS, R = B.Render, { esc, zhAttr, $ } = B.U;
   const store = B.Store.createStore({ storage: (() => { try { return window.localStorage; } catch (e) { return null; } })(), idMap: C.legacyIds });
+  const draftSlot = 'buzzlingo.workshopDraft';
+  function clearWorkshopDraft() {
+    try { sessionStorage.removeItem(draftSlot); } catch (_) { /* Storage may be blocked. */ }
+  }
+  function workshopDraft(step, startedAt) {
+    const key = JSON.stringify([store.state.owner, profile().createdAt, startedAt, step.id]);
+    return {
+      read() {
+        try {
+          const draft = JSON.parse(sessionStorage.getItem(draftSlot));
+          return draft?.key === key && typeof draft.text === 'string' ? draft.text : '';
+        } catch (_) { return ''; }
+      },
+      write(text) {
+        try {
+          if (text) sessionStorage.setItem(draftSlot, JSON.stringify({ key, text }));
+          else clearWorkshopDraft();
+        } catch (_) { /* The learner can still write without storage. */ }
+      },
+    };
+  }
   /* ---------- gói nội dung HSK: gộp vào C, dựng thứ tự bài toàn khoá ---------- */
   const LEVELS = B.Journey.places.map((p) => p.level), MAX_LEVEL = LEVELS[LEVELS.length - 1];
   // Vocabulary slots in authored packs; advanced official catalogue remains shared.
@@ -95,6 +116,11 @@
 
   /* ---------- tiến trình bài học ---------- */
   const lessonDone = (id) => !!(store.state.lessons[id] && store.state.lessons[id].status === 'done');
+  function lastLessonResult(lesson, label = 'Lần gần nhất') {
+    const score = lesson.lastScore ?? (lesson.runs === 1 ? lesson.bestScore : undefined);
+    if (!Number.isInteger(score) || !Number.isInteger(lesson.total) || score < 0 || score > lesson.total) return 'Đã hoàn thành';
+    return `${label} ${score}/${lesson.total}`;
+  }
   const levelOf = (lessonId) => (C.lessons[lessonId] && C.lessons[lessonId].level) || 1;
   const levelLessons = (lv) => C.lessonOrder.filter((id) => levelOf(id) === lv);
   const placed = (lv) => !!(profile().placed && profile().placed[lv]);
@@ -181,7 +207,7 @@
     const doneCount = C.lessonOrder.filter(lessonDone).length;
     let eyebrow, h2, p, cta;
     if (sess && lesson && sess.lessonId === nextId) {
-      eyebrow = `${lesson.foundation ? 'Nền tảng' : 'Bài'} ${lesson.n} · đang học dở · câu ${Math.min(sess.index + 1, sess.queue.length)}/${sess.queue.length}`; h2 = lesson.title; p = 'Bạn đã dừng giữa chừng. Mình giữ nguyên vị trí và kết quả các câu đã làm.'; cta = 'Tiếp tục bài →';
+      eyebrow = `${lesson.foundation ? 'Nền tảng' : 'Bài'} ${lesson.n} · đang học dở · câu ${Math.min(B.Store.resumeIndex(sess) + 1, sess.queue.length)}/${sess.queue.length}`; h2 = lesson.title; p = 'Bạn đã dừng giữa chừng. Mình giữ nguyên vị trí và kết quả các câu đã làm.'; cta = 'Tiếp tục bài →';
     } else if (lesson) {
       eyebrow = `HSK ${levelOf(nextId)} · Bài ${lesson.n} · ${lesson.minutes} phút${doneCount ? ` · đã xong ${doneCount}/${C.lessonOrder.length}` : ''}`; h2 = lesson.title; p = lessonIntro(lesson); cta = st.attempts ? `Bắt đầu bài ${lesson.n} →` : 'Học ngay →';
     } else {
@@ -393,12 +419,12 @@
       const rows = ids.map((id) => {
         const L = C.lessons[id], d = lessonDone(id), unlocked = isUnlocked(id), cur = id === nextId;
         const st = d ? '✓' : unlocked ? (cur ? '▶' : '○') : '🔒';
-        const tag = d ? `${ls[id].bestScore}/${ls[id].total}` : sess && sess.lessonId === id ? 'đang dở' : `${L.minutes} phút`;
+        const tag = sess?.lessonId === id ? 'đang dở' : d ? lastLessonResult(ls[id]) : `${L.minutes} phút`;
         return `<li class="${d ? 'done' : ''} ${cur ? 'cur' : ''} ${unlocked ? '' : 'locked'}"><button type="button" data-lesson="${id}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="st" aria-hidden="true">${st}</span><span class="lt"><small>Bài ${L.n}</small>${esc(L.title)}</span><span class="tag">${tag}</span></button></li>`;
       }).join('');
       return `<section class="unit-card ${allDone ? 'done' : ''} ${open ? 'expanded' : ''}"><button class="unit-h" type="button" data-unit="${u.id}" aria-expanded="${open}"><span class="un">${allDone ? '✓' : units.indexOf(u) + 1}</span><span class="ut">${u.story ? `<span class="ep-tag">🎬 Tập ${u.story.ep} · ${esc(u.story.title)}</span>` : ''}<b>${esc(u.title)}</b><small>${esc(u.goal || '')}</small></span><span class="up">${ud}/${ids.length}</span></button>
         <div class="unit-body" ${open ? '' : 'hidden'}><ol class="lesson-rows">${rows}</ol>
-        <button class="check-row" type="button" data-check="${u.id}" ${ud ? '' : 'aria-disabled="true"'}>🏁 Kiểm tra chương${chk ? ` · đạt ${chk.bestScore}/${chk.total}` : ud ? '' : ' (học ít nhất một bài trước)'}</button></div></section>`;
+        <button class="check-row" type="button" data-check="${u.id}" ${ud ? '' : 'aria-disabled="true"'}>🏁 Kiểm tra chương${chk ? ` · ${lastLessonResult(chk, 'Lần đạt gần nhất')}` : ud ? '' : ' (học ít nhất một bài trước)'}</button></div></section>`;
     }).join('');
     document.querySelectorAll('[data-unit]').forEach((b) => (b.onclick = () => { const id = b.dataset.unit; openUnits.has(id) ? openUnits.delete(id) : openUnits.add(id); renderPath(); }));
     document.querySelectorAll('[data-lesson]').forEach((b) => (b.onclick = () => {
@@ -492,7 +518,10 @@
   }
 
   function refresh() { renderChrome(); renderHome(); renderFoundations(); renderPath(); renderReview(); renderProgress(); renderProfile(); street.update(); }
-  store.subscribe(() => { if (!run) refresh(); });
+  store.subscribe(() => {
+    if (!store.state.profile) clearWorkshopDraft();
+    if (!run) refresh();
+  });
 
   /* ---------- runner: bài học, luyện nhanh, ôn tập ---------- */
   let run = null, curStep = null;
@@ -541,11 +570,12 @@
   function closeRun({ silent = false } = {}) {
     if (!run) return;
     const r = run;
-    dispose();
     if (r.kind === 'lesson' && !r.completed) {
-      saveSession(false);
+      // finishStep already saved the next position when it displayed feedback.
+      if (!curUi?.done) saveSession(false);
       if (!silent) toast(store.isPersistent() ? 'Đã lưu vị trí. Bạn có thể tiếp tục sau.' : 'Trình duyệt chặn lưu trữ nên vị trí chỉ giữ tới khi đóng tab.');
     }
+    dispose();
     run = null; curStep = null;
     lessonEl.hidden = true; shell.inert = false; bottomNav.inert = false; document.body.classList.remove('noscroll');
     refresh();
@@ -583,6 +613,7 @@
     setFooter('check');
     const ui = curUi = {
       stage, retry: !!entry.retry, done: false, t0: Date.now(), onCheck: null, onKey: null,
+      draft: step.type === 'extendedResponse' && run.kind === 'lesson' ? workshopDraft(step, run.startedAt) : null,
       setReady: (v) => { if (footerEl.dataset.mode === 'check') btn.disabled = !v; },
       setLabel: (t) => { ui.labelSet = true; if (footerEl.dataset.mode === 'check') btn.textContent = t; },
       useFooter: (v) => { if (!v) setFooter('hidden'); },
@@ -609,6 +640,7 @@
   function finishStep(step, entry, r, ui) {
     if (ui.done) return {};
     ui.done = true;
+    if (ui.draft) clearWorkshopDraft();
     const info = {};
     if (r.neutral) { // hoạt động không chấm điểm (trò chuyện AI): đóng phiên, không ghi attempt
       closeRun({ silent: true }); toast('Đã kết thúc trò chuyện. Cuộc này không tính điểm.');
@@ -729,13 +761,14 @@
     if (!lesson) return toast('Chưa tải được bài học. Hãy chọn lại cấp HSK để thử lại.');
     const returnScreen = $('#street').classList.contains('active') || (sess && sess.lessonId === id && sess.returnScreen === 'street') ? 'street' : 'home';
     if (sess && sess.lessonId === id) {
-      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: sess.queue, index: sess.index, results: sess.results, xp: sess.xp, startedAt: sess.startedAt, noSchedule: !!lesson.foundation, returnScreen });
+      openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: sess.queue, index: B.Store.resumeIndex(sess), results: sess.results, xp: sess.xp, startedAt: sess.startedAt, noSchedule: !!lesson.foundation, returnScreen });
     } else {
       if (sess) { // người học chủ động chọn bài khác: bỏ phần dở của bài cũ và nói rõ
         const old = C.lessons[sess.lessonId];
         store.clearSession();
         if (old) toast(`Đã bỏ phần đang dở của Bài ${old.n}. Kết quả các câu đã làm vẫn được giữ.`);
       }
+      clearWorkshopDraft();
       openRun({ kind: 'lesson', lessonId: id, title: lesson.title, queue: ensureLessonSteps(id).map((sid) => ({ sid })), noSchedule: !!lesson.foundation, returnScreen });
     }
   }

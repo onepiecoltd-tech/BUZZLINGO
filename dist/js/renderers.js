@@ -25,18 +25,30 @@
   }
   function bindAudio(step, ui, onPlay = () => {}) {
     const play = $('#playAudio', ui.stage), slow = $('#playSlow', ui.stage), note = $('#audioNote', ui.stage);
-    let degraded = false, disposed = false;
+    let degraded = false, disposed = false, playback = 0;
     ui.onDispose(() => { disposed = true; });
     const noVoice = () => {
       const n = $('#audioNote', ui.stage);
       if (!n || ui.done || disposed) return; // đã chuyển sang bước khác
-      degraded = true;
-      n.innerHTML = 'Thiết bị này chưa có giọng Mandarin nên không phát được âm. Bạn có thể <button class="linkbtn" id="skipAudio">bỏ qua bước nghe này</button> — bước sẽ không tính vào kỹ năng Nghe.';
+      degraded = !step.requireAudio;
+      const reason = A.voiceState() === 'no' && !step.audio.src ? 'Thiết bị này chưa có giọng Mandarin.' : 'Chưa phát được bài nghe.';
+      n.innerHTML = `${reason} Bạn có thể thử lại hoặc <button class="linkbtn" id="skipAudio">bỏ qua bước nghe này</button>.`;
       const transcript = $('#workshopTranscript', ui.stage);
-      if (transcript) transcript.hidden = false;
-      $('#skipAudio', ui.stage).onclick = () => { ui.finish({ skipped: true }); };
+      $('#skipAudio', ui.stage).onclick = () => {
+        if (transcript) { transcript.hidden = false; transcript.open = true; }
+        ui.finish({ skipped: true });
+      };
     };
-    const go = (rate) => () => A.play(step.audio, rate).then((ok) => { if (disposed) return; if (!ok) noVoice(); else { ui.played = true; onPlay(); } });
+    const go = (rate) => async () => {
+      const request = ++playback;
+      if (step.requireAudio && !ui.played && !ui.done) note.textContent = 'Đang phát bài nghe…';
+      const ok = await A.play(step.audio, rate, { wait: !!step.requireAudio });
+      if (disposed || ui.done || request !== playback) return;
+      if (!ok) return noVoice();
+      ui.played = true;
+      note.textContent = 'Có thể nghe lại nhiều lần.';
+      onPlay();
+    };
     play.onclick = go(0.85); slow.onclick = go(0.55);
     // chỉ báo trước khi chắc chắn máy không có giọng Trung; nếu chưa rõ (Safari iOS) thì để lần bấm phát quyết định
     A.whenReady().then(() => { if (A.voiceState() === 'no' && !step.audio.src) noVoice(); });
@@ -59,7 +71,7 @@
     const canCheck = () => selected != null && (!step.requireAudio || ui.played);
     const degradedFn = step.audio ? bindAudio(step, ui, () => { if (canCheck()) ui.setReady(true); }) : () => false;
     const select = (i) => {
-      if (done || !btns[i]) return;
+      if (done || ui.done || !btns[i]) return;
       selected = i;
       btns.forEach((b, j) => { b.classList.toggle('selected', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       ui.setReady(canCheck());
@@ -123,9 +135,13 @@
   function extendedResponse(step, ui) {
     ui.stage.innerHTML = `<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
       <p class="lead">${esc(step.prompt)}</p>
+      ${step.sources ? `<details class="info-details"><summary>Xem lại tư liệu để viết</summary>
+        <h3>Lời bài nghe</h3><p lang="zh-Hans" class="workshop-passage">${esc(step.sources[0])}</p>
+        <h3>Bài đọc</h3><p lang="zh-Hans" class="workshop-passage">${esc(step.sources[1])}</p></details>` : ''}
       <div class="compose-form">
         <label for="workshopDraft">Bài làm của bạn bằng chữ Hán</label>
-        <textarea id="workshopDraft" rows="6" maxlength="2500" lang="zh-Hans"></textarea>
+        <textarea id="workshopDraft" rows="6" maxlength="2500" lang="zh-Hans" aria-describedby="workshopLength"></textarea>
+        <span class="hint" id="workshopLength">0 chữ Hán</span>
         <button id="workshopCompare" class="secondary" type="button" disabled>Đối chiếu bài làm</button>
       </div>
       <section id="workshopModel" class="skill-card" hidden>
@@ -143,7 +159,14 @@
     const compare = $('#workshopCompare', ui.stage);
     const model = $('#workshopModel', ui.stage);
     const status = $('#workshopStatus', ui.stage);
-    draft.oninput = () => { compare.disabled = !/\p{Script=Han}/u.test(draft.value); };
+    const updateCount = () => {
+      const count = (draft.value.match(/\p{Script=Han}/gu) || []).length;
+      $('#workshopLength', ui.stage).textContent = `${count} chữ Hán`;
+      compare.disabled = count === 0;
+    };
+    draft.value = ui.draft?.read() || '';
+    updateCount();
+    draft.oninput = () => { updateCount(); ui.draft?.write(draft.value); };
     compare.onclick = () => {
       if (compare.disabled) return;
       model.hidden = false;

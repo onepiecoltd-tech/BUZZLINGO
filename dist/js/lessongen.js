@@ -49,7 +49,12 @@
       // hiểu hội thoại: 2 câu có nhiều từ mới nhất
       const scored = lesson.dialogue.map((d, i) => ({ i, n: d.tokens.filter((t) => newIds.some((id) => items[id].hanzi === t)).length, len: d.tokens.length }));
       const byNew = scored.slice().sort((a, b) => b.n - a.n || a.i - b.i);
-      byNew.slice(0, 2).forEach(({ i }, k) => { const q = qb.generate(`${lid}.${i}`, 'meaning', { pool: sentIds }); if (q && q.type === 'choice') steps.push(withId({ ...q, title: 'Hiểu hội thoại', prompt: 'Câu này trong hội thoại nghĩa là gì?' }, `${lid}:c${k}`)); });
+      byNew.slice(0, 2).forEach(({ i }, k) => {
+        const q = qb.generate(`${lid}.${i}`, 'meaning', { pool: sentIds });
+        if (!q || q.type !== 'choice') return;
+        const prompt = q.stimulus ? 'Câu này trong hội thoại nghĩa là gì?' : `Câu nào trong hội thoại có nghĩa là “${lesson.dialogue[i].vi}”?`;
+        steps.push(withId({ ...q, title: 'Hiểu hội thoại', prompt }, `${lid}:c${k}`));
+      });
 
       // ghép câu: câu 3–7 từ, ưu tiên có từ mới
       const ord = scored.filter((s) => s.len >= 3 && s.len <= 7).sort((a, b) => b.n - a.n || a.len - b.len)[0];
@@ -105,6 +110,7 @@
         return buildStep(name, {
           type: 'extendedResponse', skill: name === 'write' ? 'write' : 'produce',
           title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', prompt, model, criteria,
+          ...(name === 'write' ? { sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {}),
         });
       });
       const [prompt, model, criteria] = lesson.workshop.speak;

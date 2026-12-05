@@ -61,11 +61,20 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
       assert.equal(tasks[0].requireAudio, true);
       assert.ok(tasks[1].stimulus.passage.length >= 70);
       assert.ok(tasks.slice(2, 4).every((task) => task.criteria.length >= 2 && task.model));
+      assert.deepEqual(tasks[2].sources, [tasks[0].transcript, tasks[1].stimulus.passage]);
+      const range = tasks[2].prompt.match(/(\d+)–(\d+) chữ Hán/);
+      assert.ok(range, lesson.id);
+      const count = tasks[2].model.match(/\p{Script=Han}/gu).length;
+      assert.ok(count >= Number(range[1]) && count <= Number(range[2]), `${lesson.id}: ${count} chữ Hán`);
       assert.ok(tasks[4].openResponse && tasks[4].recall);
     }
     for (const step of steps.filter((s) => s.type === 'choice')) {
       assert.ok(step.answer >= 0 && step.answer < step.options.length);
       assert.equal(new Set(step.options.map((o) => o[0])).size, step.options.length);
+      if (step.title === 'Hiểu hội thoại') {
+        const sentence = C.items[step.itemId];
+        assert.ok(step.stimulus?.hanzi === sentence.hanzi || step.prompt.includes(sentence.vi), `${step.id}: missing source sentence`);
+      }
     }
   }
 });

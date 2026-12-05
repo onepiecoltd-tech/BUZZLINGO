@@ -13,6 +13,14 @@
 
   const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
 
+  function resumeIndex(session) {
+    const index = session.index || 0;
+    const entry = session.queue[index];
+    const last = session.results?.at(-1);
+    // Older saves made on the feedback screen point at the answer already recorded.
+    return entry && last && entry.sid === last.sid && !!entry.retry === !!last.retry ? index + 1 : index;
+  }
+
   /* Gộp hai bản dữ liệu (máy này + đám mây) mà không mất tiến độ bên nào.
    * Kết quả không phụ thuộc thứ tự và gộp lại lần nữa vẫn ra như cũ, nên các máy luôn hội tụ về cùng một bản. */
   function mergeStates(a, b) {
@@ -212,5 +220,5 @@
     return api;
   }
 
-  return { createStore, mergeStates, emptyState, dayKey, SKILL_GROUPS, KEY };
+  return { createStore, mergeStates, emptyState, dayKey, resumeIndex, SKILL_GROUPS, KEY };
 });

@@ -10,22 +10,29 @@ const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8')
 const ctx = { window: { BuzzPacks: [] } };
 vm.createContext(ctx);
 vm.runInContext(read('dist/js/content.js'), ctx);
-vm.runInContext(read('dist/content/hsk1.js'), ctx);
+for (let level = 1; level <= 9; level++) vm.runInContext(read(`dist/content/hsk${level}.js`), ctx);
 const C = ctx.window.Buzz.Content;
 for (const pack of ctx.window.BuzzPacks) {
   Object.assign(C.items, pack.items);
   Object.assign(C.lessons, pack.lessons);
 }
 
-test('all street stops reuse playable HSK 1 lessons and existing mascot assets', () => {
+test('all 30 story stops reuse playable lessons across nine open levels and original mascots', () => {
   const generator = LessonGen.create(C);
-  assert.equal(new Set(Street.stops.map((stop) => stop.lessonId)).size, 3);
+  assert.equal(new Set(Street.stops.map((stop) => stop.lessonId)).size, 30);
+  assert.equal(new Set(Street.stops.map((stop) => stop.id)).size, 30);
+  assert.deepEqual([...new Set(Street.chapters.map((chapter) => chapter.level))], [1,2,3,4,5,6,7,8,9]);
+  assert.equal(Street.chapters.length, 10);
   for (const stop of Street.stops) {
     const lesson = C.lessons[stop.lessonId];
     assert.ok(lesson, stop.lessonId);
     const steps = lesson.stepIds ? lesson.stepIds.map((id) => C.stepById[id]) : generator.stepsFor(lesson);
     assert.ok(steps.some((step) => step.type === 'choice' && !step.unscored));
-    assert.ok(stop.phrase.zh && stop.phrase.py && stop.phrase.vi);
+    const phrase = Street.phraseFor(stop, lesson);
+    assert.ok(phrase.zh && phrase.py && phrase.vi, stop.id);
+    if (!stop.phrase) assert.equal(phrase, lesson.dialogue[stop.phraseIndex]);
+    assert.equal(lesson.level || 1, stop.level);
+    assert.equal(Street.chapterFor(lesson.id).id, stop.chapterId);
     assert.ok(fs.existsSync(path.join(__dirname, `../dist/assets/story/${stop.coach}-${stop.expression}.webp`)));
   }
 });
@@ -57,9 +64,10 @@ test('resumed retakes remain completed and are preferred over unvisited stops', 
   assert.equal(snap.entries[2].completed, true);
   state.session.lessonId = 'h9-01';
   assert.equal(Street.snapshot(state).nextId, 'hello');
-  for (const stop of Street.stops) state.lessons[stop.lessonId] = { status: 'done' };
-  assert.equal(Street.snapshot(state).completed, 3);
-  assert.equal(Street.snapshot(state).nextId, 'hello');
+  for (const stop of Street.getChapter('hello').stops) state.lessons[stop.lessonId] = { status: 'done' };
+  assert.equal(Street.snapshot(state, 'hello').completed, 3);
+  assert.equal(Street.snapshot(state, 'hello').nextId, 'hello');
+  assert.equal(Street.snapshot(state).nextId, 'price');
 });
 
 test('session reload keeps return route, queue position and completed progress', () => {
@@ -87,4 +95,89 @@ test('street narratives preserve exercise IDs and leave original course stories 
   assert.equal(Street.adaptStep(exercise, 'h1-01'), exercise);
   assert.equal(Street.adaptStep(original, 'h9-01'), original);
   assert.equal(Street.adaptStep(undefined, 'h1-01'), undefined);
+});
+
+
+test('every scene ships responsive assets and advanced chapters stay editorial drafts', () => {
+  for (const scene of Object.keys(Street.scenes)) {
+    for (const size of [640, 1120]) assert.ok(fs.existsSync(path.join(__dirname, `../dist/assets/street/${scene}-${size}.webp`)));
+  }
+  for (const chapter of Street.chapters) {
+    assert.equal(chapter.stops.length, 3);
+    assert.equal(Street.snapshot({}, chapter.id).total, 3);
+    if (chapter.level >= 7) {
+      const pack = ctx.window.BuzzPacks.find((pack) => pack.level === chapter.level);
+      assert.equal(pack.complete, false);
+      for (const stop of chapter.stops) assert.equal(C.lessons[stop.lessonId].editorialDraft, true);
+    }
+  }
+});
+
+test('chapter progress is isolated from the full course and another chapter', () => {
+  const state = { lessons: { 'h1-28': { status: 'done' }, 'h1-02': { status: 'done' }, 'h9-story-1': { status: 'done' } }, session: { lessonId: 'h1-41', returnScreen: 'street' } };
+  assert.equal(Street.snapshot(state, 'market').completed, 1);
+  assert.equal(Street.snapshot(state, 'market').nextId, 'directions');
+  assert.equal(Street.snapshot(state, 'hello').completed, 0);
+  assert.equal(Street.snapshot(state).completed, 2);
+  assert.equal(Street.snapshot(state, 'unknown').total, 0);
+  assert.equal(Street.snapshot(state, 'unknown').nextId, null);
+});
+
+test('resume restores its chapter, valid deep links win, and unknown links fall back safely', () => {
+  const state = { profile: { hskLevel: 6 }, session: { lessonId: 'h1-41', returnScreen: 'street' } };
+  assert.equal(Street.initialChapter(state).id, 'market');
+  assert.equal(Street.initialChapter(state, 'world').level, 9);
+  assert.equal(Street.initialChapter(state, '<bad>').id, 'market');
+  state.session.returnScreen = 'home';
+  assert.equal(Street.initialChapter(state).level, 6);
+  assert.equal(Street.initialChapter({ profile: { hskLevel: 99 } }).id, 'hello');
+});
+
+test('next lesson finishes this chapter before advancing and never sends HSK 9 back to HSK 1', () => {
+  const state = { lessons: {} };
+  for (const stop of Street.getChapter('market').stops) state.lessons[stop.lessonId] = { status: 'done' };
+  assert.equal(Street.nextStop(state, 'h1-39').lessonId, 'h2-34');
+  delete state.lessons['h1-41'];
+  assert.equal(Street.nextStop(state, 'h1-39').lessonId, 'h1-41');
+  for (const stop of Street.getChapter('world').stops) state.lessons[stop.lessonId] = { status: 'done' };
+  assert.equal(Street.nextStop(state, 'h9-story-3'), null);
+  assert.equal(Street.nextStop(state, 'unknown'), null);
+});
+
+test('late pack responses cannot replace a more recently selected chapter', async () => {
+  const resolvers = {}, states = [];
+  const loader = Street.createLoader((level) => new Promise((resolve) => { resolvers[level] = resolve; }), (state) => states.push(state));
+  const first = loader.load(Street.getChapter('neighbors'));
+  const second = loader.load(Street.getChapter('world'));
+  resolvers[9](true);
+  assert.equal(await second, true);
+  resolvers[2](false);
+  assert.equal(await first, false);
+  assert.deepEqual(states, ['loading', 'loading', 'ready']);
+});
+
+test('failed packs can retry and cancellation suppresses stale readiness', async () => {
+  let attempts = 0;
+  const states = [];
+  const loader = Street.createLoader(async () => { if (++attempts === 1) throw Error('offline'); return true; }, (state) => states.push(state));
+  assert.equal(await loader.load(Street.getChapter('research')), false);
+  assert.equal(await loader.load(Street.getChapter('research')), true);
+  const late = loader.load(Street.getChapter('research'));
+  loader.cancel();
+  assert.equal(await late, false);
+  assert.deepEqual(states, ['loading', 'error', 'loading', 'ready', 'loading']);
+});
+
+
+test('all map shadowing phrases reference existing items without creating completion or SRS cards', () => {
+  const before = JSON.stringify(C.items);
+  for (const stop of Street.stops) {
+    const source = Street.shadowSource(stop, C.lessons[stop.lessonId], C.items);
+    assert.ok(source, stop.id);
+    assert.ok(C.items[source.itemId]);
+    assert.equal(source.skill, 'speak');
+    assert.equal(source.hanzi, Street.phraseFor(stop, C.lessons[stop.lessonId]).zh);
+  }
+  assert.equal(JSON.stringify(C.items), before);
+  assert.equal(Street.shadowSource(Street.get('price'), null, C.items), null);
 });

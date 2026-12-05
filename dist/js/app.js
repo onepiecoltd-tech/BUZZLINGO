@@ -6,7 +6,7 @@
   /* ---------- gói nội dung HSK: gộp vào C, dựng thứ tự bài toàn khoá ---------- */
   const LEVELS = B.Journey.places.map((p) => p.level), MAX_LEVEL = LEVELS[LEVELS.length - 1];
   // Vocabulary slots in authored packs; advanced official catalogue remains shared.
-  const LEVEL_WORDS = { 1: 500, 2: 772, 3: 973, 4: 1000, 5: 1071, 6: 1140, 7: 9, 8: 9, 9: 9 };
+  const LEVEL_WORDS = { 1: 500, 2: 772, 3: 973, 4: 1000, 5: 1071, 6: 1140, 7: 18, 8: 18, 9: 18 };
   const loadedLevels = new Set(), packErrors = new Set();
   function mergePack(pack) {
     if (loadedLevels.has(pack.level)) return;
@@ -125,7 +125,11 @@
   B.knownItems = () => learnedPool().map((id) => C.items[id]);
 
   /* ---------- điều hướng ---------- */
-  const street = B.Street.mount({ document, getState: () => store.state, getLesson: (id) => C.lessons[id], ensurePack, getDueCount: () => store.dueCards().length, onStart: (id) => startLesson(id), onCourse: (level) => { show('path'); selectJourney(level); }, onShadow: (stop, lesson) => {
+  const street = B.Street.mount({ document, getState: () => store.state, getLesson: (id) => C.lessons[id], ensurePack, getDueCount: () => store.dueCards().length, onStart: (id) => startLesson(id), onCourse: (level) => {
+    if (level >= 7) openUnits.add(`h${level}u2`);
+    show('path');
+    selectJourney(level);
+  }, onShadow: (stop, lesson) => {
     const source = B.Street.shadowSource(stop, lesson, C.items);
     if (!source) return toast('Chưa có câu mẫu phù hợp để luyện nói. Bạn có thể vào bài học.');
     openRun({ kind: 'practice', lessonId: stop.lessonId, title: `Shadowing · ${stop.title}`, queue: [remember(B.Shadowing.asStep(source, source.meaning))], noSchedule: true, returnScreen: 'street' });
@@ -135,6 +139,7 @@
   function show(id, { focus = true, push = true, streetLevel, streetLesson, streetChapter } = {}) {
     if (!document.getElementById(id)) id = 'home';
     if (id !== 'street') street.leave();
+    if (id !== 'path') closeCatalogDrill();
     screens.forEach((s) => s.classList.toggle('active', s.id === id));
     const navId = ['blueprint', 'connections'].includes(id) ? 'me' : id === 'sounds' ? 'home' : id === 'street' ? 'path' : id;
     navBtns.forEach((n) => { const on = n.dataset.screen === navId; n.classList.toggle('active', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
@@ -242,8 +247,16 @@
 
   let pathLevel = null; const openUnits = new Set();
   let mapVisible = true, catalog = null, catalogLimit = 40, catalogLoading = false;
+  let catalogDeck = null;
+  const closeCatalogDrill = () => {
+    if (!catalogDeck) return;
+    catalogDeck = null;
+    $('#catalogDrill').hidden = true;
+    B.Audio.stop();
+  };
   async function selectJourney(level) {
     if (!B.Journey.canSelect(level)) return;
+    closeCatalogDrill();
     pathLevel = level;
     catalogLimit = 40;
     packErrors.delete(level);
@@ -263,7 +276,7 @@
     $('#journeyMap').innerHTML = `<div class="map-origin"><img src="assets/bap-avatar-128.webp" alt="Bắp"><div><b>Bắp & Blu</b><small>Bạn là người đồng hành thứ ba</small></div><img src="assets/blu-avatar-128.webp" alt="Blu"></div><div class="map-branches">${[0, 1, 2].map((act) => `<section class="map-branch"><h2>${esc(B.Journey.places[act * 3].act)}</h2>${B.Journey.places.slice(act * 3, act * 3 + 3).map((p) => `<button type="button" data-destination="${p.level}" aria-pressed="${p.level === pathLevel}" class="map-node ${p.level === pathLevel ? 'selected' : ''}"><span class="node-symbol" lang="zh-Hans">${p.icon}</span><span><small>HSK ${p.level}${levelDone(p.level) ? ' · Đã học xong bài hiện có' : ''}</small><b>${esc(p.title)}</b><span class="node-place">${esc(p.place)}</span></span><span class="node-end" aria-hidden="true">${levelDone(p.level) ? '✓' : '○'}</span></button>`).join('')}</section>`).join('')}</div><div class="map-foundation"><span>Khởi hành từ số 0?</span><button class="linkbtn" type="button" id="mapSounds">Âm tiết · thanh mẫu · vận mẫu · thanh điệu</button></div>`;
     document.querySelectorAll('[data-destination]').forEach((button) => { button.onclick = () => selectJourney(Number(button.dataset.destination)); });
     $('#mapSounds').onclick = () => show('sounds');
-    $('#journeyDetail').innerHTML = `<div class="destination-title"><span class="destination-symbol" lang="zh-Hans">${place.icon}</span><div><span class="eyebrow">ĐIỂM ĐẾN CỦA BẠN · HSK ${place.level}</span><h2>${esc(place.title)}</h2><p>${esc(place.place)}</p></div></div><p>${esc(place.story)}</p><div class="destination-mission"><img src="assets/blu-avatar-128.webp" width="48" height="48" alt="Blu"><div><b>Nhiệm vụ của bạn</b><p>${esc(place.goal)}</p></div></div>${place.level >= 7 ? '<p class="content-status">3 bài thực hành · Kho từ chung HSK 7–9 · Nội dung đang biên soạn</p>' : ''}`;
+    $('#journeyDetail').innerHTML = `<div class="destination-title"><span class="destination-symbol" lang="zh-Hans">${place.icon}</span><div><span class="eyebrow">ĐIỂM ĐẾN CỦA BẠN · HSK ${place.level}</span><h2>${esc(place.title)}</h2><p>${esc(place.place)}</p></div></div><p>${esc(place.story)}</p><div class="destination-mission"><img src="assets/blu-avatar-128.webp" width="48" height="48" alt="Blu"><div><b>Nhiệm vụ của bạn</b><p>${esc(place.goal)}</p></div></div>${place.level >= 7 ? '<p class="content-status">Nghe · Đọc · Viết · Dịch · Nói · Kho từ chung HSK 7–9</p>' : ''}`;
     $('#journeyDetail').insertAdjacentHTML('beforeend', `<div class="street-destination-link"><button class="primary" type="button" data-go="street" data-journey-level="${place.level}">Khám phá HSK ${place.level} cùng Bắp & Blu →</button></div>`);
   }
   $('#toggleMap').onclick = () => {
@@ -279,6 +292,7 @@
     $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
     $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi)}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p></li>`).join('') : '<li>Không tìm thấy. Thử chữ Hán hoặc pinyin không dấu.</li>';
     $('#catalogMore').hidden = matches.length <= catalogLimit;
+    $('#catalogPractice').hidden = pathLevel < 7 || !matches.length;
   }
   $('#loadCatalog').onclick = async () => {
     if (catalogLoading) return;
@@ -300,7 +314,53 @@
       toast('Chưa tải được kho từ. Kiểm tra kết nối và thử lại.');
     } finally { catalogLoading = false; $('#loadCatalog').disabled = false; }
   };
-  $('#catalogSearch').oninput = () => { catalogLimit = 40; renderCatalog(); };
+  function showCatalogCard(index) {
+    if (!catalogDeck || index < 0 || index >= catalogDeck.words.length) return;
+    B.Audio.stop();
+    catalogDeck.index = index;
+    catalogDeck.generation++;
+    const word = catalogDeck.words[index];
+    $('#catalogDrillPosition').textContent = `Từ ${index + 1}/${catalogDeck.words.length} · Nhớ cách đọc trước khi xem pinyin.`;
+    $('#catalogDrillWord').textContent = word.hanzi.replaceAll('|', ' / ');
+    $('#catalogDrillPinyin').textContent = word.pinyin.replaceAll('|', ' / ');
+    $('#catalogDrillMeaning').textContent = word.vi || 'Mục này chưa có nghĩa tiếng Việt.';
+    $('#catalogDrillAnswer').hidden = true;
+    $('#catalogDrillReveal').disabled = false;
+    $('#catalogDrillAudio').disabled = false;
+    $('#catalogDrillStatus').textContent = '';
+    $('#catalogDrillPrev').disabled = index === 0;
+    $('#catalogDrillNext').disabled = index === catalogDeck.words.length - 1;
+  }
+  $('#catalogPractice').onclick = () => {
+    const words = catalog ? B.Journey.search(catalog.words, pathLevel, $('#catalogSearch').value) : [];
+    if (!words.length) return;
+    catalogDeck = { words, index: 0, generation: 0 };
+    $('#catalogDrill').hidden = false;
+    showCatalogCard(0);
+    $('#catalogDrillTitle').focus();
+  };
+  $('#catalogDrillReveal').onclick = () => {
+    $('#catalogDrillAnswer').hidden = false;
+    $('#catalogDrillReveal').disabled = true;
+    $('#catalogDrillAudio').focus();
+  };
+  $('#catalogDrillAudio').onclick = async () => {
+    const deck = catalogDeck;
+    if (!deck) return;
+    const index = deck.index, generation = deck.generation;
+    const text = deck.words[index].hanzi.split('|')[0];
+    const button = $('#catalogDrillAudio');
+    button.disabled = true;
+    let played = false;
+    try { played = await B.Audio.play({ text }, .85, { wait: true }); } catch (_) { /* Show the same fallback below. */ }
+    if (catalogDeck !== deck || generation !== deck.generation) return;
+    button.disabled = false;
+    $('#catalogDrillStatus').textContent = played ? 'Đã phát mẫu.' : 'Chưa có giọng Mandarin trên thiết bị. Bạn có thể xem pinyin.';
+  };
+  $('#catalogDrillPrev').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index - 1); };
+  $('#catalogDrillNext').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index + 1); };
+  $('#catalogDrillClose').onclick = () => { closeCatalogDrill(); $('#catalogPractice').focus(); };
+  $('#catalogSearch').oninput = () => { closeCatalogDrill(); catalogLimit = 40; renderCatalog(); };
   $('#catalogMore').onclick = () => { catalogLimit += 40; renderCatalog(); };
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
   function renderPath() {
@@ -404,8 +464,10 @@
       if (k === 'speak') note = st.selfAssessed ? `${st.selfAssessed} lượt tự đánh giá · chưa chấm tự động` : 'Chưa có lượt nào · hiện là tự đánh giá';
       return `<div class="skillrow"><div class="skillhead"><b>${label}</b><span>${k === 'speak' || s.accuracy == null ? '—' : s.accuracy + '%'}</span></div><div class="meterbar" role="img" aria-label="${label}: ${note}"><i style="width:${k === 'speak' ? 0 : s.accuracy || 0}%;background:${color}"></i></div><small>${note}</small></div>`;
     }).join('');
-    const produced = store.state.attempts.filter((a) => a.skill === 'produce');
-    $('#produceNote').textContent = produced.length ? `Tự đặt câu: ${produced.length} lượt, ${produced.filter((a) => a.correct).length} lượt đạt yêu cầu (kiểm tra theo luật, không tính vào phần trăm).` : '';
+    const produced = store.state.attempts.filter((a) => a.skill === 'produce' && !a.stepId?.endsWith(':workshop-translate'));
+    const translated = store.state.attempts.filter((a) => a.stepId?.endsWith(':workshop-translate'));
+    const translationNote = translated.length ? ` Dịch: ${translated.length} lượt tự đánh giá.` : '';
+    $('#produceNote').textContent = produced.length ? `Tự đặt câu: ${produced.length} lượt, ${produced.filter((a) => a.correct).length} lượt đạt yêu cầu (kiểm tra theo luật, không tính vào phần trăm).${translationNote}` : translationNote.trim();
     const now = Date.now();
     const weak = store.allCards().map((c) => ({ c, r: SRS.currentRetrievability(c, now), lapses: c.lapses })).filter((x) => x.r != null).sort((a, b) => (b.lapses - a.lapses) || (a.r - b.r)).slice(0, 4);
     $('#weakList').innerHTML = weak.length ? weak.map(({ c, r }) => `<li><span>${itemLabel(c)}</span><span class="rr">${Math.round(r * 100)}% nhớ${c.lapses ? ` · quên ${c.lapses} lần` : ''}</span></li>`).join('') : '<li class="muted">Chưa có dữ liệu. Làm một bài để thấy mục nào cần ôn.</li>';
@@ -567,7 +629,7 @@
         stage: step.skill === 'write' ? 'memory' : undefined,
       });
       // phòng "câu hay sai" là luyện thêm: không đụng lịch SRS
-      if (!entry.retry && !entry.again && !run.noSchedule) store.gradeCard(step.itemId, step.skill, sc.grade, { deferToTomorrow: run.kind !== 'review' });
+      if (!entry.retry && !entry.again && !run.noSchedule && !step.noSchedule) store.gradeCard(step.itemId, step.skill, sc.grade, { deferToTomorrow: run.kind !== 'review' });
       run.xp += sc.xp; res.xp = sc.xp; res.grade = sc.grade;
       if (step.options) { res.correctLabel = step.options[step.answer][0]; res.yourLabel = r.answer; }
       else if (step.target) { res.correctLabel = step.target.join(''); res.yourLabel = r.answer; }
@@ -576,7 +638,7 @@
         const at = Math.min(run.queue.length, run.index + 2 + Math.floor(Math.random() * 3)); // quay lại sau 2–4 mục
         run.queue.splice(at, 0, { sid: step.id, retry: true });
         info.willRetry = true;
-        info.scheduled = !run.noSchedule;
+        info.scheduled = !run.noSchedule && !step.noSchedule;
       }
       if (run.kind === 'review' && sc.grade === 1 && !entry.again) run.queue.push({ ...entry, again: true });
     }
@@ -626,7 +688,7 @@
     const ratio = total ? ok / total : 0;
     const selfRated = own.filter((r) => r.verified === false || r.skill === 'speak').length;
     const head = !total ? 'Bạn đã bỏ qua hết các bước' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
-    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Nghe lại bản ghi để so sánh với mẫu.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
+    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Hãy đối chiếu bài làm với mẫu và tiêu chí.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
     bar.style.width = '100%'; bar.parentElement.setAttribute('aria-valuenow', 100);
     $('#lessonCount').textContent = '';
     setFooter('hidden');

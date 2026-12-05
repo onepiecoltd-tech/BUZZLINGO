@@ -42,7 +42,7 @@ or procedural 3D appearance.
 Bản mở rộng gồm 10 chương / 30 điểm học chọn lọc. HSK 1 có hai chương;
 HSK 2–9 mỗi cấp có một chương ba tình huống. Nút “Xem toàn bộ bài HSK”
 luôn dẫn về giáo trình hiện có. Tiến độ bản đồ không phải mức hoàn thành
-cả cấp HSK; ba chương HSK 7–9 giữ nhãn đang biên soạn.
+cả cấp HSK. HSK 7–9 dẫn thêm đến các bài thực hành đủ năm kỹ năng.
 
 Nền bổ sung ngày 04/12/2026, tạo bằng công cụ tạo ảnh tích hợp trong ChatGPT:
 

@@ -98,7 +98,7 @@ test('street narratives preserve exercise IDs and leave original course stories 
 });
 
 
-test('every scene ships responsive assets and advanced chapters stay editorial drafts', () => {
+test('every scene ships responsive assets and branches link to stable story lessons', () => {
   for (const scene of Object.keys(Street.scenes)) {
     for (const size of [640, 1120]) assert.ok(fs.existsSync(path.join(__dirname, `../dist/assets/street/${scene}-${size}.webp`)));
   }
@@ -107,8 +107,9 @@ test('every scene ships responsive assets and advanced chapters stay editorial d
     assert.equal(Street.snapshot({}, chapter.id).total, 3);
     if (chapter.level >= 7) {
       const pack = ctx.window.BuzzPacks.find((pack) => pack.level === chapter.level);
-      assert.equal(pack.complete, false);
-      for (const stop of chapter.stops) assert.equal(C.lessons[stop.lessonId].editorialDraft, true);
+      assert.equal(pack.course, 'advanced');
+      assert.equal(pack.units[1].lessonIds.length, 3);
+      for (const stop of chapter.stops) assert.ok(pack.units[0].lessonIds.includes(stop.lessonId));
     }
   }
 });

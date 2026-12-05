@@ -105,7 +105,7 @@
       img.src = `assets/street/${chapter.scene}-640.webp`; img.alt = scenes[chapter.scene].alt;
       host.querySelector('.street-map-stamp').innerHTML = `<span lang="zh-Hans">${chapter.icon}</span><span>HSK ${chapter.level}<br><b>${esc(chapter.stamp)}</b></span>`;
       doc.getElementById('streetScope').textContent = chapter.level >= 7
-        ? '3 bài thực hành đang biên soạn · Kho từ chung HSK 7–9. Chưa phải giáo trình đầy đủ cho cấp này.'
+        ? 'Ba điểm kể chuyện. Mở toàn bộ bài để luyện nghe, đọc, viết, dịch và nói theo tình huống dài hơn.'
         : 'Ba tình huống chọn lọc trong hành trình. Bạn có thể mở toàn bộ bài học của cấp này bên dưới.';
       const course = doc.getElementById('streetCourse');
       course.textContent = `Xem toàn bộ bài HSK ${chapter.level} →`;

@@ -33,8 +33,10 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
   const C = { items: {}, lessons: {} };
   for (const pack of ctx.window.BuzzPacks) {
     Journey.enrich(pack);
-    assert.equal(pack.complete, false);
-    assert.equal(Object.keys(pack.lessons).length, 3);
+    assert.equal(pack.course, 'advanced');
+    assert.equal(Object.keys(pack.lessons).length, 6);
+    assert.equal(pack.units.length, 2);
+    assert.equal(Object.values(pack.lessons).filter((lesson) => lesson.workshop).length, 3);
     Object.assign(C.items, pack.items);
     Object.assign(C.lessons, pack.lessons);
   }
@@ -50,6 +52,16 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
       assert.ok(C.items[id].vi && C.items[id].pinyin);
       assert.ok(catalogue.words.some((w) => w.id === C.items[id].sourceId));
       assert.ok(!id.includes(':'), 'word IDs must not collide with skill key separators');
+    }
+    if (lesson.workshop) {
+      const tasks = steps.filter((step) => step.id.includes(':workshop-'));
+      assert.deepEqual(tasks.map((step) => step.skill), ['audio', 'read', 'write', 'produce', 'speak']);
+      assert.ok(tasks.every((task) => task.noSchedule && C.items[task.itemId]));
+      assert.equal(tasks[0].audio.text, tasks[0].transcript);
+      assert.equal(tasks[0].requireAudio, true);
+      assert.ok(tasks[1].stimulus.passage.length >= 70);
+      assert.ok(tasks.slice(2, 4).every((task) => task.criteria.length >= 2 && task.model));
+      assert.ok(tasks[4].openResponse && tasks[4].recall);
     }
     for (const step of steps.filter((s) => s.type === 'choice')) {
       assert.ok(step.answer >= 0 && step.answer < step.options.length);

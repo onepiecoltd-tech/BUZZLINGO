@@ -56,7 +56,7 @@
         </section>
         <article class="street-entry">
           <div class="street-entry-art" aria-hidden="true"><img src="assets/mascots-640.webp" width="640" height="451" alt="" loading="lazy"></div>
-          <div class="street-entry-copy"><span class="eyebrow">HSK 1 · CÙNG BẮP & BLU</span><h2>Một lời chào.<br>Mở ra một câu chuyện.</h2><p>Ghé khu phố nhỏ, làm quen bạn mới và cùng ăn sáng.</p><button class="primary" type="button" data-go="street">Ghé phố chào hỏi</button><span class="street-entry-progress" id="streetEntryProgress"></span></div>
+          <div class="street-entry-copy"><span class="eyebrow">HSK 1–9 · CÙNG BẮP & BLU</span><h2>Một lời chào.<br>Mở ra một câu chuyện.</h2><p>Từ một lời chào tới câu chuyện của bạn. Chọn điểm đến, gặp Bắp & Blu và thử dùng tiếng Trung mỗi ngày.</p><button class="primary" type="button" data-go="street">Khám phá hành trình</button><span class="street-entry-progress" id="streetEntryProgress"></span></div>
         </article>
         <div class="goal" role="group" aria-label="Mục tiêu hôm nay"><div class="goalhead"><b>Mục tiêu hôm nay</b><span id="goalText"></span></div><div class="meterbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Tiến độ mục tiêu hôm nay"><i id="goalBar"></i></div></div>
         <div class="profile-card foundation-entry"><span class="eyebrow">Dành cho người mới</span><h2>Nghe trước · ghép âm · nói thành câu</h2><p>6 bài nhập môn: âm tiết → thanh mẫu → vận mẫu → thanh điệu → nhịp câu → cụm có nghĩa.</p><button class="primary" data-go="sounds" type="button">Học phát âm từ gốc →</button></div>
@@ -108,12 +108,24 @@
         <div id="levelHead"></div>
         <div class="section-head"><h2>Các chặng trong hành trình</h2><span class="hint">Chọn chương để xem bài</span></div>
         <div id="units" class="chapter-map"></div>
-        <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · Chuẩn năng lực 2021 · Kho chung cho HSK 7–9.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><ul id="catalogResults" class="catalog-results"></ul><button id="catalogMore" class="secondary" type="button" hidden>Xem thêm 40 từ</button></div><details class="info-details"><summary>Nguồn từ vựng & phiên bản</summary><p class="hint">Danh mục theo GF0025-2021, khác danh mục trong đề cương thi mới.</p><p class="hint">Nguồn: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Đối chiếu kỳ thi tại <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Chinese Test Service</a>.</p></details></section>
+        <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · Chuẩn năng lực 2021 · Kho chung cho HSK 7–9.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><button id="catalogPractice" class="secondary" type="button" hidden>Luyện nhớ pinyin</button>
+        <section id="catalogDrill" class="catalog-drill" aria-labelledby="catalogDrillTitle" hidden>
+          <h3 id="catalogDrillTitle" tabindex="-1">Luyện nhớ cách đọc</h3>
+          <p id="catalogDrillPosition" class="hint" role="status"></p>
+          <p id="catalogDrillWord" class="catalog-drill-word" lang="zh-Hans"></p>
+          <div id="catalogDrillAnswer" hidden><b id="catalogDrillPinyin"></b><p id="catalogDrillMeaning"></p></div>
+          <div class="method-actions"><button id="catalogDrillReveal" class="primary" type="button">Hiện pinyin</button><button id="catalogDrillAudio" class="secondary" type="button">Nghe cách đọc</button></div>
+          <p id="catalogDrillStatus" class="hint" role="status"></p>
+          <div class="method-actions"><button id="catalogDrillPrev" class="secondary" type="button">← Từ trước</button><button id="catalogDrillNext" class="secondary" type="button">Từ tiếp →</button><button id="catalogDrillClose" class="linkbtn" type="button">Đóng luyện từ</button></div>
+        </section><ul id="catalogResults" class="catalog-results"></ul><button id="catalogMore" class="secondary" type="button" hidden>Xem thêm 40 từ</button></div><details class="info-details"><summary>Nguồn từ vựng & phiên bản</summary><p class="hint">Danh mục theo GF0025-2021, khác danh mục trong đề cương thi mới.</p><p class="hint">Nguồn: <a href="https://github.com/ivankra/hsk30" target="_blank" rel="noopener noreferrer">ivankra/hsk30</a> · <a href="content/HSK30-LICENSE.txt" target="_blank" rel="noopener noreferrer">MIT</a>. Đối chiếu kỳ thi tại <a href="https://www.chinesetest.cn/syllabus" target="_blank" rel="noopener noreferrer">Chinese Test Service</a>.</p></details></section>
       </section>
 
       <section id="street" class="screen" aria-labelledby="streetTitle">
-        <div class="street-breadcrumb"><button class="linkbtn" type="button" data-go="path">Bản đồ HSK 1–9</button><span aria-hidden="true">/</span><span>Phố chào hỏi</span></div>
-        <header class="street-header"><div><span class="eyebrow">BẮP & BLU · HSK 1</span><h1 id="streetTitle">Phố <em>chào hỏi.</em></h1><p>Một buổi sáng ở Bắc Kinh. Ba nơi ghé lại, ba điều bạn có thể nói.</p></div><div class="street-progress"><span id="streetProgress">0/3 bài đã hoàn thành</span><progress id="streetMeter" max="3" value="0" aria-label="Tiến độ ba bài trong phố chào hỏi"></progress></div></header>
+        <div class="street-breadcrumb"><button class="linkbtn" type="button" data-go="path">Bản đồ HSK 1–9</button><span aria-hidden="true">/</span><span id="streetBreadcrumb">Phố chào hỏi</span></div>
+        <nav id="streetLevels" class="street-levels" aria-label="Chọn cấp HSK cho hành trình"></nav>
+        <div id="streetChapters" class="street-chapters" role="group" aria-label="Chọn chương"></div>
+        <button id="streetResume" class="street-resume" type="button" hidden></button>
+        <header class="street-header"><div><span class="eyebrow" id="streetEyebrow">BẮP & BLU · HSK 1</span><h1 id="streetTitle">Phố <em>chào hỏi.</em></h1><p id="streetIntro">Một buổi sáng ở Bắc Kinh. Ba nơi ghé lại, ba điều bạn có thể nói.</p></div><div class="street-progress"><span id="streetProgress">0/3 bài đã hoàn thành</span><progress id="streetMeter" max="3" value="0" aria-label="Tiến độ ba bài trong phố chào hỏi"></progress></div></header>
         <div class="street-layout">
           <div class="street-map-column">
             <div class="street-map" role="group" aria-label="Chọn điểm học trên phố chào hỏi">
@@ -123,11 +135,13 @@
               <div class="street-companions"><div class="street-speech">Mình đi cùng nhau nhé!</div><img src="assets/mascots-640.webp" width="640" height="451" alt="Bắp và Blu đang chào bạn" decoding="async"></div>
               <span class="street-leaf leaf-one" aria-hidden="true"></span><span class="street-leaf leaf-two" aria-hidden="true"></span>
             </div>
-            <p class="street-map-caption" id="streetSummary">Chọn một nơi trên phố để bắt đầu câu chuyện.</p>
+            <p class="street-map-caption" id="streetSummary">Chọn một nơi trên bản đồ để bắt đầu câu chuyện.</p>
+            <section id="streetComplete" class="street-complete" aria-label="Hoàn thành chương" hidden><span aria-hidden="true">✓</span><h2>Thêm một câu chuyện của bạn.</h2><p>Bạn đã luyện cả ba tình huống trong chương. Hãy dùng một câu vừa học trong hôm nay.</p><button id="streetNextChapter" class="primary" type="button"></button></section>
           </div>
           <div class="street-sidebar">
             <article id="streetMission" class="street-mission" aria-labelledby="streetMissionTitle" aria-live="polite"></article>
-            <section class="street-itinerary" aria-labelledby="streetStopsTitle"><h2 id="streetStopsTitle">Hẹn nhau ở ba nơi</h2><ol id="streetStops"></ol></section>
+            <section class="street-itinerary" aria-labelledby="streetStopsTitle"><h2 id="streetStopsTitle">Ba điểm hẹn trong chương</h2><ol id="streetStops"></ol></section>
+            <div class="street-course"><p id="streetScope"></p><button id="streetCourse" class="linkbtn" type="button"></button><button id="streetReview" class="secondary wide" type="button" data-go="review">Xem lịch ôn tập →</button></div>
             <button class="street-foundation" type="button" data-go="sounds"><span lang="zh-Hans" aria-hidden="true">声</span><span><b>Chưa quen âm tiếng Trung?</b><small>Ghé bài âm & vần trước khi vào phố</small></span></button>
           </div>
         </div>
@@ -256,6 +270,7 @@
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>
   <script src="js/journey.js"></script>
+  <script src="js/street-data.js"></script>
   <script src="js/street.js"></script>
   <script src="js/foundations.js"></script>
   <script src="js/shadowing.js"></script>

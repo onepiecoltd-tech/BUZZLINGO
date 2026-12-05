@@ -2,11 +2,22 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const SRS = require('../dist/js/srs.js');
-const { createStore, dayKey } = require('../dist/js/store.js');
+const { createStore, dayKey, resumeIndex } = require('../dist/js/store.js');
 
 const T0 = new Date(2026, 9, 14, 10, 0, 0).getTime();
 const DAY = SRS.DAY;
 const memStorage = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m }; };
+
+test('resume corrects a legacy feedback cursor without skipping the next question or a retry', () => {
+  const queue = [{ sid: 'a' }, { sid: 'b' }, { sid: 'a', retry: true }];
+  const session = { queue, results: [{ sid: 'a', retry: false }], index: 0 };
+  assert.equal(resumeIndex(session), 1);
+  assert.equal(resumeIndex({ ...session, index: 1 }), 1);
+  assert.equal(resumeIndex({ ...session, index: 2 }), 2);
+  assert.equal(resumeIndex({ ...session, index: 2, results: [{ sid: 'a', retry: true }] }), 3);
+  assert.equal(resumeIndex({ ...session, index: 3 }), 3);
+  assert.equal(resumeIndex({ queue, index: 0 }), 0);
+});
 
 test('FSRS: thẻ mới, khoảng ôn Khó < Ổn < Dễ', () => {
   const c = SRS.newCard('ni', 'meaning', T0);

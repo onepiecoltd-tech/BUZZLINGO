@@ -12,17 +12,16 @@ The application opens all HSK 1–9 destinations and every available lesson with
 
 ## Learning coverage
 
-- Existing HSK 1–6 vocabulary/curriculum retained, with existing authored early stories preserved.
-- Nine new bilingual advanced scenarios, three per destination, in `content/curriculum/advanced-stories.json`. They introduce 27 vocabulary slots, some deliberately reviewing lower-band words. Each has a story, mission, word practice, grammar, dialogue, speaking and sentence production.
-- New scenarios and Vietnamese glosses require teacher review. HSK 7–9 is **not** a complete advanced exam-preparation course. The UI reports this next to the selected destination.
-- `dist/js/journey.js` supplies a nine-destination narrative and context for generated lessons that previously had no story. These contextual openings do not constitute fully authored episodes for every lesson.
-- Search handles Hanzi, accented/unaccented pinyin and available Vietnamese. It loads the catalogue only on request and renders 40 results at a time. Lesson packs load on selection or to restore saved learning data.
+- HSK 7–9 has six lessons per destination: three story lessons with stable IDs and three integrated workshops. The story lessons introduce vocabulary and dialogue. Workshops progress from community communication to evaluating evidence and facilitating intercultural dialogue.
+- Each workshop includes an original listening passage, reading inference, written response, Vietnamese-to-Chinese translation and a recorded speaking response. Reading and listening questions have explained answers. The three open responses use model answers and self-assessment criteria. Open responses do not create SRS cards or automatically score language quality.
+- All 5,636 entries of the advanced 2021 vocabulary band can be used in pinyin recall practice from the catalogue. Entries without a Vietnamese gloss identify that gap. The selected lesson vocabulary includes Vietnamese meanings and pinyin.
+- The workshops follow the five skill areas of the shared [Chinese Test Service HSK 7–9 exam](https://www.chinesetest.cn/HSK/7-9). Their passages are shorter than exam passages, and the lessons are BUZZLINGO practice, with no official score or full-length mock exam. Audio uses the device's Mandarin voice.
 
 ## Build and verification
 
 ```sh
-npm run build:advanced
 npm run build:catalog
+npm run build:advanced
 npm test
 ```
 

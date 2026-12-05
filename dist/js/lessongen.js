@@ -49,7 +49,12 @@
       // hiểu hội thoại: 2 câu có nhiều từ mới nhất
       const scored = lesson.dialogue.map((d, i) => ({ i, n: d.tokens.filter((t) => newIds.some((id) => items[id].hanzi === t)).length, len: d.tokens.length }));
       const byNew = scored.slice().sort((a, b) => b.n - a.n || a.i - b.i);
-      byNew.slice(0, 2).forEach(({ i }, k) => { const q = qb.generate(`${lid}.${i}`, 'meaning', { pool: sentIds }); if (q && q.type === 'choice') steps.push(withId({ ...q, title: 'Hiểu hội thoại', prompt: 'Câu này trong hội thoại nghĩa là gì?' }, `${lid}:c${k}`)); });
+      byNew.slice(0, 2).forEach(({ i }, k) => {
+        const q = qb.generate(`${lid}.${i}`, 'meaning', { pool: sentIds });
+        if (!q || q.type !== 'choice') return;
+        const prompt = q.stimulus ? 'Câu này trong hội thoại nghĩa là gì?' : `Câu nào trong hội thoại có nghĩa là “${lesson.dialogue[i].vi}”?`;
+        steps.push(withId({ ...q, title: 'Hiểu hội thoại', prompt }, `${lid}:c${k}`));
+      });
 
       // ghép câu: câu 3–7 từ, ưu tiên có từ mới
       const ord = scored.filter((s) => s.len >= 3 && s.len <= 7).sort((a, b) => b.n - a.n || a.len - b.len)[0];
@@ -82,7 +87,38 @@
       // vé ra cửa: nghe một câu, chọn đúng câu
       const ex = scored.slice().sort((a, b) => b.n - a.n || b.len - a.len)[0];
       if (ex && sentIds.length >= 2) { const q = qb.generate(`${lid}.${ex.i}`, 'audio', { pool: sentIds }); if (q) steps.push(withId({ ...q, exit: true, title: 'Vé ra cửa: nghe và chọn câu', prompt: 'Nghe câu trong hội thoại, rồi chọn đúng câu bạn vừa nghe — không có Pinyin.' }, `${lid}:exit`)); }
+      if (lesson.workshop) steps.push(...workshopSteps(lesson, sentIds[0], rng));
       return steps.filter(Boolean);
+    }
+
+    function workshopSteps(lesson, itemId, rng) {
+      const buildStep = (name, fields) => ({
+        id: `${lesson.id}:workshop-${name}`, itemId, coach: 'bap', noSchedule: true, ...fields,
+      });
+      const comprehension = ['listen', 'read'].map((name) => {
+        const [text, prompt, options, explain] = lesson.workshop[name];
+        const shuffled = Q.shuffle(options, rng);
+        const listening = name === 'listen';
+        return buildStep(name, {
+          type: 'choice', skill: listening ? 'audio' : 'read', title: listening ? 'Nghe hiểu ngữ cảnh' : 'Đọc và suy luận',
+          prompt, options: shuffled.map((label) => [label]), answer: shuffled.indexOf(options[0]), explain,
+          ...(listening ? { audio: { text }, transcript: text, requireAudio: true } : { stimulus: { passage: text } }),
+        });
+      });
+      const responses = ['write', 'translate'].map((name) => {
+        const [prompt, model, criteria] = lesson.workshop[name];
+        return buildStep(name, {
+          type: 'extendedResponse', skill: name === 'write' ? 'write' : 'produce',
+          title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', prompt, model, criteria,
+          ...(name === 'write' ? { sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {}),
+        });
+      });
+      const [prompt, model, criteria] = lesson.workshop.speak;
+      const speak = buildStep('speak', {
+        type: 'speak', skill: 'speak', title: 'Trình bày quan điểm', prompt, hanzi: model,
+        audio: { text: model }, tips: criteria, recall: true, openResponse: true,
+      });
+      return [...comprehension, ...responses, speak];
     }
 
     function writeItemId(ch) {

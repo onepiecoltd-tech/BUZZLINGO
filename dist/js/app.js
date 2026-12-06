@@ -172,6 +172,7 @@
     if (push) history.replaceState(null, '', `#${id}`);
     if (id === 'street') street.enter({ level: streetLevel, lessonId: streetLesson, chapter: streetChapter });
     refresh();
+    if (id === 'path') renderCatalog();
     if (focus) { window.scrollTo({ top: 0 }); const h = $(`#${id} h1, #${id} h2`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   navBtns.forEach((n) => (n.onclick = () => show(n.dataset.screen)));
@@ -312,22 +313,51 @@
     $('#toggleMap').textContent = mapVisible ? 'Ẩn bản đồ' : 'Hiện bản đồ';
   };
   const catalogueExampleMarkup = (word) => word.examples?.length ? `<div class="catalog-examples">${word.examples.map((entry) => `<div><small>${esc(entry.lessonTitle)} · ${esc(entry.vi)}</small><p lang="zh-Hans">${esc(entry.zh)}</p><p>${esc(entry.translation)}</p></div>`).join('')}</div>` : '';
-  function catalogMatches() {
+  const savedCatalogIds = () => new Set(Object.entries(store.state.catalogBookmarks || {})
+    .filter(([, bookmark]) => bookmark.saved).map(([id]) => id));
+  const isCatalogSaved = (id) => !!store.state.catalogBookmarks?.[id]?.saved;
+  function catalogMatches(savedIds = savedCatalogIds()) {
     return B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value, {
       withMeaning: pathLevel >= 7 && $('#catalogHasMeaning').checked,
+      savedIds: pathLevel >= 7 && $('#catalogOnlySaved').checked ? savedIds : null,
     });
   }
   function renderCatalog() {
     if (!catalog) return;
-    $('#catalogMeaningFilter').hidden = pathLevel < 7;
-    const matches = catalogMatches();
+    const advanced = pathLevel >= 7, saved = savedCatalogIds();
+    $('#catalogMeaningFilter').hidden = !advanced;
+    $('#catalogSavedFilter').hidden = !advanced;
+    $('#catalogPracticeSaved').hidden = !advanced;
+    $('#catalogPracticeSaved').disabled = !saved.size;
+    $('#catalogPracticeSaved').textContent = saved.size ? `Ôn ${saved.size} từ đã lưu` : 'Ôn từ đã lưu';
+    const matches = catalogMatches(saved);
     const shown = matches.slice(0, catalogLimit);
     $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
-    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi.replaceAll('|', ' / '))}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p>
-      ${w.examples?.length ? `<details><summary>Ví dụ từ bài học</summary>${catalogueExampleMarkup(w)}</details>` : ''}</li>`).join('') : '<li>Không có kết quả. Hãy đổi từ tìm kiếm hoặc điều chỉnh bộ lọc.</li>';
+    const empty = advanced && $('#catalogOnlySaved').checked && !saved.size
+      ? 'Chưa có từ đã lưu. Bỏ bộ lọc rồi bấm Lưu từ ở mục bạn muốn ôn.'
+      : 'Không có kết quả. Hãy đổi từ tìm kiếm hoặc điều chỉnh bộ lọc.';
+    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi.replaceAll('|', ' / '))}</b><span>${esc(w.pinyin)}</span>
+      ${advanced ? `<button class="linkbtn" type="button" data-bookmark="${esc(w.id)}" aria-pressed="${saved.has(w.id)}" aria-label="Lưu từ ${esc(w.hanzi)}">${saved.has(w.id) ? 'Đã lưu' : 'Lưu từ'}</button>` : ''}</div>
+      <p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p>
+      ${w.examples?.length ? `<details><summary>Ví dụ từ bài học</summary>${catalogueExampleMarkup(w)}</details>` : ''}</li>`).join('') : `<li>${empty}</li>`;
     $('#catalogMore').hidden = matches.length <= catalogLimit;
     $('#catalogPractice').hidden = pathLevel < 7 || !matches.length;
   }
+  function toggleCatalogBookmark(id, opener) {
+    const saved = !isCatalogSaved(id);
+    if (!store.setCatalogBookmark(id, saved)) return;
+    renderCatalog();
+    updateCatalogDrillSave();
+    if (opener.dataset.bookmark) {
+      const replacement = $('#catalogResults').querySelector(`[data-bookmark="${id}"]`);
+      (replacement || $('#catalogOnlySaved')).focus({ preventScroll: true });
+    }
+    announce(saved ? 'Đã lưu từ.' : 'Đã bỏ lưu từ.');
+  }
+  $('#catalogResults').onclick = (event) => {
+    const button = event.target.closest('[data-bookmark]');
+    if (button) toggleCatalogBookmark(button.dataset.bookmark, button);
+  };
   $('#loadCatalog').onclick = async () => {
     if (catalogLoading) return;
     if (catalog) { $('#catalogControls').hidden = false; $('#catalogSearch').focus(); return; }
@@ -365,14 +395,29 @@
     $('#catalogDrillStatus').textContent = '';
     $('#catalogDrillPrev').disabled = index === 0;
     $('#catalogDrillNext').disabled = index === catalogDeck.words.length - 1;
+    updateCatalogDrillSave();
   }
-  $('#catalogPractice').onclick = () => {
-    const words = catalog ? catalogMatches() : [];
+  function updateCatalogDrillSave() {
+    if (!catalogDeck) return;
+    const saved = isCatalogSaved(catalogDeck.words[catalogDeck.index].id);
+    const button = $('#catalogDrillSave');
+    button.setAttribute('aria-pressed', String(saved));
+    button.textContent = saved ? 'Đã lưu từ này' : 'Lưu từ này';
+  }
+  function startCatalogDrill(words, savedOnly = false) {
     if (!words.length) return;
-    catalogDeck = { words, index: 0, generation: 0 };
+    catalogDeck = { words, index: 0, generation: 0, savedOnly };
     $('#catalogDrill').hidden = false;
+    $('#catalogDrillTitle').textContent = savedOnly ? 'Ôn từ đã lưu' : 'Luyện nhớ cách đọc';
     showCatalogCard(0);
     $('#catalogDrillTitle').focus();
+  }
+  $('#catalogPractice').onclick = () => { if (catalog) startCatalogDrill(catalogMatches()); };
+  $('#catalogPracticeSaved').onclick = () => {
+    if (catalog) startCatalogDrill(shuffle(B.Journey.search(catalog.words, pathLevel, '', { savedIds: savedCatalogIds() })), true);
+  };
+  $('#catalogDrillSave').onclick = (event) => {
+    if (catalogDeck) toggleCatalogBookmark(catalogDeck.words[catalogDeck.index].id, event.currentTarget);
   };
   $('#catalogDrillReveal').onclick = () => {
     $('#catalogDrillAnswer').hidden = false;
@@ -394,10 +439,15 @@
   };
   $('#catalogDrillPrev').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index - 1); };
   $('#catalogDrillNext').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index + 1); };
-  $('#catalogDrillClose').onclick = () => { closeCatalogDrill(); $('#catalogPractice').focus(); };
+  $('#catalogDrillClose').onclick = () => {
+    const trigger = catalogDeck?.savedOnly ? $('#catalogPracticeSaved') : $('#catalogPractice');
+    closeCatalogDrill();
+    (trigger.disabled || trigger.hidden ? $('#catalogSearch') : trigger).focus();
+  };
   const updateCatalogSearch = () => { closeCatalogDrill(); catalogLimit = 40; renderCatalog(); };
   $('#catalogSearch').oninput = updateCatalogSearch;
   $('#catalogHasMeaning').onchange = updateCatalogSearch;
+  $('#catalogOnlySaved').onchange = updateCatalogSearch;
   $('#catalogMore').onclick = () => { catalogLimit += 40; renderCatalog(); };
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
   function assessmentRows(sections) {
@@ -549,9 +599,10 @@
   }
 
   function refresh() { renderChrome(); renderHome(); renderFoundations(); renderPath(); renderReview(); renderProgress(); renderProfile(); street.update(); }
-  store.subscribe(() => {
+  store.subscribe((meta) => {
     if (!store.state.profile) clearWorkshopDraft();
     if (!run) refresh();
+    if (meta?.source === 'cloud' && catalog) { renderCatalog(); updateCatalogDrillSave(); }
   });
 
   /* ---------- runner: bài học, luyện nhanh, ôn tập ---------- */

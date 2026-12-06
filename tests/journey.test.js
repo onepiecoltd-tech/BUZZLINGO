@@ -29,6 +29,11 @@ test('catalogue preserves official 2021 counts and a single advanced band', () =
   const vietnameseWords = Journey.search(catalogue.words, 9, '', { withMeaning: true });
   assert.ok(vietnameseWords.length >= 80 && vietnameseWords.every((word) => word.vi));
   assert.ok(Journey.search(vietnameseWords, 9, 'khung gio').some((word) => word.hanzi === '时段'));
+  const savedIds = new Set(['L7-1388']);
+  for (const level of [7, 8, 9]) {
+    assert.deepEqual(Journey.search(catalogue.words, level, 'gongshi', { savedIds, withMeaning: true }).map((word) => word.hanzi), ['共识']);
+  }
+  assert.deepEqual(Journey.search(catalogue.words, 9, '', { savedIds: new Set() }), []);
 });
 
 test('all new scenarios generate playable, scored lessons, with Vietnamese and pinyin', () => {

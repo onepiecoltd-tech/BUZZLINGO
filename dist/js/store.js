@@ -11,7 +11,7 @@
   const MAX_ATTEMPTS = 3000;
   const SKILL_GROUPS = { listen: ['audio', 'tone'], speak: ['speak'], read: ['read', 'meaning'], write: ['write'] };
 
-  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, assessments: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
+  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, assessments: {}, catalogBookmarks: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
 
   function resumeIndex(session) {
     const index = session.index || 0;
@@ -51,6 +51,13 @@
         q.completedAt - p.completedAt || JSON.stringify(q).localeCompare(JSON.stringify(p))
       )[0];
       if (latest) out.assessments[level] = latest;
+    }
+    const localBookmarks = a.catalogBookmarks || {}, remoteBookmarks = b.catalogBookmarks || {};
+    for (const id of new Set([...Object.keys(localBookmarks), ...Object.keys(remoteBookmarks)])) {
+      const local = localBookmarks[id], remote = remoteBookmarks[id];
+      // A removal is retained so that an older device cannot restore the bookmark.
+      const newer = !local || (remote && (remote.at > local.at || (remote.at === local.at && !remote.saved)));
+      out.catalogBookmarks[id] = newer ? remote : local;
     }
     // hồ sơ: lấy bản sửa sau cùng, giữ ngày tạo sớm nhất và các cấp đã thi vượt ở cả hai nơi
     if (!a.profile || !b.profile) out.profile = a.profile || b.profile ? { ...(a.profile || b.profile) } : null;
@@ -127,6 +134,15 @@
       subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
 
       setProfile(profile) { state.profile = { ...(state.profile || {}), ...profile, createdAt: (state.profile && state.profile.createdAt) || now(), updatedAt: now() }; save(); },
+      setCatalogBookmark(id, saved) {
+        if (!/^L7-\d{4}$/.test(id)) return false;
+        const previous = state.catalogBookmarks?.[id];
+        if (!!previous?.saved === saved) return false;
+        const at = Math.max(now(), (previous?.at ?? -1) + 1);
+        state.catalogBookmarks = { ...state.catalogBookmarks, [id]: { at, saved } };
+        save();
+        return true;
+      },
 
       /** Ghi một lượt làm bài thật. xp chỉ được cộng ở đây. */
       recordAttempt(a) {

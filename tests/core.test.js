@@ -29,6 +29,21 @@ test('advanced assessments remember the latest completed result without changing
   assert.deepEqual(mergeStates(second.state, first.state).assessments, merged.assessments);
 });
 
+test('catalogue bookmarks survive reload and a newer removal wins during sync', () => {
+  const { mergeStates } = require('../dist/js/store.js');
+  const storage = memStorage(), id = 'L7-1388';
+  const learner = createStore({ storage, now: () => T0 });
+  assert.equal(learner.setCatalogBookmark('unknown', true), false);
+  assert.equal(learner.setCatalogBookmark(id, true), true);
+  const older = createStore({ storage, now: () => T0 });
+  assert.equal(older.state.catalogBookmarks[id].saved, true);
+  assert.equal(learner.setCatalogBookmark(id, false), true);
+  assert.equal(mergeStates(older.state, learner.state).catalogBookmarks[id].saved, false);
+  assert.deepEqual(mergeStates(older.state, learner.state).catalogBookmarks, mergeStates(learner.state, older.state).catalogBookmarks);
+  assert.equal(learner.setCatalogBookmark(id, true), true);
+  assert.equal(mergeStates(learner.state, older.state).catalogBookmarks[id].saved, true);
+});
+
 test('resume corrects a legacy feedback cursor without skipping the next question or a retry', () => {
   const queue = [{ sid: 'a' }, { sid: 'b' }, { sid: 'a', retry: true }];
   const session = { queue, results: [{ sid: 'a', retry: false }], index: 0 };

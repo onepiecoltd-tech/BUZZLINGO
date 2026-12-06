@@ -109,11 +109,12 @@
         <div class="section-head"><h2>Các chặng trong hành trình</h2><span class="hint">Chọn chương để xem bài</span></div>
         <div id="units" class="chapter-map"></div>
         <section class="catalog-card" aria-labelledby="catalogTitle"><div class="section-head"><div><span class="eyebrow">TRA CỨU THEO CHUẨN</span><h2 id="catalogTitle">Kho từ HSK 3.0</h2></div><button id="loadCatalog" class="secondary" type="button">Mở kho từ</button></div><p id="catalogNote" class="hint">11.092 mục từ · Chuẩn năng lực 2021 · Kho chung cho HSK 7–9.</p><div id="catalogControls" hidden><label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa Việt đã có</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><button id="catalogPractice" class="secondary" type="button" hidden>Luyện nhớ pinyin</button>
+        <label id="catalogMeaningFilter" hidden><input id="catalogHasMeaning" type="checkbox"> Chỉ xem từ có nghĩa Việt</label>
         <section id="catalogDrill" class="catalog-drill" aria-labelledby="catalogDrillTitle" hidden>
           <h3 id="catalogDrillTitle" tabindex="-1">Luyện nhớ cách đọc</h3>
           <p id="catalogDrillPosition" class="hint" role="status"></p>
           <p id="catalogDrillWord" class="catalog-drill-word" lang="zh-Hans"></p>
-          <div id="catalogDrillAnswer" hidden><b id="catalogDrillPinyin"></b><p id="catalogDrillMeaning"></p></div>
+          <div id="catalogDrillAnswer" hidden><b id="catalogDrillPinyin"></b><p id="catalogDrillMeaning"></p><div id="catalogDrillExamples"></div></div>
           <div class="method-actions"><button id="catalogDrillReveal" class="primary" type="button">Hiện pinyin</button><button id="catalogDrillAudio" class="secondary" type="button">Nghe cách đọc</button></div>
           <p id="catalogDrillStatus" class="hint" role="status"></p>
           <div class="method-actions"><button id="catalogDrillPrev" class="secondary" type="button">← Từ trước</button><button id="catalogDrillNext" class="secondary" type="button">Từ tiếp →</button><button id="catalogDrillClose" class="linkbtn" type="button">Đóng luyện từ</button></div>

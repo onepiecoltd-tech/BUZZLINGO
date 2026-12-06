@@ -311,12 +311,20 @@
     $('#toggleMap').setAttribute('aria-expanded', String(mapVisible));
     $('#toggleMap').textContent = mapVisible ? 'Ẩn bản đồ' : 'Hiện bản đồ';
   };
+  const catalogueExampleMarkup = (word) => word.examples?.length ? `<div class="catalog-examples">${word.examples.map((entry) => `<div><small>${esc(entry.lessonTitle)} · ${esc(entry.vi)}</small><p lang="zh-Hans">${esc(entry.zh)}</p><p>${esc(entry.translation)}</p></div>`).join('')}</div>` : '';
+  function catalogMatches() {
+    return B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value, {
+      withMeaning: pathLevel >= 7 && $('#catalogHasMeaning').checked,
+    });
+  }
   function renderCatalog() {
     if (!catalog) return;
-    const matches = B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value);
+    $('#catalogMeaningFilter').hidden = pathLevel < 7;
+    const matches = catalogMatches();
     const shown = matches.slice(0, catalogLimit);
     $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
-    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi)}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p></li>`).join('') : '<li>Không tìm thấy. Thử chữ Hán hoặc pinyin không dấu.</li>';
+    $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi.replaceAll('|', ' / '))}</b><span>${esc(w.pinyin)}</span></div><p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p>
+      ${w.examples?.length ? `<details><summary>Ví dụ từ bài học</summary>${catalogueExampleMarkup(w)}</details>` : ''}</li>`).join('') : '<li>Không có kết quả. Hãy đổi từ tìm kiếm hoặc điều chỉnh bộ lọc.</li>';
     $('#catalogMore').hidden = matches.length <= catalogLimit;
     $('#catalogPractice').hidden = pathLevel < 7 || !matches.length;
   }
@@ -350,6 +358,7 @@
     $('#catalogDrillWord').textContent = word.hanzi.replaceAll('|', ' / ');
     $('#catalogDrillPinyin').textContent = word.pinyin.replaceAll('|', ' / ');
     $('#catalogDrillMeaning').textContent = word.vi || 'Mục này chưa có nghĩa tiếng Việt.';
+    $('#catalogDrillExamples').innerHTML = catalogueExampleMarkup(word);
     $('#catalogDrillAnswer').hidden = true;
     $('#catalogDrillReveal').disabled = false;
     $('#catalogDrillAudio').disabled = false;
@@ -358,7 +367,7 @@
     $('#catalogDrillNext').disabled = index === catalogDeck.words.length - 1;
   }
   $('#catalogPractice').onclick = () => {
-    const words = catalog ? B.Journey.search(catalog.words, pathLevel, $('#catalogSearch').value) : [];
+    const words = catalog ? catalogMatches() : [];
     if (!words.length) return;
     catalogDeck = { words, index: 0, generation: 0 };
     $('#catalogDrill').hidden = false;
@@ -386,7 +395,9 @@
   $('#catalogDrillPrev').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index - 1); };
   $('#catalogDrillNext').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index + 1); };
   $('#catalogDrillClose').onclick = () => { closeCatalogDrill(); $('#catalogPractice').focus(); };
-  $('#catalogSearch').oninput = () => { closeCatalogDrill(); catalogLimit = 40; renderCatalog(); };
+  const updateCatalogSearch = () => { closeCatalogDrill(); catalogLimit = 40; renderCatalog(); };
+  $('#catalogSearch').oninput = updateCatalogSearch;
+  $('#catalogHasMeaning').onchange = updateCatalogSearch;
   $('#catalogMore').onclick = () => { catalogLimit += 40; renderCatalog(); };
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };
   function renderPath() {

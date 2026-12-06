@@ -32,7 +32,7 @@
       const fullPool = [...new Set([...pool, ...newIds, ...sentIds])];
 
       if (lesson.story) steps.push(storyStep(lesson));
-      steps.push({ id: `${lid}:learn`, type: 'learn', unscored: true, coach: coach(0), itemId: newIds[0], skill: 'meaning', title: 'Từ mới của bài', itemIds: newIds });
+      steps.push({ id: `${lid}:learn`, type: 'learn', unscored: true, coach: coach(0), itemId: newIds[0], skill: 'meaning', title: 'Từ mới của bài', itemIds: newIds, glossary: lesson.glossary });
       if (lesson.grammar) steps.push({ id: `${lid}:note`, type: 'note', unscored: true, coach: coach(1), itemId: newIds[0], skill: 'meaning', title: lesson.grammar.title, grammar: lesson.grammar });
 
       // câu hỏi từ mới: mỗi từ một câu (tối đa 8), xoay vòng kỹ năng
@@ -102,7 +102,7 @@
         return buildStep(name, {
           type: 'choice', skill: listening ? 'audio' : 'read', title: listening ? 'Nghe hiểu ngữ cảnh' : 'Đọc và suy luận',
           prompt, options: shuffled.map((label) => [label]), answer: shuffled.indexOf(options[0]), explain,
-          ...(listening ? { audio: { text }, transcript: text, requireAudio: true } : { stimulus: { passage: text } }),
+          ...(listening ? { audio: { text, src: lesson.listeningAudio }, transcript: text, requireAudio: true } : { stimulus: { passage: text } }),
         });
       });
       const responses = ['write', 'translate'].map((name) => {

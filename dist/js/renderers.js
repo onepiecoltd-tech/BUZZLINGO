@@ -21,7 +21,7 @@
 
   /* ---------- khối audio dùng chung ---------- */
   function audioBlock(step, ui) {
-    return `<div class="skill-card audio-card"><div class="audio-row"><button class="audio-btn" id="playAudio" aria-label="Phát âm thanh">🔊</button><button class="audio-btn slow" id="playSlow" aria-label="Phát chậm">🐢</button></div><p class="hint" id="audioNote">Có thể nghe lại nhiều lần.</p></div>`;
+    return `<div class="skill-card audio-card"><div class="audio-row"><button class="audio-btn" id="playAudio" aria-label="Phát âm thanh">🔊</button><button class="audio-btn slow" id="playSlow" aria-label="Phát chậm">🐢</button></div><p class="hint" id="audioNote" role="status">${step.requireAudio && step.audio.src ? 'Giọng Quan thoại tổng hợp · nghe lại tùy ý.' : 'Có thể nghe lại nhiều lần.'}</p></div>`;
   }
   function bindAudio(step, ui, onPlay = () => {}) {
     const play = $('#playAudio', ui.stage), slow = $('#playSlow', ui.stage), note = $('#audioNote', ui.stage);
@@ -43,13 +43,18 @@
       const request = ++playback;
       if (step.requireAudio && !ui.played && !ui.done) note.textContent = 'Đang phát bài nghe…';
       const ok = await A.play(step.audio, rate, { wait: !!step.requireAudio });
-      if (disposed || ui.done || request !== playback) return;
+      if (disposed || request !== playback) return;
+      if (ui.done) {
+        if (step.requireAudio) note.textContent = ok ? 'Đã phát hết bài. Có thể nghe lại.' : 'Chưa phát được bài nghe. Bạn có thể thử lại.';
+        return;
+      }
       if (!ok) return noVoice();
       ui.played = true;
-      note.textContent = 'Có thể nghe lại nhiều lần.';
+      note.textContent = step.requireAudio ? 'Đã phát hết bài. Có thể nghe lại.' : 'Có thể nghe lại nhiều lần.';
       onPlay();
     };
-    play.onclick = go(0.85); slow.onclick = go(0.55);
+    play.onclick = go(step.requireAudio && step.audio.src ? 1 : 0.85);
+    slow.onclick = go(step.requireAudio && step.audio.src ? 0.75 : 0.55);
     // chỉ báo trước khi chắc chắn máy không có giọng Trung; nếu chưa rõ (Safari iOS) thì để lần bấm phát quyết định
     A.whenReady().then(() => { if (A.voiceState() === 'no' && !step.audio.src) noVoice(); });
     return () => degraded;
@@ -65,7 +70,8 @@
       <div class="tone-grid" role="group" aria-label="Các đáp án">${step.options.map((o, i) => `<button class="answer" data-i="${i}" aria-pressed="false"><span class="key">${i + 1}</span><b${zhAttr(o[0])}>${esc(o[0])}</b>${o[1] ? `<small${step.revealSub ? ' class="late" hidden' : ''}>${esc(o[1])}</small>` : ''}</button>`).join('')}</div>
       ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý (được ít XP hơn)</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
       <div class="feedback" id="fb" role="status"></div>
-      ${step.transcript ? `<details id="workshopTranscript" class="info-details" hidden><summary>Mở lời thoại</summary><p class="workshop-passage" lang="zh-Hans">${esc(step.transcript)}</p></details>` : ''}`;
+      ${step.transcript ? `<details id="workshopTranscript" class="info-details" hidden><summary>Mở lời thoại</summary><p class="workshop-passage" lang="zh-Hans">${esc(step.transcript)}</p>
+        ${step.audio?.src ? '<p class="hint">Để luyện shadowing, phát chậm và bắt đầu nói ngay sau giọng mẫu. Khi theo kịp, chuyển sang tốc độ thường.</p>' : ''}</details>` : ''}`;
     const btns = [...ui.stage.querySelectorAll('.answer')];
     let selected = null, hintUsed = false, done = false;
     const canCheck = () => selected != null && (!step.requireAudio || ui.played);
@@ -639,9 +645,12 @@
   }
   function learn(step, ui) {
     const list = step.itemIds.map((id) => C.items[id]).filter(Boolean);
+    const glossary = step.glossary?.length ? `<details class="info-details"><summary>Từ vựng trong ngữ cảnh (${step.glossary.length} mục)</summary>
+      <ul class="ex-list">${step.glossary.map((entry) => `<li><div><b lang="zh-Hans">${esc(entry.hanzi.replaceAll('|', ' / '))}</b> <span class="pinyin">${esc(entry.pinyin)}</span> · ${esc(entry.vi)}</div>
+        <div lang="zh-Hans">${esc(entry.zh)}</div><div class="hint">${esc(entry.translation)}</div></li>`).join('')}</ul></details>` : '';
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
       <p class="lead">Chạm loa để nghe từng từ. Đọc to theo, rồi bấm Tiếp tục để luyện.</p>
-      <ul class="learn-list">${list.map((it) => `<li><span class="lz" lang="zh-Hans">${esc(it.hanzi)}</span><span class="lp">${esc(it.pinyin)}</span><span class="lv">${esc(it.vi)}${it.kind === 'name' || it.extra ? ' <small class="tag-extra">ngoài HSK</small>' : ''}</span>${playBtn(it.hanzi.replace(/[？?！!。，,]/g, ''), `Nghe ${it.pinyin}`)}</li>`).join('')}</ul>`;
+      <ul class="learn-list">${list.map((it) => `<li><span class="lz" lang="zh-Hans">${esc(it.hanzi)}</span><span class="lp">${esc(it.pinyin)}</span><span class="lv">${esc(it.vi)}${it.kind === 'name' || it.extra ? ' <small class="tag-extra">ngoài HSK</small>' : ''}</span>${playBtn(it.hanzi.replace(/[？?！!。，,]/g, ''), `Nghe ${it.pinyin}`)}</li>`).join('')}</ul>${glossary}`;
     bindSay(ui.stage);
     ui.setReady(true);
     ui.onCheck = () => ui.finish({ unscored: true });

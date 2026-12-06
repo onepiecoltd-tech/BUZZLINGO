@@ -97,3 +97,8 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .catalog-drill-word{font-size:clamp(30px,5vw,48px);margin-block:14px;overflow-wrap:anywhere}
 #catalogDrillAnswer{margin-bottom:14px}
 #catalogDrillAnswer p{margin:5px 0}
+#catalogMeaningFilter{display:block;margin-block:12px}
+#catalogHasMeaning{width:auto;accent-color:#eac56e}
+.catalog-results .catalog-examples,.catalog-results .catalog-examples>div{display:block}
+.catalog-examples>div{border-inline-start:2px solid var(--line);padding-inline-start:10px;margin-block:10px}
+.catalog-examples p{margin-block:4px;overflow-wrap:anywhere}

@@ -1,0 +1,76 @@
+{
+  "h7-workshop-1": {
+    "source": "图书角只在志愿者到位的工作日晚间延长开放。试行结束后，是否保留新时段还要由委员会决定。",
+    "model": "Góc đọc sách chỉ mở cửa muộn vào buổi tối những ngày làm việc có đủ tình nguyện viên trực. Khi đợt thử kết thúc, ủy ban mới quyết định có giữ khung giờ mới hay không.",
+    "criteria": [
+      "Giữ phạm vi «chỉ vào buổi tối những ngày làm việc có đủ tình nguyện viên».",
+      "Nêu đúng bên quyết định và thời điểm quyết định."
+    ]
+  },
+  "h7-workshop-2": {
+    "source": "居民代表原则上赞成延长活动时间，但请主持人先确认轮值安排。双方同意把表决留到下次会议。",
+    "model": "Đại diện cư dân nhất trí về nguyên tắc với việc kéo dài thời gian hoạt động, song đề nghị người chủ trì xác nhận lịch luân phiên trực trước. Hai bên thống nhất để việc biểu quyết đến cuộc họp sau.",
+    "criteria": [
+      "Phân biệt đồng ý về nguyên tắc với quyết định chính thức.",
+      "Giữ đúng thứ tự xác nhận lịch trực rồi mới biểu quyết."
+    ]
+  },
+  "h7-workshop-3": {
+    "source": "如果晚间无人巡查，管理方将暂缓开放自习室。试点期间如发现消防通道被占用，应先清理，再评估是否继续开放。",
+    "model": "Nếu buổi tối không có người tuần tra, ban quản lý sẽ tạm hoãn mở phòng tự học. Trong thời gian thử nghiệm, nếu phát hiện lối thoát hiểm bị chắn, cần dọn lối trước rồi đánh giá xem có tiếp tục mở cửa hay không.",
+    "criteria": [
+      "Dịch 暂缓 thành «tạm hoãn» và giữ điều kiện thiếu người tuần tra.",
+      "Giữ trình tự dọn lối thoát hiểm trước, đánh giá việc mở cửa sau."
+    ]
+  },
+  "h8-workshop-1": {
+    "source": "两轮调查的满意率相差二十个百分点。由于第二轮新增了线上填写渠道，受访者构成可能发生了变化，现有数据还不足以说明服务质量提高了。",
+    "model": "Tỷ lệ hài lòng của hai đợt khảo sát chênh nhau 20 điểm phần trăm. Vì đợt hai có thêm hình thức trả lời trực tuyến, thành phần người trả lời có thể đã thay đổi. Dữ liệu hiện có chưa đủ để kết luận chất lượng dịch vụ đã cải thiện.",
+    "criteria": [
+      "Dùng «điểm phần trăm» cho 百分点.",
+      "Giữ cả mức độ bất định về thành phần mẫu lẫn giới hạn của kết luận."
+    ]
+  },
+  "h8-workshop-2": {
+    "source": "登记表统计的是到访人次，调查报告统计的是访客人数。同一名居民如果来了三次，前者记三人次，后者只记一人。引用这两项数据时，应分别注明统计口径。",
+    "model": "Sổ đăng ký thống kê số lượt đến, còn báo cáo khảo sát thống kê số người đến. Nếu một cư dân ghé ba lần, sổ đăng ký ghi ba lượt, còn báo cáo chỉ tính một người. Khi trích dẫn, cần ghi rõ cách tính của từng số liệu.",
+    "criteria": [
+      "Phân biệt số lượt đến với số người đến.",
+      "Nêu đúng phép đếm ba lượt và một người, đồng thời giữ yêu cầu ghi rõ cách tính."
+    ]
+  },
+  "h8-workshop-3": {
+    "source": "虽然晚间到访人数在试行期间有所增加，但这段时间恰逢学校放假。为检验增长是否与延长开放有关，研究组计划开学后沿用原来的方法再观察两周，公布时只提供汇总数据。",
+    "model": "Tuy lượng khách đến vào buổi tối có tăng trong thời gian thử nghiệm, giai đoạn này lại trùng với kỳ nghỉ của trường. Để kiểm tra liệu mức tăng có liên quan đến việc kéo dài giờ mở cửa hay không, nhóm nghiên cứu dự định theo dõi thêm hai tuần sau khi trường học trở lại bằng phương pháp cũ. Khi công bố, nhóm chỉ cung cấp số liệu tổng hợp.",
+    "criteria": [
+      "Giữ kỳ nghỉ là yếu tố có thể ảnh hưởng đến kết quả.",
+      "Nêu đúng thời điểm, thời lượng quan sát và phạm vi dữ liệu được công bố."
+    ]
+  },
+  "h9-workshop-1": {
+    "source": "展板保留了“社区像一张网”这个比喻，并补充了邻居代收包裹的例子；字幕篇幅有限，因此改用“社区靠日常互助维系”。两个版本都把例子限定为部分居民的经历，以免观众把它理解为人人遵守的习俗。",
+    "model": "Bảng trưng bày giữ cách ví von «khu phố như một tấm lưới» và bổ sung ví dụ hàng xóm nhận hộ bưu kiện. Vì phụ đề phải ngắn, bản phụ đề diễn đạt thành «khu phố gắn kết nhờ sự giúp đỡ nhau hằng ngày». Cả hai bản đều nói rõ đây là trải nghiệm của một số cư dân, tránh để khán giả hiểu đó là phong tục mọi người đều làm theo.",
+    "criteria": [
+      "Chuyển đủ hai cách diễn đạt và lý do phụ đề dùng bản ngắn.",
+      "Giữ rõ phạm vi «một số cư dân» để tránh khái quát hóa."
+    ]
+  },
+  "h9-workshop-2": {
+    "source": "居民代表同意保留晚间自习，前提是室外讨论最迟在八点半结束。双方将先试行两周，再依据核实过的投诉记录讨论是否调整时间。主持人强调，这次会议只确认试行安排，长期开放方案仍待评估。",
+    "model": "Đại diện cư dân đồng ý duy trì việc tự học buổi tối với điều kiện các cuộc thảo luận ngoài trời kết thúc muộn nhất lúc 8 giờ 30 tối. Hai bên sẽ thử trong hai tuần rồi dựa vào các phản ánh đã được xác minh để bàn xem có điều chỉnh giờ hay không. Người chủ trì nhấn mạnh cuộc họp lần này chỉ xác nhận lịch thử nghiệm. Phương án mở cửa dài hạn vẫn chờ đánh giá.",
+    "criteria": [
+      "Giữ mốc «muộn nhất lúc 8 giờ 30 tối» và thời gian thử hai tuần.",
+      "Phân biệt thỏa thuận thử nghiệm với phương án dài hạn.",
+      "Giữ yêu cầu xác minh phản ánh trước khi dùng làm căn cứ."
+    ]
+  },
+  "h9-workshop-3": {
+    "source": "由于扩建经费尚未落实，工作组决定先开展志愿者培训，并在一个月内完成双语指南初稿。两组居民试读后将填写同一份问卷。若误解只出现在一个语言版本中，工作组将先核对译文，再决定是否调整发布计划。",
+    "model": "Do kinh phí mở rộng vẫn chưa được bố trí, nhóm công tác quyết định ưu tiên đào tạo tình nguyện viên và hoàn thành bản nháp tài liệu song ngữ trong một tháng. Sau khi đọc thử, hai nhóm cư dân sẽ trả lời cùng một bộ câu hỏi. Nếu chỗ hiểu nhầm chỉ xuất hiện ở một bản ngôn ngữ, nhóm sẽ đối chiếu bản dịch trước rồi mới quyết định có điều chỉnh kế hoạch công bố hay không.",
+    "criteria": [
+      "Giữ đúng lý do hoãn mở rộng và hai việc được ưu tiên.",
+      "Nêu rõ hai nhóm trả lời cùng một bộ câu hỏi.",
+      "Giữ đúng điều kiện phát sinh và trình tự đối chiếu bản dịch trước khi quyết định."
+    ]
+  }
+}

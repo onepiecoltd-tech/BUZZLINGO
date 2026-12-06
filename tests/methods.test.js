@@ -197,6 +197,30 @@ test('a restored workshop draft counts only Han characters and remains editable'
   assert.equal(el('workshopLength').textContent, '0 chữ Hán');
   assert.equal(saved, 'HSK 9');
 });
+test('Chinese-to-Vietnamese translation accepts a saved Vietnamese draft and rejects blank or Han-only input', () => {
+  const c = { window: { Buzz: {} }, document: { addEventListener() {} } };
+  vm.runInNewContext(source('renderers.js'), c);
+  const ui = uiDouble();
+  ui.draft = { read: () => 'Ủy ban sẽ xem lại.', write() {} };
+  c.window.Buzz.Render.extendedResponse({
+    criteria: ['Giữ đúng chủ thể.'], model: 'Ủy ban sẽ xem xét lại.', responseLang: 'vi',
+    translationSource: { text: '委员会将重新审查。', lang: 'zh-Hans' },
+  }, ui);
+  const draft = ui.stage.querySelector('#workshopDraft');
+  const compare = ui.stage.querySelector('#workshopCompare');
+  assert.equal(draft.lang, 'vi');
+  assert.equal(draft.value, 'Ủy ban sẽ xem lại.');
+  assert.equal(compare.disabled, false);
+  assert.equal(ui.stage.querySelector('#workshopModel').hidden, true);
+  for (const value of ['   ', '委员会', '12']) {
+    draft.value = value;
+    draft.oninput();
+    assert.equal(compare.disabled, true);
+  }
+  draft.value = 'Hội đồng sẽ xem lại.';
+  draft.oninput();
+  assert.equal(compare.disabled, false);
+});
 test('audio replacement cancels previous wait; stale callbacks do not end new playback', async () => {
   const h = audioHarness(); const first = h.api.play({ text: '你好' }, .85, { wait: true });
   const second = h.api.play({ text: '谢谢' }, .85, { wait: true });

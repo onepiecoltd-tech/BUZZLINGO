@@ -10,6 +10,19 @@
 
   const hash = (s) => { let h = 2166136261; for (const c of String(s)) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
   const COACH = ['bap', 'blu'];
+  const assessmentSections = [
+    ['listen', 'Nghe', true], ['read', 'Đọc', true], ['write', 'Viết', false],
+    ['translate', 'Dịch Việt → Trung', false], ['translate-vi', 'Dịch Trung → Việt', false], ['speak', 'Nói', false],
+  ];
+
+  function assessmentReport(steps, results) {
+    const byId = new Map(results.map((result) => [result.sid, result]));
+    return assessmentSections.map(([key, title, objective]) => {
+      const group = steps.filter((step) => step.assessmentSection === key);
+      const answered = group.map((step) => byId.get(step.id)).filter((result) => result && !result.skipped && !result.degraded);
+      return { title, objective, total: group.length, answered: answered.length, correct: answered.filter((result) => result.correct).length };
+    });
+  }
 
   function create(content) {
     const items = content.items;
@@ -109,8 +122,11 @@
         const [prompt, model, criteria] = lesson.workshop[name];
         return buildStep(name, {
           type: 'extendedResponse', skill: name === 'write' ? 'write' : 'produce',
-          title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', prompt, model, criteria,
-          ...(name === 'write' ? { sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {}),
+          title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', model, criteria,
+          ...(name === 'write' ? { prompt, sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {
+            prompt: 'Dịch sang tiếng Trung và giữ đúng ý của nguyên văn.',
+            translationSource: { text: prompt, lang: 'vi' },
+          }),
         });
       });
       const [prompt, model, criteria] = lesson.workshop.speak;
@@ -118,7 +134,35 @@
         type: 'speak', skill: 'speak', title: 'Trình bày quan điểm', prompt, hanzi: model,
         audio: { text: model }, tips: criteria, recall: true, openResponse: true,
       });
+      const reverse = lesson.workshop.reverseTranslation;
+      if (reverse) {
+        responses.push(buildStep('translate-vi', {
+          type: 'extendedResponse', skill: 'produce', title: 'Dịch Trung → Việt',
+          prompt: 'Dịch sang tiếng Việt tự nhiên. Giữ đúng ý, điều kiện và mức độ chắc chắn của nguyên văn.',
+          translationSource: { text: reverse.source, lang: 'zh-Hans' },
+          responseLang: 'vi', model: reverse.model, criteria: reverse.criteria,
+        }));
+      }
       return [...comprehension, ...responses, speak];
+    }
+
+    function advancedAssessment(lessons, rng = Math.random) {
+      if (lessons.length !== 3 || !lessons.every((lesson) => lesson?.assessment && lesson.workshop?.reverseTranslation)) return [];
+      const baseSteps = lessons.map((lesson) => workshopSteps(lesson, `${lesson.id}.0`, rng));
+      const readingAndListening = assessmentSections.slice(0, 2).flatMap(([key, title], index) => lessons.map((lesson, i) => {
+        const [prompt, choices, explain] = lesson.assessment[key];
+        const options = Q.shuffle(choices, rng);
+        return {
+          ...baseSteps[i][index], id: `${lesson.id}:assessment-${key}`, title: `${title} · Câu ${i + 1}`,
+          prompt, explain, options: options.map((option) => [option]), answer: options.indexOf(choices[0]),
+          assessmentSection: key, allowSkip: true,
+        };
+      }));
+      const openResponses = assessmentSections.slice(2).map(([key], index) => {
+        const step = baseSteps[index % lessons.length].find((candidate) => candidate.id.endsWith(`:workshop-${key}`));
+        return { ...step, id: step.id.replace(':workshop-', ':assessment-'), assessmentSection: key };
+      });
+      return [...readingAndListening, ...openResponses];
     }
 
     function writeItemId(ch) {
@@ -159,8 +203,8 @@
       return qb.set(sample, ['meaning', 'audio', 'read'], n, { pool: ids }).map((q, i) => ({ ...q, id: `placement:${level}:${i}:${hash(q.id)}` }));
     }
 
-    return { stepsFor, storyStep, checkpoint, placement, writeItemId };
+    return { stepsFor, storyStep, checkpoint, placement, advancedAssessment, writeItemId };
   }
 
-  return { create, hash };
+  return { create, hash, assessmentReport };
 });

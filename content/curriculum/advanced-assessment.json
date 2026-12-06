@@ -1,0 +1,182 @@
+{
+  "h7-workshop-1": {
+    "listen": [
+      "Ban tổ chức thu thập thông tin bằng cách nào trong tuần thử?",
+      [
+        "Đếm lượt đến buổi tối và lấy ý kiến qua phiếu.",
+        "Chỉ phỏng vấn những người đọc sách buổi sáng.",
+        "So sánh số sách mượn với tháng trước."
+      ],
+      "记录每天晚间的到访人数 và 填写意见表 là hai cách thu thập thông tin."
+    ],
+    "read": [
+      "Vì sao cần hai người trực luân phiên?",
+      [
+        "Để duy trì phương án mở cửa đến 9 giờ tối vào ngày làm việc.",
+        "Để thay thế toàn bộ nhân viên vào cuối tuần.",
+        "Để ghi số sách mượn sau khi thư viện đã đóng."
+      ],
+      "两名志愿者轮值 là điều kiện nhân lực để triển khai phương án mở muộn."
+    ]
+  },
+  "h7-workshop-2": {
+    "listen": [
+      "Đại diện tình nguyện viên muốn xác minh điều gì?",
+      [
+        "Cuối tuần có đủ người luân phiên trực hay không.",
+        "Cư dân có muốn dời hoạt động sang buổi sáng hay không.",
+        "Phòng sinh hoạt có đủ chỗ cho hai nhóm hay không."
+      ],
+      "Đại diện không phản đối việc tăng thời lượng, nhưng muốn 核实周末有没有足够的人轮值."
+    ],
+    "read": [
+      "Việc gì vẫn cần làm trước khi thực hiện phương án chung?",
+      [
+        "Xác nhận lịch thử với người phụ trách địa điểm.",
+        "Đổi kế hoạch sang hai buổi mỗi tuần.",
+        "Đợi công bố phản hồi của người tham gia."
+      ],
+      "仍需与场地负责人确认 cho biết phương án vẫn cần phía phụ trách địa điểm xác nhận."
+    ]
+  },
+  "h7-workshop-3": {
+    "listen": [
+      "Điều kiện nào phải cùng được đáp ứng trước khi mở phòng?",
+      [
+        "Lối thoát hiểm thông thoáng và có người tuần tra buổi tối.",
+        "Có thêm kệ sách và được phép nhận nhóm đông người.",
+        "Có đủ bàn học và thu được phản hồi trong hai tuần."
+      ],
+      "两项条件 chỉ hai việc được nêu liền trước: giữ lối thoát hiểm trống và có người tuần tra."
+    ],
+    "read": [
+      "Thông tin nào được dùng để cân nhắc mở rộng thử nghiệm?",
+      [
+        "Số người sử dụng và các vấn đề ghi nhận hằng ngày.",
+        "Số lượt đặt chỗ theo nhóm.",
+        "Số ý kiến thu được trước khi mở cửa."
+      ],
+      "每天登记使用人数及发现的问题 nêu dữ liệu quản lý sẽ xem lại sau hai tuần."
+    ]
+  },
+  "h8-workshop-1": {
+    "listen": [
+      "Tỷ lệ 48/60 có thể dùng để nói về nhóm nào?",
+      [
+        "Những người đã trả lời bảng hỏi.",
+        "Toàn thể cư dân trong khu phố.",
+        "Riêng người dùng phòng vào ban ngày."
+      ],
+      "只能说明受访者的倾向 giới hạn kết luận trong nhóm trả lời."
+    ],
+    "read": [
+      "Cách thu phiếu đã thay đổi thế nào giữa hai đợt?",
+      [
+        "Đợt hai mở thêm hình thức điền trực tuyến.",
+        "Đợt hai chỉ nhận phiếu giấy tại chỗ.",
+        "Đợt hai chuyển hoàn toàn sang phỏng vấn qua điện thoại."
+      ],
+      "第二轮同时开放了线上填写 cho biết cách thu trực tuyến được bổ sung."
+    ]
+  },
+  "h8-workshop-2": {
+    "listen": [
+      "Một người ghé ba lần sẽ được ghi thế nào?",
+      [
+        "Ba lượt trong sổ đăng ký, một người trong báo cáo.",
+        "Một lượt trong cả hai nguồn.",
+        "Ba người trong cả hai nguồn."
+      ],
+      "人次 đếm lượt ghé. 报告数的是不同的人 nghĩa là báo cáo đếm người riêng biệt."
+    ],
+    "read": [
+      "Vì sao số người trong bản tin ít hơn số trong bài báo?",
+      [
+        "Bản tin chỉ tính người tham dự trọn buổi.",
+        "Bản tin sử dụng dữ liệu của một giai đoạn khác.",
+        "Bài báo chỉ đếm người ở lại đến cuối buổi."
+      ],
+      "只统计参加完整活动的人 là tiêu chí chặt hơn việc điểm danh ít nhất một lần."
+    ]
+  },
+  "h8-workshop-3": {
+    "listen": [
+      "Để kiểm tra vai trò của kỳ nghỉ, người nói đề xuất làm gì?",
+      [
+        "Tiếp tục ghi trong hai tuần sau khi trường mở lại, bằng phương pháp cũ.",
+        "Dừng ghi số liệu tới kỳ nghỉ tiếp theo.",
+        "Đổi cách đếm rồi so sánh trực tiếp với số liệu cũ."
+      ],
+      "开学后再记录两周 và 保留原来的统计方法 mô tả hai phần của đề xuất."
+    ],
+    "read": [
+      "Nhóm nghiên cứu xử lý thế nào khi một khung giờ chỉ có một người?",
+      [
+        "Gộp với khung giờ liền kề trước khi công bố.",
+        "Công bố tên người dùng để giải thích.",
+        "Xóa tất cả số liệu trong ngày đó."
+      ],
+      "与相邻时段合并后再公布 là cách tránh để lộ thông tin từ nhóm quá nhỏ."
+    ]
+  },
+  "h9-workshop-1": {
+    "listen": [
+      "Vì sao người dịch nên nói «một số cư dân làm như vậy»?",
+      [
+        "Để khán giả hiểu đây là ví dụ có phạm vi giới hạn.",
+        "Để khẳng định đây là hoạt động bắt buộc của địa phương.",
+        "Để đề nghị khán giả tổ chức một buổi nấu ăn."
+      ],
+      "保留原话的范围 nghĩa là giữ đúng phạm vi mà người nói đã nêu."
+    ],
+    "read": [
+      "Tại sao phiên bản phụ đề đổi cách nói «khu phố như tấm lưới»?",
+      [
+        "Phụ đề cần gợi chủ đề nhanh trong thời gian hiển thị ngắn.",
+        "Người xem phụ đề đã phản đối phép ví von.",
+        "Người làm triển lãm muốn bỏ hoàn toàn ý giúp đỡ nhau."
+      ],
+      "字幕的主要作用是在短时间内提示视频主题 giải thích sự khác biệt về chức năng."
+    ]
+  },
+  "h9-workshop-2": {
+    "listen": [
+      "Vì sao người chủ trì đề nghị quản lý trong và ngoài nhà riêng?",
+      [
+        "Để giữ thời gian học trong nhà và hạn chế tiếng ồn từ tụ tập ngoài trời.",
+        "Để chia đều số tình nguyện viên theo tuổi.",
+        "Để áp cùng một giờ đóng cửa cho mọi hoạt động."
+      ],
+      "室内按原有值班制度 quản lý việc học. 室外活动须按时结束 xử lý lo ngại về tiếng ồn."
+    ],
+    "read": [
+      "Khi có khiếu nại, bước đầu tiên là gì?",
+      [
+        "Xác minh cụ thể thời gian và địa điểm.",
+        "Tự động kết thúc đợt thử.",
+        "Áp dụng ngay giờ mở cửa dài hạn."
+      ],
+      "先核实具体时段和地点 là bước xử lý trước khi thảo luận điều chỉnh."
+    ]
+  },
+  "h9-workshop-3": {
+    "listen": [
+      "Tổ chức sẽ công bố thông tin nào để theo dõi hai dự án trước mắt?",
+      [
+        "Số người tham gia đào tạo và lịch sử sửa hướng dẫn sau khi đọc thử.",
+        "Ngân sách mở rộng đã được phê duyệt và ngày khởi công.",
+        "Chỉ số tình nguyện viên đăng ký cho tháng tiếp theo."
+      ],
+      "培训参与人数 và 指南试读后的修改记录 là hai thông tin được nêu."
+    ],
+    "read": [
+      "Vì sao nhóm mời người đọc diễn đạt lại chỉ dẫn bằng lời của mình?",
+      [
+        "Để kiểm tra họ thực sự hiểu quy trình.",
+        "Để đánh giá trí nhớ từng chữ của bản dịch.",
+        "Để thay bảng hỏi bằng phỏng vấn tự do."
+      ],
+      "以了解他们是否真的明白流程 nêu mục tiêu kiểm tra mức độ hiểu."
+    ]
+  }
+}

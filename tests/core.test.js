@@ -8,6 +8,42 @@ const T0 = new Date(2026, 9, 14, 10, 0, 0).getTime();
 const DAY = SRS.DAY;
 const memStorage = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m }; };
 
+test('advanced assessments remember the latest completed result without changing lesson progress, attempts or SRS', () => {
+  const { mergeStates } = require('../dist/js/store.js');
+  const storage = memStorage();
+  const first = createStore({ storage, now: () => T0 });
+  const second = createStore({ now: () => T0 + DAY });
+  first.setSession({ lessonId: 'h7-story-1' });
+  assert.equal(first.saveAssessment(7, [{ total: 3, answered: 0, correct: 0 }]), false);
+  assert.equal(first.saveAssessment(7, [{ total: 3, answered: 3, correct: 3 }]), true);
+  assert.equal(second.saveAssessment(7, [{ total: 3, answered: 1, correct: 0 }]), true);
+  const restored = createStore({ storage, now: () => T0 });
+  assert.equal(restored.state.assessments[7].sections[0].correct, 3);
+  assert.equal(restored.state.session.lessonId, 'h7-story-1');
+  assert.equal(restored.stats().attempts, 0);
+  assert.equal(restored.stats().totalXp, 0);
+  assert.deepEqual(restored.state.lessons, {});
+  assert.deepEqual(restored.allCards(), []);
+  const merged = mergeStates(first.state, second.state);
+  assert.deepEqual(merged.assessments, second.state.assessments);
+  assert.deepEqual(mergeStates(second.state, first.state).assessments, merged.assessments);
+});
+
+test('catalogue bookmarks survive reload and a newer removal wins during sync', () => {
+  const { mergeStates } = require('../dist/js/store.js');
+  const storage = memStorage(), id = 'L7-1388';
+  const learner = createStore({ storage, now: () => T0 });
+  assert.equal(learner.setCatalogBookmark('unknown', true), false);
+  assert.equal(learner.setCatalogBookmark(id, true), true);
+  const older = createStore({ storage, now: () => T0 });
+  assert.equal(older.state.catalogBookmarks[id].saved, true);
+  assert.equal(learner.setCatalogBookmark(id, false), true);
+  assert.equal(mergeStates(older.state, learner.state).catalogBookmarks[id].saved, false);
+  assert.deepEqual(mergeStates(older.state, learner.state).catalogBookmarks, mergeStates(learner.state, older.state).catalogBookmarks);
+  assert.equal(learner.setCatalogBookmark(id, true), true);
+  assert.equal(mergeStates(learner.state, older.state).catalogBookmarks[id].saved, true);
+});
+
 test('resume corrects a legacy feedback cursor without skipping the next question or a retry', () => {
   const queue = [{ sid: 'a' }, { sid: 'b' }, { sid: 'a', retry: true }];
   const session = { queue, results: [{ sid: 'a', retry: false }], index: 0 };

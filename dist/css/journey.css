@@ -90,6 +90,11 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 
 .workshop-passage{font-size:clamp(18px,2.1vw,23px);line-height:1.85;overflow-wrap:anywhere}
 .workshop-criteria{line-height:1.7;padding-inline-start:1.4rem}
+.assessment-card{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-block:12px}
+.assessment-card>div{flex:1 1 260px}
+.assessment-card h3,.assessment-card p{margin-block:4px}
+.assessment-rows{list-style:none;margin:12px 0;padding:0;text-align:start}
+.assessment-rows li{display:flex;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 .shell .lesson-rows .translation-link{width:auto;min-height:44px;margin:0 0 4px 48px;padding:6px 10px;color:#f2d68d;text-decoration:underline;background:transparent}
 #workshopDraft{width:100%;resize:vertical;min-height:9rem}
 #workshopModel{margin-block:1rem}

@@ -5,6 +5,7 @@ const root = new URL('../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-stories.json', root)));
 const workshops = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-workshops.json', root)));
 const translations = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-translation.json', root)));
+const assessments = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-assessment.json', root)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('dist/content/hsk-catalog.json', root)));
 const audio = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-audio.json', root)));
 const vocabulary = new Set(catalogue.words.flatMap((w) => w.hanzi.split('|')).filter((w) => /^[\p{Script=Han}]+$/u.test(w)));
@@ -70,6 +71,11 @@ for (const level of [7, 8, 9]) {
   workshops.filter((workshop) => workshop.level === level).forEach((workshop, index) => {
     const id = `h${level}-workshop-${index + 1}`;
     const reverseTranslation = translations[id];
+    const assessment = assessments[id];
+    for (const skill of ['listen', 'read']) {
+      const [prompt, options, reason] = assessment?.[skill] || [];
+      if (!prompt || !reason || options?.length !== 3 || new Set(options).size !== 3) throw new Error(`Invalid assessment for ${id}: ${skill}`);
+    }
     if (!reverseTranslation?.source || !reverseTranslation.model || reverseTranslation.criteria?.length < 2) {
       throw new Error(`Missing Chinese-to-Vietnamese translation for ${id}`);
     }
@@ -91,6 +97,7 @@ for (const level of [7, 8, 9]) {
       id, level, unit: workshopUnit.id, n: unit.lessonIds.length + index + 1,
       title: workshop.title, intro: workshop.goal, minutes: 22, words, dialogue, glossary: lessonGlossaries.get(id),
       listeningAudio: workshopAudio(id, workshop.listen[0]),
+      assessment,
       grammar: { title, note, ex: [dialogue.find((line) => title.split('…').filter(Boolean).every((part) => line.zh.includes(part))) || dialogue[1]] },
       workshop: { ...Object.fromEntries(['listen', 'read', 'write', 'translate', 'speak'].map((skill) => [skill, workshop[skill]])), reverseTranslation },
     };

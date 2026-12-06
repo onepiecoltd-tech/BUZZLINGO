@@ -100,6 +100,28 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
     }
   }
   assert.equal(clips.size, 9);
+  for (const level of [7, 8, 9]) {
+    const lessons = Object.values(C.lessons).filter((lesson) => lesson.level === level && lesson.workshop);
+    const quiz = generator.advancedAssessment(lessons, () => 0.5);
+    assert.deepEqual(quiz.map((step) => step.assessmentSection), ['listen', 'listen', 'listen', 'read', 'read', 'read', 'write', 'translate', 'translate-vi', 'speak']);
+    assert.equal(new Set(quiz.map((step) => step.id)).size, quiz.length);
+    assert.deepEqual(generator.advancedAssessment(lessons.slice(0, 2)), []);
+    assert.ok(quiz.every((step) => step.noSchedule && C.items[step.itemId]));
+    for (const [i, step] of quiz.slice(0, 6).entries()) {
+      const lesson = lessons[i % 3];
+      const skill = i < 3 ? 'listen' : 'read';
+      assert.equal(step.options[step.answer][0], lesson.assessment[skill][1][0]);
+      assert.notEqual(step.prompt, lesson.workshop[skill][1]);
+      assert.ok(step.allowSkip);
+      if (skill === 'listen') assert.equal(step.audio.src, lesson.listeningAudio);
+    }
+    const report = LessonGen.assessmentReport(quiz, [
+      { sid: quiz[0].id, correct: true }, { sid: quiz[1].id, skipped: true },
+      { sid: quiz[2].id, correct: true, degraded: true }, { sid: quiz[6].id, correct: true, verified: false },
+    ]);
+    assert.deepEqual(report[0], { title: 'Nghe', objective: true, total: 3, answered: 1, correct: 1 });
+    assert.deepEqual(report[2], { title: 'Viết', objective: false, total: 1, answered: 1, correct: 1 });
+  }
 });
 
 test('enrichment preserves authored story and is idempotent', () => {

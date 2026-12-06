@@ -19,6 +19,8 @@ The application opens all HSK 1–9 destinations and every available lesson with
 - The workshops follow the five skill areas of the shared [Chinese Test Service HSK 7–9 exam](https://www.chinesetest.cn/HSK/7-9). Their passages are shorter than exam passages, and the lessons are BUZZLINGO practice, with no official score or full-length mock exam.
 - The nine workshop listening passages use pre-rendered Mandarin MP3s with normal and slow playback. Device speech remains available if a clip fails to load. Learners can replay the audio with the transcript after answering and practice shadowing.
 
+Each advanced level offers a BUZZLINGO self-check with three listening and three reading questions based on workshop materials, plus writing, translation in both directions, and speaking. The latest completed attempt saves a summary by skill. The self-check tracks skipped items, gives no XP, and leaves the active lesson and spaced repetition schedule intact.
+
 ## Build and verification
 
 ```sh

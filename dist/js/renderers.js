@@ -32,6 +32,10 @@
       if (!n || ui.done || disposed) return; // đã chuyển sang bước khác
       degraded = !step.requireAudio;
       const reason = A.voiceState() === 'no' && !step.audio.src ? 'Thiết bị này chưa có giọng Mandarin.' : 'Chưa phát được bài nghe.';
+      if (step.allowSkip) {
+        n.textContent = `${reason} Bạn có thể thử lại hoặc bỏ qua câu này.`;
+        return;
+      }
       n.innerHTML = `${reason} Bạn có thể thử lại hoặc <button class="linkbtn" id="skipAudio">bỏ qua bước nghe này</button>.`;
       const transcript = $('#workshopTranscript', ui.stage);
       $('#skipAudio', ui.stage).onclick = () => {
@@ -69,10 +73,12 @@
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2><p class="lead">${esc(step.prompt)}</p>${step.audio ? audioBlock(step, ui) : ''}${stim}
       <div class="tone-grid" role="group" aria-label="Các đáp án">${step.options.map((o, i) => `<button class="answer" data-i="${i}" aria-pressed="false"><span class="key">${i + 1}</span><b${zhAttr(o[0])}>${esc(o[0])}</b>${o[1] ? `<small${step.revealSub ? ' class="late" hidden' : ''}>${esc(o[1])}</small>` : ''}</button>`).join('')}</div>
       ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý (được ít XP hơn)</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
+      ${step.allowSkip ? '<button class="linkbtn" id="skipChoice" type="button">Bỏ qua câu</button>' : ''}
       <div class="feedback" id="fb" role="status"></div>
       ${step.transcript ? `<details id="workshopTranscript" class="info-details" hidden><summary>Mở lời thoại</summary><p class="workshop-passage" lang="zh-Hans">${esc(step.transcript)}</p>
         ${step.audio?.src ? '<p class="hint">Để luyện shadowing, phát chậm và bắt đầu nói ngay sau giọng mẫu. Khi theo kịp, chuyển sang tốc độ thường.</p>' : ''}</details>` : ''}`;
     const btns = [...ui.stage.querySelectorAll('.answer')];
+    const skip = $('#skipChoice', ui.stage);
     let selected = null, hintUsed = false, done = false;
     const canCheck = () => selected != null && (!step.requireAudio || ui.played);
     const degradedFn = step.audio ? bindAudio(step, ui, () => { if (canCheck()) ui.setReady(true); }) : () => false;
@@ -83,12 +89,20 @@
       ui.setReady(canCheck());
     };
     btns.forEach((b, i) => (b.onclick = () => select(i)));
+    if (skip) skip.onclick = () => {
+      done = true;
+      skip.disabled = true;
+      btns.forEach((b) => { b.disabled = true; });
+      if (step.audio) A.stop();
+      ui.finish({ skipped: true });
+    };
     ui.onKey = (e) => { if (/^[1-9]$/.test(e.key) && +e.key <= btns.length) select(+e.key - 1); };
     const hb = $('#hintBtn', ui.stage);
     if (hb) hb.onclick = () => { hintUsed = true; const box = $('#hintBox', ui.stage); box.hidden = false; box.textContent = step.hint; hb.hidden = true; };
     ui.onCheck = () => {
       if (!canCheck() || done) return;
       done = true;
+      if (skip) skip.disabled = true;
       const ok = selected === step.answer;
       btns.forEach((b, j) => { b.disabled = true; if (j === step.answer) b.classList.add('correct'); else if (j === selected) b.classList.add('wrong'); });
       ui.stage.querySelectorAll('.late').forEach((n) => (n.hidden = false));
@@ -98,7 +112,7 @@
       const info = ui.finish({ correct: ok, hintUsed, degraded: degradedFn(), answer: step.options[selected][0] });
       fb.className = `feedback show ${ok ? 'ok' : 'no'}`;
       fb.innerHTML = ok ? `<b>✓ Đúng rồi.</b> ${esc(step.explain)}` : `<b>Chưa đúng.</b> Đáp án là <b${zhAttr(step.options[step.answer][0])}>${esc(step.options[step.answer][0])}</b>. ${esc(step.explain)}${info && info.willRetry ? ` <br>Câu này sẽ quay lại trong lượt luyện.${info.scheduled ? ' Thẻ ôn được xếp cho ngày mai.' : ''}` : ''}`;
-      if (B.Coach) B.Coach.attachExplain(ui, step, { ok, correct: step.options[step.answer][0], answer: step.options[selected][0] });
+      if (B.Coach && !step.assessmentSection) B.Coach.attachExplain(ui, step, { ok, correct: step.options[step.answer][0], answer: step.options[selected][0] });
     };
   }
 

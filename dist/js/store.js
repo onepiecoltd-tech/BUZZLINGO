@@ -11,7 +11,7 @@
   const MAX_ATTEMPTS = 3000;
   const SKILL_GROUPS = { listen: ['audio', 'tone'], speak: ['speak'], read: ['read', 'meaning'], write: ['write'] };
 
-  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
+  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, assessments: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
 
   function resumeIndex(session) {
     const index = session.index || 0;
@@ -45,6 +45,13 @@
       const d = (q.completedAt || 0) - (p.completedAt || 0); const last = d > 0 || (d === 0 && ((q.runs || 0) - (p.runs || 0) || (q.lastScore || 0) - (p.lastScore || 0)) > 0) ? q : p;
       out.lessons[k] = { ...last, status: p.status === 'done' || q.status === 'done' ? 'done' : last.status, runs: Math.max(p.runs || 0, q.runs || 0), bestScore: Math.max(p.bestScore || 0, q.bestScore || 0), completedAt: Math.max(p.completedAt || 0, q.completedAt || 0) };
     });
+    for (const level of [7, 8, 9]) {
+      const local = a.assessments?.[level], remote = b.assessments?.[level];
+      const latest = [local, remote].filter(Boolean).sort((p, q) =>
+        q.completedAt - p.completedAt || JSON.stringify(q).localeCompare(JSON.stringify(p))
+      )[0];
+      if (latest) out.assessments[level] = latest;
+    }
     // hồ sơ: lấy bản sửa sau cùng, giữ ngày tạo sớm nhất và các cấp đã thi vượt ở cả hai nơi
     if (!a.profile || !b.profile) out.profile = a.profile || b.profile ? { ...(a.profile || b.profile) } : null;
     else {
@@ -162,6 +169,12 @@
 
       setSession(session) { state.session = session; state.sessionAt = now(); save(); },
       clearSession() { state.session = null; state.sessionAt = now(); save(); },
+      saveAssessment(level, sections) {
+        if (![7, 8, 9].includes(level) || !sections.some((section) => section.answered)) return false;
+        state.assessments = { ...state.assessments, [level]: { sections, completedAt: now() } };
+        save();
+        return true;
+      },
       completeLesson(lessonId, summary) {
         // Đi hết màn hình nhưng bỏ qua mọi bài tập không phải hoàn thành bài.
         if (!Number.isFinite(summary.total) || summary.total <= 0) return false;

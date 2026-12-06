@@ -87,3 +87,18 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 @media(max-width:360px){.plan-mascots{width:78px}.returning-learner .daily-plan{padding:16px}}
 
 #sounds h2[id]{scroll-margin-top:24px}
+
+.workshop-passage{font-size:clamp(18px,2.1vw,23px);line-height:1.85;overflow-wrap:anywhere}
+.workshop-criteria{line-height:1.7;padding-inline-start:1.4rem}
+#workshopDraft{width:100%;resize:vertical;min-height:9rem}
+#workshopModel{margin-block:1rem}
+
+.catalog-drill{border:1px solid var(--line);border-radius:14px;margin-block:16px;padding:16px;background:var(--card)}
+.catalog-drill-word{font-size:clamp(30px,5vw,48px);margin-block:14px;overflow-wrap:anywhere}
+#catalogDrillAnswer{margin-bottom:14px}
+#catalogDrillAnswer p{margin:5px 0}
+#catalogMeaningFilter{display:block;margin-block:12px}
+#catalogHasMeaning{width:auto;accent-color:#eac56e}
+.catalog-results .catalog-examples,.catalog-results .catalog-examples>div{display:block}
+.catalog-examples>div{border-inline-start:2px solid var(--line);padding-inline-start:10px;margin-block:10px}
+.catalog-examples p{margin-block:4px;overflow-wrap:anywhere}

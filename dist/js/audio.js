@@ -32,7 +32,9 @@
 
   const zhVoice = () => {
     if (!voices.length) refresh();
-    return voices.find((v) => /^zh[-_]CN/i.test(v.lang)) || voices.find((v) => /^(?:cmn(?:[-_]|$)|zh(?:$|[-_](?:TW|SG)$))/i.test(v.lang)) || null;
+    const lang = (v) => String(v.lang || '').replace(/_/g, '-');
+    return voices.find((v) => /^zh-(?:Hans-)?CN(?:-|$)/i.test(lang(v)))
+      || voices.find((v) => /^(?:cmn(?:-|$)|zh(?:-(?:Hans|Hant))?(?:-(?:CN|SG|TW))?$)/i.test(lang(v))) || null;
   };
   /** 'yes' có giọng Mandarin · 'no' có danh sách giọng nhưng không có tiếng Trung · 'unknown' chưa đọc được danh sách. */
   function voiceState() {
@@ -79,7 +81,11 @@
         finish(false);
       } };
       active = task;
-      guard = setTimeout(() => { task.cancel(); if (hasTTS) { try { speechSynthesis.cancel(); } catch (_) {} } }, 30000);
+      const armTimeout = (ms) => {
+        clearTimeout(guard);
+        guard = setTimeout(() => { task.cancel(); if (hasTTS) { try { speechSynthesis.cancel(); } catch (_) {} } }, ms);
+      };
+      armTimeout(30000);
       const tts = () => {
         if (closed) return;
         if (voiceState() === 'no' || !spec?.text) return finish(false);
@@ -87,7 +93,12 @@
         const u = new SpeechSynthesisUtterance(spec.text);
         current = u; u.lang = 'zh-CN'; u.rate = rate;
         const v = zhVoice(); if (v) u.voice = v;
-        u.onstart = () => { if (!closed && !opts.wait) settle(true); };
+        u.onstart = () => {
+          if (closed) return;
+          // A full passage at the slow setting can take much longer than a word.
+          armTimeout(Math.max(30000, 10000 + spec.text.length * 650 / Math.max(0.5, rate)));
+          if (!opts.wait) settle(true);
+        };
         u.onend = () => finish(true);
         u.onerror = () => finish(false);
         const launch = () => {
@@ -113,6 +124,9 @@
           media = new Audio(spec.src); media.playbackRate = Math.max(0.5, Math.min(1.5, rate));
           media.preservesPitch = true;
           media.onended = () => finish(true); media.onerror = useTts;
+          media.onloadedmetadata = () => {
+            if (!closed && !fallback && Number.isFinite(media.duration)) armTimeout(Math.max(30000, 10000 + media.duration * 1000 / media.playbackRate));
+          };
           Promise.resolve(media.play()).then(() => { if (!closed && !fallback) { opts.onSource?.('recording'); if (!opts.wait) settle(true); } }).catch(useTts);
         } catch (_) { useTts(); }
       } else tts();

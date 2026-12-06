@@ -1,0 +1,38 @@
+{
+  "h7-workshop-1": {
+    "textSha256": "3cd89d7dcad4853be815ba2fac7f528d21115267f0572da9a87025b4562bf872",
+    "file": "h7-workshop-1.mp3"
+  },
+  "h7-workshop-2": {
+    "textSha256": "9b24f37da63b17c9baa32af82c2bfebd5894d9063ee675d1123cb105bf63d8d7",
+    "file": "h7-workshop-2.mp3"
+  },
+  "h7-workshop-3": {
+    "textSha256": "a21219d0654dcd6fef20ea5d0928857d313902125677f8b5feac66111c66cbfc",
+    "file": "h7-workshop-3.mp3"
+  },
+  "h8-workshop-1": {
+    "textSha256": "ef9b3beb4e065794083ae9aee6088c78b90721d2dad1253adbc7b80747ba5d74",
+    "file": "h8-workshop-1.mp3"
+  },
+  "h8-workshop-2": {
+    "textSha256": "d069a8c8bc9b64283f13a7862a66e969ef7ea8c15fc4e5b884be29f80454b37a",
+    "file": "h8-workshop-2.mp3"
+  },
+  "h8-workshop-3": {
+    "textSha256": "a1ce7a6e22a15e5c50e41bcaace684a831c03b825a06b904345b400ad2e5ead0",
+    "file": "h8-workshop-3.mp3"
+  },
+  "h9-workshop-1": {
+    "textSha256": "ca4c9404bbb3ed46e714bd392954a052039a5d5d0f075dafee2afee8464cb0ba",
+    "file": "h9-workshop-1.mp3"
+  },
+  "h9-workshop-2": {
+    "textSha256": "95c213818c18b97cf43b8769b573d1f604b3d035db60a7a01c6594507f7e340a",
+    "file": "h9-workshop-2.mp3"
+  },
+  "h9-workshop-3": {
+    "textSha256": "5b52276f30a5e938623e3cbf288c1a9f8463c01349bc5459f893e91757629006",
+    "file": "h9-workshop-3.mp3"
+  }
+}

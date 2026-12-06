@@ -3,10 +3,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const { createHash } = require('node:crypto');
 const Journey = require('../dist/js/journey.js');
 const LessonGen = require('../dist/js/lessongen.js');
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const catalogue = JSON.parse(read('dist/content/hsk-catalog.json'));
+const advancedAudio = JSON.parse(read('content/curriculum/advanced-audio.json'));
 
 test('nine destinations are open without prerequisites; invalid levels rejected', () => {
   assert.deepEqual(Journey.places.map((p) => p.level), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -24,6 +26,9 @@ test('catalogue preserves official 2021 counts and a single advanced band', () =
   assert.ok(Journey.search(catalogue.words, 9, 'gongshi').some((w) => w.hanzi === '共识'));
   assert.ok(Journey.search(catalogue.words, 8, '假设').some((w) => w.hanzi === '假设'));
   assert.equal(Journey.search(catalogue.words, 8, '<script>').length, 0);
+  const vietnameseWords = Journey.search(catalogue.words, 9, '', { withMeaning: true });
+  assert.ok(vietnameseWords.length >= 80 && vietnameseWords.every((word) => word.vi));
+  assert.ok(Journey.search(vietnameseWords, 9, 'khung gio').some((word) => word.hanzi === '时段'));
 });
 
 test('all new scenarios generate playable, scored lessons, with Vietnamese and pinyin', () => {
@@ -33,12 +38,15 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
   const C = { items: {}, lessons: {} };
   for (const pack of ctx.window.BuzzPacks) {
     Journey.enrich(pack);
-    assert.equal(pack.complete, false);
-    assert.equal(Object.keys(pack.lessons).length, 3);
+    assert.equal(pack.course, 'advanced');
+    assert.equal(Object.keys(pack.lessons).length, 6);
+    assert.equal(pack.units.length, 2);
+    assert.equal(Object.values(pack.lessons).filter((lesson) => lesson.workshop).length, 3);
     Object.assign(C.items, pack.items);
     Object.assign(C.lessons, pack.lessons);
   }
   const generator = LessonGen.create(C);
+  const clips = new Set();
   for (const lesson of Object.values(C.lessons)) {
     const steps = generator.stepsFor(lesson);
     const types = new Set(steps.map((s) => s.type));
@@ -50,12 +58,41 @@ test('all new scenarios generate playable, scored lessons, with Vietnamese and p
       assert.ok(C.items[id].vi && C.items[id].pinyin);
       assert.ok(catalogue.words.some((w) => w.id === C.items[id].sourceId));
       assert.ok(!id.includes(':'), 'word IDs must not collide with skill key separators');
+      const entry = lesson.glossary.find((word) => word.id === C.items[id].sourceId);
+      assert.ok(entry && entry.zh.includes(C.items[id].hanzi) && entry.translation, id);
+    }
+    if (lesson.workshop) {
+      const tasks = steps.filter((step) => step.id.includes(':workshop-'));
+      assert.deepEqual(tasks.map((step) => step.skill), ['audio', 'read', 'write', 'produce', 'speak']);
+      assert.ok(tasks.every((task) => task.noSchedule && C.items[task.itemId]));
+      assert.equal(tasks[0].audio.text, tasks[0].transcript);
+      assert.equal(tasks[0].requireAudio, true);
+      const manifest = advancedAudio[lesson.id];
+      assert.equal(tasks[0].audio.src, `assets/audio/workshops/${manifest.file}`);
+      assert.equal(manifest.textSha256, createHash('sha256').update(tasks[0].transcript).digest('hex'));
+      const clip = fs.readFileSync(path.join(__dirname, '..', 'dist', tasks[0].audio.src));
+      assert.ok((clip[0] === 0xff && (clip[1] & 0xe0) === 0xe0) || clip.subarray(0, 3).toString() === 'ID3');
+      assert.ok(clip.length > 30000 && clip.length < 250000, tasks[0].audio.src);
+      clips.add(tasks[0].audio.src);
+      assert.ok(tasks[1].stimulus.passage.length >= 70);
+      assert.ok(tasks.slice(2, 4).every((task) => task.criteria.length >= 2 && task.model));
+      assert.deepEqual(tasks[2].sources, [tasks[0].transcript, tasks[1].stimulus.passage]);
+      const range = tasks[2].prompt.match(/(\d+)–(\d+) chữ Hán/);
+      assert.ok(range, lesson.id);
+      const count = tasks[2].model.match(/\p{Script=Han}/gu).length;
+      assert.ok(count >= Number(range[1]) && count <= Number(range[2]), `${lesson.id}: ${count} chữ Hán`);
+      assert.ok(tasks[4].openResponse && tasks[4].recall);
     }
     for (const step of steps.filter((s) => s.type === 'choice')) {
       assert.ok(step.answer >= 0 && step.answer < step.options.length);
       assert.equal(new Set(step.options.map((o) => o[0])).size, step.options.length);
+      if (step.title === 'Hiểu hội thoại') {
+        const sentence = C.items[step.itemId];
+        assert.ok(step.stimulus?.hanzi === sentence.hanzi || step.prompt.includes(sentence.vi), `${step.id}: missing source sentence`);
+      }
     }
   }
+  assert.equal(clips.size, 9);
 });
 
 test('enrichment preserves authored story and is idempotent', () => {

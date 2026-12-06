@@ -1,0 +1,72 @@
+{
+  "h7-story-3": [
+    ["与其", "thay vì (thường đi với 不如)", "与其争论，不如一起协商。", "Thay vì tranh cãi, chi bằng cùng bàn bạc."]
+  ],
+  "h7-workshop-1": [
+    ["晚间", "buổi tối", "每天晚间的到访人数", "Số người ghé thăm mỗi tối"],
+    ["填写", "điền thông tin vào biểu mẫu", "并请读者填写意见表", "Và mời độc giả điền phiếu góp ý"],
+    ["委员会", "ủy ban", "委员会才会决定是否保留新的开放时间", "Ủy ban mới quyết định có giữ giờ mở cửa mới hay không"],
+    ["招募", "tuyển, kêu gọi người tham gia", "如果招募不到足够的人手", "Nếu không tuyển được đủ người"],
+    ["人手", "nhân lực, người để làm việc", "如果招募不到足够的人手", "Nếu không tuyển được đủ người"],
+    ["照常", "như thường lệ", "其他工作日照常闭馆。", "Những ngày làm việc khác vẫn đóng cửa như thường lệ."]
+  ],
+  "h7-workshop-2": [
+    ["表决", "biểu quyết", "本次会议暂不表决。", "Cuộc họp lần này tạm thời chưa biểu quyết."],
+    ["上述", "nêu trên, nói ở trên", "上述方案仍需与场地负责人确认。", "Phương án nêu trên vẫn cần xác nhận với người phụ trách địa điểm."],
+    ["据此", "dựa vào đó, căn cứ vào đây", "据此讨论是否增加场次。", "Dựa vào đó để bàn xem có tăng số buổi hay không."]
+  ],
+  "h7-workshop-3": [
+    ["改为", "chuyển thành, đổi thành", "把旧活动室改为共享自习室", "Chuyển phòng sinh hoạt cũ thành phòng tự học dùng chung"],
+    ["占用", "chiếm chỗ, chiếm dụng", "消防通道不能被书架占用", "Không được để kệ sách chiếm lối thoát hiểm"],
+    ["疏散", "sơ tán", "书架若占用消防通道，会影响疏散。", "Kệ sách chắn lối thoát hiểm sẽ cản trở việc sơ tán."]
+  ],
+  "h8-workshop-1": [
+    ["问卷", "bảng câu hỏi khảo sát", "这次调查收到了六十份问卷", "Đợt khảo sát này nhận được 60 phiếu trả lời"],
+    ["相差", "chênh lệch (một lượng)", "两次满意率相差二十个百分点", "Tỷ lệ hài lòng của hai đợt chênh nhau 20 điểm phần trăm"],
+    ["跟踪", "theo dõi qua thời gian", "下一轮可用相同方式跟踪同一批居民", "Đợt sau có thể dùng cùng một phương pháp để theo dõi cùng nhóm cư dân"]
+  ],
+  "h8-workshop-2": [
+    ["人次", "lượt người, tính cả những lần cùng một người quay lại", "前者记三人次，后者只算一人。", "Bên thứ nhất ghi ba lượt, bên thứ hai chỉ tính một người."],
+    ["前者", "đối tượng thứ nhất trong hai đối tượng đã nêu", "前者记三人次，后者只算一人。", "Bên thứ nhất ghi ba lượt, bên thứ hai chỉ tính một người."],
+    ["后者", "đối tượng thứ hai trong hai đối tượng đã nêu", "前者记三人次，后者只算一人。", "Bên thứ nhất ghi ba lượt, bên thứ hai chỉ tính một người."],
+    ["定义", "định nghĩa, xác định bằng tiêu chí", "报道甲把“参与者”定义为至少签到一次的居民。", "Bài báo A định nghĩa người tham gia là cư dân đã điểm danh ít nhất một lần."],
+    ["核对", "đối chiếu để kiểm tra", "应先核对统计口径", "Cần đối chiếu tiêu chí thống kê trước"],
+    ["口径", "tiêu chí hoặc cách tính thống kê", "应先核对统计口径", "Cần đối chiếu tiêu chí thống kê trước"],
+    ["图表", "biểu đồ hoặc bảng biểu", "把它们放入同一张图表", "Đưa chúng vào cùng một biểu đồ"]
+  ],
+  "h8-workshop-3": [
+    ["时段", "khung giờ, khoảng thời gian", "晚间到访人数增加是否证明新时段更受欢迎", "Số lượt ghé buổi tối tăng có chứng tỏ khung giờ mới được ưa thích hơn không"],
+    ["碰上", "tình cờ trùng vào, gặp phải", "试行刚好碰上学校放假", "Đợt thử nghiệm đúng lúc trường nghỉ"],
+    ["重合", "trùng nhau, chồng lên nhau", "但试行与学校假期重合。", "Nhưng đợt thử nghiệm trùng với kỳ nghỉ của trường."],
+    ["同类", "cùng loại, cùng nhóm", "与试行期间的同类时段比较。", "So sánh với các khung giờ cùng loại trong giai đoạn thử nghiệm."]
+  ],
+  "h9-workshop-1": [
+    ["互助", "giúp đỡ lẫn nhau", "这个例子是为了说明互助", "Ví dụ này nhằm minh họa việc giúp đỡ lẫn nhau"],
+    ["习俗", "phong tục, tập quán", "所有家庭都遵守的习俗", "Phong tục mà mọi gia đình đều làm theo"],
+    ["来访", "đến thăm, ghé thăm", "面向第一次来访的观众", "Dành cho khán giả đến thăm lần đầu"],
+    ["比喻", "phép ví von, cách nói hình ảnh", "译者保留了这个比喻", "Người dịch giữ lại phép ví von này"],
+    ["简短", "ngắn gọn", "用于简短字幕", "Dùng cho phụ đề ngắn"],
+    ["字幕", "phụ đề", "字幕的主要作用则是在短时间内提示视频主题", "Vai trò chính của phụ đề là gợi chủ đề video trong thời gian ngắn"],
+    ["论坛", "diễn đàn", "欢迎来到论坛。", "Chào mừng quý vị đến với diễn đàn."]
+  ],
+  "h9-workshop-2": [
+    ["噪声", "tiếng ồn", "也都认同应该限制噪声。", "Cả hai bên cũng nhất trí cần hạn chế tiếng ồn."],
+    ["提议", "đề nghị, nêu phương án", "主持人提议，把室内学习和室外聚集分别管理。", "Người điều phối đề nghị quản lý riêng việc học trong nhà và việc tụ tập ngoài trời."],
+    ["聚集", "tụ tập, tập trung", "把室内学习和室外聚集分别管理", "Quản lý riêng việc học trong nhà và việc tụ tập ngoài trời"],
+    ["即可", "là được, đã đủ", "室内利用原有值班制度即可管理", "Với hoạt động trong nhà, chỉ cần dùng lịch trực hiện có là quản lý được"],
+    ["尚未", "vẫn chưa (cách nói trang trọng)", "双方同意先试行，尚未确认长期方案。", "Hai bên đồng ý thử trước và vẫn chưa xác nhận phương án dài hạn."],
+    ["安心", "yên tâm, yên ổn", "让附近居民安心休息", "Để cư dân gần đó yên tâm nghỉ ngơi"],
+    ["届时", "đến thời điểm đó", "长期开放时间仍待评估，届时另行公布。", "Giờ mở cửa dài hạn còn chờ đánh giá và sẽ được công bố riêng vào thời điểm đó."]
+  ],
+  "h9-workshop-3": [
+    ["后续", "tiếp theo, nối tiếp sau đó", "会上提出三个后续项目", "Cuộc họp nêu ba dự án tiếp theo"],
+    ["扩建", "xây mở rộng", "扩建活动室的资金尚未落实", "Kinh phí mở rộng phòng sinh hoạt vẫn chưa được bố trí"],
+    ["指南", "tài liệu hướng dẫn", "在一个月内完成双语指南初稿", "Hoàn thành bản nháp tài liệu hướng dẫn song ngữ trong một tháng"],
+    ["试用", "dùng thử", "组织者决定先推进志愿者培训和指南试用", "Ban tổ chức quyết định triển khai trước việc đào tạo tình nguyện viên và dùng thử tài liệu hướng dẫn"],
+    ["进度", "tiến độ", "为了让两个项目的进度可比较", "Để có thể so sánh tiến độ của hai dự án"],
+    ["预算", "ngân sách, dự toán", "下月再讨论预算。", "Tháng sau sẽ bàn tiếp về ngân sách."],
+    ["指引", "chỉ dẫn", "请参与者用自己的话复述指引", "Mời người tham gia diễn đạt lại chỉ dẫn bằng lời của mình"],
+    ["流程", "quy trình", "以了解他们是否真的明白流程。", "Để tìm hiểu họ có thực sự hiểu quy trình hay không."],
+    ["引入", "đưa thêm vào", "应先检查译文是否引入了原文没有的限制。", "Cần kiểm tra trước xem bản dịch có thêm hạn chế nào vốn không có trong nguyên văn hay không."]
+  ]
+}

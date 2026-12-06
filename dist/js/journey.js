@@ -36,10 +36,11 @@
     return pack;
   }
   const normalize = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  function search(words, level, query) {
+  function search(words, level, query, { withMeaning = false } = {}) {
     const band = Number(level) >= 7 ? '7-9' : String(level);
     const q = normalize(query).trim();
-    return words.filter((w) => w.band === band && (!q || normalize(`${w.hanzi} ${w.pinyin} ${w.vi}`).includes(q)));
+    return words.filter((w) => w.band === band && (!withMeaning || w.vi)
+      && (!q || normalize(`${w.hanzi} ${w.pinyin} ${w.vi}`).includes(q) || w.examples?.some((example) => normalize(example.vi).includes(q))));
   }
   return { places, get, canSelect, enrich, search };
 });

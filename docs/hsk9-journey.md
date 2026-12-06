@@ -7,23 +7,31 @@ The application opens all HSK 1–9 destinations and every available lesson with
 - Catalogue: **GF0025-2021**, 11,092 entries: 500 / 772 / 973 / 1,000 / 1,071 / 1,140 / **5,636 shared advanced entries**. These are incremental counts, not cumulative counts.
 - Source: https://github.com/ivankra/hsk30 at `4ff9e3915ce87baaecd7ebe263085573a4ea3192`. `content/sources/hsk30.csv` is the upstream CSV, including official entry IDs and variant headwords. MIT notice is retained in both source and published content.
 - `tools/build-hsk-catalog.py` adds available Vietnamese glosses from existing BUZZLINGO translations and the new authored scenarios. Missing Vietnamese glosses stay empty and the UI explicitly marks them. No machine translation service is called.
+- The advanced glossary includes translations of phrases and sentences from all 18 advanced lessons. The catalogue and pinyin flashcards display these examples, and each lesson introduces its own glossary. Additional entries are maintained in `content/curriculum/advanced-glossary.json`.
 - HSK 7, 8 and 9 **do not have separate official vocabulary lists in this standard**. Their shared catalogue is available in all three destinations. BUZZLINGO's three advanced stories are an editorial organization, not a purported official subdivision.
 - The current exam syllabus is a separate resource: https://www.chinesetest.cn/syllabus. The application explicitly distinguishes the 2021 proficiency standard from the newer exam syllabus; this release does not claim to have imported the latter.
 
 ## Learning coverage
 
-- Existing HSK 1–6 vocabulary/curriculum retained, with existing authored early stories preserved.
-- Nine new bilingual advanced scenarios, three per destination, in `content/curriculum/advanced-stories.json`. They introduce 27 vocabulary slots, some deliberately reviewing lower-band words. Each has a story, mission, word practice, grammar, dialogue, speaking and sentence production.
-- New scenarios and Vietnamese glosses require teacher review. HSK 7–9 is **not** a complete advanced exam-preparation course. The UI reports this next to the selected destination.
-- `dist/js/journey.js` supplies a nine-destination narrative and context for generated lessons that previously had no story. These contextual openings do not constitute fully authored episodes for every lesson.
-- Search handles Hanzi, accented/unaccented pinyin and available Vietnamese. It loads the catalogue only on request and renders 40 results at a time. Lesson packs load on selection or to restore saved learning data.
+- HSK 7–9 has six lessons per destination: three story lessons with stable IDs and three integrated workshops. The story lessons introduce vocabulary and dialogue. Workshops progress from community communication to evaluating evidence and facilitating intercultural dialogue.
+- Each workshop includes an original listening passage, reading inference, written response, Vietnamese-to-Chinese translation and a recorded speaking response. Reading and listening questions have explained answers. The three open responses use model answers and self-assessment criteria. Open responses do not create SRS cards or automatically score language quality.
+- All 5,636 entries of the advanced 2021 vocabulary band can be used in pinyin recall practice from the catalogue. Entries without a Vietnamese gloss identify that gap. The selected lesson vocabulary includes Vietnamese meanings and pinyin.
+- The workshops follow the five skill areas of the shared [Chinese Test Service HSK 7–9 exam](https://www.chinesetest.cn/HSK/7-9). Their passages are shorter than exam passages, and the lessons are BUZZLINGO practice, with no official score or full-length mock exam.
+- The nine workshop listening passages use pre-rendered Mandarin MP3s with normal and slow playback. Device speech remains available if a clip fails to load. Learners can replay the audio with the transcript after answering and practice shadowing.
 
 ## Build and verification
 
 ```sh
-npm run build:advanced
 npm run build:catalog
+npm run build:advanced
 npm test
+```
+
+If a listening passage changes, regenerate the MP3s and their transcript checksums before building the packs. Use Python with `sherpa-onnx==2.0.3`, NumPy, FFmpeg with libmp3lame, and the extracted [MeloTTS Chinese export](https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-melo-tts-zh_en.tar.bz2). The export used here has model SHA-256 `bf30582eb1b012250a35b1a4a80e7dfbcf8485e7bb9de0d95efbbeef0e4ad86d`. The MP3s use the [MyShell MeloTTS Chinese voice](https://huggingface.co/myshell-ai/MeloTTS-Chinese). See `dist/assets/audio/workshops/MeloTTS-LICENSE.txt`.
+
+```sh
+python tools/build-advanced-audio.py /path/to/vits-melo-tts-zh_en
+npm run build:advanced
 ```
 
 The existing `npm run build:content` still builds HSK 1–6. No paid APIs, new services, credential flows or MCP protocol changes are needed. Netlify continues publishing `dist` and its existing functions.

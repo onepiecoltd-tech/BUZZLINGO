@@ -285,6 +285,10 @@ async function answerStep(page, plan, log) {
     await page.click('#hintBtn'); await page.click('.answer[data-i="1"]'); await page.click('#lessonBtn');
     const last = await page.evaluate(() => Buzz.store.state.attempts.slice(-1)[0]);
     eq([last.xp, last.hintLevel], [6, 1], 'Dùng gợi ý được 6 XP, hintLevel 1');
+    await page.keyboard.press('Escape');
+    await page.click((await page.isVisible('#heroCta')) ? '#heroCta' : '#planCta');
+    eq(await page.textContent('#lessonCount'), '5/12', 'Đóng ngay ở màn phản hồi vẫn tiếp tục ở câu kế');
+    eq(await page.evaluate(() => Buzz.store.stats().attempts), 3, 'Mở lại màn phản hồi không tính thêm lượt');
     errors.length && console.log(errors);
     ok(errors.length === 0, 'Không có lỗi JS trong luồng B: ' + errors.join(' | '));
     await browser.close();

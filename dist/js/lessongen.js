@@ -109,8 +109,11 @@
         const [prompt, model, criteria] = lesson.workshop[name];
         return buildStep(name, {
           type: 'extendedResponse', skill: name === 'write' ? 'write' : 'produce',
-          title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', prompt, model, criteria,
-          ...(name === 'write' ? { sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {}),
+          title: name === 'write' ? 'Viết đoạn' : 'Dịch Việt → Trung', model, criteria,
+          ...(name === 'write' ? { prompt, sources: [lesson.workshop.listen[0], lesson.workshop.read[0]] } : {
+            prompt: 'Dịch sang tiếng Trung và giữ đúng ý của nguyên văn.',
+            translationSource: { text: prompt, lang: 'vi' },
+          }),
         });
       });
       const [prompt, model, criteria] = lesson.workshop.speak;
@@ -118,6 +121,15 @@
         type: 'speak', skill: 'speak', title: 'Trình bày quan điểm', prompt, hanzi: model,
         audio: { text: model }, tips: criteria, recall: true, openResponse: true,
       });
+      const reverse = lesson.workshop.reverseTranslation;
+      if (reverse) {
+        responses.push(buildStep('translate-vi', {
+          type: 'extendedResponse', skill: 'produce', title: 'Dịch Trung → Việt',
+          prompt: 'Dịch sang tiếng Việt tự nhiên. Giữ đúng ý, điều kiện và mức độ chắc chắn của nguyên văn.',
+          translationSource: { text: reverse.source, lang: 'zh-Hans' },
+          responseLang: 'vi', model: reverse.model, criteria: reverse.criteria,
+        }));
+      }
       return [...comprehension, ...responses, speak];
     }
 

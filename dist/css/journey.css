@@ -90,6 +90,7 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 
 .workshop-passage{font-size:clamp(18px,2.1vw,23px);line-height:1.85;overflow-wrap:anywhere}
 .workshop-criteria{line-height:1.7;padding-inline-start:1.4rem}
+.shell .lesson-rows .translation-link{width:auto;min-height:44px;margin:0 0 4px 48px;padding:6px 10px;color:#f2d68d;text-decoration:underline;background:transparent}
 #workshopDraft{width:100%;resize:vertical;min-height:9rem}
 #workshopModel{margin-block:1rem}
 

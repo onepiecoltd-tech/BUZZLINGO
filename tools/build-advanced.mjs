@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const data = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-stories.json', root)));
 const workshops = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-workshops.json', root)));
+const translations = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-translation.json', root)));
 const catalogue = JSON.parse(fs.readFileSync(new URL('dist/content/hsk-catalog.json', root)));
 const audio = JSON.parse(fs.readFileSync(new URL('content/curriculum/advanced-audio.json', root)));
 const vocabulary = new Set(catalogue.words.flatMap((w) => w.hanzi.split('|')).filter((w) => /^[\p{Script=Han}]+$/u.test(w)));
@@ -68,6 +69,10 @@ for (const level of [7, 8, 9]) {
   pack.units.push(workshopUnit);
   workshops.filter((workshop) => workshop.level === level).forEach((workshop, index) => {
     const id = `h${level}-workshop-${index + 1}`;
+    const reverseTranslation = translations[id];
+    if (!reverseTranslation?.source || !reverseTranslation.model || reverseTranslation.criteria?.length < 2) {
+      throw new Error(`Missing Chinese-to-Vietnamese translation for ${id}`);
+    }
     const words = workshop.words.map(([hanzi, pinyin, vi]) => {
       const entry = catalogueByHanzi.get(hanzi);
       if (!entry) throw new Error(`Missing catalogue word: ${hanzi}`);
@@ -84,10 +89,10 @@ for (const level of [7, 8, 9]) {
     const [title, note] = workshop.grammar;
     pack.lessons[id] = {
       id, level, unit: workshopUnit.id, n: unit.lessonIds.length + index + 1,
-      title: workshop.title, intro: workshop.goal, minutes: 18, words, dialogue, glossary: lessonGlossaries.get(id),
+      title: workshop.title, intro: workshop.goal, minutes: 22, words, dialogue, glossary: lessonGlossaries.get(id),
       listeningAudio: workshopAudio(id, workshop.listen[0]),
       grammar: { title, note, ex: [dialogue.find((line) => title.split('…').filter(Boolean).every((part) => line.zh.includes(part))) || dialogue[1]] },
-      workshop: Object.fromEntries(['listen', 'read', 'write', 'translate', 'speak'].map((skill) => [skill, workshop[skill]])),
+      workshop: { ...Object.fromEntries(['listen', 'read', 'write', 'translate', 'speak'].map((skill) => [skill, workshop[skill]])), reverseTranslation },
     };
     workshopUnit.lessonIds.push(id);
     pack.words += words.length;

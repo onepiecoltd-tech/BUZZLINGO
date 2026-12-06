@@ -431,7 +431,8 @@
         const L = C.lessons[id], d = lessonDone(id), unlocked = isUnlocked(id), cur = id === nextId;
         const st = d ? '✓' : unlocked ? (cur ? '▶' : '○') : '🔒';
         const tag = sess?.lessonId === id ? 'đang dở' : d ? lastLessonResult(ls[id]) : `${L.minutes} phút`;
-        return `<li class="${d ? 'done' : ''} ${cur ? 'cur' : ''} ${unlocked ? '' : 'locked'}"><button type="button" data-lesson="${id}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="st" aria-hidden="true">${st}</span><span class="lt"><small>Bài ${L.n}</small>${esc(L.title)}</span><span class="tag">${tag}</span></button></li>`;
+        const translation = L.workshop?.reverseTranslation ? `<button class="translation-link" type="button" data-translate="${id}" aria-label="Luyện dịch · ${esc(L.title)}">Luyện dịch</button>` : '';
+        return `<li class="${d ? 'done' : ''} ${cur ? 'cur' : ''} ${unlocked ? '' : 'locked'}"><button type="button" data-lesson="${id}" ${unlocked ? '' : 'aria-disabled="true"'}><span class="st" aria-hidden="true">${st}</span><span class="lt"><small>Bài ${L.n}</small>${esc(L.title)}</span><span class="tag">${tag}</span></button>${translation}</li>`;
       }).join('');
       return `<section class="unit-card ${allDone ? 'done' : ''} ${open ? 'expanded' : ''}"><button class="unit-h" type="button" data-unit="${u.id}" aria-expanded="${open}"><span class="un">${allDone ? '✓' : units.indexOf(u) + 1}</span><span class="ut">${u.story ? `<span class="ep-tag">🎬 Tập ${u.story.ep} · ${esc(u.story.title)}</span>` : ''}<b>${esc(u.title)}</b><small>${esc(u.goal || '')}</small></span><span class="up">${ud}/${ids.length}</span></button>
         <div class="unit-body" ${open ? '' : 'hidden'}><ol class="lesson-rows">${rows}</ol>
@@ -448,6 +449,7 @@
       if (!u.lessonIds.some(lessonDone)) return toast('Học ít nhất một bài của chương trước khi kiểm tra.');
       startCheckpoint(u);
     }));
+    document.querySelectorAll('[data-translate]').forEach((b) => (b.onclick = () => startTranslation(b.dataset.translate)));
   }
 
   const dueLabel = (c, now) => {
@@ -501,10 +503,14 @@
       if (k === 'speak') note = st.selfAssessed ? `${st.selfAssessed} lượt tự đánh giá · chưa chấm tự động` : 'Chưa có lượt nào · hiện là tự đánh giá';
       return `<div class="skillrow"><div class="skillhead"><b>${label}</b><span>${k === 'speak' || s.accuracy == null ? '—' : s.accuracy + '%'}</span></div><div class="meterbar" role="img" aria-label="${label}: ${note}"><i style="width:${k === 'speak' ? 0 : s.accuracy || 0}%;background:${color}"></i></div><small>${note}</small></div>`;
     }).join('');
-    const produced = store.state.attempts.filter((a) => a.skill === 'produce' && !a.stepId?.endsWith(':workshop-translate'));
-    const translated = store.state.attempts.filter((a) => a.stepId?.endsWith(':workshop-translate'));
-    const translationNote = translated.length ? ` Dịch: ${translated.length} lượt tự đánh giá.` : '';
-    $('#produceNote').textContent = produced.length ? `Tự đặt câu: ${produced.length} lượt, ${produced.filter((a) => a.correct).length} lượt đạt yêu cầu (kiểm tra theo luật, không tính vào phần trăm).${translationNote}` : translationNote.trim();
+    const production = store.state.attempts.filter((a) => a.skill === 'produce');
+    const toChinese = production.filter((a) => a.stepId?.endsWith(':workshop-translate')).length;
+    const toVietnamese = production.filter((a) => a.stepId?.endsWith(':workshop-translate-vi')).length;
+    const produced = production.filter((a) => !/:workshop-translate(?:-vi)?$/.test(a.stepId || ''));
+    const notes = [];
+    if (produced.length) notes.push(`Tự đặt câu · ${produced.filter((a) => a.correct).length}/${produced.length} lượt đạt yêu cầu theo luật.`);
+    if (toChinese || toVietnamese) notes.push(`Lượt dịch tự đánh giá · Việt → Trung ${toChinese} · Trung → Việt ${toVietnamese}.`);
+    $('#produceNote').textContent = notes.join(' ');
     const now = Date.now();
     const weak = store.allCards().map((c) => ({ c, r: SRS.currentRetrievability(c, now), lapses: c.lapses })).filter((x) => x.r != null).sort((a, b) => (b.lapses - a.lapses) || (a.r - b.r)).slice(0, 4);
     $('#weakList').innerHTML = weak.length ? weak.map(({ c, r }) => `<li><span>${itemLabel(c)}</span><span class="rr">${Math.round(r * 100)}% nhớ${c.lapses ? ` · quên ${c.lapses} lần` : ''}</span></li>`).join('') : '<li class="muted">Chưa có dữ liệu. Làm một bài để thấy mục nào cần ôn.</li>';
@@ -574,6 +580,7 @@
   function openRun(cfg) {
     run = { ...cfg, opener: document.activeElement, results: cfg.results || [], xp: cfg.xp || 0, index: cfg.index || 0, startedAt: cfg.startedAt || Date.now() };
     lessonEl.hidden = false; shell.inert = true; bottomNav.inert = true; document.body.classList.add('noscroll');
+    $('#closeLesson').setAttribute('aria-label', cfg.kind === 'lesson' ? 'Thoát bài (vị trí được lưu)' : 'Thoát lượt luyện');
     $('#lessonTitle').textContent = run.title;
     showStep();
   }
@@ -737,7 +744,8 @@
     setFooter('hidden');
     const name = profile().name || 'bạn';
     const wasFoundation = !!C.lessons[run.lessonId]?.foundation;
-    const returnScreen = run.returnScreen === 'street' ? 'street' : 'home';
+    const returnScreen = run.returnScreen || 'home';
+    const returnLabel = { street: 'Về bản đồ hành trình', path: 'Về lộ trình', home: 'Về trang chính' }[returnScreen];
     const streetNext = returnScreen === 'street' ? B.Street.nextStop(store.state, run.lessonId)?.lessonId : null;
     const next = run.kind === 'lesson' ? (returnScreen === 'street' ? streetNext : wasFoundation ? B.Foundations.next(store.state.lessons) : nextLessonId()) : null;
     const nextStop = B.Street.stops.find((stop) => stop.lessonId === next);
@@ -746,7 +754,7 @@
     const endStory = returnScreen === 'street' ? (total ? B.Street.storyFor(run.lessonId) : null) : doneL?.story;
     const storyEnd = endStory && R.storyEnd ? R.storyEnd(endStory) : '';
     const plan = dailyPlan();
-    const returnNote = !total ? 'Chưa có bài tập được làm nên bài này chưa được ghi nhận hoàn thành. Bạn có thể thử lại khi sẵn sàng.' : plan.done ? 'Đã đạt mục tiêu hôm nay. Nghỉ một chút nhé — ngày mai quay lại ôn để nhớ lâu hơn.' : `Hôm nay bạn đã làm ${plan.attempts}/${plan.target} câu theo mục tiêu. Có thể học thêm hoặc dừng tại đây và quay lại ngày mai.`;
+    const returnNote = !total ? 'Bạn có thể thử lại khi sẵn sàng.' : plan.done ? 'Đã đạt mục tiêu hôm nay. Nghỉ một chút nhé — ngày mai quay lại ôn để nhớ lâu hơn.' : `Hôm nay bạn đã làm ${plan.attempts}/${plan.target} câu theo mục tiêu. Có thể học thêm hoặc dừng tại đây và quay lại ngày mai.`;
     stage.innerHTML = `<div class="complete"><div class="burst" aria-hidden="true">${ratio >= 0.7 ? '🎉' : '💪'}</div><h2 id="stepTitle" tabindex="-1">${total ? `${head}, ${esc(name)}!` : head}</h2><p class="lead">${sub}</p>
       ${verdict}
       ${storyEnd}
@@ -757,7 +765,7 @@
       <p class="hint">${store.isPersistent() ? '✓ Kết quả đã được lưu trên thiết bị này.' : '⚠ Trình duyệt đang chặn lưu trữ nên kết quả này chỉ tồn tại trong phiên hiện tại.'}</p>
       ${!total && doneL ? '<button class="primary wide" id="retryLesson">Thử lại bài này →</button>' : ''}
       ${nextL ? `<button class="${plan.done ? 'secondary' : 'primary'} wide" id="nextLesson">${returnScreen === 'street' ? 'Điểm học tiếp' : `Học tiếp Bài ${nextL.n}`}: ${esc(nextL.title)} →</button>` : ''}
-      <button class="${plan.done || !nextL ? 'primary' : 'secondary'} wide" id="finishRun">${returnScreen === 'street' ? 'Về bản đồ hành trình' : 'Về trang chính'}</button></div>`;
+      <button class="${plan.done || !nextL ? 'primary' : 'secondary'} wide" id="finishRun">${returnLabel}</button></div>`;
     $('#stepTitle', stage).focus();
     $('#finishRun').onclick = () => { const lessonId = run.lessonId; closeRun({ silent: true }); show(returnScreen, { streetChapter: B.Street.chapterFor(lessonId)?.id }); };
     const nb = $('#nextLesson'); if (nb) nb.onclick = () => { closeRun({ silent: true }); if (returnScreen === 'street') { show('street', { focus: false, streetLesson: next }); street.start(next); } else startLesson(next); };
@@ -787,6 +795,14 @@
     const qs = LG.checkpoint(unit, C.lessons, { pool: learnedPool() });
     if (!qs.length) return toast('Chưa đủ câu cho bài kiểm tra này.');
     openRun({ kind: 'checkpoint', unit, title: `Kiểm tra chương: ${unit.title}`, queue: qs.map(remember) });
+  }
+  function startTranslation(lessonId) {
+    const lesson = C.lessons[lessonId];
+    const queue = ensureLessonSteps(lessonId)
+      .filter((sid) => generated.get(sid)?.translationSource)
+      .map((sid) => ({ sid }));
+    if (!queue.length) return;
+    openRun({ kind: 'practice', lessonId, title: `Luyện dịch · ${lesson.title}`, queue, noSchedule: true, returnScreen: 'path' });
   }
   function startPlacement(level) {
     ensurePack(level).then((ok) => {

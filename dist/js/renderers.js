@@ -139,19 +139,23 @@
   }
 
   function extendedResponse(step, ui) {
+    const vietnamese = step.responseLang === 'vi';
+    const lang = vietnamese ? 'vi' : 'zh-Hans';
+    const responseLabel = vietnamese ? 'Bản dịch tiếng Việt của bạn' : 'Bài làm của bạn bằng chữ Hán';
     ui.stage.innerHTML = `<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
       <p class="lead">${esc(step.prompt)}</p>
+      ${step.translationSource ? `<p class="skill-card workshop-passage" lang="${esc(step.translationSource.lang)}">${esc(step.translationSource.text)}</p>` : ''}
       ${step.sources ? `<details class="info-details"><summary>Xem lại tư liệu để viết</summary>
         <h3>Lời bài nghe</h3><p lang="zh-Hans" class="workshop-passage">${esc(step.sources[0])}</p>
         <h3>Bài đọc</h3><p lang="zh-Hans" class="workshop-passage">${esc(step.sources[1])}</p></details>` : ''}
       <div class="compose-form">
-        <label for="workshopDraft">Bài làm của bạn bằng chữ Hán</label>
-        <textarea id="workshopDraft" rows="6" maxlength="2500" lang="zh-Hans" aria-describedby="workshopLength"></textarea>
-        <span class="hint" id="workshopLength">0 chữ Hán</span>
-        <button id="workshopCompare" class="secondary" type="button" disabled>Đối chiếu bài làm</button>
+        <label for="workshopDraft">${responseLabel}</label>
+        <textarea id="workshopDraft" rows="6" maxlength="2500" lang="${lang}" ${vietnamese ? '' : 'aria-describedby="workshopLength"'}></textarea>
+        ${vietnamese ? '' : '<span class="hint" id="workshopLength">0 chữ Hán</span>'}
+        <button id="workshopCompare" class="secondary" type="button" aria-controls="workshopModel" aria-expanded="false" disabled>Đối chiếu bài làm</button>
       </div>
       <section id="workshopModel" class="skill-card" hidden>
-        <h3>Bài mẫu tham khảo</h3><p class="workshop-passage" lang="zh-Hans">${esc(step.model)}</p>
+        <h3>${step.translationSource ? 'Bản dịch tham khảo' : 'Bài mẫu tham khảo'}</h3><p class="workshop-passage" lang="${lang}">${esc(step.model)}</p>
         <ul class="workshop-criteria">${step.criteria.map((item) => `<li>${esc(item)}</li>`).join('')}</ul>
         <div class="method-actions">
           <button class="secondary" type="button" data-assess="revise">Còn điểm cần sửa</button>
@@ -166,6 +170,10 @@
     const model = $('#workshopModel', ui.stage);
     const status = $('#workshopStatus', ui.stage);
     const updateCount = () => {
+      if (vietnamese) {
+        compare.disabled = !/\p{Script=Latin}/u.test(draft.value);
+        return;
+      }
       const count = (draft.value.match(/\p{Script=Han}/gu) || []).length;
       $('#workshopLength', ui.stage).textContent = `${count} chữ Hán`;
       compare.disabled = count === 0;
@@ -176,14 +184,22 @@
     compare.onclick = () => {
       if (compare.disabled) return;
       model.hidden = false;
+      compare.setAttribute('aria-expanded', 'true');
       model.querySelector('button').focus();
     };
-    $('#workshopSkip', ui.stage).onclick = () => ui.finish({ skipped: true });
+    const skip = $('#workshopSkip', ui.stage);
+    const lockResponse = () => {
+      ui.stage.querySelectorAll('[data-assess]').forEach((item) => { item.disabled = true; });
+      draft.readOnly = compare.disabled = skip.disabled = true;
+    };
+    skip.onclick = () => {
+      lockResponse();
+      ui.finish({ skipped: true });
+    };
     ui.stage.querySelectorAll('[data-assess]').forEach((button) => {
       button.onclick = () => {
         if (ui.done || compare.disabled) return;
-        model.querySelectorAll('button').forEach((item) => { item.disabled = true; });
-        draft.readOnly = compare.disabled = $('#workshopSkip', ui.stage).disabled = true;
+        lockResponse();
         status.textContent = 'Đã ghi nhận tự đánh giá. Bài làm vẫn hiện để bạn đối chiếu.';
         const correct = button.dataset.assess === 'ready';
         ui.finish({ correct, grade: correct ? 3 : 1, xp: 0, verified: false, answer: button.dataset.assess });

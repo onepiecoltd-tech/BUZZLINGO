@@ -71,7 +71,7 @@
     const sessionLevel = /^h(\d)-/.exec(s.session && s.session.lessonId || '');
     if (sessionLevel) need.add(Number(sessionLevel[1]));
     Object.keys(s.lessons || {}).forEach((id) => { const m = /^h(\d)-/.exec(id); if (m) need.add(+m[1]); });
-    Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
+    Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !B.Recall.words.has(c.itemId) && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
     Object.keys((s.profile && s.profile.placed) || {}).forEach((lv) => need.add(Math.min(MAX_LEVEL, +lv + 1)));
     return [...need].filter((lv) => LEVELS.includes(lv) && !loadedLevels.has(lv));
   }
@@ -111,7 +111,7 @@
   const pct = (a, b) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
   const profile = () => store.state.profile || {};
   const goalAttempts = () => GOALS[profile().minutes] || GOALS[10];
-  const itemLabel = (c) => { const it = C.items[c.itemId]; return `<span lang="zh-Hans">${esc(it.hanzi)}</span> · ${esc(C.skillLabels[c.skill] || c.skill)}`; };
+  const itemLabel = (c) => { const it = C.items[c.itemId] || B.Recall.words.get(c.itemId); return `<span lang="zh-Hans">${esc(it?.hanzi || c.itemId)}</span> · ${esc(C.skillLabels[c.skill] || c.skill)}`; };
   const shuffle = (a) => B.QBank.shuffle(a, Math.random);
 
   /* ---------- tiến trình bài học ---------- */
@@ -475,6 +475,8 @@
     const lessons = levelLessons(lv), done = lessons.filter(lessonDone).length, total = C.levelWords[lv] || LEVEL_WORDS[lv] || 0, seen = wordsSeen(lv);
     head.innerHTML = `<div class="level-card"><div class="lc-row"><div><b>HSK ${lv}</b> <small>${done}/${lessons.length} bài · ${seen}/${total} ${lv >= 7 ? 'từ trong bài thực hành đã gặp' : 'từ đã gặp'}</small></div>${lv <= 6 && !levelDone(lv) && !placed(lv) && levelOpen(lv) ? `<button class="secondary sm" id="placeBtn" type="button">Tự kiểm tra</button>` : placed(lv) ? '<span class="tag">Đã đạt bài tự kiểm tra</span>' : ''}</div>
       <div class="meterbar"><i style="width:${pct(done, lessons.length)}%"></i></div>${!levelOpen(lv) ? `<p class="hint">Học xong HSK ${lv - 1} hoặc thi vượt cấp HSK ${lv - 1} để mở cấp này.</p>` : ''}</div>`;
+    head.insertAdjacentHTML('beforeend', `<section class="level-card recall-entry"><div><h3>Nhớ từ trong tình huống</h3><p>${esc(B.recallScenes[lv - 1].scene)} · tối đa 3 từ</p></div><button type="button" class="secondary" id="pathRecallStart">Luyện điền từ</button></section>`);
+    $('#pathRecallStart').onclick = () => startContextRecall(lv, 'path');
     const pb = $('#placeBtn'); if (pb) pb.onclick = () => startPlacement(lv);
     const workshopUnit = units.find((unit) => unit.lessonIds.length === 3 && unit.lessonIds.every((id) => C.lessons[id]?.assessment));
     if (workshopUnit) {
@@ -537,6 +539,10 @@
 
   function renderReview() {
     const now = Date.now(), cards = store.allCards().sort((a, b) => a.dueAt - b.dueAt), due = store.dueCards(now);
+    const level = Number(profile().hskLevel) || 1;
+    const scene = B.recallScenes.find(s => s.level === level) || B.recallScenes[0];
+    $('#reviewRecallScene').textContent = `HSK ${scene.level} · ${scene.scene} · tối đa 3 từ`;
+    $('#reviewRecallStart').onclick = () => startContextRecall(scene.level, 'review');
     const box = $('#reviewBody');
     if (!cards.length) {
       box.innerHTML = '<div class="empty"><img src="assets/bap-avatar-128.webp" srcset="assets/bap-avatar-128.webp 1x, assets/bap-avatar-256.webp 2x" width="64" height="64" alt=""><h3>Chưa có thẻ nào để ôn</h3><p>Mỗi mục bạn làm trong bài học sẽ tạo một thẻ riêng cho từng kỹ năng. Câu sai được xếp ôn vào ngày hôm sau.</p><button class="primary" data-go="path">Tới lộ trình →</button></div>';
@@ -574,6 +580,10 @@
     const notes = [];
     if (produced.length) notes.push(`Tự đặt câu · ${produced.filter((a) => a.correct).length}/${produced.length} lượt đạt yêu cầu theo luật.`);
     if (toChinese || toVietnamese) notes.push(`Lượt dịch tự đánh giá · Việt → Trung ${toChinese} · Trung → Việt ${toVietnamese}.`);
+    const delayed = store.state.attempts.filter(a => a.skill === 'recall' && a.stage === 'delayed-recall');
+    const recallNote = $('#delayedRecallNote');
+    recallNote.hidden = !delayed.length;
+    recallNote.textContent = `Nhớ từ sau ít nhất 7 ngày · tự điền đúng ${delayed.filter(a => a.correct).length}/${delayed.length} lượt ở lần thử đầu.`;
     $('#produceNote').textContent = notes.join(' ');
     const now = Date.now();
     const weak = store.allCards().map((c) => ({ c, r: SRS.currentRetrievability(c, now), lapses: c.lapses })).filter((x) => x.r != null).sort((a, b) => (b.lapses - a.lapses) || (a.r - b.r)).slice(0, 4);
@@ -634,6 +644,8 @@
     if (entry.sid && !C.stepById[entry.sid] && !generated.has(entry.sid) && C.lessons[entry.sid.split(':')[0]]) ensureLessonSteps(entry.sid.split(':')[0]);
     if (entry.sid) return C.stepById[entry.sid] || generated.get(entry.sid);
     const card = store.state.cards[entry.cardKey];
+    if (!card) return null;
+    if (card.skill === 'recall') return B.Recall.question(card.itemId, B.Recall.lastAttempt(store.state.attempts, card.itemId));
     const own = ownStep(card.itemId, card.skill);
     if (own) return own;
     // ôn tập: sinh câu hỏi có đáp án kiểm tra được thay cho thẻ tự chấm
@@ -695,7 +707,7 @@
     $('#lessonCount').textContent = `${run.index + 1}/${n}`;
     setFooter('check');
     const ui = curUi = {
-      stage, retry: !!entry.retry, done: false, t0: Date.now(), onCheck: null, onKey: null,
+      stage, retry: !!(entry.retry || entry.again), done: false, t0: Date.now(), onCheck: null, onKey: null,
       draft: step.type === 'extendedResponse' && run.kind === 'lesson' ? workshopDraft(step, run.startedAt) : null,
       setReady: (v) => { if (footerEl.dataset.mode === 'check') btn.disabled = !v; },
       setLabel: (t) => { ui.labelSet = true; if (footerEl.dataset.mode === 'check') btn.textContent = t; },
@@ -734,7 +746,7 @@
       run.index++; showStep();
       return {};
     }
-    const res = { sid: step.id, itemId: step.itemId, skill: step.skill, title: step.title || C.skillLabels[step.skill], retry: !!entry.retry, skipped: !!r.skipped, degraded: !!r.degraded, correct: !!r.correct, verified: r.verified !== false };
+    const res = { sid: step.id, itemId: step.itemId, skill: step.skill, title: step.title || C.skillLabels[step.skill], retry: !!(entry.retry || entry.again), skipped: !!r.skipped, degraded: !!r.degraded, correct: !!r.correct, verified: r.verified !== false };
     if (run.kind === 'assessment') {
       if (step.assessmentSection === 'speak') res.correct = r.answer === 'same';
       run.results.push(res);
@@ -744,11 +756,18 @@
     }
     if (!r.skipped) {
       const sc = scoreResult(entry, r);
+      const recall = step.type === 'contextRecall';
+      const delayedRecall = recall && !res.retry && B.Recall.isDelayed(store.state.attempts, step.itemId, Date.now());
+      if (recall) {
+        const card = store.getCard(step.itemId, step.skill);
+        if (res.retry || (card && !SRS.isDue(card, Date.now()))) sc.xp = 0;
+        res.correctLabel = step.word.hanzi + ' · ' + step.word.pinyin;
+      }
       store.recordAttempt({
         itemId: step.itemId, skill: step.skill, stepId: step.id, lessonId: run.lessonId, mode: run.kind,
         correct: !!r.correct, grade: sc.grade, hintLevel: sc.hintLevel, responseMs: Date.now() - ui.t0,
-        verified: r.verified !== false, degraded: !!r.degraded, retry: !!entry.retry, xp: sc.xp, answer: r.answer,
-        stage: step.skill === 'write' ? 'memory' : undefined,
+        verified: r.verified !== false, degraded: !!r.degraded, retry: res.retry, xp: sc.xp, answer: r.answer,
+        stage: delayedRecall ? 'delayed-recall' : step.skill === 'write' ? 'memory' : undefined,
       });
       // phòng "câu hay sai" là luyện thêm: không đụng lịch SRS
       if (!entry.retry && !entry.again && !run.noSchedule && !step.noSchedule) store.gradeCard(step.itemId, step.skill, sc.grade, { deferToTomorrow: run.kind !== 'review' });
@@ -756,9 +775,10 @@
       if (step.options) { res.correctLabel = step.options[step.answer][0]; res.yourLabel = r.answer; }
       else if (step.target) { res.correctLabel = step.target.join(''); res.yourLabel = r.answer; }
       else if (step.model) { res.correctLabel = step.model.hanzi; res.yourLabel = r.answer; }
-      if (!r.correct && !entry.retry && (step.type === 'choice' || step.type === 'order') && ['lesson', 'practice'].includes(run.kind)) {
+      if (!r.correct && !entry.retry && (step.type === 'choice' || step.type === 'order' || recall) && ['lesson', 'practice'].includes(run.kind)) {
         const at = Math.min(run.queue.length, run.index + 2 + Math.floor(Math.random() * 3)); // quay lại sau 2–4 mục
-        run.queue.splice(at, 0, { sid: step.id, retry: true });
+        const retry = recall ? remember(B.Recall.question(step.itemId, { stepId: step.id })) : { sid: step.id };
+        run.queue.splice(at, 0, { ...retry, retry: true });
         info.willRetry = true;
         info.scheduled = !run.noSchedule && !step.noSchedule;
       }
@@ -818,7 +838,7 @@
     const name = profile().name || 'bạn';
     const wasFoundation = !!C.lessons[run.lessonId]?.foundation;
     const returnScreen = run.returnScreen || 'home';
-    const returnLabel = { street: 'Về bản đồ hành trình', path: 'Về lộ trình', home: 'Về trang chính' }[returnScreen];
+    const returnLabel = { street: 'Về bản đồ hành trình', path: 'Về lộ trình', review: 'Về ôn tập', home: 'Về trang chính' }[returnScreen];
     const streetNext = returnScreen === 'street' ? B.Street.nextStop(store.state, run.lessonId)?.lessonId : null;
     const next = run.kind === 'lesson' ? (returnScreen === 'street' ? streetNext : wasFoundation ? B.Foundations.next(store.state.lessons) : nextLessonId()) : null;
     const nextStop = B.Street.stops.find((stop) => stop.lessonId === next);
@@ -936,6 +956,11 @@
     if (!queue.length) return toast(key === 'mistakes' ? 'Chưa có câu sai nào để luyện. Tuyệt!' : 'Chưa có câu nào cho phòng này.');
     openRun({ kind: 'practice', room: key, title: room.title, queue, noSchedule: !!room.noSchedule });
   }
+  function startContextRecall(level, returnScreen) {
+    const steps = B.Recall.session(level, store.state, Date.now());
+    if (steps.length) openRun({ kind: 'practice', title: `Điền từ · HSK ${level}`, returnScreen, queue: steps.map(remember) });
+  }
+
   function startReview(limit = 20) {
     const count = Number.isInteger(limit) && limit > 0 ? Math.min(limit, 20) : 20;
     const due = store.dueCards().slice(0, count);

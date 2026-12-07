@@ -25,7 +25,7 @@
     '再见': { id: '再见', lesson: 'l3-xiexie', kind: 'word', hanzi: '再见', pinyin: 'zàijiàn', vi: 'tạm biệt', parts: ['再', '见'] },
   };
 
-  const skillLabels = { audio: 'Nghe hiểu', tone: 'Nhận diện thanh', meaning: 'Nhớ nghĩa', read: 'Đọc chữ', speak: 'Nói', write: 'Viết chữ', produce: 'Tự đặt câu', chat: 'Trò chuyện' };
+  const skillLabels = { recall: 'Nhớ từ trong câu', audio: 'Nghe hiểu', tone: 'Nhận diện thanh', meaning: 'Nhớ nghĩa', read: 'Đọc chữ', speak: 'Nói', write: 'Viết chữ', produce: 'Tự đặt câu', chat: 'Trò chuyện' };
 
   // Nghĩa tiếng Việt dùng làm đáp án nhiễu khi chưa đủ mục đã học.
   const viDistractors = ['cảm ơn', 'tạm biệt', 'xin lỗi', 'không', 'tôi', 'anh ấy', 'chúng ta', 'rất', 'cũng', 'gì', 'ai', 'đây'];

@@ -109,3 +109,14 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .catalog-results .catalog-examples,.catalog-results .catalog-examples>div{display:block}
 .catalog-examples>div{border-inline-start:2px solid var(--line);padding-inline-start:10px;margin-block:10px}
 .catalog-examples p{margin-block:4px;overflow-wrap:anywhere}
+.recall-entry{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0}
+.recall-entry :is(h2,h3,p){margin:0}
+.recall-entry p{font-size:.9rem;margin-top:5px;color:var(--muted)}
+.recall-models{display:grid;gap:12px;margin-block:16px}
+.recall-model{border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.recall-model :is(h3,p),.recall-prompt p{margin:3px 0}
+.recall-model h3 [lang],.recall-prompt [lang]{font-size:1.5rem}
+.recall-model h3 small{font-weight:500;color:var(--teal-ink)}
+.recall-model button{padding-inline:0}
+.recall-blank{color:var(--teal-ink);font-weight:800}
+@media(max-width:480px){.recall-entry{align-items:flex-start;flex-direction:column}}

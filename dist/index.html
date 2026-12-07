@@ -153,6 +153,10 @@
 
       <section id="review" class="screen" aria-label="Ôn tập">
         <div class="review-hero"><h1>Ôn tập thông minh</h1><p>Ôn những từ đến hạn để nhớ lâu hơn.</p></div>
+        <section class="level-card recall-entry" aria-labelledby="reviewRecallTitle">
+          <div><h2 id="reviewRecallTitle">Nhớ từ trong tình huống</h2><p id="reviewRecallScene"></p></div>
+          <button type="button" class="secondary" id="reviewRecallStart">Luyện điền từ</button>
+        </section>
         <div id="reviewBody"></div>
       </section>
 
@@ -168,6 +172,7 @@
         <div class="section-head"><h2>4 kỹ năng</h2></div>
         <div class="profile-card" id="skillBars"></div>
         <p class="hint" id="produceNote"></p>
+        <p class="hint" id="delayedRecallNote" hidden></p>
         <div class="section-head"><h2>Cần ôn</h2></div>
         <ul class="plainlist profile-card" id="weakList"></ul>
         <div class="section-head"><h2>Lỗi gần đây</h2></div>
@@ -282,6 +287,8 @@
   <script src="js/audio.js"></script>
   <script src="js/speech.js"></script>
   <script src="js/qbank.js"></script>
+  <script src="js/recall-data.js"></script>
+  <script src="js/recall.js"></script>
   <script src="js/critique.js"></script>
   <script src="js/lessongen.js"></script>
   <script src="content/hsk1.js"></script>

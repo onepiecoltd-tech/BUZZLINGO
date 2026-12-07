@@ -1,4 +1,4 @@
-"""Render Mandarin workshop MP3s with a local MeloTTS model and FFmpeg."""
+"""Render Mandarin workshop or contextual recall MP3s with a local MeloTTS model and FFmpeg."""
 import argparse
 import hashlib
 import json
@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parent.parent
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('model_dir', type=Path, help='Extracted vits-melo-tts-zh_en directory')
-    model_dir = parser.parse_args().model_dir.resolve()
+    parser.add_argument('--recall', action='store_true', help='Render short context models for all nine destinations')
+    args = parser.parse_args()
+    model_dir = args.model_dir.resolve()
     model = sherpa_onnx.OfflineTtsVitsModelConfig(
         model=str(model_dir / 'model.onnx'),
         lexicon=str(model_dir / 'lexicon.txt'),
@@ -31,24 +33,35 @@ def main():
         max_num_sentences=1,
         silence_scale=0.55,
     ))
-    workshops = json.loads((ROOT / 'content/curriculum/advanced-workshops.json').read_text(encoding='utf-8'))
-    output = ROOT / 'dist/assets/audio/workshops'
-    output.mkdir(parents=True, exist_ok=True)
-    manifest = {}
-    lessons_per_level = Counter()
-    with tempfile.TemporaryDirectory() as folder:
-        wav_path = Path(folder) / 'speech.wav'
+    if args.recall:
+        scenes = json.loads(subprocess.check_output([
+            'node', '-p', "JSON.stringify(require('./dist/js/recall-data.js'))"
+        ], cwd=ROOT, text=True))
+        passages = [(f"h{scene['level']}-{index}", word['model']) for scene in scenes
+                    for index, word in enumerate(scene['words'], 1)]
+        output = ROOT / 'dist/assets/audio/recall'
+        manifest_name = 'recall-audio.json'
+    else:
+        workshops = json.loads((ROOT / 'content/curriculum/advanced-workshops.json').read_text(encoding='utf-8'))
+        counts = Counter()
+        passages = []
         for workshop in workshops:
             level = workshop['level']
-            lessons_per_level[level] += 1
-            lesson_id = f'h{level}-workshop-{lessons_per_level[level]}'
-            passage = workshop['listen'][0]
+            counts[level] += 1
+            passages.append((f'h{level}-workshop-{counts[level]}', workshop['listen'][0]))
+        output = ROOT / 'dist/assets/audio/workshops'
+        manifest_name = 'advanced-audio.json'
+    output.mkdir(parents=True, exist_ok=True)
+    manifest = {}
+    with tempfile.TemporaryDirectory() as folder:
+        wav_path = Path(folder) / 'speech.wav'
+        for lesson_id, passage in passages:
             rendered = tts.generate(passage, sid=0, speed=0.94)
             if not sherpa_onnx.write_wave(str(wav_path), rendered.samples, rendered.sample_rate):
                 raise RuntimeError(f'Unable to save {lesson_id}')
             with wave.open(str(wav_path)) as wav:
                 duration = wav.getnframes() / wav.getframerate()
-            if duration < 8:
+            if duration < (0.5 if args.recall else 8):
                 raise RuntimeError(f'Audio too short for {lesson_id}: {duration:.1f}s')
             name = f'{lesson_id}.mp3'
             subprocess.run([
@@ -58,7 +71,7 @@ def main():
             ], check=True)
             manifest[lesson_id] = {'textSha256': hashlib.sha256(passage.encode()).hexdigest(), 'file': name}
             print(f'{name}: {duration:.1f}s', flush=True)
-    (ROOT / 'content/curriculum/advanced-audio.json').write_text(
+    (ROOT / 'content/curriculum' / manifest_name).write_text(
         json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 
 

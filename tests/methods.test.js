@@ -394,3 +394,100 @@ test('recorded audio honors normal/slow rates, preserves pitch, and reports fall
   p = fail.api.play({ src: 'missing.ogg', text: '七' }, 1, { wait: true, onSource: s => sources.push(s) });
   await flush(); assert.equal(sources.at(-1), 'device'); fail.utterances[0].onend(); assert.equal(await p, true);
 });
+
+const Recall = require('../dist/js/recall.js');
+const recallStore = require('../dist/js/store.js');
+const day = 86400000;
+
+test('every destination has three catalogue targets, translated learning models, matching clips and two distinct cloze contexts', () => {
+  const crypto = require('node:crypto');
+  const catalog = require('../dist/content/hsk-catalog.json').words;
+  const manifest = require('../content/curriculum/recall-audio.json');
+  const clips = new Set(), sentences = new Set();
+  assert.equal(Recall.words.size, 27);
+  for (let level = 1; level <= 9; level++) {
+    const [intro, ...questions] = Recall.session(level, recallStore.emptyState(), 100);
+    assert.equal(questions.length, 3);
+    assert.equal(intro.type, 'recallIntro');
+    for (const q of questions) {
+      const w = q.word, band = level < 7 ? String(level) : '7-9';
+      assert.ok(catalog.some(entry => entry.band === band && entry.hanzi === w.hanzi && entry.pinyin === w.pinyin), w.hanzi);
+      assert.ok(w.model.includes(w.hanzi) && w.vi && w.translation);
+      const name = path.basename(w.audio.src, '.mp3');
+      assert.equal(manifest[name].textSha256, crypto.createHash('sha256').update(w.model).digest('hex'));
+      assert.equal(manifest[name].file, name + '.mp3');
+      assert.ok(fs.statSync(path.join(__dirname, '../dist', w.audio.src)).size > 2000);
+      clips.add(w.audio.src);
+      for (const [prompt, translation] of w.prompts) {
+        assert.equal(prompt.split('_').length, 2);
+        assert.ok(!prompt.includes(w.hanzi) && translation);
+        sentences.add(prompt.replace('_', w.hanzi));
+      }
+      sentences.add(w.model);
+    }
+  }
+  assert.equal(clips.size, 27);
+  assert.equal(sentences.size, 81);
+});
+
+test('recall accepts marked, numeric, spaced and decomposed pinyin or Hanzi and distinguishes a missing tone', () => {
+  const w = Recall.words.get('recall-采购');
+  for (const input of ['采购', ' cǎigòu ', 'CAI3 GOU4', 'cai3gou4', 'cǎigòu'.normalize('NFD')]) assert.equal(Recall.judge(w, input), 'correct');
+  for (const input of ['caigou', 'cai2gou4']) assert.equal(Recall.judge(w, input), 'tone');
+  for (const input of ['', '成本', 'cai3gou44', 'cai3guo4']) assert.equal(Recall.judge(w, input), 'different');
+  assert.match(Recall.toneFeedback(w, 'cai2gou4'), /^cǎi \(thanh 3/);
+  assert.ok(!Recall.toneFeedback(w, 'cai2gou4').includes('gòu'));
+  const duo = Recall.words.get('recall-多少');
+  for (const input of ['duo1shao5', 'duo1shao', 'duōshǎo']) assert.equal(Recall.judge(duo, input), 'correct');
+});
+
+test('context sessions prioritize due words and teach only new ones, alternating prompts even in early practice', () => {
+  const now = day, state = recallStore.emptyState();
+  const first = Recall.session(1, state, now);
+  const [, cup, water, price] = first;
+  state.cards[cup.itemId + ':recall'] = { dueAt: now + day };
+  state.cards[price.itemId + ':recall'] = { dueAt: now };
+  state.attempts = [cup, price].map(q => ({ itemId: q.itemId, skill: 'recall', stepId: q.id, createdAt: now - 1 }));
+  const next = Recall.session(1, state, now);
+  assert.deepEqual(next[0].words.map(w => w.id), [water.itemId]);
+  assert.deepEqual(next.slice(1).map(q => q.itemId), [price.itemId, water.itemId]);
+  assert.notDeepEqual(next[1].prompt, price.prompt);
+  state.cards[water.itemId + ':recall'] = { dueAt: now + day };
+  assert.equal(Recall.session(1, state, now).length, 1);
+  state.cards[price.itemId + ':recall'].dueAt = now + day;
+  assert.deepEqual(Recall.session(1, state, now).map(q => q.itemId), [cup.itemId, water.itemId, price.itemId]);
+  assert.equal(Recall.question('missing', null), null);
+});
+
+test('delayed recall uses the latest actual response for this target, including retries, through store merge', () => {
+  const s = recallStore.createStore({ now: () => day });
+  const id = 'recall-水', t = 9 * day;
+  assert.equal(Recall.isDelayed([], id, t), false);
+  s.recordAttempt({ itemId: id, skill: 'recall', stepId: id + '/0', correct: false, xp: 0 });
+  const old = JSON.parse(JSON.stringify(s.state));
+  assert.equal(Recall.isDelayed(old.attempts, id, 8 * day - 1), false);
+  assert.equal(Recall.isDelayed(old.attempts, id, 8 * day), true);
+  const newer = recallStore.createStore({ now: () => 3 * day });
+  newer.recordAttempt({ itemId: id, skill: 'recall', stepId: id + '/1', correct: true, retry: true, xp: 0 });
+  s.mergeIn(newer.state);
+  assert.equal(Recall.isDelayed(s.state.attempts, id, t), false);
+  assert.equal(Recall.question(id, Recall.lastAttempt(s.state.attempts, id)).id, id + '/0');
+});
+
+test('context input hides the word until grading, shows tone feedback and records a reveal only once', () => {
+  for (const [response, expected, cue] of [['bei1', true, 'nhớ đúng từ'], ['bei', false, 'dấu thanh'], [null, false, 'Từ cần nhớ']]) {
+    const ui = uiDouble(), B = { Content: {}, Audio: {}, Recall };
+    vm.runInNewContext(source('renderers.js'), { window: { Buzz: B }, document: { addEventListener() {} } });
+    ui.setReady = () => {};
+    B.Render.contextRecall(Recall.question('recall-杯', null), ui);
+    const input = ui.stage.querySelector('#recallAnswer'), reveal = ui.stage.querySelector('#recallReveal');
+    assert.ok(!ui.stage.innerHTML.includes('bēi') && !ui.stage.innerHTML.includes('杯'));
+    input.value = response || '';
+    ui.onCheck();
+    if (response == null) { assert.equal(ui.finishes.length, 0); reveal.click(); }
+    reveal.onclick(); ui.onCheck();
+    assert.equal(ui.finishes.length, 1);
+    assert.equal(ui.finishes[0].correct, expected);
+    assert.match(ui.stage.querySelector('#recallFeedback').innerHTML, new RegExp(cue));
+  }
+});

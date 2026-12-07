@@ -40,3 +40,15 @@ npm run build:advanced
 The existing `npm run build:content` still builds HSK 1–6. No paid APIs, new services, credential flows or MCP protocol changes are needed. Netlify continues publishing `dist` and its existing functions.
 
 Design borrows Craftbyte's charcoal, warm gold, strong typography and thin-bordered cards, without copying its brand assets. Bắp and Blu artwork is unchanged. Learning dialogs retain a light reading/handwriting workspace.
+
+## Nhớ từ trong tình huống
+
+Từ **Lộ trình** ở mỗi cấp HSK hoặc **Ôn tập**, người học có thể luyện ba mục từ trong một tình huống cùng Bắp và Blu. Có chín tình huống, 27 từ, 27 câu mẫu có âm thanh Quan thoại tổng hợp và 54 câu điền từ có bản dịch Việt. Từ mục tiêu thuộc danh mục 2021. Nhóm 7–9 dùng chung một dải từ, ba tình huống là cách ứng dụng tổ chức bài học.
+
+Airlearn giới thiệu từ và ngữ cảnh trước phần luyện. Duolingo cho người học mở bài luyện theo nhu cầu và dùng lịch ôn cá nhân. BUZZLINGO áp dụng hai ý này vào một lượt học ngắn. [Airlearn](https://apps.apple.com/us/app/airlearn-language-learning/id6479639235) · [Duolingo](https://blog.duolingo.com/spaced-repetition-for-learning/)
+
+Ở lượt đầu, người học có thể nghe ví dụ rồi tự điền từ bằng chữ Hán hoặc pinyin có thanh trong một câu khác. Câu sai được giải thích và quay lại bằng ngữ cảnh thứ hai. Những lần sau, bộ lập lịch hiện có ưu tiên các mục đến hạn. Việc tự điền từ và ôn cách quãng dựa trên các thí nghiệm về ghi nhớ từ ngoại ngữ. Nghiên cứu của Kim và Webb ghi nhận lợi ích sau hai tuần cho cả bài điền từ và thẻ từ. [Karpicke & Roediger, 2008](https://doi.org/10.1126/science.1152408) · [Kim & Webb, 2023](https://doi.org/10.1111/modl.12879)
+
+Màn hình **Tiến bộ** hiển thị số lần tự điền đúng ngay lần đầu sau ít nhất bảy ngày kể từ lần trả lời gần nhất cho cùng mục. Mẫu số gồm cả những lần bấm “Chưa nhớ”. Đây là dữ liệu mô tả của người học trong lịch sử còn lưu. Việc xác định mức tăng tốc độ học sẽ cần đo trên người dùng BUZZLINGO.
+
+Để dựng lại 27 tệp MP3, dùng cùng mô hình và môi trường Python ở trên. Lệnh `python tools/build-advanced-audio.py /path/to/vits-melo-tts-zh_en --recall` ghi các tệp cùng mã kiểm tra văn bản vào manifest. Điều khoản của mô hình đi kèm [MeloTTS](../dist/assets/audio/workshops/MeloTTS-LICENSE.txt).

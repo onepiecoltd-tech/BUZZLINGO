@@ -192,3 +192,12 @@ test('Store: reset xoá sạch', () => {
   assert.equal(storage._m.size, 0);
   assert.ok(dayKey(T0).startsWith('2026-10-14'));
 });
+
+test('tomorrow counts only cards due on the next local calendar day', () => {
+  const store = createStore({ now: () => T0 });
+  const start = SRS.startOfNextDay(T0), end = SRS.startOfNextDay(start);
+  for (const [i, dueAt] of [T0 - 1, T0 + 600000, start, end - 1, end].entries()) {
+    store.state.cards[i] = { dueAt };
+  }
+  assert.equal(store.dueTomorrowCount(), 2);
+});

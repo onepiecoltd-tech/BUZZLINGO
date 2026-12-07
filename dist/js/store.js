@@ -181,7 +181,10 @@
       getCard: (itemId, skill) => state.cards[`${itemId}:${skill}`] || null,
       allCards: () => Object.values(state.cards),
       dueCards(ts = now()) { return Object.values(state.cards).filter((c) => c.dueAt <= ts).sort((a, b) => a.dueAt - b.dueAt); },
-      dueTomorrowCount(ts = now()) { const end = SRS.startOfNextDay(ts) + SRS.DAY; return Object.values(state.cards).filter((c) => c.dueAt > ts && c.dueAt < end).length; },
+      dueTomorrowCount(ts = now()) {
+        const start = SRS.startOfNextDay(ts), end = SRS.startOfNextDay(start);
+        return Object.values(state.cards).filter(c => c.dueAt >= start && c.dueAt < end).length;
+      },
 
       setSession(session) { state.session = session; state.sessionAt = now(); save(); },
       clearSession() { state.session = null; state.sessionAt = now(); save(); },

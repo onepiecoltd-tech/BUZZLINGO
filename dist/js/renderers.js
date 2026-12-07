@@ -786,6 +786,71 @@
     return `<div class="story-end">${sceneHtml(st, st.close, true, ' mini')}${st.next ? `<p class="next-ep"><span aria-hidden="true">📺</span> <span><b>Tập sau:</b> ${storyText(st.next)}</span></p>` : ''}</div>`;
   }
 
-  B.Render = { choice, order, speak, extendedResponse, contrast: (step, ui) => B.Pronunciation.mount(step, ui, B), shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
+  function recallModel(word, idx) {
+    return `<article class="recall-model"><h3><span lang="zh-Hans">${esc(word.hanzi)}</span> <small>${esc(word.pinyin)}</small></h3>
+      <p>${esc(word.vi)}</p><p lang="zh-Hans">${esc(word.model)}</p><p>${esc(word.translation)}</p>
+      <button type="button" class="linkbtn" data-recall-audio="${idx}" aria-label="Nghe câu mẫu với ${esc(word.hanzi)}">Nghe câu mẫu</button></article>`;
+  }
+
+  function bindRecallAudio(ui, words) {
+    let generation = 0;
+    ui.onDispose(() => { generation++; });
+    const status = $('#recallAudioStatus', ui.stage);
+    ui.stage.querySelectorAll('[data-recall-audio]').forEach(button => {
+      button.onclick = async () => {
+        const request = ++generation;
+        status.textContent = 'Đang phát câu mẫu…';
+        const ok = await A.play(words[Number(button.dataset.recallAudio)].audio, 1, { wait: true });
+        if (request === generation) status.textContent = ok ? 'Đã phát hết câu mẫu.' : 'Chưa phát được câu mẫu. Bạn có thể đọc câu bên trên.';
+      };
+    });
+  }
+
+  function recallIntro(step, ui) {
+    ui.stage.innerHTML = `${coachLine({ coach: 'blu' })}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
+      <p class="lead">Nghe và đọc ${step.words.length} từ mới. Sau đó bạn sẽ dùng lại từng từ trong một câu khác.</p>
+      <div class="recall-models">${step.words.map(recallModel).join('')}</div><p class="hint" id="recallAudioStatus" role="status"></p>`;
+    bindRecallAudio(ui, step.words);
+    ui.setLabel('Bắt đầu điền từ'); ui.setReady(true);
+    ui.onCheck = () => ui.finish({ unscored: true });
+  }
+
+  function contextRecall(step, ui) {
+    const word = step.word, [sentence, translation] = step.prompt;
+    const [before, after] = sentence.split('_');
+    ui.stage.innerHTML = `${coachLine({ coach: 'bap' }, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
+      <div class="skill-card recall-prompt"><p lang="zh-Hans">${esc(before)}<span class="recall-blank" aria-label="chỗ trống">＿</span>${esc(after)}</p><p>${esc(translation)}</p></div>
+      <form class="compose-form" id="recallForm"><label for="recallAnswer">Điền từ đã học có nghĩa “${esc(word.vi)}”</label>
+      <input id="recallAnswer" maxlength="60" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="recallInputHelp">
+      <small id="recallInputHelp" class="hint">Gõ chữ Hán hoặc pinyin có thanh bằng dấu hoặc số, ví dụ mā hoặc ma1.</small></form>
+      <button class="linkbtn" id="recallReveal" type="button">Chưa nhớ · xem đáp án</button>
+      <div class="feedback" role="status" id="recallFeedback"></div>`;
+    const input = $('#recallAnswer', ui.stage), reveal = $('#recallReveal', ui.stage);
+    let done = false, composing = false;
+    input.oncompositionstart = () => { composing = true; };
+    input.oncompositionend = () => { composing = false; };
+    input.onkeydown = e => { if (e.key === 'Enter' && (composing || e.isComposing || e.keyCode === 229)) e.stopPropagation(); };
+    input.oninput = () => ui.setReady(Boolean(input.value.trim()));
+    $('#recallForm', ui.stage).onsubmit = e => { e.preventDefault(); if (!composing) ui.onCheck(); };
+    function finish(revealed) {
+      if (done || (!revealed && (!input.value.trim() || composing))) return;
+      done = true;
+      const answer = input.value.trim(), judgement = revealed ? 'reveal' : B.Recall.judge(word, answer);
+      const correct = judgement === 'correct', fb = $('#recallFeedback', ui.stage);
+      const message = correct ? 'Bạn đã nhớ đúng từ.' : judgement === 'tone' ? `Bạn đã nhớ đúng âm. Hãy đối chiếu dấu thanh của ${B.Recall.toneFeedback(word, answer)}.` : 'Từ cần nhớ trong bài này';
+      input.disabled = true; reveal.hidden = true;
+      fb.className = 'feedback show ' + (correct ? 'ok' : 'no');
+      fb.innerHTML = `<b>${message}</b><p><strong lang="zh-Hans">${esc(word.hanzi)}</strong> · ${esc(word.pinyin)} · ${esc(word.vi)}</p>
+        <p lang="zh-Hans">${esc(before)}<strong>${esc(word.hanzi)}</strong>${esc(after)}</p>
+        <details><summary>Nghe lại câu mẫu đã học</summary><p lang="zh-Hans">${esc(word.model)}</p><p>${esc(word.translation)}</p>
+        <button class="linkbtn" type="button" data-recall-audio="0">Nghe câu mẫu</button><p class="hint" id="recallAudioStatus" role="status"></p></details>`;
+      bindRecallAudio(ui, [word]);
+      ui.finish({ correct, answer: revealed ? '' : answer });
+    }
+    ui.onCheck = () => finish(false);
+    reveal.onclick = () => finish(true);
+  }
+
+  B.Render = { contextRecall, recallIntro, choice, order, speak, extendedResponse, contrast: (step, ui) => B.Pronunciation.mount(step, ui, B), shadow: (step, ui) => B.Shadowing.mount(step, ui, B), write, flip, compose, learn, note, dialogue, story, storyEnd };
   B.Story = { storyFace, SPEAKER_WHO };
 })();

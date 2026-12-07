@@ -86,6 +86,7 @@
   /* đồng bộ đám mây (Supabase) — chỉ bật khi config.js có supabaseUrl + khoá công khai */
   const CFG = window.BuzzConfig || {};
   B.Connections.mount(CFG, document, navigator.clipboard);
+  const openVoicePractice = B.Connections.mountVoice(document, navigator.clipboard, B.VoicePractice, CFG);
   const cloud = B.Cloud ? B.Cloud.createCloud({ url: CFG.supabaseUrl, anonKey: CFG.supabaseAnonKey, store, storage: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   const cloudOn = !!(cloud && cloud.configured);
   B.cloud = cloud;
@@ -173,6 +174,7 @@
     if (id === 'street') street.enter({ level: streetLevel, lessonId: streetLesson, chapter: streetChapter });
     refresh();
     if (id === 'path') renderCatalog();
+    if (id === 'connections') openVoicePractice(profile().hskLevel);
     if (focus) { window.scrollTo({ top: 0 }); const h = $(`#${id} h1, #${id} h2`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
   }
   navBtns.forEach((n) => (n.onclick = () => show(n.dataset.screen)));

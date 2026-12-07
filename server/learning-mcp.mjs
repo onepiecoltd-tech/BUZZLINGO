@@ -2,18 +2,20 @@
  * Stateless Streamable HTTP: 2026-07-28 plus legacy initialize clients. */
 import Foundations from '../dist/js/foundations.js';
 import Shadowing from '../dist/js/shadowing.js';
+import VoicePractice from '../dist/js/voice-practice.js';
 const course = Foundations.create();
 const modernVersion = '2026-07-28';
 export const versions = [modernVersion, '2025-11-25', '2025-06-18', '2025-03-26'];
-const info = { name: 'buzzlingo-learning', version: '0.1.0' };
+const info = { name: 'buzzlingo-learning', version: '0.2.0' };
 const capabilities = { tools: { listChanged: false } };
-const instructions = 'Teach Mandarin to Vietnamese beginners, one short exercise at a time. Start with meaning and listening, then initials/finals/tones, rhythm and useful phrases. Do not expose quiz answers before the learner tries. Audio and pronunciation assessment are not provided by this connector. State that the six lessons are a pilot. Do not claim web-app progress is synchronized. Never ask for an API key or provider credential.';
+const instructions = 'For spoken Mandarin roleplay, get the voice scenario for the requested HSK level (1–9). The host conducts the conversation, one turn at a time. For beginners studying phonetics, use the six foundation lessons. Start with meaning and listening, then initials/finals/tones, rhythm and useful phrases. Do not expose quiz answers before the learner tries. Audio and pronunciation assessment are not provided by this connector. The six foundation lessons are a pilot. Do not claim web-app progress is synchronized. Never ask for an API key or provider credential.';
 const schema = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const lessonId = { type: 'string', enum: course.order };
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 export const toolDefinitions = [
   { name: 'buzzlingo_list_lessons', description: 'List the six pilot Mandarin phonetics lessons in recommended order. Public curriculum; no personal progress.', inputSchema: schema() },
   { name: 'buzzlingo_get_lesson', description: 'Get an authored explanation, examples, an unanswered quiz and a guided Shadowing sequence. Teach one stage at a time.', inputSchema: schema({ lesson_id: lessonId }, ['lesson_id']) },
+  { name: 'buzzlingo_get_voice_scenario', description: 'Get one Mandarin speaking roleplay for a Vietnamese learner at HSK 1–9. Returns roles, vocabulary, an opening question and coaching. The host handles voice.', inputSchema: schema({ level: { type: 'integer', minimum: 1, maximum: 9 } }, ['level']) },
   { name: 'buzzlingo_check_answer', description: 'Check a learner-selected option in a pilot lesson, only after the learner answers. Returns feedback; no XP or progress writes. Not a pronunciation score.', inputSchema: schema({ lesson_id: lessonId, choice: { type: 'integer', minimum: 1, maximum: 4 } }, ['lesson_id', 'choice']) },
 ].map(t => ({ ...t, annotations, securitySchemes: [{ type: 'noauth' }] }));
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -24,6 +26,10 @@ function callTool(name, args) {
   const s = definition.inputSchema;
   if (!object(args) || Object.keys(args).some(k => !Object.hasOwn(s.properties, k)) || s.required.some(k => !Object.hasOwn(args, k))) return { error: { code: -32602, message: 'Invalid tool arguments' } };
   if (name === 'buzzlingo_list_lessons') return { result: textResult({ pilot: true, progressSync: false, lessons: course.order.map(id => ({ id, title: course.lessons[id].title, goal: course.lessons[id].intro })) }) };
+  if (name === 'buzzlingo_get_voice_scenario') {
+    const scenario = VoicePractice.scenario(args.level);
+    return scenario ? { result: textResult(scenario) } : { error: { code: -32602, message: 'level must be an integer from 1 to 9' } };
+  }
   if (!course.order.includes(args.lesson_id)) return { error: { code: -32602, message: 'Unknown lesson_id' } };
   const lesson = course.lessons[args.lesson_id];
   const [note, quiz, shadow] = lesson.stepIds.map(id => course.steps.find(s => s.id === id));

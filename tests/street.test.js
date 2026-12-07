@@ -182,3 +182,34 @@ test('all map shadowing phrases reference existing items without creating comple
   assert.equal(JSON.stringify(C.items), before);
   assert.equal(Street.shadowSource(Street.get('price'), null, C.items), null);
 });
+
+test('review street reaches each encounter from spawn and movement stops at all four edges', () => {
+  const game = require('../dist/js/review-game.js');
+  let p = [0, 2];
+  for (const d of ['left','down','right','up','up','up']) p=game.move(p,d);
+  assert.deepEqual(p,[1,0]); assert.equal(game.spot(p),'talk');
+  for (const d of ['right','right','down']) p=game.move(p,d);
+  assert.equal(game.spot(p),'pairs');
+  assert.deepEqual(game.move(game.move(p,'right'),'right'),[4,1]);
+  assert.equal(game.talks.length,9);
+  for(const scene of game.talks) {
+    assert.equal(scene.length,2);
+    for(const [question,meaning,answer,distractor] of scene) {
+      assert.ok(question && meaning && answer && distractor);
+      assert.notEqual(answer,distractor);
+    }
+  }
+});
+
+test('mission stamps survive reload and combine across devices without writing lesson scores', () => {
+  const {createStore,mergeStates}=require('../dist/js/store.js');
+  const mem=new Map(), storage={setItem:(k,v)=>mem.set(k,v),getItem:k=>mem.get(k),removeItem:k=>mem.delete(k)};
+  const first=createStore({storage}), second=createStore();
+  first.stampGame(9,'talk'); first.stampGame(9,'talk'); first.stampGame(10,'pairs');
+  second.stampGame(9,'pairs');
+  const saved=createStore({storage}).state, combined=mergeStates(saved,second.state);
+  assert.deepEqual(saved.gameStamps,{'9/talk':true});
+  assert.deepEqual(combined.gameStamps,{'9/talk':true,'9/pairs':true});
+  assert.deepEqual(combined.gameStamps,mergeStates(second.state,saved).gameStamps);
+  assert.deepEqual(combined.attempts,[]); assert.deepEqual(combined.lessons,{});
+});

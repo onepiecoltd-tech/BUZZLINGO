@@ -153,7 +153,9 @@
         resumeButton.textContent = `Tiếp tục bài đang dở · HSK ${resume.level} · ${resume.title} →`;
         resumeButton.onclick = () => start(resume.lessonId);
       }
-      doc.getElementById('streetReview').textContent = getDueCount() ? `Ôn ${getDueCount()} thẻ đến hạn →` : 'Xem lịch ôn tập →';
+      const review = doc.getElementById('streetReview');
+      review.dataset.journeyLevel = chapter.level;
+      review.textContent = getDueCount() ? `Vào phố ôn luyện · ${getDueCount()} thẻ đến hạn →` : 'Vào phố ôn luyện →';
       const completedPanel = doc.getElementById('streetComplete');
       completedPanel.hidden = snap.completed !== snap.total;
       const following = chapters[chapters.indexOf(chapter) + 1], nextButton = doc.getElementById('streetNextChapter');

@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/journey.css" />
   <link rel="stylesheet" href="css/street.css" />
+  <link rel="stylesheet" href="css/review-game.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="BuzzLingo" />
@@ -145,14 +146,28 @@
           <div class="street-sidebar">
             <article id="streetMission" class="street-mission" aria-labelledby="streetMissionTitle" aria-live="polite"></article>
             <section class="street-itinerary" aria-labelledby="streetStopsTitle"><h2 id="streetStopsTitle">Ba điểm hẹn trong chương</h2><ol id="streetStops"></ol></section>
-            <div class="street-course"><p id="streetScope"></p><button id="streetCourse" class="linkbtn" type="button"></button><button id="streetReview" class="secondary wide" type="button" data-go="review">Xem lịch ôn tập →</button></div>
+            <div class="street-course"><p id="streetScope"></p><button id="streetCourse" class="linkbtn" type="button"></button><button id="streetReview" class="secondary wide" type="button" data-go="review">Vào phố ôn luyện →</button></div>
             <button class="street-foundation" type="button" data-go="sounds"><span lang="zh-Hans" aria-hidden="true">声</span><span><b>Chưa quen âm tiếng Trung?</b><small>Ghé bài âm & vần trước khi vào phố</small></span></button>
           </div>
         </div>
       </section>
 
       <section id="review" class="screen" aria-label="Ôn tập">
-        <div class="review-hero"><h1>Ôn tập thông minh</h1><p>Ôn những từ đến hạn để nhớ lâu hơn.</p></div>
+        <div class="path-head"><h1>Phố ôn luyện</h1></div>
+        <section id="reviewGame" class="rg" aria-label="Trò chơi hành trình">
+          <div class="rg-bar"><label>Điểm đến <select id="rgLevel"></select></label>
+            <div role="group" aria-label="Chọn nhân vật"><button type="button" data-avatar="bap">Bắp</button><button type="button" data-avatar="blu">Blu</button></div>
+          </div>
+          <h2 id="rgTitle"></h2>
+          <p id="rgProgress"></p>
+          <div id="rgMap" class="rg-map" tabindex="0" aria-label="Bản đồ. Dùng các phím mũi tên để di chuyển.">
+            <div class="rg-field"><button type="button" class="rg-stop" data-stop="talk"></button><button type="button" class="rg-stop" data-stop="pairs">字 · Quầy ghép từ</button><img id="rgPlayer" width="48" height="48" alt=""></div>
+          </div>
+          <div class="rg-controls" role="group" aria-label="Di chuyển"><button type="button" data-step="left" aria-label="Đi trái">←</button><button type="button" data-step="up" aria-label="Đi lên">↑</button><button type="button" data-step="down" aria-label="Đi xuống">↓</button><button type="button" data-step="right" aria-label="Đi phải">→</button></div>
+          <p id="rgLocation" role="status"></p><button type="button" id="rgMeet" class="primary" hidden></button>
+          <section id="rgTask" class="rg-task" hidden aria-labelledby="rgTaskTitle"><h3 id="rgTaskTitle" tabindex="-1"></h3><div id="rgChallenge"></div><p id="rgFeedback" role="status"></p><button type="button" class="secondary" id="rgBack">Về phố</button></section>
+        </section>
+        <h2 class="plain" id="reviewSchedule">Ôn theo lịch</h2>
         <section class="level-card recall-entry" aria-labelledby="reviewRecallTitle">
           <div><h2 id="reviewRecallTitle">Nhớ từ trong tình huống</h2><p id="reviewRecallScene"></p></div>
           <button type="button" class="secondary" id="reviewRecallStart">Luyện điền từ</button>
@@ -297,6 +312,7 @@
   <script src="js/renderers.js"></script>
   <script src="js/coach.js"></script>
   <script src="js/connections.js"></script>
+  <script src="js/review-game.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -1,5 +1,11 @@
 # BuzzLingo prototype
 
+## 08/12/2026 — Phố ôn luyện ghi nhận việc học thật
+
+27 nhiệm vụ HSK 1–9 nay lưu đáp án đầu, gợi ý và lượt sửa; tạo lịch ôn riêng cho đọc, nhớ nghĩa và nghe. Tổng kết có điểm đúng lần đầu và nút luyện lại phần còn nhầm. Chơi lại trước hạn hoặc sửa sau khi xem lời giải không cộng XP lặp hay nâng thống kê nhớ độc lập.
+
+Bài nghe cần phát hết trước khi chấm. Bài kiểm tra thiếu câu nghe hoặc có câu bỏ qua sẽ báo “chưa đủ dữ liệu”, không tự cấp dấu đạt. Xem [chi tiết hành vi và kiểm chứng](docs/REVIEW-LEARNING-2026-12-08.md). `npm test` bao gồm kiểm thử game, đánh giá và tích hợp với Store/SRS thật.
+
 ## Kết nối ChatGPT/Claude qua MCP
 
 Connector thử nghiệm dùng bộ 6 bài nhập môn, không gọi API mô hình và không yêu cầu người học lấy API key. Chưa deploy hoặc kết nối tài khoản thật. Cá nhân có hướng dẫn kết nối, chỉ hiện URL khi đã cấu hình `mcpEndpoint`.

@@ -3,7 +3,7 @@
   "private": true,
   "description": "BuzzLingo: học tiếng Trung cho người Việt (prototype HTML/CSS/JS, không cần build).",
   "scripts": {
-    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js",
+    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js",
     "test:e2e:plan": "node tests/e2e-plan.cjs",
     "build:content": "node tools/build-content.mjs",
     "eval:mock": "node eval/run-eval.mjs --mock good",

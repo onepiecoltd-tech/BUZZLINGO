@@ -16,3 +16,38 @@
 .rg-task summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .rg-task .rg-answers{margin-top:10px}
 .rg [data-stop="listen"]::before{content:"♪";margin-right:.35em;color:#f4c95e}
+
+/* The result separates independent answers, help and points without hiding mistakes. */
+.rg-learning-note{max-width:66ch;color:#d2cfbf;line-height:1.6;font-size:.95rem;margin:0 0 20px}
+.rg-task{scroll-margin-top:24px}
+.rg-task h3{margin-top:0}
+.rg-task #rgFeedback{line-height:1.7;overflow-wrap:anywhere;color:#f5e6bf}
+.rg-summary h4{font-size:1.25rem;line-height:1.4;margin:0 0 16px}
+.rg-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.rg-summary-stats p{display:flex;flex-direction:column;gap:6px;padding:16px 12px;margin:0;background:#272a22;border:1px solid #51543b;border-radius:12px}
+.rg-summary-stats strong{color:#f4d278;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;line-height:1.15}
+.rg-summary-stats span{font-size:.875rem;color:#e1dfd3;line-height:1.45}
+.rg-summary-note{font-size:.95rem;line-height:1.65;color:#d8d7c9;max-width:68ch}
+.rg-summary-review{padding:14px 16px;background:#22251e;border-radius:12px;border:1px solid #50553e}
+.rg-summary-review summary{font-weight:700;text-decoration:none}
+.rg-summary-review ul{padding-left:20px;margin:14px 0 0}
+.rg-summary-review li{padding:6px 0;line-height:1.7;overflow-wrap:anywhere}
+.rg-summary-actions,.rg-audio-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.rg-summary-actions button{min-height:48px}
+.rg-transcript{border-left:3px solid #e8c76a;padding:8px 14px;margin:16px 0;background:#2b2c23;border-radius:0 8px 8px 0}
+.rg-transcript p{line-height:1.7;margin:4px 0}
+.rg button:focus-visible,.rg summary:focus-visible,.rg select:focus-visible{outline:3px solid #f4d278;outline-offset:4px}
+.rg .rg-pairs button{overflow-wrap:anywhere;line-height:1.6;text-align:left}
+.rg button:disabled{cursor:default}
+@media(max-width:480px){
+  .rg{padding:14px}
+  .rg-bar{align-items:flex-start;gap:12px}
+  .rg-bar label{font-size:.875rem}
+  .rg-summary-stats{gap:6px}
+  .rg-summary-stats p{padding:12px 8px}
+  .rg-summary-stats span{font-size:.875rem}
+  .rg-pairs{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px}
+  .rg-task{padding:14px 12px}
+  .rg-summary-actions button{width:100%}
+  .rg-summary-review{padding:12px}
+}

@@ -213,3 +213,28 @@ test('mission stamps survive reload and combine across devices without writing l
   assert.deepEqual(combined.gameStamps,mergeStates(second.state,saved).gameStamps);
   assert.deepEqual(combined.attempts,[]); assert.deepEqual(combined.lessons,{});
 });
+
+test('each listening station offers three distinct sentence meanings and playable source files', () => {
+  const game = require('../dist/js/review-game.js');
+  const { words } = require('../dist/js/recall.js');
+  assert.equal(game.spot([1, 2]), 'listen');
+  for (let level = 1; level <= 9; level++) {
+    const items = [...words.values()].filter(word => word.level === level);
+    assert.equal(items.length, 3);
+    assert.equal(new Set(items.map(word => word.translation)).size, 3);
+    for (const word of items) {
+      assert.equal(word.audio.text, word.model);
+      assert.ok(fs.statSync(path.join(__dirname, '../dist', word.audio.src)).size > 0);
+    }
+  }
+});
+
+test('new listening stamps merge with stamps from the two-stop street', () => {
+  const { createStore, mergeStates } = require('../dist/js/store.js');
+  const store = createStore();
+  store.stampGame(1, 'listen');
+  const old = {gameStamps: {'1/talk': true, '1/pairs': true}};
+  assert.deepEqual(mergeStates(old, store.state).gameStamps, {
+    '1/talk': true, '1/pairs': true, '1/listen': true
+  });
+});

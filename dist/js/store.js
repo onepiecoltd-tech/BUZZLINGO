@@ -136,7 +136,7 @@
 
       setProfile(profile) { state.profile = { ...(state.profile || {}), ...profile, createdAt: (state.profile && state.profile.createdAt) || now(), updatedAt: now() }; save(); },
       stampGame(level, mission) {
-        if (!Number.isInteger(level) || level < 1 || level > 9 || !['talk', 'pairs'].includes(mission)) return;
+        if (!Number.isInteger(level) || level < 1 || level > 9 || !['talk', 'pairs', 'listen'].includes(mission)) return;
         const key = level + '/' + mission;
         if (state.gameStamps[key]) return;
         state.gameStamps[key] = true;

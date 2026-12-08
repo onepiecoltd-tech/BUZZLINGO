@@ -15,7 +15,7 @@
     [['只调查志愿者，会有什么问题？', 'Chỉ khảo sát tình nguyện viên có vấn đề gì?', '样本可能有偏差，难以代表全体居民。', '问卷的标题已经加粗了。'], ['怎样检验这个推断？', 'Làm thế nào kiểm tra suy luận này?', '再随机抽取一组居民，比较结果。', '先把结论写在封面上。']],
     [['这项倡议由谁负责？', 'Ai chịu trách nhiệm về sáng kiến này?', '先界定各方的职责，再共同确认。', '去年的论坛一共有两天。'], ['如果双方仍有分歧呢？', 'Nếu hai bên vẫn còn bất đồng thì sao?', '先确认共同目标，再讨论可以妥协的部分。', '发言人的名单已经打印好了。']],
   ];
-  const stops = { talk: [1, 0], pairs: [3, 1] };
+  const stops = { talk: [1, 0], pairs: [3, 1], listen: [1, 2] };
   const directions = { left: [-1, 0], up: [0, -1], down: [0, 1], right: [1, 0] };
   function move([x,y], dir) {
     const [dx,dy] = directions[dir];
@@ -27,7 +27,7 @@
     for (let i=a.length-1; i>0; i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
     return a;
   }
-  function mount(doc, store, scenes, chapters) {
+  function mount(doc, store, scenes, chapters, vocabulary, audio) {
     const el = id => doc.getElementById(id), host = el('reviewGame'), map = el('rgMap'), box = el('rgChallenge');
     let level = 1, avatar = 'bap', pos = [0,2], active = false, task = null, walking, identity;
     const scene = () => scenes[level-1], friend = () => avatar === 'bap' ? 'Blu' : 'Bắp';
@@ -37,9 +37,16 @@
     function identityKey() { return JSON.stringify([store.state.owner,store.state.profile?.createdAt]); }
     function progress() {
       const marks = stamps(), count = Object.keys(stops).filter(k => marks[level+'/'+k]).length;
-      el('rgProgress').textContent = count === 2 ? '✓ Đã hoàn thành cả hai nhiệm vụ. Bạn có thể chơi lại hoặc chọn phố khác.' : `${count}/2 nhiệm vụ · Gặp ${friend()} và ghé quầy ghép từ.`;
-      host.querySelector('[data-stop="talk"]').textContent = (marks[level+'/talk'] ? '✓ ' : '') + 'Gặp ' + friend();
-      host.querySelector('[data-stop="pairs"]').textContent = (marks[level+'/pairs'] ? '✓ ' : '') + '字 · Quầy ghép từ';
+      for (const option of el('rgLevel').options) {
+        const done = Object.keys(stops).filter(key => marks[option.value + '/' + key]).length;
+        const label = 'HSK ' + option.value + (done ? ' · ' + done + '/3' : '');
+        if (option.textContent !== label) option.textContent = label;
+      }
+      const labels = { talk: 'Gặp ' + friend(), pairs: 'Quầy ghép từ', listen: 'Trạm nghe' };
+      el('rgProgress').textContent = count === 3 ? '✓ 3/3 nhiệm vụ · Đã hoàn thành phố này.' : count + '/3 nhiệm vụ';
+      for (const [key, label] of Object.entries(labels)) {
+        host.querySelector('[data-stop="' + key + '"]').textContent = (marks[level+'/'+key] ? '✓ ' : '') + label;
+      }
     }
     function draw() {
       const player = el('rgPlayer'), near = spot(pos);
@@ -47,12 +54,12 @@
       player.src = 'assets/'+avatar+'-avatar-128.webp'; player.alt = avatar === 'bap' ? 'Bắp' : 'Blu'; place(player,pos);
       host.querySelectorAll('[data-avatar]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.avatar===avatar)));
       el('rgMeet').hidden = !near || !!task;
-      el('rgMeet').textContent = near === 'talk' ? 'Trò chuyện với '+friend() : 'Chơi nối từ';
-      el('rgLocation').textContent = near === 'talk' ? 'Bạn đã gặp '+friend()+'.' : near === 'pairs' ? 'Bạn đang ở quầy ghép từ.' : 'Đi bằng phím mũi tên hoặc chạm một điểm hẹn trên bản đồ.';
+      el('rgMeet').textContent = near === 'talk' ? 'Trò chuyện với '+friend() : near === 'listen' ? 'Vào trạm nghe' : 'Chơi nối từ';
+      el('rgLocation').textContent = near === 'talk' ? 'Bạn đã gặp '+friend()+'.' : near === 'pairs' ? 'Bạn đang ở quầy ghép từ.' : near === 'listen' ? 'Bạn đang ở trạm nghe.' : 'Chạm một điểm hẹn để vào chơi, hoặc dùng các phím mũi tên để đi.';
       el('rgTitle').textContent = level === 1 ? 'Gọi đồ uống với ' + friend() : scene().scene;
       progress();
     }
-    function closeTask() { task = null; el('rgTask').hidden = true; box.replaceChildren(); el('rgFeedback').textContent = ''; }
+    function closeTask() { if (task === 'listen') audio.stop(); task = null; el('rgTask').hidden = true; box.replaceChildren(); el('rgFeedback').textContent = ''; }
     function changeLevel(n) {
       stopWalk(); closeTask(); level = scenes.some(s=>s.level===n) ? n : 1; pos = [0,2];
       el('rgLevel').value = String(level);
@@ -67,7 +74,7 @@
         if (pos[0] !== x) pos = move(pos, pos[0]<x?'right':'left');
         else if (pos[1] !== y) pos = move(pos, pos[1]<y?'down':'up');
         draw();
-        if (spot(pos) === key) { stopWalk(); el('rgMeet').focus({preventScroll:true}); }
+        if (spot(pos) === key) { startEncounter(); }
       }
       walking = setInterval(tick,145); tick();
     }
@@ -84,7 +91,9 @@
       const [zh,vi,correct,other]=talks[level-1][round];
       box.replaceChildren();
       const question=doc.createElement('p'); question.lang='zh-Hans'; question.textContent=zh; box.appendChild(question);
-      const gloss=doc.createElement('p'); gloss.textContent=vi; box.appendChild(gloss);
+      const gloss = doc.createElement('details');
+      const summary = doc.createElement('summary'); summary.textContent = 'Xem nghĩa tiếng Việt';
+      gloss.append(summary, vi); box.appendChild(gloss);
       const row=doc.createElement('div'); row.className='rg-answers'; box.appendChild(row);
       for(const reply of shuffle([correct,other])) button(reply,b=>{
         if(reply!==correct){ b.disabled=true; el('rgFeedback').textContent='Câu trả lời chưa đúng ý người hỏi. Thử câu còn lại nhé.'; row.querySelector('button:not(:disabled)').focus(); return; }
@@ -112,19 +121,83 @@
         cols[0].querySelector('button:not(:disabled)').focus();
       },cols[1]));
     }
+    function listening() {
+      const words = shuffle(scene().words.map(word => vocabulary.get('recall-' + word.hanzi)));
+      function round(index) {
+        box.replaceChildren();
+        el('rgFeedback').textContent = '';
+        const word = words[index];
+        const prompt = doc.createElement('p');
+        prompt.textContent = 'Câu ' + (index + 1) + '/3 · Nghe rồi chọn nghĩa của cả câu.';
+        box.appendChild(prompt);
+        const play = button('Nghe câu', async () => {
+          play.disabled = true;
+          const played = await audio.play(word.audio, 0.9, { wait: true });
+          if (!play.isConnected) return;
+          play.disabled = false;
+          if (!played) {
+            el('rgFeedback').textContent = 'Âm thanh chưa phát hết. Bấm nghe lại để tiếp tục.';
+            return;
+          }
+          play.textContent = 'Nghe lại';
+          choices.hidden = false;
+          el('rgFeedback').textContent = '';
+        });
+        const choices = doc.createElement('div');
+        choices.className = 'rg-answers';
+        choices.hidden = true;
+        box.appendChild(choices);
+        for (const choice of shuffle(words)) {
+          button(choice.translation, option => {
+            if (choice !== word) {
+              option.disabled = true;
+              el('rgFeedback').textContent = 'Chưa đúng nghĩa câu. Bạn có thể nghe lại.';
+              return;
+            }
+            play.remove();
+            audio.stop();
+            choices.remove();
+            prompt.lang = 'zh-Hans';
+            prompt.textContent = word.model;
+            el('rgFeedback').textContent = word.translation;
+            if (index === words.length - 1) {
+              store.stampGame(level, 'listen');
+              el('rgFeedback').textContent = word.translation + ' ✓ Bạn đã nghe và hiểu cả ba câu.';
+              el('rgBack').focus();
+            } else {
+              button('Nghe câu tiếp theo', () => round(index + 1)).focus();
+            }
+          }, choices);
+        }
+        play.focus();
+      }
+      round(0);
+    }
     for(const s of scenes){ const o=doc.createElement('option'); o.value=s.level; o.textContent='HSK '+s.level; el('rgLevel').appendChild(o); }
     host.querySelectorAll('[data-stop]').forEach(b=>{ place(b,stops[b.dataset.stop]); b.onclick=()=>walkTo(b.dataset.stop); });
     host.querySelectorAll('[data-step]').forEach(b=>{ b.onclick=()=>step(b.dataset.step); });
     host.querySelectorAll('[data-avatar]').forEach(b=>{ b.onclick=()=>{ stopWalk(); closeTask(); avatar=b.dataset.avatar; draw(); }; });
     el('rgLevel').onchange=()=>changeLevel(Number(el('rgLevel').value));
-    map.onkeydown=e=>{ const dir=e.key.startsWith('Arrow') && e.key.slice(5).toLowerCase(); if(directions[dir]){ e.preventDefault();step(dir); } };
-    el('rgMeet').onclick=()=>{
-      const key=spot(pos); if(!key || task) return;
-      stopWalk(); task=key; el('rgMeet').hidden=true; el('rgTask').hidden=false;
-      el('rgTaskTitle').textContent=key==='talk'?'Trò chuyện với '+friend():'Nối chữ Hán với nghĩa Việt';
-      if(key==='talk') conversation(0); else matching();
-      el('rgTaskTitle').focus();
+    map.onkeydown = e => {
+      if (e.target === map && e.key === 'Enter' && spot(pos)) { e.preventDefault(); startEncounter(); return; }
+      const dir = e.key.startsWith('Arrow') && e.key.slice(5).toLowerCase();
+      if (directions[dir]) { e.preventDefault(); step(dir); }
     };
+    function startEncounter() {
+      const key = spot(pos);
+      if (!key || task) return;
+      stopWalk();
+      task = key;
+      el('rgMeet').hidden = true;
+      el('rgTask').hidden = false;
+      const titles = { talk: 'Trò chuyện với ' + friend(), pairs: 'Nối chữ Hán với nghĩa Việt', listen: 'Nghe câu trong phố' };
+      el('rgTaskTitle').textContent = titles[key];
+      if (key === 'talk') conversation(0);
+      if (key === 'pairs') matching();
+      if (key === 'listen') listening();
+      else el('rgTaskTitle').focus();
+    }
+    el('rgMeet').onclick = startEncounter;
     el('rgBack').onclick=()=>{ closeTask(); draw(); el('rgMeet').focus(); };
     return {
       enter(n){ active=true; identity=identityKey(); changeLevel(Number(n)); },

@@ -160,7 +160,7 @@
     if (!source) return toast('Chưa có câu mẫu phù hợp để luyện nói. Bạn có thể vào bài học.');
     openRun({ kind: 'practice', lessonId: stop.lessonId, title: `Shadowing · ${stop.title}`, queue: [remember(B.Shadowing.asStep(source, source.meaning))], noSchedule: true, returnScreen: 'street' });
   }, audio: B.Audio });
-  const reviewGame = B.ReviewGame.mount(document, store, B.recallScenes, B.Street.chapters);
+  const reviewGame = B.ReviewGame.mount(document, store, B.recallScenes, B.Street.chapters, B.Recall.words, B.Audio);
   const screens = [...document.querySelectorAll('.screen')];
   const navBtns = [...document.querySelectorAll('[data-screen]')];
   function show(id, { focus = true, push = true, streetLevel, streetLesson, streetChapter } = {}) {

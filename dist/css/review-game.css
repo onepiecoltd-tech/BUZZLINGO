@@ -12,3 +12,7 @@
 @media(prefers-reduced-motion:reduce){#rgPlayer{transition:none}}
 
 .rg-stop[data-stop=talk]::before{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);height:38px;width:38px;border-radius:50%;border:2px solid #f8dfa8;background:#ffe5ac var(--rg-friend) center/cover}
+.rg-task details{margin:10px 0 16px}
+.rg-task summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rg-task .rg-answers{margin-top:10px}
+.rg [data-stop="listen"]::before{content:"♪";margin-right:.35em;color:#f4c95e}

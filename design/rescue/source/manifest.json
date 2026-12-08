@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "name": "bap",
+      "path": "dist/assets/rescue/bap-sprite.webp",
+      "mimeType": "image/webp",
+      "bytes": 909324,
+      "width": 2172,
+      "height": 724,
+      "sha256": "64adc01330d62ea8285aed4b5880599945d085a898e2f3e01b72ee20c631f41c",
+      "parts": [
+        "bap.part-001.b64",
+        "bap.part-002.b64",
+        "bap.part-003.b64",
+        "bap.part-004.b64",
+        "bap.part-005.b64",
+        "bap.part-006.b64",
+        "bap.part-007.b64",
+        "bap.part-008.b64",
+        "bap.part-009.b64",
+        "bap.part-010.b64",
+        "bap.part-011.b64",
+        "bap.part-012.b64",
+        "bap.part-013.b64",
+        "bap.part-014.b64",
+        "bap.part-015.b64",
+        "bap.part-016.b64",
+        "bap.part-017.b64",
+        "bap.part-018.b64",
+        "bap.part-019.b64"
+      ]
+    },
+    {
+      "name": "blu",
+      "path": "dist/assets/rescue/blu-sprite.webp",
+      "mimeType": "image/webp",
+      "bytes": 893712,
+      "width": 2172,
+      "height": 724,
+      "sha256": "9312da03abe3c7b7d735d278cd227c1db86b569cd209f871753a1bc3d638d94d",
+      "parts": [
+        "blu.part-001.b64",
+        "blu.part-002.b64",
+        "blu.part-003.b64",
+        "blu.part-004.b64",
+        "blu.part-005.b64",
+        "blu.part-006.b64",
+        "blu.part-007.b64",
+        "blu.part-008.b64",
+        "blu.part-009.b64",
+        "blu.part-010.b64",
+        "blu.part-011.b64",
+        "blu.part-012.b64",
+        "blu.part-013.b64",
+        "blu.part-014.b64",
+        "blu.part-015.b64",
+        "blu.part-016.b64",
+        "blu.part-017.b64",
+        "blu.part-018.b64",
+        "blu.part-019.b64"
+      ]
+    }
+  ]
+}

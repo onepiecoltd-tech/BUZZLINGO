@@ -8,6 +8,8 @@ const SRS = require('../dist/js/srs.js');
 const Assessment = require('../dist/js/assessment.js');
 const Recall = require('../dist/js/recall.js');
 const ReviewLearning = require('../dist/js/review-learning.js');
+const Journey = require('../dist/js/journey.js');
+const RescueLearning = require('../dist/js/rescue-learning.js');
 
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 const appSource = read('dist/js/app.js');
@@ -196,4 +198,185 @@ test('browser scripts initialize assessment and game learning dependencies befor
   assert.equal(window.Buzz.Recall.words.size, 27);
   assert.equal(typeof window.Buzz.ReviewLearning.question, 'function');
   assert.equal(typeof window.Buzz.Store.createStore, 'function');
+});
+
+function packRestoreHarness() {
+  const store = Store.createStore();
+  const context = vm.createContext({ store,
+    B: { Journey, Recall, ReviewLearning }, C: { items: { '你': { id: '你' } } },
+    LEVELS: Journey.places.map(place => place.level), MAX_LEVEL: 9, loadedLevels: new Set(),
+  });
+  vm.runInContext(controllerBlock('  function neededLevels() {', '\n  const QB ='), context);
+  return { context, store, needed: () => [...context.neededLevels()].sort((a, b) => a - b) };
+}
+
+test('pack restoration includes verified attempt-only vocabulary while ignoring unavailable evidence and synthetic items', () => {
+  const h = packRestoreHarness();
+  h.store.recordAttempt({ itemId: 'h9-story-1-阐述', skill: 'meaning', correct: true });
+  assert.equal(h.store.allCards().length, 0);
+  assert.equal(Object.keys(h.store.state.lessons).length, 0);
+  assert.deepEqual(h.needed(), [9], 'a practice-only canonical ID restores its own HSK pack');
+  h.context.loadedLevels.add(9);
+  assert.deepEqual(h.needed(), [], 'already loaded packs are not fetched again');
+  h.context.loadedLevels.clear();
+  h.store.replaceState(Store.emptyState());
+  h.store.recordAttempt({ itemId: '阐述', lessonId: 'h9-story-1', skill: 'meaning', correct: false });
+  assert.deepEqual(h.needed(), [9], 'lesson metadata restores a Hanzi ID without downloading all levels');
+  h.store.replaceState(Store.emptyState());
+  for (const attempt of [
+    { itemId: 'unknown-unverified', verified: false },
+    { itemId: 'unknown-degraded', degraded: true },
+    { itemId: '你' },
+    { itemId: 'recall-杯' },
+    { itemId: 'game-pairs-h9-1' },
+    { itemId: 'game-listen-h9-1' },
+  ]) h.store.recordAttempt({ skill: 'meaning', correct: true, ...attempt });
+  assert.deepEqual(h.needed(), [], 'unverified/degraded answers and known independent registries do not trigger pack loading');
+});
+
+test('unknown raw Hanzi attempts restore missing vocabulary packs instead of silently losing known words', () => {
+  const h = packRestoreHarness();
+  h.store.recordAttempt({ itemId: '阐述', skill: 'meaning', correct: true });
+  assert.deepEqual(h.needed(), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  h.context.loadedLevels.add(1); h.context.loadedLevels.add(6); h.context.loadedLevels.add(9);
+  assert.deepEqual(h.needed(), [2, 3, 4, 5, 7, 8]);
+});
+
+function modalLifecycleHarness() {
+  const calls = [], classes = new Set(), store = Store.createStore();
+  const game = { phase: 'question', blocked: false };
+  const document = { activeElement: null, body: { classList: {
+    add(name) { calls.push('class:add:' + name); classes.add(name); },
+    remove(name) { calls.push('class:remove:' + name); classes.delete(name); },
+  } } };
+  const target = (name) => ({
+    getClientRects: () => [{}],
+    focus() { calls.push(name + ':focus'); document.activeElement = this; },
+  });
+  const opener = target('opener'), pauseButton = target('pause'), modalQuestion = target('lesson-question'), fallback = target('fallback');
+  document.activeElement = opener;
+  document.contains = node => node === opener || node === modalQuestion;
+  const tracked = (name, property, initial) => {
+    let value = initial;
+    return Object.defineProperty({}, property, {
+      get: () => value,
+      set(next) { value = next; calls.push(name + ':' + property + ':' + next); },
+    });
+  };
+  const lessonEl = tracked('lesson', 'hidden', true), shell = tracked('shell', 'inert', false), bottomNav = tracked('nav', 'inert', false);
+  const title = { textContent: '' }, closeButton = { setAttribute(name, value) { calls.push('close:' + name + ':' + value); } };
+  const context = {
+    run: null, curStep: null, curUi: null, store, document, lessonEl, shell, bottomNav,
+    reviewGame: {
+      suspend() {
+        calls.push('game:suspend');
+        assert.equal(context.run.opener, opener, 'capture the real opener before pausing can move focus');
+        game.phase = 'paused'; game.blocked = true; pauseButton.focus();
+      },
+      release() {
+        calls.push('game:release');
+        assert.equal(lessonEl.hidden, true);
+        assert.equal(shell.inert, false);
+        assert.equal(bottomNav.inert, false);
+        assert.equal(classes.has('noscroll'), false);
+        game.blocked = false;
+      },
+      resume() { calls.push('game:resume'); game.phase = 'question'; },
+    },
+    $: selector => selector === '#closeLesson' ? closeButton : selector === '#lessonTitle' ? title : fallback,
+    showStep() {
+      calls.push('lesson:showStep');
+      assert.equal(game.blocked, true);
+      assert.equal(lessonEl.hidden, false);
+      assert.equal(shell.inert, true);
+      assert.equal(bottomNav.inert, true);
+      modalQuestion.focus();
+    },
+    saveSession(advanced) { calls.push('lesson:save:' + advanced); },
+    toast() { calls.push('toast'); },
+    dispose() { calls.push('lesson:dispose'); context.curUi = null; },
+    refresh() { calls.push('refresh'); assert.equal(game.blocked, false); },
+  };
+  vm.createContext(context);
+  vm.runInContext(controllerBlock('  function openRun(cfg) {', '\n  function dispose() {'), context);
+  return { context, calls, game, opener, document, lessonEl, shell, bottomNav, title };
+}
+
+test('shared lesson modal suspends rescue before hiding controls and restores the original opener without auto-resuming', () => {
+  const h = modalLifecycleHarness();
+  h.context.openRun({ kind: 'practice', title: 'Ôn từ', queue: [] });
+  assert.equal(h.context.run.opener, h.opener);
+  assert.equal(h.title.textContent, 'Ôn từ');
+  assert.equal(h.game.phase, 'paused');
+  assert.ok(h.calls.indexOf('game:suspend') < h.calls.indexOf('shell:inert:true'));
+  assert.ok(h.calls.indexOf('shell:inert:true') < h.calls.indexOf('lesson:showStep'));
+  h.context.closeRun();
+  assert.equal(h.context.run, null);
+  assert.equal(h.game.phase, 'paused', 'closing a modal does not start the timed obstacle without user input');
+  assert.equal(h.document.activeElement, h.opener);
+  assert.ok(h.calls.indexOf('lesson:dispose') < h.calls.indexOf('game:release'));
+  assert.ok(h.calls.indexOf('shell:inert:false') < h.calls.indexOf('game:release'));
+  assert.ok(h.calls.indexOf('nav:inert:false') < h.calls.indexOf('game:release'));
+  assert.ok(h.calls.indexOf('game:release') < h.calls.indexOf('refresh'));
+  assert.equal(h.calls.at(-1), 'opener:focus');
+  assert.equal(h.calls.includes('game:resume'), false);
+  const before = h.calls.length;
+  h.context.closeRun();
+  assert.equal(h.calls.length, before, 'closing an already closed modal is a no-op');
+});
+
+test('rescue suspension preserves unfinished lesson saving and avoids saving an already recorded feedback position twice', () => {
+  for (const done of [false, true]) {
+    const h = modalLifecycleHarness();
+    h.context.openRun({ kind: 'lesson', lessonId: 'first', title: 'Chào hỏi', queue: [{ sid: 'one' }] });
+    h.context.curUi = { done };
+    h.context.closeRun({ silent: true });
+    assert.equal(h.calls.filter(call => call === 'lesson:save:false').length, done ? 0 : 1);
+    assert.equal(h.calls.includes('toast'), false);
+    assert.equal(h.calls.filter(call => call === 'game:suspend').length, 1);
+    assert.equal(h.calls.filter(call => call === 'game:release').length, 1);
+    assert.equal(h.game.phase, 'paused');
+    assert.equal(h.document.activeElement, h.opener);
+  }
+});
+
+test('cloud restoration syncs the rescue lobby only after its missing curriculum pack has finished loading', async () => {
+  const packContext = vm.createContext({ window: { BuzzPacks: [] } });
+  vm.runInContext(read('dist/content/hsk9.js'), packContext);
+  const pack = packContext.window.BuzzPacks[0], topic = pack.units[0];
+  const store = Store.createStore();
+  store.setProfile({ hskLevel: 9 });
+  for (const id of topic.lessonIds) store.completeLesson(id, { score: 1, total: 1 });
+  const content = { items: {}, lessons: {}, hskUnits: [], lessonOrder: [], stepById: {} };
+  const calls = [], seenScopes = [];
+  let releasePack;
+  const packReady = new Promise(resolve => { releasePack = resolve; });
+  const context = vm.createContext({ store, C: content,
+    B: { Journey, Recall, ReviewLearning }, loadedLevels: new Set(),
+    LEVELS: Journey.places.map(place => place.level), MAX_LEVEL: 9,
+    ensurePack(level) { calls.push('request:' + level); return packReady; },
+    reviewGame: { sync() {
+      calls.push('rescue:sync');
+      seenScopes.push(RescueLearning.gate(content, store.state).scopes.map(scope => scope.id));
+    } },
+    onboard: { hidden: true }, run: null,
+    closeOnboarding() { assert.fail('already hidden onboarding must stay closed'); },
+    refresh() { calls.push('refresh'); },
+  });
+  vm.runInContext([
+    controllerBlock('  function mergePack(pack) {', '\n  (window.BuzzPacks'),
+    controllerBlock('  function neededLevels() {', '\n  const QB ='),
+    controllerBlock('  async function afterCloudChange() {', '\n  function cloudForm('),
+  ].join('\n'), context);
+  assert.equal(RescueLearning.gate(content, store.state).unlocked, false, 'saved completion alone cannot resolve an unloaded topic');
+  const restoring = context.afterCloudChange();
+  await Promise.resolve();
+  assert.deepEqual(calls, ['request:9']);
+  assert.equal(seenScopes.length, 0, 'the lobby must not sync against incomplete content');
+  context.mergePack(pack);
+  calls.push('pack:ready');
+  releasePack(true);
+  await restoring;
+  assert.deepEqual(calls, ['request:9', 'pack:ready', 'rescue:sync', 'refresh']);
+  assert.deepEqual(seenScopes, [['topic:' + topic.id]], 'the post-load sync must expose the completed remote topic');
 });

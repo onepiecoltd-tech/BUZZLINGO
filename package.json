@@ -1,9 +1,11 @@
 {
   "name": "buzzlingo",
   "private": true,
-  "description": "BuzzLingo: học tiếng Trung cho người Việt (prototype HTML/CSS/JS, không cần build).",
+  "description": "BuzzLingo: học tiếng Trung cho người Việt (HTML/CSS/JS, chuẩn bị tài nguyên bằng Node).",
   "scripts": {
-    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js",
+    "build": "node tools/build-rescue-assets.mjs",
+    "pretest": "npm run build",
+    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js tests/rescue-learning.test.js tests/rescue-run.test.js tests/rescue-game.test.js",
     "test:e2e:plan": "node tests/e2e-plan.cjs",
     "build:content": "node tools/build-content.mjs",
     "eval:mock": "node eval/run-eval.mjs --mock good",
@@ -11,7 +13,7 @@
     "eval": "node eval/run-eval.mjs",
     "test:e2e": "node tests/e2e.cjs",
     "test:e2e:ai": "node tests/e2e-ai.cjs",
-    "serve": "npx --yes http-server dist -p 8080 -c-1",
+    "serve": "npm run build && npx --yes http-server dist -p 8080 -c-1",
     "test:e2e:cloud": "node tests/e2e-cloud.cjs",
     "set-supabase": "node tools/set-supabase.mjs",
     "test:methods": "node --test tests/methods.test.js",

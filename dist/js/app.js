@@ -72,6 +72,15 @@
     if (sessionLevel) need.add(Number(sessionLevel[1]));
     Object.keys(s.lessons || {}).forEach((id) => { const m = /^h(\d)-/.exec(id); if (m) need.add(+m[1]); });
     Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !B.Recall.words.has(c.itemId) && !B.ReviewLearning.has(c.itemId) && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
+    // A studied word can survive only in attempts (for example no-schedule practice).
+    // Restore its pack too, so the rescue game never drops known words after reload.
+    (s.attempts || []).forEach((attempt) => {
+      if (!attempt?.itemId || attempt.verified === false || attempt.degraded || C.items[attempt.itemId]
+        || B.Recall.words.has(attempt.itemId) || B.ReviewLearning.has(attempt.itemId)) return;
+      const match = /^h([1-9])-/.exec(attempt.lessonId || '') || /^h([1-9])-/.exec(attempt.itemId);
+      if (match) need.add(Number(match[1]));
+      else LEVELS.forEach(lv => need.add(lv));
+    });
     Object.keys((s.profile && s.profile.placed) || {}).forEach((lv) => need.add(Math.min(MAX_LEVEL, +lv + 1)));
     return [...need].filter((lv) => LEVELS.includes(lv) && !loadedLevels.has(lv));
   }
@@ -161,7 +170,7 @@
     if (!source) return toast('Chưa có câu mẫu phù hợp để luyện nói. Bạn có thể vào bài học.');
     openRun({ kind: 'practice', lessonId: stop.lessonId, title: `Shadowing · ${stop.title}`, queue: [remember(B.Shadowing.asStep(source, source.meaning))], noSchedule: true, returnScreen: 'street' });
   }, audio: B.Audio });
-  const reviewGame = B.ReviewGame.mount(document, store, B.recallScenes, B.Street.chapters, B.Recall.words, B.Audio, { onPractice: startGamePractice });
+  const reviewGame = B.RescueGame.mount(document, store, C, { onLearn: () => show('path') });
   const screens = [...document.querySelectorAll('.screen')];
   const navBtns = [...document.querySelectorAll('[data-screen]')];
   function show(id, { focus = true, push = true, streetLevel, streetLesson, streetChapter } = {}) {
@@ -550,7 +559,7 @@
     $('#reviewRecallStart').onclick = () => startContextRecall(scene.level, 'review');
     const box = $('#reviewBody');
     if (!cards.length) {
-      box.innerHTML = '<div class="empty"><img src="assets/bap-avatar-128.webp" srcset="assets/bap-avatar-128.webp 1x, assets/bap-avatar-256.webp 2x" width="64" height="64" alt=""><h3>Lịch ôn bắt đầu từ lượt chơi của bạn</h3><p>Trả lời trong phố hoặc học một bài để tạo thẻ ôn theo từng kỹ năng. Những câu còn nhầm sẽ được nhắc lại vào ngày mai.</p><button class="primary" data-go="path">Khám phá lộ trình</button></div>';
+      box.innerHTML = '<div class="empty"><img src="assets/bap-avatar-128.webp" srcset="assets/bap-avatar-128.webp 1x, assets/bap-avatar-256.webp 2x" width="64" height="64" alt=""><h3>Học xong chuyên đề, lên đường giải cứu</h3><p>Hoàn thành HSK 1 hoặc một chuyên đề trong lộ trình để mở game ôn đúng phần đã học. Những từ còn nhầm sẽ trở lại trong lịch ôn của bạn.</p><button class="primary" data-go="path">Khám phá lộ trình</button></div>';
       return;
     }
     const mist = mistakePairs().length;
@@ -663,6 +672,7 @@
 
   function openRun(cfg) {
     run = { ...cfg, opener: document.activeElement, results: cfg.results || [], xp: cfg.xp || 0, index: cfg.index || 0, startedAt: cfg.startedAt || Date.now() };
+    reviewGame.suspend();
     lessonEl.hidden = false; shell.inert = true; bottomNav.inert = true; document.body.classList.add('noscroll');
     $('#closeLesson').setAttribute('aria-label', cfg.kind === 'lesson' ? 'Thoát bài (vị trí được lưu)' : 'Thoát lượt luyện');
     $('#lessonTitle').textContent = run.title;
@@ -680,6 +690,7 @@
     dispose();
     run = null; curStep = null;
     lessonEl.hidden = true; shell.inert = false; bottomNav.inert = false; document.body.classList.remove('noscroll');
+    reviewGame.release();
     refresh();
     if (r.opener && document.contains(r.opener) && r.opener.getClientRects().length) r.opener.focus(); else { const h = $('#home.active #planCta') || $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
   }
@@ -1062,6 +1073,7 @@
   async function afterCloudChange() {
     const need = neededLevels();
     if (need.length) await Promise.all(need.map(ensurePack)).catch(() => {});
+    reviewGame.sync(); // Re-evaluate completed topics after their content packs arrive.
     if (store.state.profile && !onboard.hidden) closeOnboarding();
     if (!run) refresh();
   }

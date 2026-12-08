@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/journey.css" />
   <link rel="stylesheet" href="css/street.css" />
-  <link rel="stylesheet" href="css/review-game.css" />
+  <link rel="stylesheet" href="css/rescue-game.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
   <meta name="apple-mobile-web-app-title" content="BuzzLingo" />
@@ -168,20 +168,40 @@
       </section>
 
       <section id="review" class="screen" aria-label="Ôn tập">
-        <div class="path-head"><h1>Phố ôn luyện</h1></div>
-        <section id="reviewGame" class="rg" aria-label="Trò chơi hành trình">
-          <div class="rg-bar"><label>Điểm đến <select id="rgLevel"></select></label>
-            <div role="group" aria-label="Chọn nhân vật"><button type="button" data-avatar="bap">Bắp</button><button type="button" data-avatar="blu">Blu</button></div>
+        <div class="path-head"><h1>Ôn tập & giải cứu</h1></div>
+        <section id="reviewGame" class="rescue" data-phase="ready" data-obstacle="gap" aria-label="Game giải cứu Bắp và Blu">
+          <div class="rescue-heading"><div><p class="rescue-eyebrow">ÔN CHUYÊN ĐỀ · PHẢN XẠ NHANH</p><h2>Giải cứu người bạn nhỏ</h2></div><span id="rescuePoolBadge" class="rescue-pool-badge">Chuyên đề của bạn</span></div>
+          <div class="rescue-hud"><span id="rescueMission" class="rescue-mission">Blu cứu Bắp</span><span id="rescueHearts" class="rescue-hearts" aria-label="3 tim">♥ ♥ ♥</span><div class="rescue-hud-stat"><small>Chặng</small><strong id="rescueRoute">0 / 8</strong></div><div class="rescue-hud-stat"><small>Điểm</small><strong id="rescueScore">0</strong></div><button id="rescuePause" class="rescue-pause" type="button" aria-pressed="false" hidden>Tạm dừng</button></div>
+          <div id="rescueStage" class="rescue-stage" role="group" aria-label="Blu toàn thân giải cứu Bắp">
+            <div class="rescue-scenery" aria-hidden="true"></div><div class="rescue-haze" aria-hidden="true"></div><div class="rescue-sun" aria-hidden="true"></div>
+            <span id="rescueFriendLabel" class="rescue-distant">Bắp đang chờ bạn!</span>
+            <div class="rescue-ground" aria-hidden="true"></div><div class="rescue-gap" aria-hidden="true"></div><div class="rescue-enemy" aria-hidden="true"><i></i><i></i></div>
+            <div class="rescue-coins" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span></div>
+            <div class="rescue-player" aria-hidden="true"><div id="rescueHeroSprite" class="rescue-sprite" data-character="blu"></div></div>
+            <div class="rescue-friend" aria-hidden="true"><div id="rescueFriendSprite" class="rescue-sprite" data-character="bap"></div><div class="rescue-cage"></div></div>
+            <div id="rescueSceneHint" class="rescue-scene-hint">Chọn đúng để nhảy. Đưa người bạn trở về.</div>
+            <div id="rescueOverlay" class="rescue-overlay" hidden><h3>Đợi nhau một chút</h3><p>Đồng hồ đã dừng. Sẵn sàng thì mình đi tiếp.</p><div><button id="rescueResume" class="rescue-primary" type="button">Tiếp tục chơi →</button><button id="rescueExit" class="rescue-secondary" type="button">Về chọn nhân vật</button></div></div>
           </div>
-          <h2 id="rgTitle"></h2>
-          <p id="rgProgress"></p>
-          <p class="rg-learning-note">Ghé từng điểm để trò chuyện, nối từ và nghe câu. Thử nhớ trước khi mở gợi ý; phần còn nhầm sẽ trở lại trong lịch ôn.</p>
-          <div id="rgMap" class="rg-map" tabindex="0" aria-label="Bản đồ. Dùng các phím mũi tên để di chuyển.">
-            <div class="rg-field"><button type="button" class="rg-stop" data-stop="talk"></button><button type="button" class="rg-stop" data-stop="pairs">字 · Quầy ghép từ</button><button type="button" class="rg-stop" data-stop="listen">Trạm nghe</button><img id="rgPlayer" width="48" height="48" alt=""></div>
+          <div id="rescueLobby" class="rescue-lobby">
+            <p class="rescue-picker-title">Ai sẽ lên đường?</p>
+            <div class="rescue-characters" role="group" aria-label="Chọn người giải cứu">
+              <button type="button" class="rescue-character" data-rescue-avatar="blu" aria-pressed="true"><span class="rescue-sprite" data-character="blu" aria-hidden="true"></span><span><strong>Blu cứu Bắp</strong><small>Mèo nhỏ, bước nhảy lớn</small></span><span class="rescue-selection" aria-hidden="true">✓</span></button>
+              <button type="button" class="rescue-character" data-rescue-avatar="bap" aria-pressed="false"><span class="rescue-sprite" data-character="bap" aria-hidden="true"></span><span><strong>Bắp cứu Blu</strong><small>Can đảm cùng nơ vàng</small></span><span class="rescue-selection" aria-hidden="true">✓</span></button>
+            </div>
+            <div class="rescue-options"><label>Chuyên đề ôn tập<select id="rescueLevel"><option value="">Hoàn thành chuyên đề để mở</option></select></label><label>Nhịp chơi<select id="rescuePace"><option value="normal">Vừa sức · 9 giây</option><option value="fast">Nhanh tay · 6 giây</option><option value="gentle">Làm quen · 16 giây</option><option value="untimed">Tập nhảy · không tính giờ</option></select></label></div>
+            <p id="rescuePoolNote" class="rescue-pool-note"></p><p id="rescueWordPreview" class="rescue-word-preview" lang="zh-Hans"></p>
+            <div class="rescue-start-row"><button id="rescueStart" type="button" class="rescue-primary" disabled>Bắt đầu giải cứu →</button><button id="rescueLearn" type="button" class="rescue-secondary" hidden>Học tiếp chuyên đề →</button><button id="rescueRetryArt" type="button" class="rescue-secondary" hidden>Tải lại nhân vật</button></div>
+            <p class="rescue-key-note">Chạm đáp án hoặc bấm 1 · 2 · 3 để nhảy. P / Esc để tạm dừng.</p>
           </div>
-          <div class="rg-controls" role="group" aria-label="Di chuyển"><button type="button" data-step="left" aria-label="Đi trái">←</button><button type="button" data-step="up" aria-label="Đi lên">↑</button><button type="button" data-step="down" aria-label="Đi xuống">↓</button><button type="button" data-step="right" aria-label="Đi phải">→</button></div>
-          <p id="rgLocation" role="status"></p><button type="button" id="rgMeet" class="primary" hidden></button>
-          <section id="rgTask" class="rg-task" hidden aria-labelledby="rgTaskTitle"><h3 id="rgTaskTitle" tabindex="-1"></h3><div id="rgChallenge"></div><p id="rgFeedback" role="status"></p><button type="button" class="secondary" id="rgBack">Về phố</button></section>
+          <div id="rescuePlay" class="rescue-play" hidden>
+            <div class="rescue-question-top"><span id="rescueObstacleLabel" class="rescue-obstacle-label">Vực phía trước</span><span id="rescueTime" class="rescue-time" aria-hidden="true">9.0s</span></div>
+            <div id="rescueTimer" class="rescue-timer" aria-hidden="true"><div id="rescueTimeFill" class="rescue-time-fill"></div></div>
+            <div class="rescue-question-row"><h3 id="rescueQuestion" class="rescue-question" lang="zh-Hans" tabindex="-1"></h3><p id="rescueQuestionLabel" class="rescue-question-label">Chọn nghĩa đúng để nhảy</p></div>
+            <div id="rescueAnswers" class="rescue-answers" role="group" aria-label="Chọn đáp án để nhảy"></div>
+            <div id="rescueFeedback" class="rescue-feedback" hidden><h3 id="rescueFeedbackTitle"></h3><p id="rescueFeedbackWord" class="rescue-feedback-word"></p><p id="rescueFeedbackMeaning" class="rescue-feedback-meaning"></p><p id="rescueFeedbackNote" class="rescue-feedback-note"></p><button id="rescueNext" type="button" class="rescue-primary rescue-next" hidden>Tiếp tục hành trình →</button></div>
+          </div>
+          <section id="rescueSummary" class="rescue-summary" aria-label="Kết quả giải cứu" hidden></section>
+          <div id="rescueStatus" class="rescue-status" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
         <h2 class="plain" id="reviewSchedule">Ôn theo lịch</h2>
         <section class="level-card recall-entry" aria-labelledby="reviewRecallTitle">
@@ -321,6 +341,8 @@
   <script src="js/recall-data.js"></script>
   <script src="js/recall.js"></script>
   <script src="js/review-learning.js"></script>
+  <script src="js/rescue-learning.js"></script>
+  <script src="js/rescue-run.js"></script>
   <script src="js/assessment.js"></script>
   <script src="js/critique.js"></script>
   <script src="js/lessongen.js"></script>
@@ -331,7 +353,7 @@
   <script src="js/coach.js"></script>
   <script src="js/voice-practice.js"></script>
   <script src="js/connections.js"></script>
-  <script src="js/review-game.js"></script>
+  <script src="js/rescue-game.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

@@ -161,11 +161,14 @@
     if (!source) return toast('Chưa có câu mẫu phù hợp để luyện nói. Bạn có thể vào bài học.');
     openRun({ kind: 'practice', lessonId: stop.lessonId, title: `Shadowing · ${stop.title}`, queue: [remember(B.Shadowing.asStep(source, source.meaning))], noSchedule: true, returnScreen: 'street' });
   }, audio: B.Audio });
+  const reviewGame = B.ReviewGame.mount(document, store, B.recallScenes, B.Street.chapters, B.Recall.words, B.Audio);
   const screens = [...document.querySelectorAll('.screen')];
   const navBtns = [...document.querySelectorAll('[data-screen]')];
   function show(id, { focus = true, push = true, streetLevel, streetLesson, streetChapter } = {}) {
     if (!document.getElementById(id)) id = 'home';
     if (id !== 'street') street.leave();
+    if (id === 'review') reviewGame.enter(streetLevel || profile().hskLevel);
+    else reviewGame.leave();
     if (id !== 'path') closeCatalogDrill();
     screens.forEach((s) => s.classList.toggle('active', s.id === id));
     const navId = ['blueprint', 'connections'].includes(id) ? 'me' : id === 'sounds' ? 'home' : id === 'street' ? 'path' : id;
@@ -612,6 +615,7 @@
 
   function refresh() { renderChrome(); renderHome(); renderFoundations(); renderPath(); renderReview(); renderProgress(); renderProfile(); street.update(); }
   store.subscribe((meta) => {
+    reviewGame.sync();
     if (!store.state.profile) clearWorkshopDraft();
     if (!run) refresh();
     if (meta?.source === 'cloud' && catalog) { renderCatalog(); updateCatalogDrillSave(); }

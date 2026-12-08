@@ -11,7 +11,7 @@
   const MAX_ATTEMPTS = 3000;
   const SKILL_GROUPS = { listen: ['audio', 'tone'], speak: ['speak'], read: ['read', 'meaning'], write: ['write'] };
 
-  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, assessments: {}, catalogBookmarks: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
+  const emptyState = () => ({ v: 1, profile: null, attempts: [], cards: {}, days: {}, lessons: {}, assessments: {}, gameStamps: {}, catalogBookmarks: {}, session: null, sessionAt: 0, updatedAt: 0, owner: null });
 
   function resumeIndex(session) {
     const index = session.index || 0;
@@ -52,6 +52,7 @@
       )[0];
       if (latest) out.assessments[level] = latest;
     }
+    out.gameStamps = { ...a.gameStamps, ...b.gameStamps };
     const localBookmarks = a.catalogBookmarks || {}, remoteBookmarks = b.catalogBookmarks || {};
     for (const id of new Set([...Object.keys(localBookmarks), ...Object.keys(remoteBookmarks)])) {
       const local = localBookmarks[id], remote = remoteBookmarks[id];
@@ -134,6 +135,13 @@
       subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
 
       setProfile(profile) { state.profile = { ...(state.profile || {}), ...profile, createdAt: (state.profile && state.profile.createdAt) || now(), updatedAt: now() }; save(); },
+      stampGame(level, mission) {
+        if (!Number.isInteger(level) || level < 1 || level > 9 || !['talk', 'pairs', 'listen'].includes(mission)) return;
+        const key = level + '/' + mission;
+        if (state.gameStamps[key]) return;
+        state.gameStamps[key] = true;
+        save();
+      },
       setCatalogBookmark(id, saved) {
         if (!/^L7-\d{4}$/.test(id)) return false;
         const previous = state.catalogBookmarks?.[id];

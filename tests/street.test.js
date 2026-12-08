@@ -182,3 +182,59 @@ test('all map shadowing phrases reference existing items without creating comple
   assert.equal(JSON.stringify(C.items), before);
   assert.equal(Street.shadowSource(Street.get('price'), null, C.items), null);
 });
+
+test('review street reaches each encounter from spawn and movement stops at all four edges', () => {
+  const game = require('../dist/js/review-game.js');
+  let p = [0, 2];
+  for (const d of ['left','down','right','up','up','up']) p=game.move(p,d);
+  assert.deepEqual(p,[1,0]); assert.equal(game.spot(p),'talk');
+  for (const d of ['right','right','down']) p=game.move(p,d);
+  assert.equal(game.spot(p),'pairs');
+  assert.deepEqual(game.move(game.move(p,'right'),'right'),[4,1]);
+  assert.equal(game.talks.length,9);
+  for(const scene of game.talks) {
+    assert.equal(scene.length,2);
+    for(const [question,meaning,answer,distractor] of scene) {
+      assert.ok(question && meaning && answer && distractor);
+      assert.notEqual(answer,distractor);
+    }
+  }
+});
+
+test('mission stamps survive reload and combine across devices without writing lesson scores', () => {
+  const {createStore,mergeStates}=require('../dist/js/store.js');
+  const mem=new Map(), storage={setItem:(k,v)=>mem.set(k,v),getItem:k=>mem.get(k),removeItem:k=>mem.delete(k)};
+  const first=createStore({storage}), second=createStore();
+  first.stampGame(9,'talk'); first.stampGame(9,'talk'); first.stampGame(10,'pairs');
+  second.stampGame(9,'pairs');
+  const saved=createStore({storage}).state, combined=mergeStates(saved,second.state);
+  assert.deepEqual(saved.gameStamps,{'9/talk':true});
+  assert.deepEqual(combined.gameStamps,{'9/talk':true,'9/pairs':true});
+  assert.deepEqual(combined.gameStamps,mergeStates(second.state,saved).gameStamps);
+  assert.deepEqual(combined.attempts,[]); assert.deepEqual(combined.lessons,{});
+});
+
+test('each listening station offers three distinct sentence meanings and playable source files', () => {
+  const game = require('../dist/js/review-game.js');
+  const { words } = require('../dist/js/recall.js');
+  assert.equal(game.spot([1, 2]), 'listen');
+  for (let level = 1; level <= 9; level++) {
+    const items = [...words.values()].filter(word => word.level === level);
+    assert.equal(items.length, 3);
+    assert.equal(new Set(items.map(word => word.translation)).size, 3);
+    for (const word of items) {
+      assert.equal(word.audio.text, word.model);
+      assert.ok(fs.statSync(path.join(__dirname, '../dist', word.audio.src)).size > 0);
+    }
+  }
+});
+
+test('new listening stamps merge with stamps from the two-stop street', () => {
+  const { createStore, mergeStates } = require('../dist/js/store.js');
+  const store = createStore();
+  store.stampGame(1, 'listen');
+  const old = {gameStamps: {'1/talk': true, '1/pairs': true}};
+  assert.deepEqual(mergeStates(old, store.state).gameStamps, {
+    '1/talk': true, '1/pairs': true, '1/listen': true
+  });
+});

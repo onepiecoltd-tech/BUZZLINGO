@@ -1,0 +1,18 @@
+.rg{padding:clamp(14px,3vw,28px);border:1px solid var(--line);background:#1b1c18;border-radius:20px;margin:12px 0 28px}
+.rg-bar,.rg-controls,.rg-answers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rg-bar{justify-content:space-between}.rg-bar label{display:flex;gap:8px;align-items:center}
+.rg button:not(.primary):not(.secondary),.rg select{font:inherit;font-weight:650;background:#302e25;border:1px solid #746b4e;color:#fff3cf;border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer}
+.rg [data-avatar]+button{margin-left:5px}.rg button[aria-pressed=true]{outline:2px solid #f4c95e}
+.rg-map{background-color:#3b3b2b;background-size:cover;background-position:center;position:relative;height:clamp(220px,32vw,350px);border-radius:15px;overflow:hidden;isolation:isolate}
+.rg-field{position:absolute;inset:28% 15% 24%}.rg-stop,.rg-field img{position:absolute;transform:translate(-50%,-50%)}
+.rg .rg-stop{white-space:nowrap;font-size:.85rem!important;background:#25231de8!important}
+#rgPlayer{z-index:2;pointer-events:none;border-radius:50%;border:3px solid white;background:#ffe3a2;box-shadow:0 3px 10px #251e0e88;transition:top .15s,left .15s;transform:translate(-50%,4%)}
+.rg-controls{justify-content:center;margin-top:12px}.rg-controls button{width:48px}.rg-task{margin-top:12px;padding:16px;border:1px solid #756544;border-radius:12px}
+.rg-task button:disabled{opacity:.45}.rg-pairs{display:grid;grid-template-columns:1fr 1.5fr;gap:12px}.rg-pairs>div{display:grid;gap:6px}.rg-answers button{white-space:normal}.rg [lang=zh-Hans]{font-size:1.15rem}
+@media(prefers-reduced-motion:reduce){#rgPlayer{transition:none}}
+
+.rg-stop[data-stop=talk]::before{content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);height:38px;width:38px;border-radius:50%;border:2px solid #f8dfa8;background:#ffe5ac var(--rg-friend) center/cover}
+.rg-task details{margin:10px 0 16px}
+.rg-task summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.rg-task .rg-answers{margin-top:10px}
+.rg [data-stop="listen"]::before{content:"♪";margin-right:.35em;color:#f4c95e}

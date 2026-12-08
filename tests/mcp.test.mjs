@@ -22,7 +22,7 @@ test('modern discovery and catalog work without a session or initialize', async 
   const r = await handleLearningMcp(request('server/discover', {}, { modern: true }));
   const j = await r.json(); assert.deepEqual(j.result.supportedVersions, versions); assert.equal(j.result.resultType, 'complete');
   const list = await (await handleLearningMcp(request('tools/list', {}, { modern: true }))).json();
-  assert.equal(list.result.tools.length, 3);
+  assert.equal(list.result.tools.length, 4);
   assert.ok(list.result.tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint));
 });
 test('modern metadata, version, method and encoded name are validated', async () => {
@@ -88,4 +88,24 @@ test('GET does not pretend to provide SSE; invalid Accept and unknown modern met
 test('Netlify adapter returns curriculum with no provider key or user account', async () => {
   const r = await netlifyHandler(request('tools/call', { name: 'buzzlingo_list_lessons', arguments: {} }));
   assert.equal(r.status, 200); assert.equal((await r.json()).result.structuredContent.progressSync, false);
+});
+
+test('voice roleplays resolve on both protocol paths and the host provides the conversation', async () => {
+  for (const modern of [true, false]) {
+    for (let level = 1; level <= 9; level++) {
+      const response = await call('buzzlingo_get_voice_scenario', { level }, { modern });
+      assert.equal(response.status, 200);
+      const { result } = await response.json();
+      const s = result.structuredContent;
+      assert.deepEqual(JSON.parse(result.content[0].text), s);
+      assert.equal(s.level, level);
+      assert.ok(s.partner && s.learner && s.goal && /[\u4e00-\u9fff]/.test(s.opening));
+      assert.equal(s.vocabulary.length, 3);
+      assert.equal(s.progressSync, false);
+    }
+  }
+  for (const args of [{}, { level: '2' }, { level: 3.5 }, { level: 0 }, { level: 10 }, { level: 1, transcript: 'example' }]) {
+    const r = await call('buzzlingo_get_voice_scenario', args);
+    assert.equal((await r.json()).error.code, -32602);
+  }
 });

@@ -2,7 +2,19 @@
 
 Cập nhật 30/11/2026. Quyết định của chủ dự án: (1) kết nối BUZZLINGO vào ChatGPT/Claude qua MCP để học trong cuộc trò chuyện; (2) chuẩn bị tích hợp và hồ sơ OpenAI cho web/app thương mại. Không yêu cầu người học tự lấy API key.
 
-## Trạng thái bàn giao
+## Nói với AI · 07/12/2026
+
+Vào **Hôm nay → Nói với AI**, chọn cấp HSK, sao chép lời nhắc và mở nhà cung cấp. Người học đăng nhập, bật mic và trò chuyện tại đó. Chín tình huống sử dụng cùng từ vựng với bài điền từ trong BUZZLINGO. Máy chủ MCP chỉ trả vai, mục tiêu, từ gợi ý, câu mở đầu và hướng dẫn dạy. Giọng nói và hạn mức thuộc dịch vụ đang mở. Kết quả cuộc trò chuyện chưa đồng bộ về BUZZLINGO.
+
+| Dịch vụ | Cách dùng |
+|---|---|
+| ChatGPT | Chọn Live và bật plugin BUZZLINGO nếu gói và workspace cho phép. Có thể dán lời nhắc chứa sẵn tình huống. [Hướng dẫn Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice) |
+| Claude | Bật custom connector rồi mở biểu tượng sóng âm. Có thể lấy bài trong chat văn bản trước và chuyển sang Voice trong cùng cuộc trò chuyện. [Claude Voice](https://support.claude.com/en/articles/11101966-use-voice-mode) |
+| Gemini | Ở Việt Nam, dán tình huống vào Gemini rồi mở Live trên thiết bị hỗ trợ. Google giới hạn custom apps theo khu vực, tài khoản và ngôn ngữ. Danh sách ứng dụng trong Live hiện chưa nêu MCP tùy chỉnh. [Custom apps](https://support.google.com/gemini/answer/17209137) · [Gemini Live](https://support.google.com/gemini/answer/15274899) |
+
+Công cụ mới có tên `buzzlingo_get_voice_scenario` và chỉ nhận `level` là số nguyên từ 1 đến 9. Người đã thêm MCP có thể cần làm mới danh sách công cụ. Nếu dịch vụ chưa nhận công cụ mới, lời nhắc chứa đủ nội dung để học.
+
+## Trạng thái bàn giao ngày 30/11/2026
 
 - Đã viết connector MCP cung cấp 6 bài nhập môn, bài tập và phản hồi trắc nghiệm; dùng cùng nguồn nội dung với web.
 - Đã thêm Cá nhân → Học với tài khoản AI của bạn, hướng dẫn thêm connector và sao chép URL khi có cấu hình.
@@ -29,6 +41,7 @@ AI hoạt động trong dịch vụ của người học. Connector không chuy�
 
 | Công cụ | Đầu vào | Kết quả |
 |---|---|---|
+| `buzzlingo_get_voice_scenario` | `level` từ 1 đến 9 | Tình huống hội thoại cho Voice |
 | `buzzlingo_list_lessons` | Không có | 6 bài theo thứ tự, mục tiêu; ghi rõ chưa đồng bộ tiến độ |
 | `buzzlingo_get_lesson` | `lesson_id` từ danh sách | Giải thích, ví dụ, câu hỏi chưa kèm đáp án, hướng dẫn luyện 4 nấc |
 | `buzzlingo_check_answer` | `lesson_id`, `choice` (đánh số từ 1) | Đúng/sai, đáp án và giải thích; không ghi XP, không chấm phát âm |

@@ -68,6 +68,7 @@
           <button class="quick" data-skill="write"><span class="icon" aria-hidden="true">✍️</span><b>Viết</b><small>Kiểm tra nét chữ</small></button>
           <button class="quick wide" data-skill="produce"><span class="icon" aria-hidden="true">🧠</span><span><b>Tự đặt câu · Phản biện</b><small>Tự viết, được hỏi ngược để tự sửa</small></span></button>
           <button class="quick wide" data-go="sounds"><span class="icon" aria-hidden="true">🎧</span><span><b>Nghe & nói theo cụm</b><small>Phân biệt âm · Shadowing đời sống</small></span></button>
+          <button class="quick wide" type="button" data-go="connections"><span class="icon" aria-hidden="true">🎙️</span><span><b>Nói với AI</b><small>Đóng vai cùng ChatGPT, Claude hoặc Gemini</small></span></button>
           <button class="quick wide" id="chatBtn" data-skill="chat" hidden><span class="icon" aria-hidden="true">💬</span><span><b>Trò chuyện với Blu (AI)</b><small>Luyện hội thoại, không chấm điểm</small></span></button>
         </div>
         <div class="section-head"><h2>Ôn đúng lúc</h2><button data-go="review">Mở bộ thẻ</button></div>
@@ -93,10 +94,24 @@
 
       <section id="connections" class="screen" aria-label="Học với tài khoản AI của bạn">
         <button class="linkbtn" type="button" data-go="me">← Cá nhân</button>
-        <div class="path-head"><h1>Học trong ChatGPT hoặc Claude</h1><p>Thêm BUZZLINGO vào ChatGPT hoặc Claude để học ngay trong cuộc trò chuyện.</p></div>
-        <div class="profile-card"><h2>1. Thêm kết nối BUZZLINGO</h2><p id="mcpStatus" role="status">Đang kiểm tra địa chỉ kết nối…</p><label>Địa chỉ kết nối<input id="mcpAddress" readonly aria-describedby="mcpStatus"></label><button class="secondary" id="copyMcp" type="button" disabled>Sao chép địa chỉ</button><p class="hint">Trong ChatGPT, mở Plugins → thêm MCP tùy chỉnh. Trong Claude, mở Customize → Connectors → thêm Web connector. Dán địa chỉ trên và chọn không xác thực cho bộ bài công khai này. Tài khoản hoặc quản trị viên workspace phải cho phép thêm connector.</p><div class="method-actions"><a class="secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Mở ChatGPT ↗</a><a class="secondary" href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Mở Claude ↗</a></div></div>
-        <div class="profile-card"><h2>2. Bắt đầu bài học</h2><p>Gửi trong cuộc trò chuyện đã bật connector:</p><blockquote>Hãy dùng BUZZLINGO dạy tôi tiếng Trung từ âm và vần. Bắt đầu bài nhập môn đầu tiên, giải thích bằng tiếng Việt và hỏi từng câu một. Chờ tôi trả lời rồi mới đưa đáp án.</blockquote><p class="hint">Kết nối hỗ trợ 6 bài nhập môn bằng văn bản, dùng hạn mức ChatGPT/Claude của bạn. Tiến độ không đồng bộ về ứng dụng; luyện nghe và ghi âm trong BUZZLINGO.</p></div>
-
+        <div class="path-head"><h1>Nói với AI</h1><p>Chọn vai rồi luyện hội thoại bằng tài khoản AI của bạn. Bạn đăng nhập và bật mic trong dịch vụ đã chọn.</p></div>
+        <section class="profile-card form voice-practice" aria-labelledby="voiceHeading">
+          <h2 id="voiceHeading">Chọn tình huống</h2>
+          <label for="voiceLevel">Cấp HSK</label><select id="voiceLevel"></select>
+          <p id="voiceGoal"></p>
+          <label for="voiceProvider">Luyện nói trong</label><select id="voiceProvider"><option value="chatgpt">ChatGPT Live</option><option value="claude">Claude Voice</option><option value="gemini">Gemini Live</option></select>
+          <p id="voiceHow"></p>
+          <label for="voicePrompt">Lời nhắc để bắt đầu</label><textarea id="voicePrompt" readonly rows="4"></textarea>
+          <div class="method-actions"><button type="button" class="primary" id="copyVoice">Sao chép lời nhắc</button><a class="secondary" id="openVoice" target="_blank" rel="noopener noreferrer">Mở dịch vụ</a></div>
+          <p id="voiceStatus" role="status"></p>
+          <p class="hint">Voice dùng hạn mức của tài khoản tại dịch vụ bạn mở. BUZZLINGO không nhận âm thanh và không ghi XP cho cuộc trò chuyện này.</p>
+        </section>
+        <details class="profile-card" id="connectorHelp"><summary>Thêm hoặc làm mới kết nối MCP</summary>
+          <p id="connectorSetup"></p>
+          <label for="mcpAddress">Địa chỉ MCP của BUZZLINGO</label><input id="mcpAddress" readonly><button class="secondary" type="button" id="copyMcp" disabled>Sao chép địa chỉ</button><p id="mcpStatus" class="hint" role="status"></p>
+          <p class="hint">Bộ bài công khai dùng chế độ không xác thực. Nếu đã kết nối mà chưa thấy công cụ hội thoại, hãy làm mới danh sách công cụ trong dịch vụ. Với ChatGPT, quản trị viên có thể cần duyệt bản cập nhật.</p>
+        </details>
+        <details class="profile-card"><summary>Học 6 bài âm và vần qua MCP</summary><p>Gửi yêu cầu này trong cuộc trò chuyện có kết nối BUZZLINGO.</p><blockquote>Hãy dùng BUZZLINGO dạy tôi tiếng Trung từ âm và vần. Bắt đầu bài nhập môn đầu tiên, giải thích bằng tiếng Việt và hỏi từng câu một. Chờ tôi trả lời rồi mới đưa đáp án.</blockquote></details>
       </section>
 
       <section id="path" class="screen" aria-label="Lộ trình">
@@ -182,7 +197,7 @@
 
       <section id="me" class="screen" aria-label="Cá nhân">
         <h1 class="plain">Cá nhân</h1>
-        <div class="profile-card"><h2>Học với tài khoản AI của bạn</h2><p>Thêm BUZZLINGO vào ChatGPT/Claude để học trong cuộc trò chuyện, không cần nhập API key.</p><button class="secondary" type="button" data-go="connections">Xem cách kết nối →</button></div>
+        <div class="profile-card"><h2>Nói với AI bằng tài khoản của bạn</h2><p>Chọn tình huống và trò chuyện trong ChatGPT, Claude hoặc Gemini.</p><button class="secondary" type="button" data-go="connections">Chọn bài hội thoại →</button></div>
         <form class="profile-card form" id="profileForm" autocomplete="off">
           <label>Tên gọi<input name="name" maxlength="30" placeholder="Bạn muốn Bắp & Blu gọi là gì?"></label>
           <label>Mục tiêu<select name="goal"><option value="talk">Giao tiếp hằng ngày</option><option value="travel">Du lịch</option><option value="study">Học tập / công việc</option><option value="hsk">Thi HSK</option></select></label>
@@ -296,6 +311,7 @@
   <script src="vendor/hanzi-data.js"></script>
   <script src="js/renderers.js"></script>
   <script src="js/coach.js"></script>
+  <script src="js/voice-practice.js"></script>
   <script src="js/connections.js"></script>
   <script src="js/app.js"></script>
 </body>

@@ -7,15 +7,64 @@
     if (typeof value !== 'string' || !value.trim()) return '';
     try { const u = new URL(value); return u.protocol === 'https:' && !u.username && !u.password && !u.search && !u.hash ? u.href : ''; } catch (_) { return ''; }
   }
+
+  function bindCopy(button, field, status, clipboard, success) {
+    button.onclick = async () => {
+      const value = field.value;
+      if (!value) return;
+      try {
+        await clipboard.writeText(value);
+        if (value === field.value) status.textContent = success;
+      } catch (_) {
+        if (value !== field.value) return;
+        field.focus(); field.select(); status.textContent = 'Hãy sao chép phần đang được chọn.';
+      }
+    };
+  }
+
   function mount(config, document, clipboard) {
     const url = endpoint(config.mcpEndpoint), address = document.querySelector('#mcpAddress'), status = document.querySelector('#mcpStatus'), copy = document.querySelector('#copyMcp');
     address.value = url; copy.disabled = !url;
     status.textContent = url ? 'Sao chép địa chỉ, thêm kết nối rồi thử yêu cầu một bài học.' : 'Kết nối hiện chưa khả dụng.';
-    copy.onclick = async () => {
-      if (!url) return;
-      try { if (!clipboard?.writeText) throw Error('clipboard unavailable'); await clipboard.writeText(url); status.textContent = 'Đã sao chép. Dán vào ô địa chỉ kết nối.'; }
-      catch (_) { address.focus(); address.select(); status.textContent = 'Hãy sao chép địa chỉ đang được chọn rồi dán vào dịch vụ.'; }
+    bindCopy(copy, address, status, clipboard, 'Đã sao chép địa chỉ MCP.');
+  }
+
+  const providers = {
+    chatgpt: { title: 'ChatGPT', url: 'https://chatgpt.com/', mcp: true,
+      how: 'Dán lời nhắc vào ChatGPT rồi chọn Voice → Live trong cùng cuộc trò chuyện. Nếu đã bật kết nối BUZZLINGO, bạn cũng có thể yêu cầu bài bằng giọng nói.',
+      setup: 'Trong ChatGPT, mở phần Plugins hoặc Apps, thêm MCP tùy chỉnh và dán địa chỉ bên dưới. Quyền thêm hoặc sử dụng công cụ tùy theo gói và workspace.' },
+    claude: { title: 'Claude', url: 'https://claude.ai/', mcp: true,
+      how: 'Dán lời nhắc vào Claude rồi bấm biểu tượng sóng âm trong cùng cuộc trò chuyện. Claude Voice có thể dùng các công cụ đã kết nối.',
+      setup: 'Trong Claude, vào Customize → Connectors, thêm custom Web connector và dán địa chỉ bên dưới.' },
+    gemini: { title: 'Gemini', url: 'https://gemini.google.com/', mcp: false,
+      how: 'Dán lời nhắc vào Gemini. Trên điện thoại, bật Live trong cùng cuộc trò chuyện và trả lời câu mở đầu bằng tiếng Trung.',
+      setup: 'Ở Việt Nam, hãy dùng lời nhắc ở trên. Google hiện chỉ mở custom apps cho tài khoản Google cá nhân đủ điều kiện tại Mỹ, từ 18 tuổi, bật History và dùng tiếng Anh. Có thể thêm địa chỉ trong Settings → Connected Apps trên web để dùng trong chat văn bản.' },
+  };
+
+  function mountVoice(document, clipboard, voice, config) {
+    const get = id => document.querySelector('#' + id);
+    const level = get('voiceLevel'), provider = get('voiceProvider'), field = get('voicePrompt');
+    const status = get('voiceStatus'), link = get('openVoice');
+    for (let n = 1; n <= 9; n++) {
+      const option = document.createElement('option');
+      option.value = String(n); option.textContent = `HSK ${n} · ${voice.scenario(n).title}`;
+      level.appendChild(option);
+    }
+    function update() {
+      const s = voice.scenario(Number(level.value)), service = providers[provider.value];
+      get('voiceGoal').textContent = `Bạn là ${s.learner}. ${s.goal}`;
+      get('voiceHow').textContent = service.how;
+      get('connectorSetup').textContent = service.setup;
+      field.value = voice.prompt(s, service.mcp && !!endpoint(config.mcpEndpoint));
+      link.href = service.url; link.textContent = 'Mở ' + service.title + ' ↗';
+      status.textContent = '';
+    }
+    provider.onchange = level.onchange = update;
+    bindCopy(get('copyVoice'), field, status, clipboard, 'Đã sao chép. Dán lời nhắc vào cuộc trò chuyện đã chọn.');
+    return preferred => {
+      level.value = voice.scenario(Number(preferred)) ? String(Number(preferred)) : '1';
+      update();
     };
   }
-  return { endpoint, mount };
+  return { endpoint, mount, mountVoice };
 });

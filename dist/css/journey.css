@@ -120,3 +120,9 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .recall-model button{padding-inline:0}
 .recall-blank{color:var(--teal-ink);font-weight:800}
 @media(max-width:480px){.recall-entry{align-items:flex-start;flex-direction:column}}
+
+.voice-practice textarea{width:100%;box-sizing:border-box;resize:vertical;font:inherit;line-height:1.5;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.voice-practice .method-actions{align-items:stretch}
+.voice-practice .method-actions a{display:flex;align-items:center;justify-content:center}
+#voiceStatus:empty{display:none}
+#connections summary{cursor:pointer;font-weight:700}

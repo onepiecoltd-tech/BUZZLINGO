@@ -491,3 +491,32 @@ test('context input hides the word until grading, shows tone feedback and record
     assert.match(ui.stage.querySelector('#recallFeedback').innerHTML, new RegExp(cue));
   }
 });
+
+test('voice handoff uses the chosen HSK scene and provider, even without MCP or clipboard access', async () => {
+  const voice = require('../dist/js/voice-practice.js');
+  const nodes = Object.fromEntries(['voiceProvider', 'voiceLevel', 'voiceGoal', 'voicePrompt', 'voiceHow', 'voiceStatus', 'openVoice', 'connectorSetup', 'copyVoice']
+    .map(id => [id, { focus() {}, select() { this.selected = true; }, appendChild() {} }]));
+  const doc = { querySelector: sel => nodes[sel.slice(1)], createElement: () => ({}) };
+  const copied = [];
+  nodes.voiceProvider.value = 'chatgpt';
+  const open = Connections.mountVoice(doc, { writeText: async t => copied.push(t) }, voice, { mcpEndpoint: 'https://example.org/api/learning-mcp' });
+  open(7);
+  assert.match(nodes.voicePrompt.value, /level=7/);
+  assert.match(nodes.voicePrompt.value, /共识/);
+  assert.equal(nodes.openVoice.href, 'https://chatgpt.com/');
+  await nodes.copyVoice.onclick();
+  assert.deepEqual(copied, [nodes.voicePrompt.value]);
+  nodes.voiceProvider.value = 'claude'; nodes.voiceProvider.onchange();
+  assert.equal(nodes.openVoice.href, 'https://claude.ai/');
+  nodes.voiceProvider.value = 'gemini'; nodes.voiceProvider.onchange();
+  assert.equal(nodes.openVoice.href, 'https://gemini.google.com/');
+  assert.ok(!nodes.voicePrompt.value.includes('buzzlingo_get_voice_scenario'));
+  assert.match(nodes.voicePrompt.value, /阅览室/);
+  assert.equal(nodes.voiceStatus.textContent, '');
+  const offline = Connections.mountVoice(doc, undefined, voice, {});
+  nodes.voiceProvider.value = 'chatgpt'; offline(undefined);
+  assert.match(nodes.voicePrompt.value, /你好！你想喝什么/);
+  assert.ok(!nodes.voicePrompt.value.includes('buzzlingo_get_voice_scenario'));
+  await nodes.copyVoice.onclick();
+  assert.equal(nodes.voicePrompt.selected, true);
+});

@@ -2,7 +2,9 @@
 
 ## 08/12/2026 — Game giải cứu Bắp & Blu
 
-Mục Ôn tập có cuộc giải cứu chạy cảnh ngang: Blu cứu Bắp hoặc Bắp cứu Blu. Hai nhân vật có hình toàn thân với tư thế đứng, chạy và nhảy. Chọn đúng nghĩa của từ trước khi hết giờ để nhảy qua vực hoặc quái; sai/chậm sẽ mất tim, có lời giải rồi tiếp tục. Mỗi lượt gồm 8 chướng ngại, 3 tim; nhịp chơi 6/9/16 giây hoặc không tính giờ.
+Mục Ôn tập có game platformer cảnh ngang: Blu cứu Bắp hoặc Bắp cứu Blu, với nhân vật toàn thân đứng, chạy và nhảy. Giữ **← →** để di chuyển, thả phím để dừng; camera cuộn theo nhân vật. Gần hố, quái hoặc khối chắn, bấm **↑ / Space** hoặc đi tới cờ để mở câu hỏi. Chạm đáp án hoặc bấm **1–3**; trả lời đúng sẽ nhảy qua vật cản. Điện thoại có các nút trái/phải và mở câu hỏi ngay dưới bản đồ.
+
+Phải vượt thành công **cả 8 chướng ngại rồi đi tiếp đến lâu đài** để giải cứu người bạn. Mỗi lượt có 3 tim và chuẩn bị 10 câu hỏi để dành tối đa 2 lần thử lại. Sai hoặc hết giờ sẽ mất tim, hiện lời giải và đưa người chơi về điểm an toàn trước chính vật cản chưa vượt; lần thử lại dùng câu tiếp theo. Đồng hồ 6/9/16 giây chỉ chạy khi câu hỏi đã mở; có chế độ không tính giờ. Tạm dừng giữ nguyên vị trí và thời gian, rồi chờ người chơi chủ động tiếp tục.
 
 Game chỉ mở khi **hoàn thành HSK 1 hoặc trọn một chuyên đề/chương**. Người học chọn chuyên đề đã hoàn thành; câu hỏi **và đáp án gây nhiễu chỉ lấy từ chuyên đề ấy**. Xong toàn bộ HSK 1 sẽ có thêm màn ôn tổng hợp HSK 1. Một bài lẻ, số từ đã gặp hoặc kết quả xếp lớp không tự mở game. Điểm game tách khỏi XP học tập; hết giờ không bị chấm thành quên từ. Xem [luật chơi, nguồn từ và kiểm chứng](docs/RESCUE-GAME-2026-12-08.md). Các thẻ ôn cũ vẫn dùng được.
 

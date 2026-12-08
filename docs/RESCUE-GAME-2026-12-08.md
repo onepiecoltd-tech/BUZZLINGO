@@ -2,17 +2,19 @@
 
 ## Cách chơi
 
-Mục Ôn tập thay giao diện đi qua các điểm hẹn bằng một màn chạy cảnh ngang. Chọn Blu cứu Bắp hoặc Bắp cứu Blu. Nhân vật toàn thân có ba tư thế; cảnh có đường chạy, vực, quái và người bạn đang chờ ở cuối đường.
+Mục Ôn tập có game platformer cảnh ngang do người chơi điều khiển. Chọn Blu cứu Bắp hoặc Bắp cứu Blu. Nhân vật toàn thân có tư thế đứng, chạy và nhảy; camera cuộn theo vị trí trên đường đến lâu đài. Màn chơi có nền đất, hố thực, quái và khối chắn.
 
-- Mỗi lượt có 8 chướng ngại xen kẽ vực/quái và 3 tim.
-- Từ Hán hiện phía dưới cảnh. Chạm nghĩa đúng, hoặc bấm phím 1–3, chính là lệnh nhảy. Không cần bấm thêm nút nhảy.
-- Trả lời đúng trong hạn: nhảy qua chướng ngại, nhận điểm game và tiếp tục. Các câu đúng liên tiếp tăng điểm combo.
-- Chọn sai hoặc hết giờ: hoạt cảnh rơi/va chạm, mất một tim. Trò chơi dừng để xem lại chữ Hán, pinyin và nghĩa; bấm Tiếp tục để đi tiếp.
-- Đến cuối đường còn tim: mở lồng, hai người bạn đoàn tụ. Hết tim: kết quả thật và danh sách từ cần nhớ lại.
-- Có nhịp 6, 9, 16 giây và chế độ tập nhảy không tính giờ. Nút Tạm dừng, phím P/Esc và chuyển tab đều giữ lại thời gian. Quay lại tab cần chủ động tiếp tục.
+- Giữ **← →** để đi trái/phải, thả phím để dừng. Trên điện thoại, giữ các nút mũi tên dưới bản đồ rồi thả để dừng.
+- Gần vật cản tiếp theo, bấm **↑ / Space** hoặc nút **Câu hỏi để nhảy**. Đi đến cờ của vật cản cũng tự mở câu hỏi. Nhân vật đứng lại khi trả lời.
+- Từ Hán hiện phía dưới cảnh. Chạm nghĩa đúng hoặc bấm **1–3** để trả lời. Đúng trong hạn sẽ tạo cú nhảy qua hố/quái/khối chắn; vật cản chỉ được tính là vượt sau khi nhân vật đáp xuống an toàn. Tiếp tục dùng mũi tên để đi.
+- Mỗi màn có **8 chướng ngại và 3 tim**. Phải vượt thành công cả 8, sau đó **tự đi đến lâu đài** để hoàn tất giải cứu.
+- Chọn sai hoặc hết giờ sẽ có hoạt cảnh rơi/va chạm và mất một tim. Xem lại chữ Hán, pinyin, nghĩa rồi bấm **Quay lại checkpoint** để về điểm an toàn trước chính vật cản chưa vượt. Lần thử tiếp dùng câu hỏi tiếp theo; vật cản vẫn chờ một câu đúng để đi qua.
+- Mỗi lượt chuẩn bị **10 câu hỏi** từ phần ôn đã chọn: đủ cho 8 cú nhảy thành công và tối đa 2 lần thử lại khi còn tim. Những câu chưa hiện không ghi đáp án hoặc cộng XP. Hết cả 3 tim sẽ kết thúc lượt và hiện các từ cần ôn.
+- Nhịp 6, 9 hoặc 16 giây **chỉ bắt đầu khi câu hỏi mở**. Đi lại và đọc phản hồi không tiêu tốn thời gian trả lời. Có chế độ tập nhảy không tính giờ.
+- Nút Tạm dừng, phím **P/Esc**, chuyển tab hoặc mất tiêu điểm cửa sổ đều giữ vị trí, cú nhảy và thời gian còn lại, đồng thời bỏ trạng thái giữ phím/nút di chuyển. Người chơi cần chủ động tiếp tục và điều khiển lại.
 - Mở bài học/ôn tập thông thường khi đang chơi sẽ tạm dừng game và nhường phím cho bài học. Đóng bài học vẫn giữ game ở trạng thái dừng, chỉ chạy tiếp khi người học chọn Tiếp tục.
 
-Đây là game trả lời để điều khiển cú nhảy, lấy cảm hứng từ nhịp chạy/vượt vật cản. Không dùng nhân vật hay tài sản Mario/Flappy Bird.
+Đi lùi dừng ở mép an toàn của hố hoặc khối chắn đã vượt. Cú nhảy sớm giữ đủ khoảng trống để toàn thân vượt vật cản trước khi hạ xuống. Game dùng nhân vật và hình ảnh của BUZZLINGO, không dùng tài sản Mario/Flappy Bird.
 
 ## Mở khóa bằng học xong, ôn đúng chuyên đề
 
@@ -37,9 +39,9 @@ Rời mục Ôn tập sẽ kết thúc lượt game đang dở; kết quả đã
 ## Cấu trúc và hình ảnh
 
 - `rescue-learning.js`: điều kiện mở theo HSK/chuyên đề, lọc từ đúng phạm vi và ghi nhận học tập với Store/SRS thật.
-- `rescue-run.js`: máy trạng thái xác định luật, đồng hồ, tim, nhảy/rơi và kết quả.
-- `rescue-game.js`: giao diện, nút/phím, vòng lặp khung hình, dừng/tiếp tục và đổi tài khoản.
-- `rescue-game.css`: cảnh chạy và bố cục responsive, giảm chuyển động theo thiết lập thiết bị.
+- `rescue-platformer.js`: thế giới, nền đất/hố/vật cản, vị trí nhân vật, camera, chuyển động hai chiều, cú nhảy, checkpoint, đồng hồ câu hỏi và điều kiện giải cứu.
+- `rescue-game.js`: dựng cảnh từ tọa độ thế giới, điều khiển bàn phím/cảm ứng, câu hỏi từ chuyên đề đã hoàn thành, vòng lặp khung hình, dừng/tiếp tục và đổi tài khoản.
+- `rescue-game.css`: cảnh platformer, camera cuộn, nhân vật và bố cục responsive; giảm chuyển động trang trí theo thiết lập thiết bị.
 - `dist/assets/rescue/{bap,blu}-sprite.webp`: mỗi ảnh lossless RGBA 2172×724, ba ô 724×724. Tải khi mở game; chỉ bắt đầu sau khi cả hai ảnh sẵn sàng. Nếu tải lỗi có nút thử lại.
 
 Hai dải ảnh được tạo bằng công cụ imagegen tích hợp, dựa trên mẫu linh vật của dự án. Không gọi API AI trả phí hay mua credits. Prompt, nguồn và tư thế nằm trong [design/rescue/README.md](../design/rescue/README.md).
@@ -48,18 +50,18 @@ Hai dải ảnh được tạo bằng công cụ imagegen tích hợp, dựa tr�
 
 ## Kiểm chứng
 
-`npm test` đạt **242/242** sau các thay đổi về mở khóa/chuyên đề và đồng bộ. Trong đó có 51 kiểm thử game giải cứu và 12 kiểm thử tích hợp bộ điều phối app. Kiểm tra cú pháp các module thay đổi và `git diff --check` đều đạt.
+`npm test` đạt **266/266**, không có ca lỗi hoặc bỏ qua. Trong đó có 18 kiểm thử vật lý bản đồ mới và 22 kiểm thử giao diện game chạy cùng engine, nguồn câu hỏi và Store. Kiểm tra cú pháp JavaScript, build ảnh có kiểm tra SHA256 và `git diff --check` đều đạt.
 
 Đã đối chiếu dữ liệu RGBA của hai WebP với PNG gốc và xác nhận giống từng pixel; ghép lại từ các phần base64 tạo ra WebP giống từng byte với bản lossless đầu vào.
 
-Ba nhóm kiểm thử được đưa vào `npm test`:
+Các nhóm kiểm thử cho phần giải cứu:
 
 - `rescue-learning.test.js`: điều kiện hoàn thành HSK/chuyên đề, câu hỏi và tất cả đáp án thuộc đúng phạm vi, nghĩa trùng, HSK 1–9, dữ liệu đồng bộ, thời gian phản hồi, XP/SRS và tài khoản.
-- `rescue-run.test.js`: đồng hồ độc lập tốc độ khung hình, timeout, nhảy/rơi, tim, thắng/thua, tạm dừng và thao tác cũ.
-- `rescue-game.test.js`: mount giao diện thật với Store/Run/Learning, tải ảnh, bàn phím, pause/ẩn tab, đổi tài khoản, callback cũ và trọn lượt thắng/thua.
+- `rescue-platformer.test.js`: đi/dừng hai chiều, không tự chạy, câu hỏi chỉ mở gần vật cản, giới hạn bước chuyển động khi khung hình chậm, đáp xuống mới tính vượt, thử lại cùng checkpoint, 8 cú nhảy đúng rồi đi đến đích, camera, tạm dừng và thao tác cũ. Kiểm tra va chạm lấy mẫu mỗi 1 ms qua tất cả 8 vật cản cho cả nhảy sớm và nhảy tại cờ, bảo đảm toàn thân qua vật cản trước khi hạ xuống.
+- `rescue-game.test.js`: mount giao diện thật với Store/Platformer/Learning; bàn phím trái/phải, ↑/Space, chọn đáp án, thả phím, giữ/thả nút cảm ứng, vị trí cảnh và camera; pause/ẩn tab/mất tiêu điểm, nhường phím cho bài học, đổi tài khoản, callback cũ và trọn lượt thắng/thua.
 
-Kiểm tra trình duyệt trực tiếp trên hồ sơ QA gồm tải ảnh toàn thân, hết giờ mất tim không tăng XP, phản hồi từ, tạm dừng, trả lời qua cả 8 chướng ngại và màn đoàn tụ. Điểm game và XP được kiểm tra riêng; những lần xuất hiện lại không cộng XP thêm.
+Khóa/mở, chọn chuyên đề và giới hạn toàn bộ câu hỏi/đáp án được kiểm thử với giao diện mount thật. Bộ kiểm thử dữ liệu bao phủ tất cả 107 chuyên đề hiện có trong HSK 1–9. Điểm game, XP học tập, thử lại vật cản và hết giờ được kiểm tra riêng.
 
-Đã chơi trọn cả Blu cứu Bắp và Bắp cứu Blu. Lượt chơi lại trước hạn đạt 1.350 điểm game nhưng +0 XP học tập. Kiểm tra giao diện ở 360 px và 1024 px; màn câu hỏi HSK 9, phản hồi sai và bảng kết quả hiển thị được, không tràn ngang ở 360 px.
+Kiểm tra trình duyệt xác nhận hồ sơ có 340 XP vẫn bị khóa khi chuyên đề gần nhất mới xong 2/3 bài. Trên hồ sơ QA tách biệt đã hoàn thành chuyên đề Chào hỏi, bản đồ ở độ rộng 1024 px và 360 px hiển thị không tràn ngang. Đã thử đi đến gần hố, dùng ↑ mở câu hỏi, trả lời đúng để nhảy và quan sát camera cuộn; chọn sai ở quái làm mất tim và quay về checkpoint của chính vật cản đó. Lớp tạm dừng hiển thị được trên điện thoại.
 
-Sau khi bổ sung điều kiện hoàn thành chuyên đề, đã kiểm tra lại màn khóa trên trình duyệt: hồ sơ có 340 XP và nhiều thẻ ôn vẫn chưa được chơi khi chuyên đề gần nhất mới xong 2/3 bài. Khóa/mở, chọn chuyên đề và giới hạn toàn bộ câu hỏi/đáp án được kiểm thử với giao diện mount thật; bộ kiểm thử dữ liệu bao phủ tất cả 107 chuyên đề hiện có trong HSK 1–9.
+Luồng vượt đủ 8 vật cản rồi đi đến lâu đài được xác minh bằng kiểm thử mount tích hợp với engine, nguồn câu hỏi và Store thật.

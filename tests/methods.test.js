@@ -161,6 +161,137 @@ test('workshop listening requires completed playback; switching speed cannot rev
   assert.equal(ui.finishes[0].correct, true);
   assert.equal(el('workshopTranscript').hidden, false);
 });
+
+function listeningChoiceHarness(step = {}, options = {}) {
+  const ui = uiDouble(), plays = [];
+  let ready = false, stops = 0;
+  ui.setReady = (value) => { ready = !!value; };
+  ui.finish = (result) => { ui.done = true; ui.finishes.push(result); };
+  const Audio = {
+    whenReady: options.whenReady || (() => Promise.resolve()),
+    voiceState: options.voiceState || (() => 'yes'),
+    play: (spec, rate, opts) => new Promise((resolve, reject) => plays.push({ spec, rate, opts, resolve, reject })),
+    stop() { stops++; },
+  };
+  const c = { window: { Buzz: { Audio } }, document: { addEventListener() {} } };
+  vm.runInNewContext(source('renderers.js'), c);
+  c.window.Buzz.Render.choice({
+    title: 'Nghe', prompt: 'Chọn câu vừa nghe', options: [['你好'], ['再见']], answer: 0,
+    skill: 'audio', audio: { text: '你好' }, explain: 'Xin chào.', ...step,
+  }, ui);
+  return { ui, plays, Audio, el: id => ui.stage.querySelector('#' + id),
+    get ready() { return ready; }, get stops() { return stops; } };
+}
+
+test('ordinary listening and tone choices require full playback even without a requireAudio flag', async () => {
+  for (const skill of ['audio', 'tone']) {
+    const h = listeningChoiceHarness({ skill });
+    h.ui.stage.querySelector('.answer').click();
+    assert.equal(h.ready, false);
+    h.ui.onCheck(); assert.equal(h.ui.finishes.length, 0);
+    const playback = h.el('playAudio').click();
+    assert.equal(h.plays[0].opts.wait, true);
+    assert.equal(h.ready, false);
+    h.ui.onCheck(); assert.equal(h.ui.finishes.length, 0);
+    h.plays[0].resolve(true); await playback;
+    assert.equal(h.ready, true);
+    h.ui.onCheck(); h.ui.onCheck();
+    assert.equal(h.ui.finishes.length, 1);
+    assert.equal(h.ui.finishes[0].correct, true);
+    assert.equal(h.ui.finishes[0].degraded, false);
+  }
+});
+
+test('replaying a heard question suspends checking until the latest playback completes', async () => {
+  const h = listeningChoiceHarness();
+  h.ui.stage.querySelector('.answer').click();
+  let playback = h.el('playAudio').click(); h.plays[0].resolve(true); await playback;
+  assert.equal(h.ready, true);
+  playback = h.el('playSlow').click();
+  assert.equal(h.ready, false);
+  h.ui.onCheck(); assert.equal(h.ui.finishes.length, 0);
+  h.plays[1].resolve(true); await playback;
+  h.ui.onCheck(); assert.equal(h.ui.finishes.length, 1);
+});
+
+test('audio errors offer an unscored skip; a successful retry clears degraded state', async () => {
+  const h = listeningChoiceHarness();
+  h.ui.stage.querySelector('.answer').click();
+  let playback = h.el('playAudio').click();
+  h.plays[0].reject(new Error('media device failed')); await playback;
+  assert.equal(h.ready, false);
+  assert.equal(h.el('skipAudio').hidden, false);
+  assert.match(h.el('audioNote').textContent, /Chưa phát/);
+  h.ui.onCheck(); assert.equal(h.ui.finishes.length, 0);
+  playback = h.el('playAudio').click(); h.plays[1].resolve(true); await playback;
+  assert.equal(h.el('skipAudio').hidden, true);
+  assert.equal(h.ready, true);
+  h.ui.onCheck();
+  assert.equal(h.ui.finishes[0].degraded, false);
+
+  const failed = listeningChoiceHarness();
+  failed.Audio.play = () => { throw new Error('unavailable'); };
+  await failed.el('playAudio').click();
+  failed.el('skipAudio').click(); failed.el('skipAudio').onclick(); failed.ui.onCheck();
+  assert.equal(failed.ui.finishes.length, 1);
+  assert.equal(failed.ui.finishes[0].skipped, true);
+  assert.equal(failed.ui.finishes[0].correct, undefined);
+  assert.equal(failed.stops, 1);
+});
+
+test('known missing Mandarin voice offers skip without creating a listening attempt', async () => {
+  const h = listeningChoiceHarness({}, { voiceState: () => 'no' });
+  await flush();
+  assert.equal(h.el('skipAudio').hidden, false);
+  assert.match(h.el('audioNote').textContent, /chưa có giọng Mandarin/);
+  assert.equal(h.ui.finishes.length, 0);
+  h.el('skipAudio').click();
+  assert.equal(h.ui.finishes.length, 1);
+  assert.equal(h.ui.finishes[0].skipped, true);
+  assert.equal(h.plays.length, 0);
+});
+
+test('late playback and voice readiness cannot unlock or alter a disposed question', async () => {
+  let readyVoices;
+  const h = listeningChoiceHarness({}, {
+    voiceState: () => 'no', whenReady: () => new Promise(resolve => { readyVoices = resolve; }),
+  });
+  h.ui.stage.querySelector('.answer').click();
+  const playback = h.el('playAudio').click();
+  await flush();
+  const note = h.el('audioNote').textContent;
+  h.ui.dispose();
+  h.plays[0].resolve(true); readyVoices(); await playback; await flush();
+  assert.equal(h.ready, false);
+  assert.equal(h.el('audioNote').textContent, note);
+  assert.equal(h.el('skipAudio').hidden, true);
+  h.ui.onCheck(); assert.equal(h.ui.finishes.length, 0);
+});
+
+test('late voice readiness does not invalidate successful recording playback', async () => {
+  let readyVoices;
+  const h = listeningChoiceHarness({}, {
+    voiceState: () => 'no', whenReady: () => new Promise(resolve => { readyVoices = resolve; }),
+  });
+  h.ui.stage.querySelector('.answer').click();
+  const playback = h.el('playAudio').click();
+  await flush();
+  h.plays[0].resolve(true); await playback;
+  readyVoices(); await flush();
+  assert.equal(h.ready, true);
+  assert.equal(h.el('skipAudio').hidden, true);
+  h.ui.onCheck(); assert.equal(h.ui.finishes[0].degraded, false);
+});
+
+test('ordinary reading with optional audio still permits a reading answer without listening', () => {
+  const h = listeningChoiceHarness({ skill: 'read' });
+  h.ui.stage.querySelector('.answer').click();
+  assert.equal(h.ready, true);
+  h.ui.onCheck();
+  assert.equal(h.ui.finishes.length, 1);
+  assert.equal(h.plays.length, 0);
+});
+
 test('audio error and timeout cannot masquerade as completion', async () => {
   const h = audioHarness(); let p = h.api.play({ text: '你好' }, .85, { wait: true });
   h.utterances[0].onerror(); assert.equal(await p, false);

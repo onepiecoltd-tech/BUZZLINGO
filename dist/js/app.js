@@ -71,7 +71,16 @@
     const sessionLevel = /^h(\d)-/.exec(s.session && s.session.lessonId || '');
     if (sessionLevel) need.add(Number(sessionLevel[1]));
     Object.keys(s.lessons || {}).forEach((id) => { const m = /^h(\d)-/.exec(id); if (m) need.add(+m[1]); });
-    Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !B.Recall.words.has(c.itemId) && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
+    Object.values(s.cards || {}).forEach((c) => { if (c && c.itemId && !B.Recall.words.has(c.itemId) && !B.ReviewLearning.has(c.itemId) && !C.items[c.itemId]) LEVELS.forEach((lv) => need.add(lv)); });
+    // A studied word can survive only in attempts (for example no-schedule practice).
+    // Restore its pack too, so the rescue game never drops known words after reload.
+    (s.attempts || []).forEach((attempt) => {
+      if (!attempt?.itemId || attempt.verified === false || attempt.degraded || C.items[attempt.itemId]
+        || B.Recall.words.has(attempt.itemId) || B.ReviewLearning.has(attempt.itemId)) return;
+      const match = /^h([1-9])-/.exec(attempt.lessonId || '') || /^h([1-9])-/.exec(attempt.itemId);
+      if (match) need.add(Number(match[1]));
+      else LEVELS.forEach(lv => need.add(lv));
+    });
     Object.keys((s.profile && s.profile.placed) || {}).forEach((lv) => need.add(Math.min(MAX_LEVEL, +lv + 1)));
     return [...need].filter((lv) => LEVELS.includes(lv) && !loadedLevels.has(lv));
   }
@@ -112,7 +121,7 @@
   const pct = (a, b) => (b ? Math.min(100, Math.round((a / b) * 100)) : 0);
   const profile = () => store.state.profile || {};
   const goalAttempts = () => GOALS[profile().minutes] || GOALS[10];
-  const itemLabel = (c) => { const it = C.items[c.itemId] || B.Recall.words.get(c.itemId); return `<span lang="zh-Hans">${esc(it?.hanzi || c.itemId)}</span> · ${esc(C.skillLabels[c.skill] || c.skill)}`; };
+  const itemLabel = (c) => { const it = C.items[c.itemId] || B.Recall.words.get(c.itemId) || B.ReviewLearning.get(c.itemId); return `<span lang="zh-Hans">${esc(it?.hanzi || c.itemId)}</span> · ${esc(C.skillLabels[c.skill] || c.skill)}`; };
   const shuffle = (a) => B.QBank.shuffle(a, Math.random);
 
   /* ---------- tiến trình bài học ---------- */
@@ -161,7 +170,7 @@
     if (!source) return toast('Chưa có câu mẫu phù hợp để luyện nói. Bạn có thể vào bài học.');
     openRun({ kind: 'practice', lessonId: stop.lessonId, title: `Shadowing · ${stop.title}`, queue: [remember(B.Shadowing.asStep(source, source.meaning))], noSchedule: true, returnScreen: 'street' });
   }, audio: B.Audio });
-  const reviewGame = B.ReviewGame.mount(document, store, B.recallScenes, B.Street.chapters, B.Recall.words, B.Audio);
+  const reviewGame = B.RescueGame.mount(document, store, C, { onLearn: () => show('path') });
   const screens = [...document.querySelectorAll('.screen')];
   const navBtns = [...document.querySelectorAll('[data-screen]')];
   function show(id, { focus = true, push = true, streetLevel, streetLesson, streetChapter } = {}) {
@@ -539,7 +548,7 @@
     const keys = new Set([...last.entries()].filter(([, a]) => !a.correct).map(([k]) => k));
     store.allCards().filter((c) => c.lapses > 0 && CHOICE_SKILLS.includes(c.skill)).forEach((c) => keys.add(c.key));
     recent.filter((a) => !a.correct).forEach((a) => keys.add(`${a.itemId}:${a.skill}`));
-    return [...keys].map((k) => k.split(':')).filter(([id]) => C.items[id]);
+    return [...keys].map((k) => k.split(':')).filter(([id]) => C.items[id] || B.ReviewLearning.has(id));
   }
 
   function renderReview() {
@@ -550,7 +559,7 @@
     $('#reviewRecallStart').onclick = () => startContextRecall(scene.level, 'review');
     const box = $('#reviewBody');
     if (!cards.length) {
-      box.innerHTML = '<div class="empty"><img src="assets/bap-avatar-128.webp" srcset="assets/bap-avatar-128.webp 1x, assets/bap-avatar-256.webp 2x" width="64" height="64" alt=""><h3>Chưa có thẻ nào để ôn</h3><p>Mỗi mục bạn làm trong bài học sẽ tạo một thẻ riêng cho từng kỹ năng. Câu sai được xếp ôn vào ngày hôm sau.</p><button class="primary" data-go="path">Tới lộ trình →</button></div>';
+      box.innerHTML = '<div class="empty"><img src="assets/bap-avatar-128.webp" srcset="assets/bap-avatar-128.webp 1x, assets/bap-avatar-256.webp 2x" width="64" height="64" alt=""><h3>Học xong chuyên đề, lên đường giải cứu</h3><p>Hoàn thành HSK 1 hoặc một chuyên đề trong lộ trình để mở game ôn đúng phần đã học. Những từ còn nhầm sẽ trở lại trong lịch ôn của bạn.</p><button class="primary" data-go="path">Khám phá lộ trình</button></div>';
       return;
     }
     const mist = mistakePairs().length;
@@ -651,6 +660,7 @@
     if (entry.sid) return C.stepById[entry.sid] || generated.get(entry.sid);
     const card = store.state.cards[entry.cardKey];
     if (!card) return null;
+    if (B.ReviewLearning.has(card.itemId)) return B.ReviewLearning.question(card.itemId);
     if (card.skill === 'recall') return B.Recall.question(card.itemId, B.Recall.lastAttempt(store.state.attempts, card.itemId));
     const own = ownStep(card.itemId, card.skill);
     if (own) return own;
@@ -662,6 +672,7 @@
 
   function openRun(cfg) {
     run = { ...cfg, opener: document.activeElement, results: cfg.results || [], xp: cfg.xp || 0, index: cfg.index || 0, startedAt: cfg.startedAt || Date.now() };
+    reviewGame.suspend();
     lessonEl.hidden = false; shell.inert = true; bottomNav.inert = true; document.body.classList.add('noscroll');
     $('#closeLesson').setAttribute('aria-label', cfg.kind === 'lesson' ? 'Thoát bài (vị trí được lưu)' : 'Thoát lượt luyện');
     $('#lessonTitle').textContent = run.title;
@@ -679,6 +690,7 @@
     dispose();
     run = null; curStep = null;
     lessonEl.hidden = true; shell.inert = false; bottomNav.inert = false; document.body.classList.remove('noscroll');
+    reviewGame.release();
     refresh();
     if (r.opener && document.contains(r.opener) && r.opener.getClientRects().length) r.opener.focus(); else { const h = $('#home.active #planCta') || $('.screen.active h1, .screen.active h2'); if (h) h.focus(); }
   }
@@ -763,20 +775,28 @@
     if (!r.skipped) {
       const sc = scoreResult(entry, r);
       const recall = step.type === 'contextRecall';
+      const game = B.ReviewLearning.has(step.itemId);
+      const gameCard = game && store.getCard(step.itemId, step.skill);
+      const gameEarlyPractice = gameCard && !SRS.isDue(gameCard, Date.now());
       const delayedRecall = recall && !res.retry && B.Recall.isDelayed(store.state.attempts, step.itemId, Date.now());
       if (recall) {
         const card = store.getCard(step.itemId, step.skill);
         if (res.retry || (card && !SRS.isDue(card, Date.now()))) sc.xp = 0;
         res.correctLabel = step.word.hanzi + ' · ' + step.word.pinyin;
       }
+      if (game) {
+        if (res.retry || run.noSchedule || gameEarlyPractice) sc.xp = 0;
+      }
+      if (run.noReward || r.degraded) sc.xp = 0;
       store.recordAttempt({
         itemId: step.itemId, skill: step.skill, stepId: step.id, lessonId: run.lessonId, mode: run.kind,
         correct: !!r.correct, grade: sc.grade, hintLevel: sc.hintLevel, responseMs: Date.now() - ui.t0,
         verified: r.verified !== false, degraded: !!r.degraded, retry: res.retry, xp: sc.xp, answer: r.answer,
-        stage: delayedRecall ? 'delayed-recall' : step.skill === 'write' ? 'memory' : undefined,
+        stage: game && (res.retry || sc.hintLevel || run.noSchedule || run.noReward) ? 'game-assisted'
+          : gameEarlyPractice ? 'game-practice' : delayedRecall ? 'delayed-recall' : step.skill === 'write' ? 'memory' : undefined,
       });
       // phòng "câu hay sai" là luyện thêm: không đụng lịch SRS
-      if (!entry.retry && !entry.again && !run.noSchedule && !step.noSchedule) store.gradeCard(step.itemId, step.skill, sc.grade, { deferToTomorrow: run.kind !== 'review' });
+      if (!r.degraded && !entry.retry && !entry.again && !run.noSchedule && !step.noSchedule) store.gradeCard(step.itemId, step.skill, sc.grade, { deferToTomorrow: run.kind !== 'review' });
       run.xp += sc.xp; res.xp = sc.xp; res.grade = sc.grade;
       if (step.options) { res.correctLabel = step.options[step.answer][0]; res.yourLabel = r.answer; }
       else if (step.target) { res.correctLabel = step.target.join(''); res.yourLabel = r.answer; }
@@ -820,24 +840,29 @@
     const total = own.length, ok = own.filter((r) => r.correct).length;
     const skipped = run.results.filter((r) => r.skipped).length;
     const mistakes = own.filter((r) => !r.correct);
+    const assessment = ['checkpoint', 'placement'].includes(run.kind) ? B.Assessment.evaluate(run.results, run.queue) : null;
     if (run.kind === 'lesson') { store.completeLesson(run.lessonId, { score: ok, total }); store.clearSession(); }
     if (cloud) cloud.syncSoon(); // học xong một lượt → đẩy lên đám mây sớm
     let verdict = '';
     if (run.kind === 'checkpoint') {
-      const pass = total && ok / total >= 0.8;
-      if (pass) store.completeLesson(`${run.unit.id}:check`, { score: ok, total });
-      verdict = pass ? `<p class="lead"><b>✓ Đạt kiểm tra chương “${esc(run.unit.title)}”.</b></p>` : `<p class="lead">Cần đúng từ 80% để đạt. Ôn lại các bài của chương rồi thử lại nhé.</p>`;
+      if (assessment.passed) store.completeLesson(`${run.unit.id}:check`, { score: assessment.correct, total: assessment.total });
+      verdict = assessment.passed ? `<p class="lead"><b>✓ Đạt kiểm tra chương “${esc(run.unit.title)}”.</b></p>`
+        : assessment.status === 'incomplete' ? '<p class="lead">Có câu chưa thực hiện được nên chưa thể kết luận đạt kiểm tra chương. Bạn có thể thử lại khi sẵn sàng.</p>'
+        : `<p class="lead">Cần đúng ít nhất ${assessment.requiredCorrect}/${assessment.total} câu để đạt. Ôn lại các bài của chương rồi thử lại nhé.</p>`;
     }
     if (run.kind === 'placement') {
-      const pass = total && ok / total >= 0.8;
-      if (pass) { store.setProfile({ placed: Object.assign({}, profile().placed, { [run.level]: true }) }); if (run.level < MAX_LEVEL) ensurePack(run.level + 1).then(() => { if (!run) refresh(); }); }
-      verdict = pass ? `<p class="lead"><b>✓ Bạn đã đạt bài tự kiểm tra HSK ${run.level}!</b> Bạn có thể ôn lại hoặc chọn một hành trình khác.</p>` : `<p class="lead">Cần đúng từ 80% (${Math.ceil(total * 0.8)}/${total}) để đạt bài tự kiểm tra. Bạn có thể học theo lộ trình — các bài sẽ đi nhanh với những gì bạn đã biết.</p>`;
+      if (assessment.passed) { store.setProfile({ placed: Object.assign({}, profile().placed, { [run.level]: true }) }); if (run.level < MAX_LEVEL) ensurePack(run.level + 1).then(() => { if (!run) refresh(); }); }
+      verdict = assessment.passed ? `<p class="lead"><b>✓ Bạn đã đạt bài tự kiểm tra HSK ${run.level}!</b> Bạn có thể ôn lại hoặc chọn một hành trình khác.</p>`
+        : assessment.status === 'incomplete' ? '<p class="lead">Bài tự kiểm tra chưa đủ câu hợp lệ để xác nhận kết quả. Bạn vẫn có thể học ở mọi điểm đến và làm lại bài kiểm tra sau.</p>'
+        : `<p class="lead">Cần đúng từ 80% (${assessment.requiredCorrect}/${assessment.total}) để đạt bài tự kiểm tra. Bạn có thể ôn lại những phần còn nhầm trong lộ trình.</p>`;
     }
     const tomorrow = store.dueTomorrowCount();
     const ratio = total ? ok / total : 0;
     const selfRated = own.filter((r) => r.verified === false || r.skill === 'speak').length;
-    const head = !total ? 'Bạn đã bỏ qua hết các bước' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
-    const sub = !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Hãy đối chiếu bài làm với mẫu và tiêu chí.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
+    const head = assessment?.status === 'incomplete' ? 'Bài kiểm tra chưa đủ dữ liệu' : !total ? 'Bạn đã bỏ qua hết các bước' : run.noReward ? 'Đã luyện lại các câu trong phố' : selfRated ? 'Đã hoàn thành lượt luyện' : ratio >= 0.9 ? 'Rất vững' : ratio >= 0.7 ? 'Khá tốt' : 'Cần luyện thêm một chút';
+    const sub = assessment?.status === 'incomplete' ? `${assessment.answered}/${assessment.total} câu có đủ dữ liệu để đánh giá. Các câu đã làm vẫn được giữ lại trong lịch sử.`
+      : !total ? 'Bỏ qua cũng được, nhưng chưa có gì để tính tiến bộ.' : run.noReward ? `Bạn làm đúng ${ok}/${total} câu. Lượt sửa lỗi này không cộng thêm XP; hãy quay lại đúng lịch ôn để thử nhớ độc lập.`
+      : selfRated ? `${selfRated}/${total} lượt là tự đánh giá. Hãy đối chiếu bài làm với mẫu và tiêu chí.` : ratio >= 0.9 ? 'Bạn nhớ hầu hết ngay lần đầu.' : `Bạn đúng ${ok}/${total} câu ngay lần đầu. ${run.noSchedule ? 'Có thể mở lại bài để ôn phần còn nhầm.' : 'Phần sai đã được xếp ôn lại, đừng lo.'}`;
     bar.style.width = '100%'; bar.parentElement.setAttribute('aria-valuenow', 100);
     $('#lessonCount').textContent = '';
     setFooter('hidden');
@@ -854,21 +879,23 @@
     const storyEnd = endStory && R.storyEnd ? R.storyEnd(endStory) : '';
     const plan = dailyPlan();
     const returnNote = !total ? 'Bạn có thể thử lại khi sẵn sàng.' : plan.done ? 'Đã đạt mục tiêu hôm nay. Nghỉ một chút nhé — ngày mai quay lại ôn để nhớ lâu hơn.' : `Hôm nay bạn đã làm ${plan.attempts}/${plan.target} câu theo mục tiêu. Có thể học thêm hoặc dừng tại đây và quay lại ngày mai.`;
-    stage.innerHTML = `<div class="complete"><div class="burst" aria-hidden="true">${ratio >= 0.7 ? '🎉' : '💪'}</div><h2 id="stepTitle" tabindex="-1">${total ? `${head}, ${esc(name)}!` : head}</h2><p class="lead">${sub}</p>
+    stage.innerHTML = `<div class="complete"><div class="burst" aria-hidden="true">${assessment?.status === 'incomplete' ? '↻' : ratio >= 0.7 ? '🎉' : '💪'}</div><h2 id="stepTitle" tabindex="-1">${total ? `${head}, ${esc(name)}!` : head}</h2><p class="lead">${sub}</p>
       ${verdict}
       ${storyEnd}
-      <div class="complete-card"><div><strong>+${run.xp}</strong><small>XP từ bài làm</small></div><div><strong>${ok}/${total}</strong><small>${selfRated ? 'đạt / tổng (có tự đánh giá)' : 'đúng ngay lần đầu'}</small></div><div><strong>${tomorrow}</strong><small>thẻ ôn ngày mai</small></div></div>
+      <div class="complete-card"><div><strong>+${run.xp}</strong><small>XP từ bài làm</small></div><div><strong>${assessment ? assessment.correct : ok}/${assessment ? assessment.total : total}</strong><small>${assessment ? 'đúng / toàn bộ câu kiểm tra' : selfRated ? 'đạt / tổng (có tự đánh giá)' : run.noReward ? 'đúng / câu luyện lại' : 'đúng ngay lần đầu'}</small></div><div><strong>${tomorrow}</strong><small>thẻ ôn ngày mai</small></div></div>
       <p class="return-note">${returnNote}</p>
       ${skipped ? `<p class="hint">${skipped} bước đã bỏ qua và không được tính điểm.</p>` : ''}
       ${mistakes.length ? `<div class="mistakes"><h3>Cần ôn lại</h3><ul>${mistakes.map((m) => `<li><b>${esc(m.title)}</b>${m.correctLabel ? `<span>Đáp án: <b${zhAttr(m.correctLabel)}>${esc(m.correctLabel)}</b></span>` : ''}</li>`).join('')}</ul></div>` : ''}
       <p class="hint">${store.isPersistent() ? '✓ Kết quả đã được lưu trên thiết bị này.' : '⚠ Trình duyệt đang chặn lưu trữ nên kết quả này chỉ tồn tại trong phiên hiện tại.'}</p>
       ${!total && doneL ? '<button class="primary wide" id="retryLesson">Thử lại bài này →</button>' : ''}
+      ${assessment && !assessment.passed ? '<button class="secondary wide" id="retryAssessment">Làm lại bài kiểm tra</button>' : ''}
       ${nextL ? `<button class="${plan.done ? 'secondary' : 'primary'} wide" id="nextLesson">${returnScreen === 'street' ? 'Điểm học tiếp' : `Học tiếp Bài ${nextL.n}`}: ${esc(nextL.title)} →</button>` : ''}
       <button class="${plan.done || !nextL ? 'primary' : 'secondary'} wide" id="finishRun">${returnLabel}</button></div>`;
     $('#stepTitle', stage).focus();
-    $('#finishRun').onclick = () => { const lessonId = run.lessonId; closeRun({ silent: true }); show(returnScreen, { streetChapter: B.Street.chapterFor(lessonId)?.id }); };
+    $('#finishRun').onclick = () => { const lessonId = run.lessonId, returnLevel = run.returnLevel; closeRun({ silent: true }); show(returnScreen, { streetLevel: returnLevel, streetChapter: B.Street.chapterFor(lessonId)?.id }); };
     const nb = $('#nextLesson'); if (nb) nb.onclick = () => { closeRun({ silent: true }); if (returnScreen === 'street') { show('street', { focus: false, streetLesson: next }); street.start(next); } else startLesson(next); };
     const retry = $('#retryLesson'); if (retry) retry.onclick = () => { const id = run.lessonId; closeRun({ silent: true }); if (returnScreen === 'street') { show('street', { focus: false, streetLesson: id }); street.start(id); } else startLesson(id); };
+    const retryAssessment = $('#retryAssessment'); if (retryAssessment) retryAssessment.onclick = () => { const { kind, unit, level } = run; closeRun({ silent: true }); if (kind === 'checkpoint') startCheckpoint(unit); else startPlacement(level); };
   }
 
   function completeAssessment() {
@@ -953,7 +980,7 @@
     speak: { title: 'Phòng Nói', build: (pool) => { const s = openLessonSteps('speak'); const mine = s.filter((x) => pool.includes(x.itemId)); return shuffle(mine.length ? mine : s.slice(0, 1)).slice(0, 3).map((x) => ({ sid: x.id })); } },
     write: { title: 'Phòng Viết', build: (pool) => { const s = openLessonSteps('write'); const mine = s.filter((x) => pool.includes(x.itemId)); return shuffle(mine.length ? mine : s.slice(0, 2)).slice(0, 3).map((x) => ({ sid: x.id })); } },
     produce: { title: 'Tự đặt câu · Phản biện', build: () => { const done = openLessonSteps('compose', { doneOnly: true }); const s = done.length ? done : openLessonSteps('compose').slice(0, 1); return shuffle(s).slice(0, 3).map((x) => ({ sid: x.id })); } },
-    mistakes: { title: 'Luyện câu hay sai', noSchedule: true, build: (pool) => shuffle(mistakePairs()).slice(0, 8).map(([id, sk]) => QB.generate(id, sk, { pool })).filter(Boolean).map(remember) },
+    mistakes: { title: 'Luyện câu hay sai', noSchedule: true, build: (pool) => shuffle(mistakePairs()).slice(0, 8).map(([id, sk]) => B.ReviewLearning.has(id) ? B.ReviewLearning.question(id) : QB.generate(id, sk, { pool })).filter(Boolean).map(remember) },
     chat: { title: 'Trò chuyện với Blu', build: () => [{ sid: 'chat-greet' }] },
   };
   function startRoom(key) {
@@ -965,6 +992,14 @@
   function startContextRecall(level, returnScreen) {
     const steps = B.Recall.session(level, store.state, Date.now());
     if (steps.length) openRun({ kind: 'practice', title: `Điền từ · HSK ${level}`, returnScreen, queue: steps.map(remember) });
+  }
+
+  function startGamePractice(itemIds) {
+    const steps = [...new Set(itemIds)].map((id) => B.ReviewLearning.question(id)).filter(Boolean);
+    if (!steps.length) return;
+    const level = B.ReviewLearning.get(steps[0].itemId).level;
+    openRun({ kind: 'practice', title: `Luyện lại trong phố · HSK ${level}`, returnScreen: 'review', returnLevel: level,
+      queue: steps.map(remember), noSchedule: true, noReward: true });
   }
 
   function startReview(limit = 20) {
@@ -1038,6 +1073,7 @@
   async function afterCloudChange() {
     const need = neededLevels();
     if (need.length) await Promise.all(need.map(ensurePack)).catch(() => {});
+    reviewGame.sync(); // Re-evaluate completed topics after their content packs arrive.
     if (store.state.profile && !onboard.hidden) closeOnboarding();
     if (!run) refresh();
   }

@@ -20,47 +20,69 @@
     `<div class="coach">${coachFace(step.coach)}<span><b>${coachName[step.coach] || 'Bắp'}</b> ${retry ? 'cho bạn thử lại câu này nhé' : 'đang đồng hành cùng bạn'}</span></div>`;
 
   /* ---------- khối audio dùng chung ---------- */
+  const requiresAudio = (step) => !!step.requireAudio || (!!step.audio && ['audio', 'tone'].includes(step.skill));
   function audioBlock(step, ui) {
-    return `<div class="skill-card audio-card"><div class="audio-row"><button class="audio-btn" id="playAudio" aria-label="Phát âm thanh">🔊</button><button class="audio-btn slow" id="playSlow" aria-label="Phát chậm">🐢</button></div><p class="hint" id="audioNote" role="status">${step.requireAudio && step.audio.src ? 'Giọng Quan thoại tổng hợp · nghe lại tùy ý.' : 'Có thể nghe lại nhiều lần.'}</p></div>`;
+    return `<div class="skill-card audio-card"><div class="audio-row"><button class="audio-btn" id="playAudio" aria-label="Phát âm thanh">🔊</button><button class="audio-btn slow" id="playSlow" aria-label="Phát chậm">🐢</button></div><p class="hint" id="audioNote" role="status">${requiresAudio(step) ? 'Nghe hết mẫu trước khi kiểm tra. Có thể nghe lại nhiều lần.' : 'Có thể nghe lại nhiều lần.'}</p>${step.allowSkip ? '' : '<button class="linkbtn" id="skipAudio" type="button" hidden>Bỏ qua bước nghe này</button>'}</div>`;
   }
-  function bindAudio(step, ui, onPlay = () => {}) {
-    const play = $('#playAudio', ui.stage), slow = $('#playSlow', ui.stage), note = $('#audioNote', ui.stage);
+  function bindAudio(step, ui, onPlaybackChange = () => {}, onSkip = () => ui.finish({ skipped: true })) {
+    const play = $('#playAudio', ui.stage), slow = $('#playSlow', ui.stage), note = $('#audioNote', ui.stage), skip = $('#skipAudio', ui.stage);
+    const required = requiresAudio(step);
     let degraded = false, disposed = false, playback = 0;
-    ui.onDispose(() => { disposed = true; });
+    ui.onDispose(() => { disposed = true; playback++; });
+    const noMandarinVoice = () => { try { return A.voiceState() === 'no'; } catch (_) { return false; } };
     const noVoice = () => {
       const n = $('#audioNote', ui.stage);
       if (!n || ui.done || disposed) return; // đã chuyển sang bước khác
-      degraded = !step.requireAudio;
-      const reason = A.voiceState() === 'no' && !step.audio.src ? 'Thiết bị này chưa có giọng Mandarin.' : 'Chưa phát được bài nghe.';
+      degraded = true;
+      ui.playing = false;
+      if (required) ui.played = false;
+      onPlaybackChange();
+      const reason = noMandarinVoice() && !step.audio.src ? 'Thiết bị này chưa có giọng Mandarin.' : 'Chưa phát được bài nghe.';
       if (step.allowSkip) {
         n.textContent = `${reason} Bạn có thể thử lại hoặc bỏ qua câu này.`;
         return;
       }
-      n.innerHTML = `${reason} Bạn có thể thử lại hoặc <button class="linkbtn" id="skipAudio">bỏ qua bước nghe này</button>.`;
+      n.textContent = `${reason} Bạn có thể thử lại hoặc bỏ qua bước nghe này.`;
+      if (skip) skip.hidden = false;
+    };
+    if (skip) skip.onclick = () => {
+      if (disposed || ui.done || skip.disabled) return;
+      skip.disabled = true;
+      playback++; // bỏ qua cũng huỷ mọi kết quả phát âm còn đang chờ
       const transcript = $('#workshopTranscript', ui.stage);
-      $('#skipAudio', ui.stage).onclick = () => {
-        if (transcript) { transcript.hidden = false; transcript.open = true; }
-        ui.finish({ skipped: true });
-      };
+      if (transcript) { transcript.hidden = false; transcript.open = true; }
+      onSkip();
     };
     const go = (rate) => async () => {
+      if (disposed) return;
       const request = ++playback;
-      if (step.requireAudio && !ui.played && !ui.done) note.textContent = 'Đang phát bài nghe…';
-      const ok = await A.play(step.audio, rate, { wait: !!step.requireAudio });
+      ui.playing = true;
+      if (!ui.done) {
+        if (required) ui.played = false;
+        note.textContent = 'Đang phát bài nghe…';
+        onPlaybackChange();
+      }
+      let ok = false;
+      try { ok = await A.play(step.audio, rate, { wait: required }); } catch (_) { /* hiển thị cách thử lại/bỏ qua ở dưới */ }
       if (disposed || request !== playback) return;
+      ui.playing = false;
       if (ui.done) {
-        if (step.requireAudio) note.textContent = ok ? 'Đã phát hết bài. Có thể nghe lại.' : 'Chưa phát được bài nghe. Bạn có thể thử lại.';
+        note.textContent = ok ? 'Đã phát hết bài. Có thể nghe lại.' : 'Chưa phát được bài nghe. Bạn có thể thử lại.';
         return;
       }
       if (!ok) return noVoice();
+      degraded = false;
+      if (skip) skip.hidden = true;
       ui.played = true;
-      note.textContent = step.requireAudio ? 'Đã phát hết bài. Có thể nghe lại.' : 'Có thể nghe lại nhiều lần.';
-      onPlay();
+      note.textContent = required ? 'Đã phát hết bài. Có thể nghe lại.' : 'Có thể nghe lại nhiều lần.';
+      onPlaybackChange();
     };
-    play.onclick = go(step.requireAudio && step.audio.src ? 1 : 0.85);
-    slow.onclick = go(step.requireAudio && step.audio.src ? 0.75 : 0.55);
+    play.onclick = go(required && step.audio.src ? 1 : 0.85);
+    slow.onclick = go(required && step.audio.src ? 0.75 : 0.55);
     // chỉ báo trước khi chắc chắn máy không có giọng Trung; nếu chưa rõ (Safari iOS) thì để lần bấm phát quyết định
-    A.whenReady().then(() => { if (A.voiceState() === 'no' && !step.audio.src) noVoice(); });
+    Promise.resolve().then(() => A.whenReady()).then(() => {
+      if (playback === 0 && noMandarinVoice() && !step.audio.src) noVoice();
+    }).catch(() => { /* vẫn cho người học chủ động thử phát */ });
     return () => degraded;
   }
 
@@ -72,30 +94,34 @@
         : `<div class="skill-card"><div class="skill-hanzi" lang="zh-Hans">${esc(step.stimulus.hanzi)}</div>${step.stimulus.pinyin ? `<div class="pinyin">${esc(step.stimulus.pinyin)}</div>` : ''}</div>` : '';
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2><p class="lead">${esc(step.prompt)}</p>${step.audio ? audioBlock(step, ui) : ''}${stim}
       <div class="tone-grid" role="group" aria-label="Các đáp án">${step.options.map((o, i) => `<button class="answer" data-i="${i}" aria-pressed="false"><span class="key">${i + 1}</span><b${zhAttr(o[0])}>${esc(o[0])}</b>${o[1] ? `<small${step.revealSub ? ' class="late" hidden' : ''}>${esc(o[1])}</small>` : ''}</button>`).join('')}</div>
-      ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý (được ít XP hơn)</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
+      ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
       ${step.allowSkip ? '<button class="linkbtn" id="skipChoice" type="button">Bỏ qua câu</button>' : ''}
       <div class="feedback" id="fb" role="status"></div>
       ${step.transcript ? `<details id="workshopTranscript" class="info-details" hidden><summary>Mở lời thoại</summary><p class="workshop-passage" lang="zh-Hans">${esc(step.transcript)}</p>
         ${step.audio?.src ? '<p class="hint">Để luyện shadowing, phát chậm và bắt đầu nói ngay sau giọng mẫu. Khi theo kịp, chuyển sang tốc độ thường.</p>' : ''}</details>` : ''}`;
     const btns = [...ui.stage.querySelectorAll('.answer')];
     const skip = $('#skipChoice', ui.stage);
-    let selected = null, hintUsed = false, done = false;
-    const canCheck = () => selected != null && (!step.requireAudio || ui.played);
-    const degradedFn = step.audio ? bindAudio(step, ui, () => { if (canCheck()) ui.setReady(true); }) : () => false;
+    let selected = null, hintUsed = false, done = false, disposed = false;
+    ui.onDispose(() => { disposed = true; });
+    const canCheck = () => !done && !ui.done && !disposed && selected != null && (!requiresAudio(step) || (!!ui.played && !ui.playing));
+    const skipStep = () => {
+      if (done || ui.done || disposed) return;
+      done = true;
+      if (skip) skip.disabled = true;
+      btns.forEach((b) => { b.disabled = true; });
+      ui.setReady(false);
+      if (step.audio) { try { A.stop(); } catch (_) { /* vẫn kết thúc khi thiết bị âm thanh lỗi */ } }
+      ui.finish({ skipped: true });
+    };
+    const degradedFn = step.audio ? bindAudio(step, ui, () => ui.setReady(canCheck()), skipStep) : () => false;
     const select = (i) => {
-      if (done || ui.done || !btns[i]) return;
+      if (done || ui.done || disposed || !btns[i]) return;
       selected = i;
       btns.forEach((b, j) => { b.classList.toggle('selected', j === i); b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
       ui.setReady(canCheck());
     };
     btns.forEach((b, i) => (b.onclick = () => select(i)));
-    if (skip) skip.onclick = () => {
-      done = true;
-      skip.disabled = true;
-      btns.forEach((b) => { b.disabled = true; });
-      if (step.audio) A.stop();
-      ui.finish({ skipped: true });
-    };
+    if (skip) skip.onclick = skipStep;
     ui.onKey = (e) => { if (/^[1-9]$/.test(e.key) && +e.key <= btns.length) select(+e.key - 1); };
     const hb = $('#hintBtn', ui.stage);
     if (hb) hb.onclick = () => { hintUsed = true; const box = $('#hintBox', ui.stage); box.hidden = false; box.textContent = step.hint; hb.hidden = true; };
@@ -122,7 +148,7 @@
       <div class="order-line" id="line" aria-live="polite" aria-label="Câu của bạn"><span class="placeholder">Chạm chữ bên dưới</span></div>
       <div class="order-pool" id="pool" role="group" aria-label="Các chữ để ghép">${step.tokens.map((t, i) => `<button class="token" data-i="${i}" lang="zh-Hans">${esc(t)}</button>`).join('')}</div>
       <button class="linkbtn" id="resetOrder" type="button">↺ Làm lại</button>
-      ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý (được ít XP hơn)</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
+      ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
       <div class="feedback" id="fb" role="status"></div>`;
     let chosen = [], hintUsed = false, done = false;
     const line = $('#line', ui.stage), pool = [...ui.stage.querySelectorAll('.token')];

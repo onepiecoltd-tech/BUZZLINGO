@@ -5,6 +5,11 @@ node_modules/
 desktop/release/
 archive/releases/
 
+# Lossless sprites materialized by npm run build from versioned base64 parts.
+dist/assets/rescue/bap-sprite.webp
+dist/assets/rescue/blu-sprite.webp
+dist/assets/rescue/*.webp.tmp
+
 # Tạm / báo cáo
 .shots/
 eval/reports/

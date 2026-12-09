@@ -1,5 +1,6 @@
 # Netlify: thư mục web tĩnh + hàm trợ lý AI. Deploy: npx netlify-cli deploy --prod
 [build]
+  command = "npm run build"
   publish = "dist"
   functions = "netlify/functions"
 

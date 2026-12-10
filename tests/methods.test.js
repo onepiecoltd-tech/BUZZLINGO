@@ -122,7 +122,7 @@ function audioHarness({ voices = [{ lang: 'zh-CN' }], rejectMedia = false } = {}
   const c = { window: { speechSynthesis: synth, SpeechSynthesisUtterance: Utterance }, speechSynthesis: synth, SpeechSynthesisUtterance: Utterance, document, Audio,
     setTimeout: (fn, ms) => { timers.set(++serial, { fn, ms }); return serial; }, clearTimeout: id => timers.delete(id) };
   vm.runInNewContext(source('audio.js'), c);
-  return { api: c.window.Buzz.Audio, utterances, media, timers, synth, document, listeners };
+  return { api: c.window.Buzz.Audio, buzz: c.window.Buzz, utterances, media, timers, synth, document, listeners };
 }
 test('audio wait resolves only on end, not start', async () => {
   const h = audioHarness(); let settled = false;
@@ -523,7 +523,7 @@ test('recorded audio honors normal/slow rates, preserves pitch, and reports fall
   assert.equal(h.media[1].playbackRate, 1); h.api.stop(); assert.equal(await p, false);
   const fail = audioHarness({ rejectMedia: true });
   p = fail.api.play({ src: 'missing.ogg', text: '七' }, 1, { wait: true, onSource: s => sources.push(s) });
-  await flush(); assert.equal(sources.at(-1), 'device'); fail.utterances[0].onend(); assert.equal(await p, true);
+  await flush(); fail.utterances[0].onstart(); assert.equal(sources.at(-1), 'device'); fail.utterances[0].onend(); assert.equal(await p, true);
 });
 
 const Recall = require('../dist/js/recall.js');
@@ -650,4 +650,31 @@ test('voice handoff uses the chosen HSK scene and provider, even without MCP or 
   assert.ok(!nodes.voicePrompt.value.includes('buzzlingo_get_voice_scenario'));
   await nodes.copyVoice.onclick();
   assert.equal(nodes.voicePrompt.selected, true);
+});
+
+test('a silent system voice falls back and a required exercise waits for the fallback to end', async () => {
+  const h = audioHarness(), sources = [];
+  let start, end;
+  h.buzz.MandarinFallback = { unlock() {}, stop() {}, speak(text, rate, onStart, done) {
+    assert.equal(text, '谢谢'); start = onStart; end = done;
+  } };
+  const p = h.api.play({ text: '谢谢' }, .8, { wait: true, onSource: s => sources.push(s) });
+  let settled = false;
+  p.then(() => { settled = true; });
+  [...h.timers.values()].find(timer => timer.ms === 2200).fn();
+  assert.equal(h.utterances[0].onend, null);
+  start(); await flush();
+  assert.deepEqual(sources, ['offline']); assert.equal(settled, false);
+  end(true); assert.equal(await p, true);
+});
+
+test('a bundled clip plays without a system voice and remains interruptible', async () => {
+  const h = audioHarness({ voices: [{lang: 'en-US'}] });
+  h.buzz.lessonRecordings = { '女': 'test' };
+  const p = h.api.play({ text: '女' }, .55, { wait: true });
+  await flush();
+  assert.equal(h.media[0].src, 'assets/audio/lessons/test.mp3');
+  assert.equal(h.media[0].playbackRate, .55);
+  h.api.stop(); assert.equal(await p, false);
+  assert.equal(h.utterances.length, 0);
 });

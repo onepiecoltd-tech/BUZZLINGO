@@ -50,7 +50,7 @@
         ${prep ? `<p>${esc(g.tip)}</p><div class="contrast-options">${g.samples.map((s, i) => `<button class="secondary" id="contrastSample${i}" type="button"><b>${esc(s.pinyin)}</b><span lang="zh-Hans">${esc(s.hanzi)}</span><small>${esc(s.vi)}</small></button>`).join('')}</div><button class="primary" id="contrastBegin" type="button" disabled>Bắt đầu 6 câu nghe</button>` : `<div class="method-actions"><button class="primary" id="contrastPlay" type="button">Nghe mẫu</button><button class="secondary" id="contrastSlow" type="button">Nghe chậm</button></div><div class="contrast-options">${g.samples.map((s, i) => `<button class="secondary" id="contrastAnswer${i}" type="button" disabled>${esc(s.pinyin)}</button>`).join('')}</div>`}
         <p class="hint" id="contrastStatus" role="status">${prep ? 'Chạm từng mẫu để nghe.' : 'Nghe hết mẫu để mở đáp án.'}</p><p class="hint" id="contrastSource"></p>
         <div class="feedback" id="contrastFeedback" role="status"></div><button class="linkbtn" id="contrastSkip" type="button">Bỏ qua câu này</button>
-        ${g.samples.some(s => s.src) ? `<details class="audio-credits"><summary>Nguồn bản thu</summary><p>Wei Gao, Vion Nicolas · Shtooka Project · <a href="https://creativecommons.org/licenses/by/2.0/fr/" target="_blank" rel="noopener noreferrer">CC BY 2.0 FR</a>. File gốc không chỉnh sửa; chế độ chậm thay tốc độ khi phát.</p>${g.samples.map(s => `<a href="${esc(s.source)}" target="_blank" rel="noopener noreferrer">${esc(s.pinyin)} · Wikimedia Commons</a>`).join(' · ')}</details>` : ''}`;
+        ${g.samples.some(s => s.src || B.nativeSamples?.includes(s.hanzi)) ? `<details class="audio-credits"><summary>Nguồn bản thu</summary><a href="assets/audio/lessons/CREDITS.txt" target="_blank" rel="noopener noreferrer">Shtooka Project · tác giả, giấy phép và file gốc</a></details>` : ''}`;
       const status = $('#contrastStatus', ui.stage);
       const listen = async (index, rate = 1) => {
         if (disposed || done) return;
@@ -60,7 +60,7 @@
         status.textContent = 'Đang phát mẫu…';
         let ok = false;
         try { ok = await B.Audio.play({ text: s.hanzi, ...(s.src ? { src: s.src } : {}) }, rate, { wait: true, onSource: source => {
-          if (!disposed && token === generation) $('#contrastSource', ui.stage).textContent = source === 'recording' ? 'Bản thu · Shtooka Project' : 'Giọng Mandarin của thiết bị';
+          if (!disposed && token === generation) $('#contrastSource', ui.stage).textContent = source === 'recording' || source === 'shtooka' ? 'Bản thu · Shtooka Project' : source === 'device' ? 'Giọng Mandarin của thiết bị' : 'Giọng Mandarin tổng hợp';
         } }); } catch (_) {}
         if (disposed || token !== generation || done) return;
         heard = ok;

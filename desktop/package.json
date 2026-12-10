@@ -7,11 +7,11 @@
   "private": true,
   "main": "main.js",
   "scripts": {
-    "prestart": "node ../tools/build-rescue-assets.mjs",
+    "prestart": "npm --prefix .. run build",
     "start": "electron .",
-    "prebuild": "node ../tools/build-rescue-assets.mjs",
+    "prebuild": "npm --prefix .. run build",
     "build": "electron-builder --win portable --x64",
-    "prebuild:setup": "node ../tools/build-rescue-assets.mjs",
+    "prebuild:setup": "npm --prefix .. run build",
     "build:setup": "electron-builder --win nsis --x64"
   },
   "devDependencies": {

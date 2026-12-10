@@ -25,3 +25,4 @@ eval/reports/
 # Rác hệ điều hành
 .DS_Store
 Thumbs.db
+dist/vendor/mandarin/

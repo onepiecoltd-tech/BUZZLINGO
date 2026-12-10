@@ -66,6 +66,12 @@
     let wasBusy = false;
     try { wasBusy = hasTTS && (speechSynthesis.speaking || speechSynthesis.pending); } catch (_) {}
     stop();
+    const bank = window.Buzz?.lessonRecordings;
+    const clip = bank && Object.hasOwn(bank, spec?.text) ? bank[spec.text] : null;
+    const fromBank = !!clip && (!spec?.src || /^https?:/.test(spec.src));
+    const src = fromBank ? 'assets/audio/lessons/' + clip + '.mp3' : spec?.src;
+    const offline = window.Buzz?.MandarinFallback;
+    offline?.unlock();
     return new Promise((resolve) => {
       let closed = false, settled = false, media = null, guard, delayed;
       const settle = (ok) => { if (!settled) { settled = true; resolve(ok); } };
@@ -76,7 +82,9 @@
         current = null;
         settle(ok);
       };
+      let usingOffline = false;
       const task = { cancel() {
+        if (usingOffline) offline.stop();
         if (media) { media.onended = media.onerror = null; try { media.pause(); } catch (_) {} }
         finish(false);
       } };
@@ -86,48 +94,71 @@
         guard = setTimeout(() => { task.cancel(); if (hasTTS) { try { speechSynthesis.cancel(); } catch (_) {} } }, ms);
       };
       armTimeout(30000);
+      const backup = () => {
+        if (closed || usingOffline) return;
+        if (!offline || !spec?.text) return finish(false);
+        usingOffline = true;
+        if (current) {
+          current.onstart = current.onerror = current.onend = null;
+          try { speechSynthesis.cancel(); } catch (_) {}
+        }
+        armTimeout(60000);
+        offline.speak(spec.text, rate, () => {
+          if (closed) return;
+          opts.onSource?.('offline');
+          armTimeout(Math.max(30000, 10000 + spec.text.length * 650 / Math.max(.5, rate)));
+          if (!opts.wait) settle(true);
+        }, finish);
+      };
       const tts = () => {
         if (closed) return;
-        if (voiceState() === 'no' || !spec?.text) return finish(false);
-        opts.onSource?.('device');
+        if (voiceState() === 'no' || !spec?.text) return backup();
         const u = new SpeechSynthesisUtterance(spec.text);
         current = u; u.lang = 'zh-CN'; u.rate = rate;
         const v = zhVoice(); if (v) u.voice = v;
         u.onstart = () => {
           if (closed) return;
+          opts.onSource?.('device');
           // A full passage at the slow setting can take much longer than a word.
           armTimeout(Math.max(30000, 10000 + spec.text.length * 650 / Math.max(0.5, rate)));
           if (!opts.wait) settle(true);
         };
         u.onend = () => finish(true);
-        u.onerror = () => finish(false);
+        u.onerror = backup;
         const launch = () => {
           if (closed) return;
           try {
             if (speechSynthesis.paused && speechSynthesis.resume) speechSynthesis.resume();
+            if (offline) { clearTimeout(guard); guard = setTimeout(backup, 2200); }
             speechSynthesis.speak(u);
-            // Giữ tương thích bước cũ; shadowing luôn chờ sự kiện kết thúc.
-            if (!opts.wait && voiceState() === 'yes') settle(true);
-          } catch (_) { finish(false); }
+          } catch (_) { backup(); }
         };
         if (wasBusy) delayed = setTimeout(launch, 80); else launch();
       };
-      if (spec?.src) {
+      if (src) {
         let fallback = false;
         const useTts = () => {
           if (closed || fallback) return;
           fallback = true;
+          clearTimeout(guard);
+          armTimeout(30000);
           if (media) { media.onended = media.onerror = null; try { media.pause(); } catch (_) {} }
           tts();
         };
         try {
-          media = new Audio(spec.src); media.playbackRate = Math.max(0.5, Math.min(1.5, rate));
+          media = new Audio(src); media.playbackRate = Math.max(0.5, Math.min(1.5, rate));
           media.preservesPitch = true;
           media.onended = () => finish(true); media.onerror = useTts;
-          media.onloadedmetadata = () => {
-            if (!closed && !fallback && Number.isFinite(media.duration)) armTimeout(Math.max(30000, 10000 + media.duration * 1000 / media.playbackRate));
-          };
-          Promise.resolve(media.play()).then(() => { if (!closed && !fallback) { opts.onSource?.('recording'); if (!opts.wait) settle(true); } }).catch(useTts);
+          clearTimeout(guard);
+          guard = setTimeout(useTts, 8000);
+          Promise.resolve(media.play()).then(() => {
+            if (closed || fallback) return;
+            const duration = Number.isFinite(media.duration) ? media.duration : 20;
+            armTimeout(Math.max(30000, 10000 + duration * 1000 / media.playbackRate));
+            const bundledSource = window.Buzz?.nativeSamples?.includes(spec.text) ? 'shtooka' : 'model';
+            opts.onSource?.(fromBank ? bundledSource : 'recording');
+            if (!opts.wait) settle(true);
+          }).catch(useTts);
         } catch (_) { useTts(); }
       } else tts();
     });

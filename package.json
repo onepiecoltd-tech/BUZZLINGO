@@ -3,7 +3,7 @@
   "private": true,
   "description": "BuzzLingo: học tiếng Trung cho người Việt (HTML/CSS/JS, chuẩn bị tài nguyên bằng Node).",
   "scripts": {
-    "build": "node tools/build-rescue-assets.mjs",
+    "build": "node tools/build-rescue-assets.mjs && node tools/build-mandarin-voice.mjs",
     "pretest": "npm run build",
     "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js tests/rescue-learning.test.js tests/rescue-run.test.js tests/rescue-platformer.test.js tests/rescue-game.test.js",
     "test:e2e:plan": "node tests/e2e-plan.cjs",
@@ -21,5 +21,8 @@
     "serve:mcp": "node tools/serve-learning-mcp.mjs",
     "build:advanced": "node tools/build-advanced.mjs",
     "build:catalog": "python3 tools/build-hsk-catalog.py"
+  },
+  "dependencies": {
+    "@echogarden/espeak-ng-emscripten": "0.3.5"
   }
 }

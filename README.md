@@ -39,7 +39,7 @@ Kế hoạch hôm nay ưu tiên bài dở và thẻ đến hạn, lượt ôn 4/
 
 > Tài liệu chuẩn toàn dự án, bao gồm hình ảnh, sản phẩm, nội dung và kiến trúc: [`PROJECT_SOURCE.md`](PROJECT_SOURCE.md). Trạng thái thẩm định và tiêu chí nghiệm thu: [`AUDIT.md`](AUDIT.md).
 
-Prototype mobile-first cho người Việt bắt đầu học Mandarin (chữ giản thể + Pinyin). Bản web dùng HTML/CSS/JS để kiểm chứng UX trước khi chuyển sang React Native Expo. Chạy `npm run build` để chuẩn bị tài nguyên hình ảnh trước khi mở ứng dụng.
+Prototype mobile-first cho người Việt bắt đầu học Mandarin (chữ giản thể + Pinyin). Bản web dùng HTML/CSS/JS để kiểm chứng UX trước khi chuyển sang React Native Expo. Chạy `npm ci` rồi `npm run build` để chuẩn bị ảnh và bộ đọc Mandarin trước khi mở ứng dụng.
 
 ## Có gì mới ở v0.5 (chi tiết: [`CAP-NHAT-v0.5.md`](CAP-NHAT-v0.5.md))
 
@@ -133,11 +133,11 @@ Thêm bài mới: thêm `items`, `steps`, `lessons` vào `js/content.js`; thêm 
 
 ## Chạy local
 
-Với Node ≥ 18, chạy `npm run serve` để chuẩn bị ảnh nhân vật rồi phục vụ thư mục `dist/` tại cổng 8080.
+Với Node ≥ 18, chạy `npm ci` rồi `npm run serve` để chuẩn bị ảnh và bộ đọc Mandarin rồi phục vụ thư mục `dist/` tại cổng 8080.
 
-Nếu dùng static server riêng hoặc mở `dist/index.html` trực tiếp, chạy `npm run build` trước. Bước này khôi phục hai ảnh nhân vật từ các phần nguồn đã lưu trong repository, kiểm tra SHA256 và không cần mạng hay cài thêm gói.
+Nếu dùng static server riêng, chạy `npm ci` rồi `npm run build` ở thư mục gốc và phục vụ `dist/` qua HTTP(S). Bước build chuẩn bị ảnh và bộ đọc Mandarin. Trình duyệt chỉ tải bộ đọc dự phòng khi cần.
 
-Các lệnh `npm start`, `npm run build` và `npm run build:setup` trong thư mục `desktop/` cũng tự chuẩn bị ảnh trước khi chạy hoặc đóng gói ứng dụng.
+Sau khi cài các gói ở thư mục gốc và thư mục `desktop/`, các lệnh `npm start`, `npm run build` và `npm run build:setup` trong thư mục `desktop/` cũng tự chuẩn bị ảnh trước khi chạy hoặc đóng gói ứng dụng.
 
 ## Kiểm thử
 

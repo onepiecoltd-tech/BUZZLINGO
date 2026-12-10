@@ -36,7 +36,7 @@
       ui.stage.innerHTML = `<h2 id="stepTitle" tabindex="-1">${esc(stages[phase].title)}</h2><p class="lead">${esc(stages[phase].text)}</p>
         <div class="skill-card"><div class="skill-hanzi" lang="zh-Hans">${esc(shown.hanzi)}</div><p class="pinyin">${esc(shown.pinyin)}</p><p>${esc(shown.meaning || '')}</p></div>
         ${phase === 1 && chunks.length > 1 ? `<div class="chunk-nav"><button class="secondary" id="shadowChunkBack" type="button" ${chunkIndex === 0 ? 'disabled' : ''}>Cụm trước</button><span>Cụm ${chunkIndex + 1}/${chunks.length} · ${chunks.filter((_, i) => heard.has(`chunk:${i}`)).length} đã nghe</span><button class="secondary" id="shadowChunkNext" type="button" ${chunkIndex === chunks.length - 1 ? 'disabled' : ''}>Cụm tiếp</button></div>` : ''}
-        <p class="hint" id="shadowSource">${shown.audio?.src ? 'Ưu tiên bản thu; giọng thiết bị nếu không tải được.' : 'Giọng Mandarin của thiết bị'}</p>
+        <p class="hint" id="shadowSource"></p>
         <div class="method-actions"><button class="primary" id="shadowPlay" type="button">${phase === 2 ? 'Phát mẫu và nói bám theo' : 'Nghe tốc độ thường'}</button><button class="secondary" id="shadowSlow" type="button">Nghe chậm</button></div>
         <p class="hint" id="shadowStatus" role="status">${ready() ? 'Bạn đã nghe mẫu. Luyện thêm hoặc chuyển chặng.' : 'Bấm phát để bắt đầu.'}</p>
         <div class="method-actions"><button class="secondary" id="shadowBack" type="button" ${phase ? '' : 'disabled'}>← Chặng trước</button><button class="primary" id="shadowNext" type="button" ${ready() ? '' : 'disabled'}>${phase === 2 ? 'Che mẫu, tự nhớ và ghi âm →' : 'Tôi đã luyện · tiếp tục →'}</button></div>
@@ -48,13 +48,13 @@
         status.textContent = phase === 2 ? 'Nói bám theo giọng mẫu; chặng này không ghi âm.' : 'Đang phát mẫu…';
         let ok = false;
         try { ok = await B.Audio.play(shown.audio || { text: shown.hanzi }, rate, { wait: true, onSource: source => {
-          if (!disposed && mine === generation) $('#shadowSource', ui.stage).textContent = source === 'recording' ? 'Bản thu âm' : 'Giọng Mandarin của thiết bị';
+          if (!disposed && mine === generation) $('#shadowSource', ui.stage).textContent = source === 'device' ? 'Giọng Mandarin của thiết bị' : source === 'offline' ? 'Giọng tổng hợp dự phòng' : 'Âm mẫu của bài';
         } }); } catch (_) { /* báo lỗi qua trạng thái */ }
         if (disposed || mine !== generation) return;
         $('#shadowPlay', ui.stage).disabled = false; $('#shadowSlow', ui.stage).disabled = false;
         if (ok) heard.add(key());
         next.disabled = !ready();
-        status.textContent = ok ? (phase === 1 ? (ready() ? 'Đã nghe đủ các cụm. Nhắc lại rồi chuyển sang nối cả câu.' : 'Nhắc lại cụm vừa nghe, rồi chọn Cụm tiếp.') : 'Đã phát xong mẫu. Có thể nghe lại và luyện thêm.') : 'Chưa phát được mẫu. Thử lại khi có giọng Mandarin, hoặc bỏ qua; không ghi nhận điểm.';
+        status.textContent = ok ? (phase === 1 ? (ready() ? 'Đã nghe đủ các cụm. Nhắc lại rồi chuyển sang nối cả câu.' : 'Nhắc lại cụm vừa nghe, rồi chọn Cụm tiếp.') : 'Đã phát xong mẫu. Có thể nghe lại và luyện thêm.') : 'Chưa phát được mẫu. Chạm nghe lại, hoặc bỏ qua; không ghi nhận điểm.';
       };
       $('#shadowPlay', ui.stage).onclick = () => play(1);
       $('#shadowSlow', ui.stage).onclick = () => play(0.7);

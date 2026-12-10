@@ -25,7 +25,7 @@
       note: 'Dùng cùng âm ma để nghe bốn đường thanh: mā cao và tương đối ngang; má đi lên; mǎ thấp, có thể xuống rồi lên khi đọc riêng; mà đi xuống. Đây là hình dung định hướng, không phải đường cao độ cố định của mọi người. Không ghép máy móc với các dấu tiếng Việt.',
       samples: [['妈', 'mā', 'mẹ'], ['麻', 'má', 'gai / tê'], ['马', 'mǎ', 'ngựa'], ['骂', 'mà', 'mắng']],
       question: 'Nghe mẫu và chọn Pinyin bạn nghe được.', audio: { text: '马' }, options: ['mā', 'má', 'mǎ', 'mà'], answer: 2,
-      explain: '马 đọc là mǎ, thanh 3. Âm mẫu ở đây là giọng thiết bị, chưa phải bản thu đã được giáo viên nghiệm thu.' },
+      explain: '马 đọc là mǎ, thanh 3.' },
     { slug: 'rhythm', title: 'Từ thanh điệu đến nhịp câu', goal: 'Phân biệt thanh của âm tiết với ngữ điệu của câu.',
       note: 'Thanh điệu giúp phân biệt từ; ngữ điệu còn thể hiện trọng tâm và ý định của cả câu. Trong 你好, nǐ thường đọc gần ní trước hǎo nhưng vẫn viết nǐ hǎo. 吗 trong 你好吗 đọc nhẹ. Đừng nâng mọi âm của câu hỏi lên hoặc ngắt sau từng chữ. Nghe cả cụm rồi bắt chước nhịp.',
       samples: [['你好', 'nǐ hǎo', 'xin chào'], ['你好吗？', 'nǐ hǎo ma?', 'bạn khỏe không?']],

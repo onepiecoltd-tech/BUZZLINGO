@@ -29,7 +29,7 @@
     const required = requiresAudio(step);
     let degraded = false, disposed = false, playback = 0;
     ui.onDispose(() => { disposed = true; playback++; });
-    const noMandarinVoice = () => { try { return A.voiceState() === 'no'; } catch (_) { return false; } };
+    const noMandarinVoice = () => { try { return !B.MandarinFallback && !B.lessonRecordings?.[step.audio.text] && A.voiceState() === 'no'; } catch (_) { return false; } };
     const noVoice = () => {
       const n = $('#audioNote', ui.stage);
       if (!n || ui.done || disposed) return; // đã chuyển sang bước khác
@@ -88,17 +88,21 @@
 
   /* ---------- trắc nghiệm ---------- */
   function choice(step, ui) {
+    const passage = step.stimulus?.passage;
+    const readingText = passage || step.stimulus?.hanzi;
+    const readingControl = readingText ? `<div id="readingVoice" ${step.assessmentSection || !passage ? 'hidden' : ''}>${playBtn(readingText, 'Nghe bài đọc')}</div>` : '';
     const stim = step.stimulus
       ? step.stimulus.passage ? `<p class="skill-card workshop-passage" lang="zh-Hans">${esc(step.stimulus.passage)}</p>`
         : step.stimulus.bubble ? `<div class="bubble">${esc(step.stimulus.bubble)}</div>`
         : `<div class="skill-card"><div class="skill-hanzi" lang="zh-Hans">${esc(step.stimulus.hanzi)}</div>${step.stimulus.pinyin ? `<div class="pinyin">${esc(step.stimulus.pinyin)}</div>` : ''}</div>` : '';
-    ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2><p class="lead">${esc(step.prompt)}</p>${step.audio ? audioBlock(step, ui) : ''}${stim}
+    ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2><p class="lead">${esc(step.prompt)}</p>${step.audio ? audioBlock(step, ui) : ''}${stim}${readingControl}
       <div class="tone-grid" role="group" aria-label="Các đáp án">${step.options.map((o, i) => `<button class="answer" data-i="${i}" aria-pressed="false"><span class="key">${i + 1}</span><b${zhAttr(o[0])}>${esc(o[0])}</b>${o[1] ? `<small${step.revealSub ? ' class="late" hidden' : ''}>${esc(o[1])}</small>` : ''}</button>`).join('')}</div>
       ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
       ${step.allowSkip ? '<button class="linkbtn" id="skipChoice" type="button">Bỏ qua câu</button>' : ''}
       <div class="feedback" id="fb" role="status"></div>
       ${step.transcript ? `<details id="workshopTranscript" class="info-details" hidden><summary>Mở lời thoại</summary><p class="workshop-passage" lang="zh-Hans">${esc(step.transcript)}</p>
         ${step.audio?.src ? '<p class="hint">Để luyện shadowing, phát chậm và bắt đầu nói ngay sau giọng mẫu. Khi theo kịp, chuyển sang tốc độ thường.</p>' : ''}</details>` : ''}`;
+    if (readingText) bindSay(ui.stage);
     const btns = [...ui.stage.querySelectorAll('.answer')];
     const skip = $('#skipChoice', ui.stage);
     let selected = null, hintUsed = false, done = false, disposed = false;
@@ -135,6 +139,7 @@
       const fb = $('#fb', ui.stage);
       const transcript = $('#workshopTranscript', ui.stage);
       if (transcript) transcript.hidden = false;
+      if (readingText) $('#readingVoice', ui.stage).hidden = false;
       const info = ui.finish({ correct: ok, hintUsed, degraded: degradedFn(), answer: step.options[selected][0] });
       fb.className = `feedback show ${ok ? 'ok' : 'no'}`;
       fb.innerHTML = ok ? `<b>✓ Đúng rồi.</b> ${esc(step.explain)}` : `<b>Chưa đúng.</b> Đáp án là <b${zhAttr(step.options[step.answer][0])}>${esc(step.options[step.answer][0])}</b>. ${esc(step.explain)}${info && info.willRetry ? ` <br>Câu này sẽ quay lại trong lượt luyện.${info.scheduled ? ' Thẻ ôn được xếp cho ngày mai.' : ''}` : ''}`;
@@ -149,7 +154,8 @@
       <div class="order-pool" id="pool" role="group" aria-label="Các chữ để ghép">${step.tokens.map((t, i) => `<button class="token" data-i="${i}" lang="zh-Hans">${esc(t)}</button>`).join('')}</div>
       <button class="linkbtn" id="resetOrder" type="button">↺ Làm lại</button>
       ${step.hint ? '<button class="linkbtn" id="hintBtn" type="button">💡 Gợi ý</button><p class="hint-box" id="hintBox" hidden></p>' : ''}
-      <div class="feedback" id="fb" role="status"></div>`;
+      <div class="feedback" id="fb" role="status"></div><div id="orderVoice" hidden>${playBtn(step.target.join(''), 'Nghe câu đúng')}</div>`;
+    bindSay(ui.stage);
     let chosen = [], hintUsed = false, done = false;
     const line = $('#line', ui.stage), pool = [...ui.stage.querySelectorAll('.token')];
     const draw = () => {
@@ -165,6 +171,7 @@
     ui.onCheck = () => {
       if (chosen.length !== step.tokens.length || done) return;
       done = true;
+      $('#orderVoice', ui.stage).hidden = false;
       const got = chosen.map((i) => step.tokens[i]);
       const ok = got.join('') === step.target.join('');
       pool.forEach((b) => (b.disabled = true));
@@ -697,13 +704,26 @@
   /* ---------- thẻ học từ mới (không chấm điểm) ---------- */
   const playBtn = (text, label) => `<button class="mini-play" type="button" data-say="${esc(text)}" aria-label="${esc(label || 'Nghe')}">🔊</button>`;
   function bindSay(root) {
-    root.querySelectorAll('[data-say]').forEach((b) => (b.onclick = (e) => { e.stopPropagation(); A.play({ text: b.dataset.say }, 0.8); }));
+    let generation = 0;
+    const status = document.createElement('p');
+    status.className = 'hint';
+    status.setAttribute('role', 'status');
+    root.appendChild(status);
+    root.querySelectorAll('[data-say]').forEach(button => {
+      button.onclick = async event => {
+        event.stopPropagation();
+        const turn = ++generation;
+        status.textContent = 'Đang phát…';
+        const ok = await A.play({ text: button.dataset.say }, .85, { wait: true });
+        if (turn === generation && status.isConnected) status.textContent = ok ? '' : 'Chưa phát được âm thanh. Chạm loa để thử lại.';
+      };
+    });
   }
   function learn(step, ui) {
     const list = step.itemIds.map((id) => C.items[id]).filter(Boolean);
     const glossary = step.glossary?.length ? `<details class="info-details"><summary>Từ vựng trong ngữ cảnh (${step.glossary.length} mục)</summary>
       <ul class="ex-list">${step.glossary.map((entry) => `<li><div><b lang="zh-Hans">${esc(entry.hanzi.replaceAll('|', ' / '))}</b> <span class="pinyin">${esc(entry.pinyin)}</span> · ${esc(entry.vi)}</div>
-        <div lang="zh-Hans">${esc(entry.zh)}</div><div class="hint">${esc(entry.translation)}</div></li>`).join('')}</ul></details>` : '';
+        <div lang="zh-Hans">${esc(entry.zh)} ${playBtn(entry.zh, 'Nghe câu ví dụ')}</div><div class="hint">${esc(entry.translation)}</div></li>`).join('')}</ul></details>` : '';
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
       <p class="lead">Chạm loa để nghe từng từ. Đọc to theo, rồi bấm Tiếp tục để luyện.</p>
       <ul class="learn-list">${list.map((it) => `<li><span class="lz" lang="zh-Hans">${esc(it.hanzi)}</span><span class="lp">${esc(it.pinyin)}</span><span class="lv">${esc(it.vi)}${it.kind === 'name' || it.extra ? ' <small class="tag-extra">ngoài HSK</small>' : ''}</span>${playBtn(it.hanzi.replace(/[？?！!。，,]/g, ''), `Nghe ${it.pinyin}`)}</li>`).join('')}</ul>${glossary}`;
@@ -733,17 +753,28 @@
       <div class="dlg-tools"><button class="secondary" id="dPlayAll" type="button">▶ Nghe cả đoạn</button>
         <label class="check sm"><input type="checkbox" id="dPy" checked><span>Pinyin</span></label>
         <label class="check sm"><input type="checkbox" id="dVi" checked><span>Nghĩa</span></label></div>
+      <p class="hint" id="dlgAudioStatus" role="status"></p>
       <ol class="dlg" id="dlg">${step.lines.map((l, i) => `<li class="${speakers.indexOf(l.sp) % 2 ? 'r' : 'l'}${SPEAKER_WHO_D[l.sp] ? ' has-face' : ''}"><span class="sp">${SPEAKER_WHO_D[l.sp] ? storyFaceD(SPEAKER_WHO_D[l.sp], 'vui') : ''}${esc(l.sp)}</span><button class="dline" type="button" data-i="${i}"><b lang="zh-Hans">${esc(l.zh)}</b><span class="pinyin">${esc(l.py)}</span><span class="dvi">${esc(l.vi)}</span></button></li>`).join('')}</ol>`;
     const dlg = $('#dlg', ui.stage);
     let playing = 0;
-    const playLine = (i) => A.play({ text: step.lines[i].zh }, 0.8);
-    dlg.querySelectorAll('.dline').forEach((b) => (b.onclick = () => { dlg.querySelectorAll('.dline').forEach((x) => x.classList.remove('on')); b.classList.add('on'); playLine(+b.dataset.i); }));
+    const status = $('#dlgAudioStatus', ui.stage);
+    dlg.querySelectorAll('.dline').forEach(button => {
+      button.onclick = async () => {
+        const token = ++playing;
+        dlg.querySelectorAll('.dline').forEach(line => line.classList.toggle('on', line === button));
+        status.textContent = 'Đang phát…';
+        const ok = await A.play({ text: step.lines[Number(button.dataset.i)].zh }, .85, { wait: true });
+        if (token === playing) status.textContent = ok ? '' : 'Chưa phát được câu này. Chạm để thử lại.';
+      };
+    });
     $('#dPlayAll', ui.stage).onclick = async () => {
       const token = ++playing;
+      status.textContent = '';
       for (let i = 0; i < step.lines.length && token === playing; i++) {
         dlg.querySelectorAll('.dline').forEach((x, j) => x.classList.toggle('on', j === i));
         const ok = await A.play({ text: step.lines[i].zh }, 0.8, { wait: true });
-        if (!ok) { ui.announce('Thiết bị chưa có giọng Mandarin.'); break; }
+        if (token !== playing) return;
+        if (!ok) { status.textContent = 'Chưa phát được câu này. Chạm để thử lại.'; break; }
         await new Promise((r) => setTimeout(r, 450));
       }
     };

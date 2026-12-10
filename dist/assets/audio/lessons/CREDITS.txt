@@ -1,0 +1,18 @@
+Mandarin lesson audio
+
+Wei Gao and Vion Nicolas, Shtooka Project. CC BY 2.0 FR.
+https://creativecommons.org/licenses/by/2.0/fr/
+The following original recordings were transcoded to mono MP3.
+a0c7716669b5ded0.mp3  你  https://commons.wikimedia.org/wiki/File:Zh-n%C7%90.ogg
+2c467d3673926b20.mp3  八  https://commons.wikimedia.org/wiki/File:Zh-b%C4%81.ogg
+0ab4610b9257c298.mp3  女  https://commons.wikimedia.org/wiki/File:Zh-n%C7%9A.ogg
+a25ee73c98d16172.mp3  马  https://commons.wikimedia.org/wiki/File:Zh-m%C7%8E.ogg
+6d93a4fb838143c5.mp3  鸡  https://commons.wikimedia.org/wiki/File:Zh-j%C4%AB.ogg
+1b0542878c67f6cd.mp3  七  https://commons.wikimedia.org/wiki/File:Zh-q%C4%AB.ogg
+c814805bc6d0365a.mp3  吃  https://commons.wikimedia.org/wiki/File:Zh-ch%C4%AB.ogg
+b9f0c815459caa83.mp3  西  https://commons.wikimedia.org/wiki/File:Zh-x%C4%AB.ogg
+3cc493bc5b3b9b51.mp3  新  https://commons.wikimedia.org/wiki/File:Zh-x%C4%ABn.ogg
+
+Other files are synthesized Mandarin models rendered locally with MeloTTS or eSpeak NG.
+https://github.com/myshell-ai/MeloTTS
+https://github.com/espeak-ng/espeak-ng

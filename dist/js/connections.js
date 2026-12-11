@@ -31,7 +31,7 @@
 
   const providers = {
     chatgpt: { title: 'ChatGPT', url: 'https://chatgpt.com/', mcp: true,
-      how: 'Dán lời nhắc vào ChatGPT rồi chọn Voice → Live trong cùng cuộc trò chuyện. Nếu đã bật kết nối BUZZLINGO, bạn cũng có thể yêu cầu bài bằng giọng nói.',
+      how: 'Gửi lời nhắc rồi bấm nút hình sóng âm bên phải ô chat để mở Voice trong cùng cuộc trò chuyện. Khi Voice mở, nói “Đọc lại câu mở đầu giúp tôi”.',
       setup: 'Trong ChatGPT, mở phần Plugins hoặc Apps, thêm MCP tùy chỉnh và dán địa chỉ bên dưới. Quyền thêm hoặc sử dụng công cụ tùy theo gói và workspace.' },
     claude: { title: 'Claude', url: 'https://claude.ai/', mcp: true,
       how: 'Dán lời nhắc vào Claude rồi bấm biểu tượng sóng âm trong cùng cuộc trò chuyện. Claude Voice có thể dùng các công cụ đã kết nối.',
@@ -88,6 +88,9 @@
       get('tutorGoal').textContent = lesson.place + ' · ' + lesson.goal;
       get('tutorCheckpoint').hidden = !lesson.checkpoint;
       get('tutorExample').textContent = lesson.model;
+      get('tutorSpokenPrompt').textContent =
+        'Blu ơi, dùng BUZZLINGO dạy tôi bài ' + (lesson.level ? 'HSK ' + lesson.level + ' ' : '') +
+        '“' + lesson.title + '”. Đọc mẫu chậm rồi đợi tôi nói lại nhé.';
       get('tutorPrompt').value = tutor.invitation(lesson);
       get('tutorStatus').textContent = '';
     }

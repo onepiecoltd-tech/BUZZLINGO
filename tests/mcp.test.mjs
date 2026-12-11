@@ -110,7 +110,7 @@ test('voice roleplays resolve on both protocol paths and the host provides the c
   }
 });
 
-test('beginner tutor waits, coaches one sound and moves on only when ready', async () => {
+test('speaking tutor waits, coaches one sound and moves on only when ready', async () => {
   const tool = 'buzzlingo_get_speaking_tutor';
   for (const modern of [false, true]) {
     const turn = async args => (await (await call(tool, args, { modern })).json()).result.structuredContent;
@@ -136,8 +136,17 @@ test('beginner tutor waits, coaches one sound and moves on only when ready', asy
       assert.equal(step.progressSync, false);
       lesson = step.nextLesson;
     }
-    assert.equal(seen.size, 6);
-    for (const args of [{ lesson: 'unknown' }, { outcome: 'perfect' }, { stage: 3 }, { transcript: '你好' }]) {
+    assert.equal(seen.size, 33);
+    for (let level = 1; level <= 9; level++) {
+      const first = await turn({ level });
+      assert.equal(first.level, level);
+      assert.ok(first.expectation && first.model.vi && first.partnerLine && first.challenge);
+      const second = await turn({ lesson: (await turn({ lesson: first.lesson, stage: 'transfer', outcome: 'ready' })).nextLesson });
+      const checkpoint = await turn({ lesson: (await turn({ lesson: second.lesson, stage: 'transfer', outcome: 'ready' })).nextLesson });
+      assert.equal(checkpoint.level, level);
+      assert.equal(checkpoint.checkpoint, true);
+    }
+    for (const args of [{ lesson: 'unknown' }, { level: 10 }, { level: null }, { level: '8' }, { level: 9, lesson: 'hello' }, { outcome: 'perfect' }, { stage: 3 }, { transcript: '你好' }]) {
       assert.equal((await (await call(tool, args, { modern })).json()).error.code, -32602);
     }
   }

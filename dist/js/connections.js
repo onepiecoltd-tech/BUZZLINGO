@@ -68,22 +68,32 @@
   }
   function mountTutor(doc, clipboard, tutor, config) {
     const get = id => doc.getElementById(id);
-    const select = get('tutorLesson');
-    for (const lesson of tutor.lessons) {
-      const option = doc.createElement('option');
-      option.value = lesson.id;
-      option.textContent = lesson.title;
-      select.appendChild(option);
+    const select = get('tutorLesson'), level = get('tutorLevel');
+    function option(value, label) {
+      const node = doc.createElement('option');
+      node.value = String(value);
+      node.textContent = label;
+      return node;
+    }
+    for (const band of new Set(tutor.lessons.map(lesson => lesson.level))) {
+      level.appendChild(option(band, band ? 'HSK ' + band : 'Bắt đầu từ số 0'));
+    }
+    function updateLessons() {
+      select.replaceChildren(...tutor.lessons.filter(lesson => lesson.level === Number(level.value))
+        .map(lesson => option(lesson.id, lesson.title)));
+      update();
     }
     function update() {
       const lesson = tutor.lessons.find(l => l.id === select.value);
       get('tutorGoal').textContent = lesson.place + ' · ' + lesson.goal;
+      get('tutorCheckpoint').hidden = !lesson.checkpoint;
       get('tutorExample').textContent = lesson.model;
       get('tutorPrompt').value = tutor.invitation(lesson);
       get('tutorStatus').textContent = '';
     }
     select.onchange = update;
-    update();
+    level.onchange = updateLessons;
+    updateLessons();
     const address = get('tutorEndpoint');
     address.value = endpoint(config.mcpEndpoint);
     get('copyTutorEndpoint').disabled = !address.value;

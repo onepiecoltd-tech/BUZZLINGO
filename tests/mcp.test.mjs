@@ -121,6 +121,7 @@ test('speaking tutor waits, coaches one sound and moves on only when ready', asy
       assert.ok(!seen.has(lesson));
       seen.add(lesson);
       let step = await turn({ lesson });
+      assert.ok(step.model.zh.includes(step.chunk), 'The echo must be a chunk from the model sentence: ' + lesson);
       for (const stage of ['listen', 'echo', 'reply', 'transfer']) {
         assert.equal(step.stage, stage);
         const hint = await turn({ lesson, stage, outcome: 'needs_help' });

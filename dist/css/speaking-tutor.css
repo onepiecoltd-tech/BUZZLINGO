@@ -1,0 +1,11 @@
+.tutor-intro {display:flex;align-items:center;justify-content:space-between;gap:1.25rem;margin:1rem 0;padding:clamp(1.2rem,4vw,3rem);border:1px solid #655b3c;border-radius:20px;background:#262a20;color:#faf5df}
+.tutor-intro h1 {font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.04em;margin:0}
+.tutor-intro p {max-width:45ch;line-height:1.65;margin-bottom:0}
+.tutor-intro img {max-width:20vw;height:auto;border-radius:50%}
+.tutor-room {display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1rem}
+#tutorExample {font-size:1.8rem;margin-bottom:.25rem}
+#speaking :is(select,input,textarea) {width:100%;font:inherit}
+#speaking .primary {display:inline-flex;align-items:center;text-decoration:none}
+#speaking summary {cursor:pointer;font-weight:700}
+#speaking code {overflow-wrap:anywhere}
+@media(max-width:720px){.tutor-room{grid-template-columns:1fr;gap:0}}

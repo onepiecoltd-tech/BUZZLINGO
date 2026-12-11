@@ -95,6 +95,7 @@
   /* đồng bộ đám mây (Supabase) — chỉ bật khi config.js có supabaseUrl + khoá công khai */
   const CFG = window.BuzzConfig || {};
   B.Connections.mount(CFG, document, navigator.clipboard);
+  B.Connections.mountTutor(document, navigator.clipboard, B.SpeakingTutor, CFG);
   const openVoicePractice = B.Connections.mountVoice(document, navigator.clipboard, B.VoicePractice, CFG);
   const cloud = B.Cloud ? B.Cloud.createCloud({ url: CFG.supabaseUrl, anonKey: CFG.supabaseAnonKey, store, storage: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   const cloudOn = !!(cloud && cloud.configured);
@@ -180,7 +181,7 @@
     else reviewGame.leave();
     if (id !== 'path') closeCatalogDrill();
     screens.forEach((s) => s.classList.toggle('active', s.id === id));
-    const navId = ['blueprint', 'connections'].includes(id) ? 'me' : id === 'sounds' ? 'home' : id === 'street' ? 'path' : id;
+    const navId = ['blueprint', 'connections'].includes(id) ? 'me' : ['sounds', 'speaking'].includes(id) ? 'home' : id === 'street' ? 'path' : id;
     navBtns.forEach((n) => { const on = n.dataset.screen === navId; n.classList.toggle('active', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
     if (push) history.replaceState(null, '', `#${id}`);
     if (id === 'street') street.enter({ level: streetLevel, lessonId: streetLesson, chapter: streetChapter });

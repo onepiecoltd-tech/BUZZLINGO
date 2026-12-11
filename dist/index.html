@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/app.css" />
   <link rel="stylesheet" href="css/journey.css" />
   <link rel="stylesheet" href="css/street.css" />
+  <link rel="stylesheet" href="css/speaking-tutor.css" />
   <link rel="stylesheet" href="css/rescue-game.css" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -41,7 +42,7 @@
       </header>
 
       <section id="home" class="screen active" aria-label="Hôm nay">
-        <div class="world-intro" id="worldIntro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="sounds">Bắt đầu từ âm & vần</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
+        <div class="world-intro" id="worldIntro"><span class="eyebrow">TIẾNG TRUNG · MỘT HÀNH TRÌNH SỐNG</span><h1>TỪ “NǏ HǍO”<br>ĐẾN <em>CÂU CHUYỆN CỦA BẠN.</em></h1><p>Cùng Bắp và Blu đi qua một thành phố, học những điều bạn thật sự muốn nói.</p><div class="world-actions"><button class="primary" data-go="path">Khám phá bản đồ HSK</button><button class="secondary" data-go="speaking">Học nói với gia sư AI</button></div><div class="world-facts"><span>9 cấp · tự do lựa chọn</span><span>Nghe · hiểu · nói · nhớ</span><span>Bắp & Blu đồng hành</span></div></div>
         <article class="hero" id="lessonHero">
           <div class="hero-copy"><span class="eyebrow" id="heroEyebrow"></span><h2 id="heroTitle"></h2><p id="heroText"></p><button class="primary" id="heroCta" type="button"></button></div>
           <img class="mascots" src="assets/mascots-640.webp" srcset="assets/mascots-640.webp 640w, assets/mascots-1000.webp 1000w" sizes="(max-width:760px) 70vw, 420px" width="640" height="451" alt="Bắp và Blu cùng học chữ 你" />
@@ -94,9 +95,35 @@
       <a class="linkbtn" href="assets/audio/lessons/CREDITS.txt">Nguồn âm mẫu</a>
       </section>
 
+      <section id="speaking" class="screen" aria-label="Gia sư nói tiếng Trung">
+        <button type="button" class="linkbtn" data-go="home">← Hôm nay</button>
+        <header class="tutor-intro">
+          <div><h1>Học nói cùng Blu</h1><p>Nghe Blu nói một câu, hiểu ý rồi đáp lại bằng giọng của bạn. Khi cần, Blu sẽ đọc chậm và giúp bạn sửa từng âm.</p></div>
+          <img src="assets/blu-avatar-256.webp" width="114" height="114" alt="">
+        </header>
+        <div class="tutor-room">
+          <section class="profile-card form" aria-labelledby="tutorPick"><h2 id="tutorPick">Hôm nay mình nói gì?</h2>
+            <label for="tutorLesson">Chọn buổi học</label><select id="tutorLesson"></select>
+            <p id="tutorGoal"></p><p id="tutorExample" lang="zh-Hans"></p>
+          </section>
+          <section class="profile-card form" aria-labelledby="tutorLaunch"><h2 id="tutorLaunch">Bắt đầu trong ChatGPT</h2>
+            <p>Mở Voice trong ChatGPT, chọn Live nếu có nhiều chế độ. Đọc hoặc dán lời mời bên dưới để gọi gia sư BUZZLINGO.</p>
+            <textarea aria-label="Lời mời gia sư" id="tutorPrompt" rows="4" readonly></textarea>
+            <div class="method-actions"><button type="button" class="secondary" id="copyTutor">Sao chép lời mời</button><a class="primary" href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">Mở ChatGPT ↗</a></div>
+            <p role="status" id="tutorStatus"></p>
+          </section>
+        </div>
+        <details class="profile-card form"><summary>Kết nối BUZZLINGO qua MCP</summary>
+          <p>Thêm địa chỉ này vào kết nối MCP tùy chỉnh của ChatGPT và chọn chế độ không xác thực. Nếu bạn đã kết nối, làm mới danh sách công cụ để thấy <code>buzzlingo_get_speaking_tutor</code>. Workspace có thể cần quản trị viên duyệt.</p>
+          <label for="tutorEndpoint">Địa chỉ MCP</label><input id="tutorEndpoint" readonly><button type="button" class="secondary" id="copyTutorEndpoint">Sao chép địa chỉ</button><p id="tutorEndpointStatus" role="status"></p>
+          <p>Micro và cuộc trò chuyện ở trong ChatGPT. Để học tiếp, mở lại cùng cuộc trò chuyện và nói “Blu ơi, học tiếp”.</p>
+        </details>
+      </section>
+
       <section id="connections" class="screen" aria-label="Học với tài khoản AI của bạn">
         <button class="linkbtn" type="button" data-go="me">← Cá nhân</button>
         <div class="path-head"><h1>Nói với AI</h1><p>Chọn vai rồi luyện hội thoại bằng tài khoản AI của bạn. Bạn đăng nhập và bật mic trong dịch vụ đã chọn.</p></div>
+        <button class="secondary" type="button" data-go="speaking">Mới bắt đầu? Học nói cùng gia sư Blu →</button>
         <section class="profile-card form voice-practice" aria-labelledby="voiceHeading">
           <h2 id="voiceHeading">Chọn tình huống</h2>
           <label for="voiceLevel">Cấp HSK</label><select id="voiceLevel"></select>
@@ -362,6 +389,7 @@
   <script src="vendor/hanzi-data.js"></script>
   <script src="js/renderers.js"></script>
   <script src="js/coach.js"></script>
+  <script src="js/speaking-tutor.js"></script>
   <script src="js/voice-practice.js"></script>
   <script src="js/connections.js"></script>
   <script src="js/rescue-game.js"></script>

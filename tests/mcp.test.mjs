@@ -22,7 +22,7 @@ test('modern discovery and catalog work without a session or initialize', async 
   const r = await handleLearningMcp(request('server/discover', {}, { modern: true }));
   const j = await r.json(); assert.deepEqual(j.result.supportedVersions, versions); assert.equal(j.result.resultType, 'complete');
   const list = await (await handleLearningMcp(request('tools/list', {}, { modern: true }))).json();
-  assert.equal(list.result.tools.length, 4);
+  assert.ok(list.result.tools.some(t => t.name === 'buzzlingo_get_speaking_tutor'));
   assert.ok(list.result.tools.every(t => t.annotations.readOnlyHint && !t.annotations.openWorldHint));
 });
 test('modern metadata, version, method and encoded name are validated', async () => {
@@ -107,5 +107,38 @@ test('voice roleplays resolve on both protocol paths and the host provides the c
   for (const args of [{}, { level: '2' }, { level: 3.5 }, { level: 0 }, { level: 10 }, { level: 1, transcript: 'example' }]) {
     const r = await call('buzzlingo_get_voice_scenario', args);
     assert.equal((await r.json()).error.code, -32602);
+  }
+});
+
+test('beginner tutor waits, coaches one sound and moves on only when ready', async () => {
+  const tool = 'buzzlingo_get_speaking_tutor';
+  for (const modern of [false, true]) {
+    const turn = async args => (await (await call(tool, args, { modern })).json()).result.structuredContent;
+    assert.equal((await turn({})).stage, 'listen');
+    let lesson = 'hello';
+    const seen = new Set();
+    while (lesson) {
+      assert.ok(!seen.has(lesson));
+      seen.add(lesson);
+      let step = await turn({ lesson });
+      for (const stage of ['listen', 'echo', 'reply', 'transfer']) {
+        assert.equal(step.stage, stage);
+        const hint = await turn({ lesson, stage, outcome: 'needs_help' });
+        assert.equal(hint.stage, stage);
+        assert.notEqual(hint.action, step.action);
+        const correction = await turn({ lesson, stage, outcome: 'retry_sound' });
+        assert.equal(correction.stage, stage);
+        assert.ok(correction.pronunciation.exampleTip);
+        assert.notEqual(correction.action, hint.action);
+        step = await turn({ lesson, stage, outcome: 'ready' });
+      }
+      assert.equal(step.stage, 'complete');
+      assert.equal(step.progressSync, false);
+      lesson = step.nextLesson;
+    }
+    assert.equal(seen.size, 6);
+    for (const args of [{ lesson: 'unknown' }, { outcome: 'perfect' }, { stage: 3 }, { transcript: '你好' }]) {
+      assert.equal((await (await call(tool, args, { modern })).json()).error.code, -32602);
+    }
   }
 });

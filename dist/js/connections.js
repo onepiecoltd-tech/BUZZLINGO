@@ -66,5 +66,29 @@
       update();
     };
   }
-  return { endpoint, mount, mountVoice };
+  function mountTutor(doc, clipboard, tutor, config) {
+    const get = id => doc.getElementById(id);
+    const select = get('tutorLesson');
+    for (const lesson of tutor.lessons) {
+      const option = doc.createElement('option');
+      option.value = lesson.id;
+      option.textContent = lesson.title;
+      select.appendChild(option);
+    }
+    function update() {
+      const lesson = tutor.lessons.find(l => l.id === select.value);
+      get('tutorGoal').textContent = lesson.place + ' · ' + lesson.goal;
+      get('tutorExample').textContent = lesson.model;
+      get('tutorPrompt').value = tutor.invitation(lesson);
+      get('tutorStatus').textContent = '';
+    }
+    select.onchange = update;
+    update();
+    const address = get('tutorEndpoint');
+    address.value = endpoint(config.mcpEndpoint);
+    get('copyTutorEndpoint').disabled = !address.value;
+    bindCopy(get('copyTutor'), get('tutorPrompt'), get('tutorStatus'), clipboard, 'Đã sao chép lời mời.');
+    bindCopy(get('copyTutorEndpoint'), address, get('tutorEndpointStatus'), clipboard, 'Đã sao chép địa chỉ MCP.');
+  }
+  return { endpoint, mount, mountVoice, mountTutor };
 });

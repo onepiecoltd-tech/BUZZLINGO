@@ -3,12 +3,13 @@
 import Foundations from '../dist/js/foundations.js';
 import Shadowing from '../dist/js/shadowing.js';
 import VoicePractice from '../dist/js/voice-practice.js';
+import SpeakingTutor from '../dist/js/speaking-tutor.js';
 const course = Foundations.create();
 const modernVersion = '2026-07-28';
 export const versions = [modernVersion, '2025-11-25', '2025-06-18', '2025-03-26'];
-const info = { name: 'buzzlingo-learning', version: '0.2.0' };
+const info = { name: 'buzzlingo-learning', version: '0.3.0' };
 const capabilities = { tools: { listChanged: false } };
-const instructions = 'For spoken Mandarin roleplay, get the voice scenario for the requested HSK level (1–9). The host conducts the conversation, one turn at a time. For beginners studying phonetics, use the six foundation lessons. Start with meaning and listening, then initials/finals/tones, rhythm and useful phrases. Do not expose quiz answers before the learner tries. Audio and pronunciation assessment are not provided by this connector. The six foundation lessons are a pilot. Do not claim web-app progress is synchronized. Never ask for an API key or provider credential.';
+const instructions = 'For a beginner asking to learn to speak with a live AI tutor, use buzzlingo_get_speaking_tutor starting with no arguments. Teach only the returned stage and wait for a response. For spoken Mandarin roleplay, get the voice scenario for the requested HSK level (1–9). The host conducts the conversation, one turn at a time. For beginners studying phonetics, use the six foundation lessons. Start with meaning and listening, then initials/finals/tones, rhythm and useful phrases. Do not expose quiz answers before the learner tries. Audio and pronunciation assessment are not provided by this connector. The six foundation lessons are a pilot. Do not claim web-app progress is synchronized. Never ask for an API key or provider credential.';
 const schema = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
 const lessonId = { type: 'string', enum: course.order };
 const annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -16,6 +17,9 @@ export const toolDefinitions = [
   { name: 'buzzlingo_list_lessons', description: 'List the six pilot Mandarin phonetics lessons in recommended order. Public curriculum; no personal progress.', inputSchema: schema() },
   { name: 'buzzlingo_get_lesson', description: 'Get an authored explanation, examples, an unanswered quiz and a guided Shadowing sequence. Teach one stage at a time.', inputSchema: schema({ lesson_id: lessonId }, ['lesson_id']) },
   { name: 'buzzlingo_get_voice_scenario', description: 'Get one Mandarin speaking roleplay for a Vietnamese learner at HSK 1–9. Returns roles, vocabulary, an opening question and coaching. The host handles voice.', inputSchema: schema({ level: { type: 'integer', minimum: 1, maximum: 9 } }, ['level']) },
+  { name: 'buzzlingo_get_speaking_tutor', description: 'Teach a live beginner Mandarin session in Vietnamese. Start with {}. After each stage, request the next teaching move using only the lesson, stage and outcome. The host speaks and listens. Do not send transcripts or audio.',
+    inputSchema: schema({ lesson: { type: 'string', enum: SpeakingTutor.lessons.map(l => l.id) },
+      stage: { type: 'string', enum: SpeakingTutor.stages }, outcome: { type: 'string', enum: SpeakingTutor.outcomes } }) },
   { name: 'buzzlingo_check_answer', description: 'Check a learner-selected option in a pilot lesson, only after the learner answers. Returns feedback; no XP or progress writes. Not a pronunciation score.', inputSchema: schema({ lesson_id: lessonId, choice: { type: 'integer', minimum: 1, maximum: 4 } }, ['lesson_id', 'choice']) },
 ].map(t => ({ ...t, annotations, securitySchemes: [{ type: 'noauth' }] }));
 const object = x => x !== null && typeof x === 'object' && !Array.isArray(x);
@@ -29,6 +33,10 @@ function callTool(name, args) {
   if (name === 'buzzlingo_get_voice_scenario') {
     const scenario = VoicePractice.scenario(args.level);
     return scenario ? { result: textResult(scenario) } : { error: { code: -32602, message: 'level must be an integer from 1 to 9' } };
+  }
+  if (name === 'buzzlingo_get_speaking_tutor') {
+    const turn = SpeakingTutor.lessonTurn(args);
+    return turn ? { result: textResult(turn) } : { error: { code: -32602, message: 'Unknown speaking lesson, stage or outcome' } };
   }
   if (!course.order.includes(args.lesson_id)) return { error: { code: -32602, message: 'Unknown lesson_id' } };
   const lesson = course.lessons[args.lesson_id];

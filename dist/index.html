@@ -98,13 +98,14 @@
       <section id="speaking" class="screen" aria-label="Gia sư nói tiếng Trung">
         <button type="button" class="linkbtn" data-go="home">← Hôm nay</button>
         <header class="tutor-intro">
-          <div><h1>Học nói cùng Blu</h1><p>Nghe Blu nói một câu, hiểu ý rồi đáp lại bằng giọng của bạn. Khi cần, Blu sẽ đọc chậm và giúp bạn sửa từng âm.</p></div>
+          <div><h1>Học nói cùng Blu</h1><p>Từ lời chào đầu tiên đến thảo luận HSK 9. Nghe Blu nói mẫu, thử đáp lại rồi dùng câu vừa học trong một tình huống mới.</p></div>
           <img src="assets/blu-avatar-256.webp" width="114" height="114" alt="">
         </header>
         <div class="tutor-room">
           <section class="profile-card form" aria-labelledby="tutorPick"><h2 id="tutorPick">Hôm nay mình nói gì?</h2>
+            <label for="tutorLevel">Trình độ</label><select id="tutorLevel"></select>
             <label for="tutorLesson">Chọn buổi học</label><select id="tutorLesson"></select>
-            <p id="tutorGoal"></p><p id="tutorExample" lang="zh-Hans"></p>
+            <p id="tutorGoal"></p><p id="tutorCheckpoint" class="hint" hidden>Bài tổng hợp có thêm một lượt hội thoại khi đối phương đổi điều kiện.</p><p id="tutorExample" lang="zh-Hans"></p>
           </section>
           <section class="profile-card form" aria-labelledby="tutorLaunch"><h2 id="tutorLaunch">Bắt đầu trong ChatGPT</h2>
             <p>Mở Voice trong ChatGPT, chọn Live nếu có nhiều chế độ. Đọc hoặc dán lời mời bên dưới để gọi gia sư BUZZLINGO.</p>

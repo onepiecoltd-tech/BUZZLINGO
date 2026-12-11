@@ -9,3 +9,7 @@
 #speaking summary {cursor:pointer;font-weight:700}
 #speaking code {overflow-wrap:anywhere}
 @media(max-width:720px){.tutor-room{grid-template-columns:1fr;gap:0}}
+#tutorLaunch ~ ol {padding-inline-start:1.3rem;margin-block:.75rem}
+#tutorLaunch ~ ol li + li {margin-top:.4rem}
+#tutorSpokenPrompt {border-inline-start:3px solid #deb666;margin:.8rem 0;padding:.35rem .75rem}
+#tutorLaunch ~ details {margin-top:1rem}

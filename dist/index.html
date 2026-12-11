@@ -98,7 +98,7 @@
       <section id="speaking" class="screen" aria-label="Gia sư nói tiếng Trung">
         <button type="button" class="linkbtn" data-go="home">← Hôm nay</button>
         <header class="tutor-intro">
-          <div><h1>Học nói cùng Blu</h1><p>Từ lời chào đầu tiên đến thảo luận HSK 9. Nghe Blu nói mẫu, thử đáp lại rồi dùng câu vừa học trong một tình huống mới.</p></div>
+          <div><h1>Học nói cùng Blu</h1><p>Nghe Blu đọc mẫu và nói theo ngay tại đây. Khi sẵn sàng đối đáp, mở ChatGPT Voice để luyện với gia sư.</p></div>
           <img src="assets/blu-avatar-256.webp" width="114" height="114" alt="">
         </header>
         <div class="tutor-room">
@@ -106,12 +106,23 @@
             <label for="tutorLevel">Trình độ</label><select id="tutorLevel"></select>
             <label for="tutorLesson">Chọn buổi học</label><select id="tutorLesson"></select>
             <p id="tutorGoal"></p><p id="tutorCheckpoint" class="hint" hidden>Bài tổng hợp có thêm một lượt hội thoại khi đối phương đổi điều kiện.</p><p id="tutorExample" lang="zh-Hans"></p>
+            <button class="primary" type="button" id="startTutorShadowing">Nghe Blu và nói theo</button>
           </section>
-          <section class="profile-card form" aria-labelledby="tutorLaunch"><h2 id="tutorLaunch">Bắt đầu trong ChatGPT</h2>
-            <p>Mở Voice trong ChatGPT, chọn Live nếu có nhiều chế độ. Đọc hoặc dán lời mời bên dưới để gọi gia sư BUZZLINGO.</p>
-            <textarea aria-label="Lời mời gia sư" id="tutorPrompt" rows="4" readonly></textarea>
-            <div class="method-actions"><button type="button" class="secondary" id="copyTutor">Sao chép lời mời</button><a class="primary" href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">Mở ChatGPT ↗</a></div>
-            <p role="status" id="tutorStatus"></p>
+          <section class="profile-card form" aria-labelledby="tutorLaunch"><h2 id="tutorLaunch">Đối đáp với Blu trong Voice</h2>
+            <ol>
+              <li>Mở ChatGPT và vào cuộc trò chuyện bạn muốn dùng.</li>
+              <li>Bấm nút <strong>hình sóng âm</strong> ở bên phải ô chat. Nếu ChatGPT hỏi, hãy cho phép dùng micro.</li>
+              <li>Khi giao diện Voice mở, nói lời mời dưới đây.</li>
+            </ol>
+            <blockquote id="tutorSpokenPrompt" aria-live="polite"></blockquote>
+            <a class="primary" href="https://chatgpt.com/" rel="noopener noreferrer" target="_blank">Mở ChatGPT để bật Voice ↗</a>
+            <details>
+              <summary>Gửi lời mời bằng chữ trước</summary>
+              <p>Dán lời mời vào ChatGPT, gửi, rồi bấm nút sóng âm trong cùng cuộc trò chuyện. Nói “Blu ơi, đọc lại câu vừa rồi giúp tôi”.</p>
+              <textarea aria-label="Lời mời gia sư" id="tutorPrompt" rows="4" readonly></textarea>
+              <button type="button" class="secondary" id="copyTutor">Sao chép lời mời</button>
+              <p role="status" id="tutorStatus"></p>
+            </details>
           </section>
         </div>
         <details class="profile-card form"><summary>Kết nối BUZZLINGO qua MCP</summary>

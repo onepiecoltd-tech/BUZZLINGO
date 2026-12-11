@@ -96,6 +96,30 @@
   const CFG = window.BuzzConfig || {};
   B.Connections.mount(CFG, document, navigator.clipboard);
   B.Connections.mountTutor(document, navigator.clipboard, B.SpeakingTutor, CFG);
+  for (const lesson of B.SpeakingTutor.lessons) {
+    const id = 'tutor:' + lesson.id;
+    C.items[id] = { id, kind: 'phonetic', hanzi: lesson.model, pinyin: lesson.pinyin, vi: lesson.meaning };
+  }
+  $('#startTutorShadowing').onclick = () => {
+    const lesson = B.SpeakingTutor.lessons.find(l => l.id === $('#tutorLesson').value);
+    if (!lesson) return;
+    const itemId = 'tutor:' + lesson.id;
+    const text = lesson.model;
+    const bare = text.replace(/[。！？]$/, '');
+    const clip = B.lessonRecordings?.[text] || B.lessonRecordings?.[bare];
+    const hanziParts = text.split(/[，。！？]+/).filter(Boolean);
+    const pinyinParts = lesson.pinyin.split(/[,.;!?]+/).map(part => part.trim()).filter(Boolean);
+    const chunks = hanziParts.length === pinyinParts.length
+      ? hanziParts.map((hanzi, index) => ({ hanzi, pinyin: pinyinParts[index] }))
+      : undefined;
+    const step = B.Shadowing.asStep({
+      id: itemId, itemId, hanzi: text, pinyin: lesson.pinyin, skill: 'speak', coach: 'blu',
+      audio: { text, ...(clip ? { src: 'assets/audio/lessons/' + clip + '.mp3' } : {}) },
+      chunks, autoPlayModel: true, tips: [B.SpeakingTutor.lessonTurn({ lesson: lesson.id }).pronunciation.exampleTip],
+    }, lesson.meaning);
+    openRun({ kind: 'practice', title: 'Nghe và nói theo · ' + lesson.title, queue: [remember(step)],
+      noSchedule: true, noReward: true, returnScreen: 'speaking' });
+  };
   const openVoicePractice = B.Connections.mountVoice(document, navigator.clipboard, B.VoicePractice, CFG);
   const cloud = B.Cloud ? B.Cloud.createCloud({ url: CFG.supabaseUrl, anonKey: CFG.supabaseAnonKey, store, storage: (() => { try { return window.localStorage; } catch (e) { return null; } })() }) : null;
   const cloudOn = !!(cloud && cloud.configured);
@@ -870,7 +894,7 @@
     const name = profile().name || 'bạn';
     const wasFoundation = !!C.lessons[run.lessonId]?.foundation;
     const returnScreen = run.returnScreen || 'home';
-    const returnLabel = { street: 'Về bản đồ hành trình', path: 'Về lộ trình', review: 'Về ôn tập', home: 'Về trang chính' }[returnScreen];
+    const returnLabel = { street: 'Về bản đồ hành trình', path: 'Về lộ trình', review: 'Về ôn tập', speaking: 'Về học nói cùng Blu', home: 'Về trang chính' }[returnScreen];
     const streetNext = returnScreen === 'street' ? B.Street.nextStop(store.state, run.lessonId)?.lessonId : null;
     const next = run.kind === 'lesson' ? (returnScreen === 'street' ? streetNext : wasFoundation ? B.Foundations.next(store.state.lessons) : nextLessonId()) : null;
     const nextStop = B.Street.stops.find((stop) => stop.lessonId === next);

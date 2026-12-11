@@ -80,6 +80,7 @@
       if (!disposed && token === generation) $('#stepTitle', ui.stage)?.focus();
     };
     draw();
+    if (step.autoPlayModel) $('#shadowPlay', ui.stage).click();
   }
   return { stages, asStep, chunksFor, mount };
 });

@@ -1,6 +1,6 @@
 # BUZZLINGO – Bắp & Blu Liquid Glass Widget
 
-Prototype native companion app and home-screen widgets for Android and iPhone. Offline vocabulary/audio needs no API key or network. Android account sync uses the existing public Supabase configuration and authentication only when signed in; no new paid service or TTS subscription. All 11,092 vocabulary entries derive from the existing HSK catalogue; HSK 7–9 is a combined band, as in the source catalogue. No separate maintained dictionary or synthetic replacement mascot. Original standing frame from each game sprite is extracted losslessly apart from scaling to widget size.
+Prototype native companion app and home-screen widgets for Android and iPhone. Offline vocabulary/audio needs no API key or network. Android and iOS account sync use the existing public Supabase configuration and authentication only when signed in; no new paid service or TTS subscription. All 11,092 vocabulary entries derive from the existing HSK catalogue; HSK 7–9 is a combined band, as in the source catalogue. No separate maintained dictionary or synthetic replacement mascot. Original standing frame from each game sprite is extracted losslessly apart from scaling to widget size.
 
 ## Build assets and verify
 
@@ -31,7 +31,7 @@ cd mobile-widget/ios
 xcodegen generate
 xcodebuild -project BuzzLingoWidget.xcodeproj -scheme BuzzLingo -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
 ```
-Use a suitable signing team and register the app group `group.com.buzzlingo.widget` for both app and extension (or replace bundle IDs and app group consistently in project.yml and Catalog.swift). App group shares only settings and local favorites, not the audio bank. Widget extension packages the catalogue and the two mascot images; the host app packages offline audio. Add the small, medium or large widget from the iOS home screen. Small widget opens and plays normal pronunciation; medium/large provide separate normal and slow links which open the exact displayed entry in the app. WidgetKit controls actual refresh, with hourly entries scheduled for the next 24 hours. The widget uses system container backgrounds and adaptive SwiftUI foreground text; iOS may remove/tint backgrounds in some rendering modes. No claim of guaranteed live wallpaper blur or exact system Liquid Glass rendering.
+Use a suitable signing team and register the app group `group.com.buzzlingo.widget` for both app and extension (or replace bundle IDs and app group consistently in project.yml and Catalog.swift). App group shares settings and legacy guest favorites, not account bookmarks, credentials or the audio bank. Account bookmarks are stored in the host app only. Widget extension packages the catalogue and the two mascot images; the host app packages offline audio. Add the small, medium or large widget from the iOS home screen. Small widget opens and plays normal pronunciation; medium/large provide separate normal and slow links which open the exact displayed entry in the app. WidgetKit controls actual refresh, with hourly entries scheduled for the next 24 hours. The widget uses system container backgrounds and adaptive SwiftUI foreground text; iOS may remove/tint backgrounds in some rendering modes. No claim of guaranteed live wallpaper blur or exact system Liquid Glass rendering.
 
 ## Acceptance checks still required on devices
 
@@ -40,21 +40,21 @@ Use a suitable signing team and register the app group `group.com.buzzlingo.widg
 - Tap normal and slow on both platforms in airplane mode; verify the word on the widget, including if hour changed, is exactly the one played; save a word and reopen the app.
 - Test cold start, reboot, device sleep, time zone changes (rotation based on epoch hours); iOS accent/tinted modes and signing/App Group.
 - No native build or screenshot validation was possible in this Linux environment: no Android SDK, Gradle, Swift or Xcode installed. The automated coverage tests exercise data, audio integrity, source assets and rotation contract, not native rendering or timeline execution.
-- Android account sync source is implemented (bookmark-only); iOS remains manual. Live account/SDK validation, database migration and store distribution are outstanding. No deployment to web hosting or app stores is included.
+- Android and iOS account sync source is implemented (bookmark-only). Live account/SDK validation, database migration and store distribution are outstanding. No deployment to web hosting or app stores is included.
 
 Credits and source licenses are present alongside native catalogue and readable from the companion app. See original HSK-CARDS-CREDITS.txt and HSK30-LICENSE.txt.
 
 
 ## Manual bookmark exchange (web ↔ native)
 
-The companion app now lists saved words, allows reopening them for practice, and has a "Đồng bộ từ đã lưu" screen. On web, open Kho từ HSK → Đồng bộ từ đã lưu với widget. Export on either side, copy the JSON text, paste on the other side and select "Nhập và gộp dữ liệu". The web confirms before import. If logged in on web, its existing account sync is invoked as for other local bookmarks. This remains available as a manual fallback; Android additionally supports signed-in automatic bookmark sync after migration.
+The companion app now lists saved words, allows reopening them for practice, and has a "Đồng bộ từ đã lưu" screen. On web, open Kho từ HSK → Đồng bộ từ đã lưu với widget. Export on either side, copy the JSON text, paste on the other side and select "Nhập và gộp dữ liệu". The web confirms before import. If logged in on web, its existing account sync is invoked as for other local bookmarks. This remains available as a manual fallback; Android and iOS additionally support signed-in automatic bookmark sync after migration.
 
-Only stable catalogue ID, timestamp (milliseconds) and saved/removed flag are exchanged. Latest timestamp wins; removal wins ties; saved native records from the first widget release without timestamps are migrated with timestamp 0. No attempts, XP, session, account or password are transferred. Invalid, duplicate or unknown IDs and oversized or malformed payloads are rejected before mutation. Imports affect the currently chosen local/web profile; check the active account before pasting. Manual exchange itself requires no network. Android signed-in auto-sync uses the existing Supabase project only.
+Only stable catalogue ID, timestamp (milliseconds) and saved/removed flag are exchanged. Latest timestamp wins; removal wins ties; saved native records from the first widget release without timestamps are migrated with timestamp 0. No attempts, XP, session, account or password are transferred. Invalid, duplicate or unknown IDs and oversized or malformed payloads are rejected before mutation. Imports affect the currently chosen local/web profile; check the active account before pasting. Manual exchange itself requires no network. Native signed-in auto-sync uses the existing Supabase project only.
 
 Run `npm run test:widget` (asset + exchange tests) and `npm run test:e2e:widget` with Playwright and installed Chromium for local web browser acceptance. The latter has a local HTTP server and aborts all external requests. Native UI/build requires the SDKs described above.
 
 
-## Android account sync (existing BUZZLINGO Supabase)
+## Android and iOS account sync (existing BUZZLINGO Supabase)
 
 Before enabling live sync, the Supabase project owner must apply
 `supabase/migrations/20261217000000_widget_bookmarks.sql` using SQL Editor
@@ -65,7 +65,7 @@ applied by this development environment.
 - Uses project URL and public anon/publishable key from `dist/js/config.js`;
   build rejects secret/service-role keys, invalid URLs and non-HTTPS endpoints.
 - Email/password sign-in uses existing Supabase Auth. Password is not persisted.
-  Access/refresh tokens are encrypted with an Android Keystore AES-GCM key.
+  Access/refresh tokens are encrypted with an Android Keystore AES-GCM key on Android and stored in host-app-only iOS Keychain with WhenUnlockedThisDeviceOnly accessibility on iOS.
   HTTP redirects/cleartext are disabled. No tokens are logged.
 - Account bookmarks/pending edits are scoped by authenticated user UUID.
   Sign-out switches back to guest and clears tokens; unsent account edits remain
@@ -82,8 +82,7 @@ applied by this development environment.
   fields are untouched by the native RPC.
 - The migration requires a real Supabase staging integration test, including
   two users, offline retry, account switches and concurrent web/native edits.
-  No live Auth/DB calls were made during development. iOS account sync is still
-  pending; it uses the existing manual exchange.
+  No live Auth/DB calls were made during development. Both platforms retain manual exchange as a fallback.
 
 ### Windows APK (local)
 
@@ -103,3 +102,27 @@ The script checks the toolchain and prints size and SHA256 only if APK exists.
 Install using adb (USB debugging enabled) or transfer the debug APK to a test
 phone. Release signing and store distribution are distinct steps. Not tested
 on the Linux environment, which has no JDK compiler, Gradle or Android SDK.
+
+
+### iOS account sync and local Xcode build
+
+iOS 17+ host uses the same authenticated bookmark RPC, generated public cloud config,
+record/tombstone schema, guest/account separation, and foreground five-minute
+sync policy as Android. Pending records and account-local state are written as one
+encoded value; a late acknowledgement only removes the exact submitted record.
+Session tokens live in the host-only Keychain; the WidgetKit extension does not
+include authentication, network transport or account storage source code.
+The existing PR19 Supabase migration is required once for both platforms; no
+additional migration is introduced. This is bookmark synchronization, not native
+lesson/XP sync. Sign-in does not automatically absorb guest bookmarks.
+
+On a Mac with Xcode 15+, XcodeGen, Node.js 20+, Python 3 and Pillow:
+```sh
+bash mobile-widget/build-ios.sh
+```
+The script runs the pure Swift package's tests and builds the simulator app
+without signing. Directly run `cd mobile-widget/ios && swift test` to test the
+merge/outbox/validation logic. For iPhone deployment set a real signing team
+and matching App Group for app and extension. A simulator build is not an IPA
+or App Store release. The current Linux development environment lacks Swift
+and Xcode: neither native Swift tests nor simulator build could be executed.

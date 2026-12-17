@@ -1,24 +1,58 @@
 import SwiftUI
 import WidgetKit
+#if PERSONAL_EDITION
+import AppIntents
+#endif
 
 struct HourEntry: TimelineEntry {
     let date: Date
     let word: Word?
 }
 
+private func hourlyTimeline(band: String, now: Date = .now) -> Timeline<HourEntry> {
+    let boundary = Date(timeIntervalSince1970: Double(Catalog.hour(now)+1)*3600)
+    let dates = [now] + (0..<24).map { boundary.addingTimeInterval(Double($0)*3600) }
+    let entries = dates.map { HourEntry(date: $0, word: Catalog.current($0, band: band)) }
+    return Timeline(entries: entries, policy: .after(boundary.addingTimeInterval(24*3600)))
+}
+
+#if PERSONAL_EDITION
+enum PersonalHSKBand: String, AppEnum {
+    case all, hsk1 = "1", hsk2 = "2", hsk3 = "3", hsk4 = "4", hsk5 = "5", hsk6 = "6", hsk79 = "7-9"
+    static var typeDisplayRepresentation: TypeDisplayRepresentation = "Cấp HSK"
+    static var caseDisplayRepresentations: [Self: DisplayRepresentation] = [
+        .all: "Tất cả HSK", .hsk1: "HSK 1", .hsk2: "HSK 2", .hsk3: "HSK 3",
+        .hsk4: "HSK 4", .hsk5: "HSK 5", .hsk6: "HSK 6", .hsk79: "HSK 7–9"
+    ]
+}
+
+struct PersonalWidgetIntent: WidgetConfigurationIntent {
+    static var title: LocalizedStringResource = "Cấp HSK"
+    static var description = IntentDescription("Chọn cấp HSK riêng cho widget này.")
+    @Parameter(title: "Cấp HSK", default: .all)
+    var band: PersonalHSKBand
+}
+
+struct PersonalHourProvider: AppIntentTimelineProvider {
+    func placeholder(in context: Context) -> HourEntry { HourEntry(date: .now, word: Catalog.words.first) }
+    func snapshot(for configuration: PersonalWidgetIntent, in context: Context) async -> HourEntry {
+        HourEntry(date: .now, word: Catalog.current(.now, band: configuration.band.rawValue))
+    }
+    func timeline(for configuration: PersonalWidgetIntent, in context: Context) async -> Timeline<HourEntry> {
+        hourlyTimeline(band: configuration.band.rawValue)
+    }
+}
+#else
 struct HourProvider: TimelineProvider {
     func placeholder(in context: Context) -> HourEntry { HourEntry(date: .now, word: Catalog.words.first) }
     func getSnapshot(in context: Context, completion: @escaping (HourEntry) -> Void) {
         completion(HourEntry(date: .now, word: Catalog.current(.now)))
     }
     func getTimeline(in context: Context, completion: @escaping (Timeline<HourEntry>) -> Void) {
-        let now = Date(), band = Catalog.band
-        let boundary = Date(timeIntervalSince1970: Double(Catalog.hour(now)+1)*3600)
-        let dates = [now] + (0..<24).map { boundary.addingTimeInterval(Double($0)*3600) }
-        let entries = dates.map { HourEntry(date: $0, word: Catalog.current($0, band: band)) }
-        completion(Timeline(entries: entries, policy: .after(boundary.addingTimeInterval(24*3600))))
+        completion(hourlyTimeline(band: Catalog.band))
     }
 }
+#endif
 
 struct GlassBackground: View {
     @Environment(\.colorScheme) var scheme
@@ -77,9 +111,16 @@ struct HourlyView: View {
 @main
 struct HourlyWidget: Widget {
     var body: some WidgetConfiguration {
+        #if PERSONAL_EDITION
+        AppIntentConfiguration(kind:"BuzzLingoPersonalHourly", intent:PersonalWidgetIntent.self, provider:PersonalHourProvider()) { HourlyView(entry:$0) }
+            .configurationDisplayName("Bắp & Blu · Personal")
+            .description("Học từ HSK mỗi giờ; chọn cấp độ riêng cho widget.")
+            .supportedFamilies([.systemSmall,.systemMedium,.systemLarge])
+        #else
         StaticConfiguration(kind:"BuzzLingoHourly",provider:HourProvider()) { HourlyView(entry:$0) }
             .configurationDisplayName("Bắp & Blu · Mỗi giờ một từ")
             .description("Học từ HSK mới cùng Bắp & Blu.")
             .supportedFamilies([.systemSmall,.systemMedium,.systemLarge])
+        #endif
     }
 }

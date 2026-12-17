@@ -137,3 +137,35 @@ jobs:
           path: native-artifacts/
           if-no-files-found: error
           retention-days: 3
+      - name: Build Personal Edition for physical iPhone (unsigned)
+        working-directory: mobile-widget/ios
+        run: |
+          xcodegen generate --spec project-personal.yml
+          xcodebuild -project BuzzLingoPersonal.xcodeproj -scheme BuzzLingoPersonal \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            -derivedDataPath .build/personal build
+      - name: Verify device build and create unsigned IPA
+        run: |
+          APP=mobile-widget/ios/.build/personal/Build/Products/Release-iphoneos/BuzzLingoPersonal.app
+          python mobile-widget/verify-build.py ios-personal "$APP"
+          for BIN in "$APP/BuzzLingoPersonal" "$APP/PlugIns/HourlyWidget.appex/HourlyWidget"; do
+            test "$(lipo -archs "$BIN")" = arm64
+            xcrun vtool -show-build "$BIN" | tee device-platform.txt
+            grep -E 'platform[[:space:]]+IOS$' device-platform.txt
+          done
+          if grep -q 'CODE_SIGN_ENTITLEMENTS\|com.apple.security.application-groups' mobile-widget/ios/BuzzLingoPersonal.xcodeproj/project.pbxproj; then
+            echo "Personal project must not require custom entitlements"; exit 1
+          fi
+          mkdir -p personal-package/Payload personal-artifacts
+          ditto "$APP" personal-package/Payload/BuzzLingoPersonal.app
+          (cd personal-package && ditto -c -k --keepParent Payload ../personal-artifacts/BUZZLINGO-iOS-Personal-unsigned.ipa)
+          unzip -tq personal-artifacts/BUZZLINGO-iOS-Personal-unsigned.ipa
+          cp mobile-widget/ios/PERSONAL-EDITION.md personal-artifacts/
+          (cd personal-artifacts && shasum -a 256 BUZZLINGO-iOS-Personal-unsigned.ipa > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BUZZLINGO-iOS-Personal-unsigned
+          path: personal-artifacts/
+          if-no-files-found: error
+          retention-days: 7

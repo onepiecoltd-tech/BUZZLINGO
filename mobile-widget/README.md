@@ -147,3 +147,6 @@ Jobs check data/audio and bookmark contracts before native compilation, verify
 the packaged 11,092 records and every audio hash after compilation, and only
 publish a build artifact after checks pass. No live Supabase credentials are
 used; production migration, Auth/RPC and device acceptance remain separate.
+
+### iOS Personal Edition (Windows + iPhone, không có Mac)
+Workflow native builds còn xuất `BUZZLINGO-iOS-Personal-unsigned.ipa` cho iPhone ARM64 (iOS 17+), riêng với bản simulator. Ký lại bằng Apple Account cá nhân trên Windows, không dùng secret ký trên CI. Xem [hướng dẫn Personal Edition](ios/PERSONAL-EDITION.md).

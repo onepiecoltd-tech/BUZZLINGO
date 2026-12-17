@@ -32,7 +32,11 @@ struct LearningView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment:.leading,spacing:16) {
-                    Picker("Cấp HSK trên widget",selection:$band) {
+                    #if PERSONAL_EDITION
+                    Text("Personal Edition").font(.footnote.weight(.semibold))
+                    Text("Để chọn cấp HSK trên widget, nhấn giữ widget rồi chọn Sửa tiện ích. Cấp HSK trong ứng dụng được chọn riêng.").font(.footnote).foregroundStyle(.secondary)
+                    #endif
+                    Picker(Catalog.pickerTitle,selection:$band) {
                         ForEach(Catalog.bands,id:\.self) { value in Text(value == "all" ? "Tất cả HSK" : "HSK \(value)").tag(value) }
                     }.pickerStyle(.menu)
                     if let word {
@@ -146,13 +150,15 @@ struct LearningView: View {
         .onChange(of:band) { _, value in
             Catalog.settings.set(value,forKey:"band"); player?.stop()
             word=Catalog.current(.now,band:value); updateSaved()
+            #if !PERSONAL_EDITION
             WidgetCenter.shared.reloadAllTimelines()
+            #endif
         }
         .onChange(of:scenePhase) { _, phase in
             if phase == .background { player?.stop() }
         }
         .onOpenURL { url in
-            guard url.scheme == "buzzlingo-widget", url.host == "word" else { return }
+            guard url.scheme == Catalog.urlScheme, url.host == "word" else { return }
             let parts=url.pathComponents.filter { $0 != "/" }
             guard parts.count == 2 else { return }
             word=Catalog.words.first { $0.id == parts[0] } ?? Catalog.current(.now)

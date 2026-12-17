@@ -4,11 +4,19 @@ import AVFoundation
 import UIKit
 
 @main
+@MainActor
 struct BuzzLingoApp: App {
-    var body: some Scene { WindowGroup { LearningView() } }
+    @StateObject private var cloud=AccountSync()
+    var body: some Scene { WindowGroup { LearningView(cloud:cloud) } }
 }
 
+@MainActor
 struct LearningView: View {
+    @ObservedObject var cloud:AccountSync
+    @State private var showSignIn=false
+    @State private var confirmSignOut=false
+    @State private var email=""
+    @State private var password=""
     @State private var word = Catalog.current(.now)
     @State private var band = Catalog.band
     @State private var player: AVAudioPlayer?
@@ -45,9 +53,20 @@ struct LearningView: View {
                             Button("Nghe chậm") { play(0.65) }.buttonStyle(.bordered)
                         }
                         Button(saved ? "★ Đã lưu từ" : "☆ Lưu từ") {
-                            do { try Bookmarks.toggle(word.id); updateSaved() } catch { message="Không lưu được từ." }
+                            do { try Bookmarks.toggle(word.id); updateSaved(); cloud.requestSync() } catch { message="Không lưu được từ." }
                         }
                     } else { Text("Không đọc được kho từ.") }
+                    Divider()
+                    Text(cloud.status).font(.footnote).foregroundStyle(.secondary)
+                    HStack {
+                        Button(cloud.signedIn ? "Đăng xuất BUZZLINGO" : "Đăng nhập BUZZLINGO") {
+                            if cloud.signedIn { confirmSignOut=true }
+                            else { email="";password="";showSignIn=true }
+                        }.disabled(cloud.busy)
+                        if cloud.signedIn {
+                            Button("Đồng bộ ngay") { cloud.requestSync() }.disabled(cloud.busy)
+                        }
+                    }
                     Button("Ôn từ đã lưu") { showSaved=true }
                     Button("Đồng bộ từ đã lưu") { exchangeText="";exchangeStatus="";showExchange=true }
                     Text(message).foregroundStyle(.secondary)
@@ -79,14 +98,51 @@ struct LearningView: View {
                         Button("Sao chép") { UIPasteboard.general.string=exchangeText }.disabled(exchangeText.isEmpty)
                     }
                     Button("Nhập và gộp") {
-                        do { let count=try Bookmarks.importText(exchangeText);updateSaved();exchangeStatus="Đã gộp "+String(count)+" trạng thái từ." }
+                        do { let count=try Bookmarks.importText(exchangeText);updateSaved();cloud.requestSync();exchangeStatus="Đã gộp "+String(count)+" trạng thái từ." }
                         catch { exchangeStatus="Dữ liệu không hợp lệ. Không có thay đổi." }
                     }.buttonStyle(.borderedProminent)
                     Text(exchangeStatus).foregroundStyle(.secondary)
                 }.padding().navigationTitle("Đồng bộ từ đã lưu").toolbar { Button("Đóng") { showExchange=false } }
             }
         }
+        .sheet(isPresented:$showSignIn,onDismiss:{password=""}) {
+            NavigationStack {
+                Form {
+                    Section {
+                        TextField("Email BUZZLINGO",text:$email).textContentType(.emailAddress).keyboardType(.emailAddress).textInputAutocapitalization(.never).autocorrectionDisabled()
+                        SecureField("Mật khẩu",text:$password).textContentType(.password)
+                        Button("Đăng nhập") {
+                            let address=email,secret=password
+                            password="";showSignIn=false
+                            Task { await cloud.signIn(email:address,password:secret) }
+                        }.disabled(email.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty || password.isEmpty || cloud.busy)
+                    } footer: {
+                        Text("Dùng tài khoản web hiện có. Từ của khách được giữ riêng. Nếu muốn gộp, xuất dữ liệu khách trước khi đăng nhập rồi nhập vào tài khoản.")
+                    }
+                }.navigationTitle("Đăng nhập BUZZLINGO")
+                    .toolbar { Button("Đóng") { password="";showSignIn=false } }
+            }
+        }
+        .confirmationDialog("Đăng xuất BUZZLINGO?",isPresented:$confirmSignOut,titleVisibility:.visible) {
+            Button("Đăng xuất",role:.destructive) { Task { await cloud.signOut() } }
+            Button("Hủy",role:.cancel) {}
+        } message: { Text("Từ chưa đồng bộ sẽ được giữ riêng cho tài khoản này.") }
+        .onChange(of:cloud.revision) { _,_ in updateSaved() }
+        .onChange(of:cloud.signedIn) { _,_ in
+            updateSaved()
+            // Close any guest/account exchange UI to avoid copying stale data into a new account.
+            if showExchange { exchangeText="";exchangeStatus="";showExchange=false }
+            if showSaved { showSaved=false }
+        }
         .onAppear { updateSaved() }
+        .task(id:scenePhase) {
+            guard scenePhase == .active else { return }
+            cloud.resume()
+            while !Task.isCancelled {
+                do { try await Task.sleep(for:.seconds(300)) } catch { break }
+                if !Task.isCancelled { cloud.requestSync() }
+            }
+        }
         .onChange(of:band) { _, value in
             Catalog.settings.set(value,forKey:"band"); player?.stop()
             word=Catalog.current(.now,band:value); updateSaved()

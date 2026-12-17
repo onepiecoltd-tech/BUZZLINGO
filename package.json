@@ -3,9 +3,10 @@
   "private": true,
   "description": "BuzzLingo: học tiếng Trung cho người Việt (HTML/CSS/JS, chuẩn bị tài nguyên bằng Node).",
   "scripts": {
-    "build": "node tools/build-rescue-assets.mjs && node tools/build-mandarin-voice.mjs",
+    "build": "node tools/build-rescue-assets.mjs && node tools/build-mandarin-voice.mjs && node tools/build-word-audio.mjs",
     "pretest": "npm run build",
-    "test": "node --test tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js tests/rescue-learning.test.js tests/rescue-run.test.js tests/rescue-platformer.test.js tests/rescue-game.test.js",
+    "test": "node --test tests/word-audio.test.js tests/core.test.js tests/content.test.js tests/curriculum.test.mjs tests/coach.test.mjs tests/eval.test.mjs tests/cloud.test.mjs tests/plan.test.js tests/methods.test.js tests/mcp.test.mjs tests/journey.test.js tests/street.test.js tests/review-learning.test.js tests/assessment.test.js tests/app-assessment.test.js tests/rescue-learning.test.js tests/rescue-run.test.js tests/rescue-platformer.test.js tests/rescue-game.test.js",
+    "test:e2e:voice": "node tests/e2e-word-audio.cjs",
     "test:e2e:plan": "node tests/e2e-plan.cjs",
     "build:content": "node tools/build-content.mjs",
     "eval:mock": "node eval/run-eval.mjs --mock good",

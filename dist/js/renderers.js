@@ -29,7 +29,7 @@
     const required = requiresAudio(step);
     let degraded = false, disposed = false, playback = 0;
     ui.onDispose(() => { disposed = true; playback++; });
-    const noMandarinVoice = () => { try { return !B.MandarinFallback && !B.lessonRecordings?.[step.audio.text] && A.voiceState() === 'no'; } catch (_) { return false; } };
+    const noMandarinVoice = () => { try { return !B.MandarinFallback && !B.lessonRecordings?.[step.audio.text] && !A.wordClip?.(step.audio.text, step.audio.pinyin) && A.voiceState() === 'no'; } catch (_) { return false; } };
     const noVoice = () => {
       const n = $('#audioNote', ui.stage);
       if (!n || ui.done || disposed) return; // đã chuyển sang bước khác
@@ -277,7 +277,7 @@
       <div id="selfAssess" hidden><p class="lead"><b>${step.openResponse ? 'Bạn đã đáp ứng các tiêu chí nào?' : 'So với mẫu, bạn thấy mình nói…'}</b></p><div class="assess" role="group" aria-label="Tự đánh giá"><button class="answer" data-v="same"><b>${step.openResponse ? 'Đủ ý chính' : 'Giống mẫu'}</b><small>${step.openResponse ? 'Có lý do và dẫn chứng phù hợp' : 'Thanh và âm khá khớp'}</small></button><button class="answer" data-v="near"><b>${step.openResponse ? 'Còn thiếu một ý' : 'Gần giống'}</b><small>${step.openResponse ? 'Có thể trình bày rõ hơn' : 'Còn lệch một chút'}</small></button><button class="answer" data-v="no"><b>${step.openResponse ? 'Cần làm lại' : 'Chưa giống'}</b><small>Mình sẽ luyện thêm</small></button></div></div>
       <button class="linkbtn" id="skipSpeak" type="button">Học không dùng micro → bỏ qua bước nói</button>
       <div class="feedback" id="fb" role="status"></div>`;
-    const rate = (r) => () => { if (recording || starting || disposed) return; return A.play(step.audio, r).then((ok) => { if (!disposed && !ok) $('#recStatus', ui.stage).textContent = 'Chưa phát được mẫu Mandarin. Thử lại hoặc bỏ qua bước nói.'; }); };
+    const rate = (r) => () => { if (recording || starting || disposed) return; return A.play({ pinyin: step.pinyin, ...step.audio }, r).then((ok) => { if (!disposed && !ok) $('#recStatus', ui.stage).textContent = 'Chưa phát được mẫu Mandarin. Thử lại hoặc bỏ qua bước nói.'; }); };
     $('#playAudio', ui.stage).onclick = rate(0.85); $('#playSlow', ui.stage).onclick = rate(0.55);
     $('#skipSpeak', ui.stage).onclick = () => ui.finish({ skipped: true });
     let revealed = !step.recall;
@@ -379,7 +379,7 @@
     const renderAi = (box, res) => {
       box.hidden = false;
       box.innerHTML = res.ok
-        ? `<div class="ai-tag">${coachName} (AI) · do AI viết, có thể sai · không ảnh hưởng điểm</div>${res.heard ? `<p class="hint">AI nghe được: <b lang="zh-Hans">${esc(res.heard)}</b></p>` : ''}<p>${esc(res.reply)}</p>${res.zh ? `<div class="ai-zh"><b lang="zh-Hans" class="zh-say" role="button" tabindex="0" data-zh="${esc(res.zh.hanzi)}">${esc(res.zh.hanzi)} 🔊</b> <span>${esc(res.zh.pinyin || '')}</span></div>` : ''}`
+        ? `<div class="ai-tag">${coachName} (AI) · do AI viết, có thể sai · không ảnh hưởng điểm</div>${res.heard ? `<p class="hint">AI nghe được: <b lang="zh-Hans">${esc(res.heard)}</b></p>` : ''}<p>${esc(res.reply)}</p>${res.zh ? `<div class="ai-zh"><b lang="zh-Hans" class="zh-say" role="button" tabindex="0" data-zh="${esc(res.zh.hanzi)}" data-pinyin="${esc(res.zh.pinyin || '')}">${esc(res.zh.hanzi)} 🔊</b> <span>${esc(res.zh.pinyin || '')}</span></div>` : ''}`
         : `<p class="ai-err">${esc(res.error)}</p>`;
     };
     const hearBtn = $('#aiHear', ui.stage);
@@ -599,7 +599,7 @@
   function flip(step, ui) {
     const item = C.items[step.itemId], card = step.card;
     ui.useFooter(false);
-    const hasAudio = ['audio', 'tone', 'read'].includes(step.skill);
+    const hasAudio = !!item.hanzi;
     const prompts = {
       meaning: ['Nghĩa của chữ này là gì?', `<div class="skill-hanzi" lang="zh-Hans">${esc(item.hanzi)}</div>`],
       read: ['Chữ này đọc thế nào?', `<div class="skill-hanzi" lang="zh-Hans">${esc(item.hanzi)}</div>`],
@@ -615,11 +615,22 @@
       <div class="rating" id="rating" hidden role="group" aria-label="Bạn nhớ tới đâu?">
         <button class="r1" data-g="1"><b>Quên</b><small>${labels[1]}</small></button><button class="r2" data-g="2"><b>Khó</b><small>${labels[2]}</small></button><button class="r3" data-g="3"><b>Ổn</b><small>${labels[3]}</small></button><button class="r4" data-g="4"><b>Dễ</b><small>${labels[4]}</small></button></div>
       <div class="feedback" id="fb" role="status"></div>`;
-    const audioSpec = { text: item.hanzi };
+    const audioSpec = { text: item.hanzi, pinyin: item.pinyin };
     if (hasAudio) {
-      const note = (ok) => { if (!ok) { const fb = $('#fb', ui.stage); fb.className = 'feedback show no'; fb.textContent = 'Thiết bị chưa có giọng Mandarin nên không phát được âm. Bạn vẫn có thể lật thẻ để xem đáp án.'; } };
-      $('#playAudio', ui.stage).onclick = () => A.play(audioSpec, 0.85).then(note);
-      $('#playSlow', ui.stage).onclick = () => A.play(audioSpec, 0.55).then(note);
+      let turn = 0;
+      ui.onDispose(() => { turn++; });
+      const listen = rate => async () => {
+        const id = ++turn, fb = $('#fb', ui.stage);
+        fb.className = 'feedback';
+        fb.textContent = '';
+        const ok = await A.play(audioSpec, rate, { wait: true });
+        if (!ok && id === turn && !ui.done) {
+          fb.className = 'feedback show no';
+          fb.textContent = 'Chưa phát được mẫu. Hãy thử lại hoặc lật thẻ để xem đáp án.';
+        }
+      };
+      $('#playAudio', ui.stage).onclick = listen(.85);
+      $('#playSlow', ui.stage).onclick = listen(.55);
     }
     const fc = $('#flashcard', ui.stage); let flipped = false;
     fc.onclick = () => {
@@ -702,7 +713,7 @@
   }
 
   /* ---------- thẻ học từ mới (không chấm điểm) ---------- */
-  const playBtn = (text, label) => `<button class="mini-play" type="button" data-say="${esc(text)}" aria-label="${esc(label || 'Nghe')}">🔊</button>`;
+  const playBtn = (text, label, pinyin = '') => `<button class="mini-play" type="button" data-say="${esc(text)}" data-pinyin="${esc(pinyin)}" aria-label="${esc(label || 'Nghe')}">🔊</button>`;
   function bindSay(root) {
     let generation = 0;
     const status = document.createElement('p');
@@ -714,7 +725,7 @@
         event.stopPropagation();
         const turn = ++generation;
         status.textContent = 'Đang phát…';
-        const ok = await A.play({ text: button.dataset.say }, .85, { wait: true });
+        const ok = await A.play({ text: button.dataset.say, pinyin: button.dataset.pinyin }, .85, { wait: true });
         if (turn === generation && status.isConnected) status.textContent = ok ? '' : 'Chưa phát được âm thanh. Chạm loa để thử lại.';
       };
     });
@@ -722,11 +733,11 @@
   function learn(step, ui) {
     const list = step.itemIds.map((id) => C.items[id]).filter(Boolean);
     const glossary = step.glossary?.length ? `<details class="info-details"><summary>Từ vựng trong ngữ cảnh (${step.glossary.length} mục)</summary>
-      <ul class="ex-list">${step.glossary.map((entry) => `<li><div><b lang="zh-Hans">${esc(entry.hanzi.replaceAll('|', ' / '))}</b> <span class="pinyin">${esc(entry.pinyin)}</span> · ${esc(entry.vi)}</div>
+      <ul class="ex-list">${step.glossary.map((entry) => `<li><div><b lang="zh-Hans">${esc(entry.hanzi.replaceAll('|', ' / '))}</b> <span class="pinyin">${esc(entry.pinyin)}</span> ${playBtn(entry.hanzi.split('|')[0], `Nghe ${entry.pinyin}`, entry.pinyin)} · ${esc(entry.vi)}</div>
         <div lang="zh-Hans">${esc(entry.zh)} ${playBtn(entry.zh, 'Nghe câu ví dụ')}</div><div class="hint">${esc(entry.translation)}</div></li>`).join('')}</ul></details>` : '';
     ui.stage.innerHTML = `${coachLine(step, ui.retry)}<h2 id="stepTitle" tabindex="-1">${esc(step.title)}</h2>
       <p class="lead">Chạm loa để nghe từng từ. Đọc to theo, rồi bấm Tiếp tục để luyện.</p>
-      <ul class="learn-list">${list.map((it) => `<li><span class="lz" lang="zh-Hans">${esc(it.hanzi)}</span><span class="lp">${esc(it.pinyin)}</span><span class="lv">${esc(it.vi)}${it.kind === 'name' || it.extra ? ' <small class="tag-extra">ngoài HSK</small>' : ''}</span>${playBtn(it.hanzi.replace(/[？?！!。，,]/g, ''), `Nghe ${it.pinyin}`)}</li>`).join('')}</ul>${glossary}`;
+      <ul class="learn-list">${list.map((it) => `<li><span class="lz" lang="zh-Hans">${esc(it.hanzi)}</span><span class="lp">${esc(it.pinyin)}</span><span class="lv">${esc(it.vi)}${it.kind === 'name' || it.extra ? ' <small class="tag-extra">ngoài HSK</small>' : ''}</span>${playBtn(it.hanzi.replace(/[？?！!。，,]/g, ''), `Nghe ${it.pinyin}`, it.pinyin)}</li>`).join('')}</ul>${glossary}`;
     bindSay(ui.stage);
     ui.setReady(true);
     ui.onCheck = () => ui.finish({ unscored: true });
@@ -795,7 +806,7 @@
   const storyText = (t) => esc(t).replace(/(\p{Script=Han}[\p{Script=Han}，。？！、…]*)/gu, (m) => `<b lang="zh-Hans" class="zh-say" role="button" tabindex="0" data-zh="${m.replace(/[，。？！、…]/g, '')}">${m}</b>`);
   if (typeof document !== 'undefined' && !window.__zhSayBound) {
     window.__zhSayBound = true;
-    const sayFrom = (e) => { const el = e.target.closest && e.target.closest('.zh-say'); if (!el) return false; e.stopPropagation(); A.play({ text: el.dataset.zh }, 0.8); return true; };
+    const sayFrom = (e) => { const el = e.target.closest && e.target.closest('.zh-say'); if (!el) return false; e.stopPropagation(); A.play({ text: el.dataset.zh, pinyin: el.dataset.pinyin }, 0.8); return true; };
     document.addEventListener('click', (e) => { sayFrom(e); }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { if (sayFrom(e)) e.preventDefault(); } });
   }

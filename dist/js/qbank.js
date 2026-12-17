@@ -125,7 +125,7 @@
         const wrongs = [1, 2, 3, 4].filter((t) => t !== item.tone).map((t) => [withTone(base, t), TONE_NAMES[t]]);
         const step = finalize(item, 'tone', 'tone', {
           title: 'Nghe và chọn thanh điệu', prompt: `Nghe chữ ${item.hanzi} (${item.vi}), rồi chọn thanh điệu bạn nghe được.`,
-          audio: { text: bare(item.hanzi) }, hint: `Hãy để ý âm đi lên, đi xuống hay đi ngang.`,
+          audio: { text: bare(item.hanzi), pinyin: item.pinyin }, hint: `Hãy để ý âm đi lên, đi xuống hay đi ngang.`,
           explain: `${item.hanzi} đọc là ${item.pinyin}: ${TONE_NAMES[item.tone].toLowerCase()}.`,
         }, correct, wrongs);
         // giữ thứ tự thanh 1→4 cho dễ nhìn, như bài học
@@ -179,7 +179,7 @@
         if (others.length < 3) return null;
         return finalize(item, 'audio', 'listen', {
           title: 'Nghe và chọn chữ', prompt: 'Nghe, rồi chọn đúng chữ bạn vừa nghe. Không có Pinyin hỗ trợ.',
-          audio: { text: bare(item.hanzi) }, revealSub: true, hint: `Nghĩa là “${item.vi}”.`,
+          audio: { text: bare(item.hanzi), pinyin: item.pinyin }, revealSub: true, hint: `Nghĩa là “${item.vi}”.`,
           explain: `Bạn vừa nghe ${item.hanzi} (${item.pinyin}) — “${item.vi}”.`,
         }, [bare(item.hanzi), item.vi], others.map((o) => [bare(o.hanzi), o.vi]));
       },

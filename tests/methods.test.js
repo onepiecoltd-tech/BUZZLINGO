@@ -678,3 +678,38 @@ test('a bundled clip plays without a system voice and remains interruptible', as
   h.api.stop(); assert.equal(await p, false);
   assert.equal(h.utterances.length, 0);
 });
+
+test('an immediate speech end without a start retries through the bundled Mandarin voice', async () => {
+  const h = audioHarness();
+  let end;
+  h.buzz.MandarinFallback = { unlock() {}, stop() {}, speak(text, rate, start, done) {
+    assert.equal(text, '我喝茶。'); start(); end = done;
+  } };
+  const result = h.api.play({ text: '我喝茶。' }, .85, { wait: true });
+  h.utterances[0].onend();
+  assert.equal(typeof end, 'function');
+  end(false);
+  assert.equal(await result, false);
+});
+
+test('cancelling a polyphone fallback never starts a stale device voice', async () => {
+  const h = audioHarness({ rejectMedia: true });
+  let complete;
+  h.buzz.wordRecordings = { '还': { 'huán': 'clip' } };
+  h.buzz.wordAlternatives = { clip: 'huan2' };
+  h.buzz.MandarinFallback = {
+    unlock() {}, stop() { complete(false); }, speak(text, rate, start, done) { complete = done; },
+  };
+  const first = h.api.play({ text: '还', pinyin: 'huán' }, .8, { wait: true });
+  await flush();
+  h.api.stop();
+  assert.equal(await first, false);
+  assert.equal(h.utterances.length, 0);
+  const next = h.api.play({ text: '还', pinyin: 'huán' }, .8, { wait: true });
+  await flush();
+  complete(false);
+  assert.equal(h.utterances.length, 1);
+  h.utterances[0].onstart();
+  h.utterances[0].onend();
+  assert.ok(await next);
+});

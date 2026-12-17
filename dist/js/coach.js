@@ -56,7 +56,7 @@
     } finally { clearTimeout(t); }
   }
 
-  const zhBlock = (zh) => (zh ? `<div class="ai-zh"><b lang="zh-Hans" class="zh-say" role="button" tabindex="0" data-zh="${esc(zh.hanzi)}">${esc(zh.hanzi)} 🔊</b> <span>${esc(zh.pinyin)}</span> · ${esc(zh.vi)}</div>` : '');
+  const zhBlock = (zh) => (zh ? `<div class="ai-zh"><b lang="zh-Hans" class="zh-say" role="button" tabindex="0" data-zh="${esc(zh.hanzi)}" data-pinyin="${esc(zh.pinyin || '')}">${esc(zh.hanzi)} 🔊</b> <span>${esc(zh.pinyin)}</span> · ${esc(zh.vi)}</div>` : '');
   const nameOf = (c) => (c === 'blu' ? 'Blu' : 'Bắp');
 
   /** Gắn nút "Hỏi vì sao" dưới phản hồi của bài trắc nghiệm/sắp xếp. */
@@ -147,7 +147,7 @@
       history.push({ role: 'user', text: msg });
       if (res.ok) {
         history.push({ role: 'assistant', text: res.reply }); wait.innerHTML = `${esc(res.reply)}${zhBlock(res.zh)}`;
-        if (res.zh && B.Audio) B.Audio.play({ text: res.zh.hanzi }, 0.85); // Blu đọc câu tiếng Trung của mình
+        if (res.zh && B.Audio) B.Audio.play({ text: res.zh.hanzi, pinyin: res.zh.pinyin }, 0.85); // Blu đọc câu tiếng Trung của mình
       }
       else { wait.innerHTML = `<span class="ai-err">${esc(res.error)}</span>`; turns--; }
       busy = false; left();

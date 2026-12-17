@@ -1,0 +1,15 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.buzzlingo.widget'
+    compileSdk 35
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    defaultConfig { applicationId 'com.buzzlingo.widget'; minSdk 26; targetSdk 35; versionCode 1; versionName '1.0' }
+    // Avoid including shared/ twice; source root contains shared/ and audio/.
+    sourceSets.main.assets.srcDirs = ['../../generated']
+    androidResources { noCompress += ['mp3'] }
+}
+tasks.register('prepareWidgetAssets', Exec) {
+    workingDir rootProject.projectDir.parentFile.parentFile
+    commandLine 'node', 'mobile-widget/prepare.mjs'
+}
+tasks.named('preBuild').configure { dependsOn 'prepareWidgetAssets' }

@@ -26,3 +26,8 @@ eval/reports/
 .DS_Store
 Thumbs.db
 dist/vendor/mandarin/
+
+# Materialized by tools/build-word-audio.mjs from checked-in MP3 banks
+dist/assets/audio/words/
+dist/js/word-recordings.js
+__pycache__/

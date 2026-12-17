@@ -356,7 +356,9 @@
     $('#toggleMap').setAttribute('aria-expanded', String(mapVisible));
     $('#toggleMap').textContent = mapVisible ? 'Ẩn bản đồ' : 'Hiện bản đồ';
   };
-  const listenButton = (text, caption, slow = false) => `<button type="button" class="linkbtn" ${slow ? 'data-slow ' : ''}data-model="${esc(text)}">${caption}</button>`;
+  const listenButton = (text, caption, slow = false, reading = '') => `<button type="button" class="linkbtn" ${slow ? 'data-slow ' : ''}data-model="${esc(text)}"${reading ? ` data-reading="${esc(reading)}"` : ''}>${caption}</button>`;
+  const wordButtons = w => listenButton(w.word, 'Nghe từ', false, w.reading)
+    + listenButton(w.word, 'Nghe từ chậm', true, w.reading);
   function catalogueExampleMarkup(word, firstOnly = false) {
     const entries = firstOnly ? word.examples.slice(0, 1) : word.examples;
     return `<div class="catalog-examples">${entries.map((entry) => `<div>
@@ -379,7 +381,7 @@
         <span class="eyebrow">Mỗi giờ một từ · HSK ${card.band.replace('-', '–')}</span>
         <div><b lang="zh-Hans">${esc(card.word)}</b> <span class="catalog-py">${esc(card.reading)}</span></div>
         <p>${esc(card.vi)}</p>
-        ${listenButton(card.word, 'Nghe từ')}
+        ${wordButtons(card)}
         <button type="button" class="linkbtn" data-bookmark="${card.id}"></button>
         ${catalogueExampleMarkup(card, true)}
         <small>Đổi từ mỗi giờ từ 7h đến 22h.</small>`;
@@ -418,7 +420,7 @@
       ? 'Chưa có từ đã lưu. Bỏ bộ lọc rồi bấm Lưu từ ở mục bạn muốn ôn.'
       : 'Không có kết quả. Hãy đổi từ tìm kiếm hoặc điều chỉnh bộ lọc.';
     $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi.replaceAll('|', ' / '))}</b><span>${esc(w.pinyin)}</span>
-      ${listenButton(w.word, 'Nghe từ')}
+      ${wordButtons(w)}
       <button class="linkbtn" type="button" data-bookmark="${esc(w.id)}" aria-pressed="${saved.has(w.id)}" aria-label="Lưu từ ${esc(w.hanzi)}">${saved.has(w.id) ? 'Đã lưu' : 'Lưu từ'}</button></div>
       <p>${esc(w.vi)}</p>
       <details><summary>Ví dụ và phát âm</summary>${catalogueExampleMarkup(w)}</details></li>`).join('') : `<li>${empty}</li>`;
@@ -445,7 +447,7 @@
       model.disabled = true;
       model.textContent = 'Đang phát…';
       let ok = false;
-      try { ok = await B.Audio.play({ text: model.dataset.model }, model.hasAttribute('data-slow') ? .65 : .9, { wait: true }); }
+      try { ok = await B.Audio.play({ text: model.dataset.model, pinyin: model.dataset.reading }, model.hasAttribute('data-slow') ? .65 : .9, { wait: true }); }
       catch (_) { /* show the same audio warning */ }
       model.disabled = false;
       model.textContent = label;
@@ -529,15 +531,19 @@
     const deck = catalogDeck;
     if (!deck) return;
     const index = deck.index, generation = deck.generation;
-    catalogAudio = null;
-    const text = deck.words[index].word;
+    const { word: text, reading: pinyin } = deck.words[index];
     const button = $('#catalogDrillAudio');
+    const task = { model: button };
+    catalogAudio = task;
+    $('#catalogDrillStatus').textContent = '';
     button.disabled = true;
     let played = false;
-    try { played = await B.Audio.play({ text }, .85, { wait: true }); } catch (_) { /* Show the same fallback below. */ }
+    try { played = await B.Audio.play({ text, pinyin }, .85, { wait: true }); } catch (_) { /* Show the same fallback below. */ }
     if (catalogDeck !== deck || generation !== deck.generation) return;
     button.disabled = false;
-    $('#catalogDrillStatus').textContent = played ? 'Đã phát mẫu.' : 'Chưa có giọng Mandarin trên thiết bị. Bạn có thể xem pinyin.';
+    if (catalogAudio !== task) return;
+    catalogAudio = null;
+    $('#catalogDrillStatus').textContent = played ? 'Đã phát mẫu.' : 'Chưa phát được mẫu. Hãy thử lại hoặc xem pinyin.';
   };
   $('#catalogDrillPrev').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index - 1); };
   $('#catalogDrillNext').onclick = () => { if (catalogDeck) showCatalogCard(catalogDeck.index + 1); };

@@ -6,7 +6,7 @@
     try {
       const Context = window.AudioContext || window.webkitAudioContext;
       if (!Context || !window.Worker) return;
-      context ||= new Context();
+      if (!context || context.state === 'closed') context = new Context();
       if (context.state !== 'running') context.resume().catch(() => {});
     } catch { /* File playback and native speech remain available. */ }
   }
@@ -28,7 +28,7 @@
           if (data.id !== pending?.id) return;
           const job = pending;
           try {
-            if (!data.pcm?.length || context.state !== 'running') { stop(); return; }
+            if (!data.pcm?.some(value => Math.abs(value) > 100) || context.state !== 'running') { stop(); return; }
             const buffer = context.createBuffer(1, data.pcm.length, data.sampleRate);
             const channel = buffer.getChannelData(0);
             for (let i = 0; i < channel.length; i++) channel[i] = data.pcm[i] / 32768;

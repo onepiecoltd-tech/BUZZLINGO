@@ -47,7 +47,7 @@
         $('#shadowPlay', ui.stage).disabled = true; $('#shadowSlow', ui.stage).disabled = true; next.disabled = true;
         status.textContent = phase === 2 ? 'Nói bám theo giọng mẫu; chặng này không ghi âm.' : 'Đang phát mẫu…';
         let ok = false;
-        try { ok = await B.Audio.play(shown.audio || { text: shown.hanzi }, rate, { wait: true, onSource: source => {
+        try { ok = await B.Audio.play({ text: shown.hanzi, pinyin: shown.pinyin, ...shown.audio }, rate, { wait: true, onSource: source => {
           if (!disposed && mine === generation) $('#shadowSource', ui.stage).textContent = source === 'device' ? 'Giọng Mandarin của thiết bị' : source === 'offline' ? 'Giọng tổng hợp dự phòng' : 'Âm mẫu của bài';
         } }); } catch (_) { /* báo lỗi qua trạng thái */ }
         if (disposed || mine !== generation) return;

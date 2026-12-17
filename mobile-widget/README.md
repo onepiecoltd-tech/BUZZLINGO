@@ -126,3 +126,24 @@ merge/outbox/validation logic. For iPhone deployment set a real signing team
 and matching App Group for app and extension. A simulator build is not an IPA
 or App Store release. The current Linux development environment lacks Swift
 and Xcode: neither native Swift tests nor simulator build could be executed.
+
+## GitHub Actions (public repository, standard free runners)
+
+Workflow: `.github/workflows/mobile-native-build.yml`. Same-repository pull
+requests touching native inputs trigger Android (ubuntu-24.04) and iOS
+(macos-15) independently; after merge, use Actions → BUZZLINGO native builds
+→ Run workflow for manual rebuilds. No larger runners, private secrets,
+release signing or paid CI; job timeouts are 35 minutes. GitHub public repository
+standard hosted runners are free, but if repository visibility changes, disable
+the workflow before running. Artifacts expire after three days; download them
+while available.
+
+- `BUZZLINGO-Android-debug`: debug-signed APK + SHA256; includes all audio.
+- `BUZZLINGO-Android-test-reports`: JUnit and lint reports.
+- `BUZZLINGO-iOS-Simulator`: zipped unsigned simulator .app + SHA256, including
+  the embedded widget; not an installable iPhone IPA.
+
+Jobs check data/audio and bookmark contracts before native compilation, verify
+the packaged 11,092 records and every audio hash after compilation, and only
+publish a build artifact after checks pass. No live Supabase credentials are
+used; production migration, Auth/RPC and device acceptance remain separate.

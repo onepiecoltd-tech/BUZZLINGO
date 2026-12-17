@@ -13,3 +13,5 @@ tasks.register('prepareWidgetAssets', Exec) {
     commandLine 'node', 'mobile-widget/prepare.mjs'
 }
 tasks.named('preBuild').configure { dependsOn 'prepareWidgetAssets' }
+
+dependencies { testImplementation "junit:junit:4.13.2" }

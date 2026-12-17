@@ -44,8 +44,10 @@ final class Bookmarks {
         return new JSONObject().put("at",at).put("saved",flag);
     }
     private static boolean newer(JSONObject e,JSONObject old)throws Exception{
-        return old==null||e.getLong("at")>old.getLong("at")||
-            (e.getLong("at")==old.getLong("at")&&!e.getBoolean("saved")&&old.getBoolean("saved"));
+        return old==null||newer(e.getLong("at"),e.getBoolean("saved"),old.getLong("at"),old.getBoolean("saved"));
+    }
+    static boolean newer(long incomingAt,boolean incomingSaved,long oldAt,boolean oldSaved){
+        return incomingAt>oldAt||(incomingAt==oldAt&&!incomingSaved&&oldSaved);
     }
     private void persist(String uid,JSONObject all,JSONObject pending)throws Exception{
         SharedPreferences.Editor editor=prefs.edit().putString(key(uid),all.toString());

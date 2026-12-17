@@ -103,8 +103,8 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .catalog-drill-word{font-size:clamp(30px,5vw,48px);margin-block:14px;overflow-wrap:anywhere}
 #catalogDrillAnswer{margin-bottom:14px}
 #catalogDrillAnswer p{margin:5px 0}
-#catalogMeaningFilter,#catalogSavedFilter{display:block;margin-block:12px}
-#catalogHasMeaning,#catalogOnlySaved{width:auto;accent-color:#eac56e}
+#catalogSavedFilter{display:block;margin-block:12px}
+#catalogOnlySaved{width:auto;accent-color:#eac56e}
 #catalogResults [data-bookmark]{min-height:44px;color:#f2d68d}
 .catalog-results .catalog-examples,.catalog-results .catalog-examples>div{display:block}
 .catalog-examples>div{border-inline-start:2px solid var(--line);padding-inline-start:10px;margin-block:10px}
@@ -126,3 +126,11 @@ em{font-style:normal}.world-intro em,.path-head em{color:#f0ca72}
 .voice-practice .method-actions a{display:flex;align-items:center;justify-content:center}
 #voiceStatus:empty{display:none}
 #connections summary{cursor:pointer;font-weight:700}
+#hourlyCard{padding:18px;border:1px solid #65552f;border-radius:16px;background:linear-gradient(135deg,#302a19,#181a16);margin:16px 0 24px;overflow-wrap:anywhere}
+#hourlyCard img{float:right;border-radius:50%;margin-left:10px}
+#hourlyCard b{font-size:32px;color:#f2d68d;margin-right:10px}
+#hourlyCard>p{margin:5px 0}
+#hourlyCard small,.catalog-py{color:#d3cbb8}
+#catalogControls [data-model],#hourlyCard [data-bookmark]{min-height:44px;margin-right:12px;color:#f2d68d}
+#catalogControls .catalog-examples [lang=zh-Hans]{font-size:20px}
+#catalogControls details summary{cursor:pointer;color:#f2d68d;padding-block:10px}

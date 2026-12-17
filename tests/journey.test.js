@@ -27,7 +27,7 @@ test('catalogue preserves official 2021 counts and a single advanced band', () =
   assert.ok(Journey.search(catalogue.words, 8, '假设').some((w) => w.hanzi === '假设'));
   assert.equal(Journey.search(catalogue.words, 8, '<script>').length, 0);
   const vietnameseWords = Journey.search(catalogue.words, 9, '', { withMeaning: true });
-  assert.ok(vietnameseWords.length >= 80 && vietnameseWords.every((word) => word.vi));
+  assert.ok(vietnameseWords.length === 5636 && vietnameseWords.every((word) => word.vi));
   assert.ok(Journey.search(vietnameseWords, 9, 'khung gio').some((word) => word.hanzi === '时段'));
   const savedIds = new Set(['L7-1388']);
   for (const level of [7, 8, 9]) {
@@ -138,4 +138,63 @@ test('enrichment preserves authored story and is idempotent', () => {
   assert.equal(pack.lessons.a.story, authored);
   assert.ok(pack.lessons.b.story.open.length);
   assert.equal(JSON.stringify(pack), first);
+});
+
+test('each 2021 entry has a complete short, pronounceable card and traceable sources', () => {
+  const counts = { 1: 500, 2: 772, 3: 973, 4: 1000, 5: 1071, 6: 1140, '7-9': 5636 };
+  const reading = s => s.toLowerCase().replaceAll('bú', 'bù').replace(/[y][ìí]/g, 'yī').replace(/[^\p{L}]/gu, '');
+  assert.deepEqual(catalogue.counts, counts);
+  assert.ok(read('dist/content/' + catalogue.credits).includes('CC BY-SA 4.0'));
+  for (const [band, size] of Object.entries(counts)) {
+    const deck = Journey.search(catalogue.words, Number(band[0]), '', { withMeaning: true });
+    assert.equal(deck.length, size);
+    for (const [index, w] of deck.entries()) {
+      assert.equal(w.id, 'L' + band[0] + '-' + String(index + 1).padStart(4, '0'));
+      assert.match(w.word, /^\p{Script=Han}+$/u, w.id);
+      assert.ok(w.vi.trim() && w.reading.trim(), w.id);
+      assert.match(w.gloss, /^(buzz|cvdict)$/);
+      const ex = w.examples[0];
+      assert.ok(ex.zh.includes(w.word) && [...ex.zh].length <= 16, w.id);
+      assert.doesNotMatch(ex.zh, /[a-zA-Z]/);
+      assert.ok(reading(ex.py).includes(reading(w.reading)), w.id);
+      assert.ok(ex.translation.trim(), w.id);
+      assert.match(ex.source, /^(original|lesson|hsk3-\d{5})$/);
+    }
+  }
+});
+
+test('homographs and numbered variants retain their meaning, model and spoken form', () => {
+  const byId = new Map(catalogue.words.map(w => [w.id, w]));
+  for (const [id, word, reading, vi] of [
+    ['L1-0132', '还', 'hái', 'vẫn'], ['L1-0153', '还', 'huán', 'trả'],
+    ['L2-0378', '面', 'miàn', 'mì'], ['L2-0118', '得', 'de', 'trợ từ'],
+    ['L2-0115', '得', 'dé', 'đạt'], ['L4-0172', '得', 'děi', 'phải'],
+    ['L7-0881', '丁', 'dīng', 'hạt lựu'], ['L7-4556', '销', 'xiāo', 'bán'],
+    ['L7-3014', '拧', 'níng', 'vắt'], ['L7-3017', '拧', 'nǐng', 'vặn'],
+    ['L7-2087', '结果', 'jiēguǒ', 'quả'], ['L7-5499', '传', 'zhuàn', 'tiểu sử'],
+  ]) {
+    const w = byId.get(id);
+    assert.deepEqual([w.word, w.reading], [word, reading], id);
+    assert.ok(w.vi.includes(vi), id);
+  }
+  assert.notEqual(byId.get('L1-0132').examples[0].zh, byId.get('L1-0153').examples[0].zh);
+  assert.ok(Journey.search(catalogue.words, 1, '有些').some(w => w.id === 'L1-0445'));
+});
+
+test('hourly schedule reaches every entry exactly once before repeating, with no overnight skips', () => {
+  for (let level = 1; level <= 7; level++) {
+    const deck = Journey.search(catalogue.words, level, '');
+    const pick = (i, min = 0) => Journey.hourlyCard(deck, new Date(2026, 11, 17 + Math.floor(i / 16), 7 + i % 16, min));
+    const seen = new Set();
+    for (let i = 0; i < deck.length; i++) {
+      assert.equal(pick(i), pick(i, 59));
+      seen.add(pick(i).id);
+    }
+    assert.equal(seen.size, deck.length);
+    assert.equal(pick(deck.length), pick(0));
+    assert.equal(Journey.hourlyCard(deck, new Date(2026, 11, 18, 6, 59)), pick(15));
+    assert.notEqual(pick(16), pick(15));
+  }
+  assert.equal(Journey.hourlyCard([]), null);
+  assert.throws(() => Journey.hourlyCard([{}], new Date(), 20, 6), RangeError);
 });

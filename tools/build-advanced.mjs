@@ -14,6 +14,7 @@ const lessonGlossaries = new Map();
 for (const entry of catalogue.words) {
   for (const form of entry.hanzi.split('|')) catalogueByHanzi.set(form, entry);
   for (const example of entry.examples || []) {
+    if (!example.lessonId) continue; // Standalone word card, not an extra lesson.
     if (!lessonGlossaries.has(example.lessonId)) lessonGlossaries.set(example.lessonId, []);
     const { vi, zh, translation } = example;
     lessonGlossaries.get(example.lessonId).push({ id: entry.id, hanzi: entry.hanzi, pinyin: entry.pinyin, vi, zh, translation });

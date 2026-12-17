@@ -40,7 +40,18 @@
     const band = Number(level) >= 7 ? '7-9' : String(level);
     const q = normalize(query).trim();
     return words.filter((w) => w.band === band && (!withMeaning || w.vi) && (!savedIds || savedIds.has(w.id))
-      && (!q || normalize(`${w.hanzi} ${w.pinyin} ${w.vi}`).includes(q) || w.examples?.some((example) => normalize(example.vi).includes(q))));
+      && (!q || normalize(`${w.hanzi} ${w.pinyin} ${w.vi} ${w.word || ""} ${w.reading || ""}`).includes(q) || w.examples?.some((example) => example.vi && normalize(example.vi).includes(q))));
   }
-  return { places, get, canSelect, enrich, search };
+  // Civil hours keep the card stable through reloads and timezone offset changes.
+  // Overnight, keep the last active card instead of skipping unseen words.
+  function hourlyCard(deck, now = new Date(), start = 7, end = 22) {
+    if (!deck.length) return null;
+    if (![start, end].every(Number.isInteger) || start < 0 || end > 23 || start > end) {
+      throw new RangeError('Invalid learning hours');
+    }
+    const day = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000;
+    const slot = day * (end - start + 1) + Math.min(end, Math.max(start - 1, now.getHours())) - start;
+    return deck[((slot % deck.length) + deck.length) % deck.length];
+  }
+  return { places, get, canSelect, enrich, search, hourlyCard };
 });

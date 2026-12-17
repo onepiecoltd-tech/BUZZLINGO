@@ -143,7 +143,7 @@
         save();
       },
       setCatalogBookmark(id, saved) {
-        if (!/^L7-\d{4}$/.test(id)) return false;
+        if (!/^L[1-7]-\d{4}$/.test(id)) return false;
         const previous = state.catalogBookmarks?.[id];
         if (!!previous?.saved === saved) return false;
         const at = Math.max(now(), (previous?.at ?? -1) + 1);

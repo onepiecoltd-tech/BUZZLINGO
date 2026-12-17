@@ -12,11 +12,13 @@ import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private JSONObject word;
+    private Bookmarks bookmarks;
     private MediaPlayer player;
     private TextView detail, status;
     private Button favorite;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        bookmarks=new Bookmarks(this);
         ScrollView scroll=new ScrollView(this); LinearLayout body=new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL); body.setPadding(36,48,36,48); scroll.setFillViewport(true); scroll.addView(body);
         body.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(36,48+insets.getSystemWindowInsetTop(),36,48+insets.getSystemWindowInsetBottom()); return insets;});
@@ -30,8 +32,10 @@ public final class MainActivity extends Activity {
         detail=new TextView(this); detail.setTextSize(24); body.addView(detail);
         Button listen=new Button(this); listen.setText("Nghe phát âm"); body.addView(listen); listen.setOnClickListener(v->play(1f));
         Button slow=new Button(this); slow.setText("Nghe chậm"); body.addView(slow); slow.setOnClickListener(v->play(.65f));
-        favorite=new Button(this); body.addView(favorite); favorite.setOnClickListener(v->{if(word!=null){String key="saved."+word.optString("id"); var p=getSharedPreferences("widget",0); p.edit().putBoolean(key,!p.getBoolean(key,false)).apply(); render();}});
+        favorite=new Button(this); body.addView(favorite); favorite.setOnClickListener(v->{if(word!=null)try{bookmarks.toggle(word.getString("id"));render();}catch(Exception e){status.setText("Không lưu được từ.");}});
         status=new TextView(this); body.addView(status);
+        Button list=new Button(this);list.setText("Ôn từ đã lưu");body.addView(list);list.setOnClickListener(v->showSaved());
+        Button exchange=new Button(this);exchange.setText("Đồng bộ từ đã lưu");body.addView(exchange);exchange.setOnClickListener(v->showExchange());
         TextView hint=new TextView(this); hint.setText("Nhấn giữ màn hình chính → Widget → BUZZLINGO.\nBản ghi có sẵn offline. Giờ làm mới do Android quản lý."); body.addView(hint);
         Button credits=new Button(this); credits.setText("Nguồn dữ liệu HSK"); body.addView(credits); credits.setOnClickListener(v->{try(java.io.InputStream in=getAssets().open("shared/HSK-CARDS-CREDITS.txt")){java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream(); byte[] b=new byte[2048];int n;while((n=in.read(b))!=-1)out.write(b,0,n);new android.app.AlertDialog.Builder(this).setTitle("Nguồn dữ liệu").setMessage(out.toString("UTF-8")).setPositiveButton("Đóng",null).show();}catch(Exception e){status.setText("Không đọc được nguồn dữ liệu.");}});
         open(getIntent());
@@ -56,7 +60,28 @@ public final class MainActivity extends Activity {
     private void render(){
         if(word==null)return;
         detail.setText(word.optString("hanzi")+"\n"+word.optString("pinyin")+"\n"+word.optString("vi")+"\n\n"+word.optString("example")+"\n"+word.optString("translation"));
-        favorite.setText(getSharedPreferences("widget",0).getBoolean("saved."+word.optString("id"),false)?"★ Đã lưu từ":"☆ Lưu từ");
+        try{favorite.setText(bookmarks.saved(word.getString("id"))?"★ Đã lưu từ":"☆ Lưu từ");}catch(Exception e){favorite.setText("☆ Lưu từ");}
+    }
+    private void showSaved(){
+        try{
+            java.util.List<JSONObject> saved=bookmarks.savedWords();
+            if(saved.isEmpty()){status.setText("Chưa có từ đã lưu.");return;}
+            String[] labels=new String[saved.size()];
+            for(int i=0;i<saved.size();i++){JSONObject w=saved.get(i);labels[i]=w.optString("hanzi")+" · "+w.optString("pinyin")+" · "+w.optString("vi");}
+            new android.app.AlertDialog.Builder(this).setTitle("Từ đã lưu").setItems(labels,(dialog,index)->{stop();word=saved.get(index);render();}).setNegativeButton("Đóng",null).show();
+        }catch(Exception e){status.setText("Không đọc được từ đã lưu.");}
+    }
+    private void showExchange(){
+        EditText input=new EditText(this); input.setMinLines(5);input.setMaxLines(9);
+        input.setHint("Dán dữ liệu từ BUZZLINGO web");input.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE|android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle("Đồng bộ từ đã lưu").setMessage("Sao chép dữ liệu qua web hoặc dán dữ liệu đã xuất từ web. Chỉ trao đổi từ đã lưu.").setView(input).setPositiveButton("Nhập và gộp",null).setNeutralButton("Xuất dữ liệu",null).setNegativeButton("Đóng",null).create();
+        dialog.setOnShowListener(v->{
+            dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(b->{try{input.setText(bookmarks.exportText());input.selectAll();}catch(Exception e){input.setError("Không xuất được dữ liệu.");}});
+            dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(b->{
+                try{int count=bookmarks.importText(input.getText().toString());render();status.setText("Đã gộp "+count+" trạng thái từ.");dialog.dismiss();}
+                catch(Exception e){input.setError("Dữ liệu không hợp lệ. Không có thay đổi.");}
+            });
+        });dialog.show();
     }
     private void play(float speed){
         if(word==null)return;stop();

@@ -460,6 +460,23 @@
     const button = event.target.closest('[data-bookmark]');
     if (button) toggleCatalogBookmark(button.dataset.bookmark, button);
   });
+  $('#widgetBookmarksExport').onclick = () => {
+    const box = $('#widgetBookmarksText');
+    box.value = B.WidgetBookmarks.encode(store.state.catalogBookmarks);
+    box.focus(); box.select();
+    $('#widgetBookmarksStatus').textContent = 'Đã tạo dữ liệu. Sao chép nội dung sang ứng dụng widget.';
+  };
+  $('#widgetBookmarksImport').onclick = () => {
+    const status = $('#widgetBookmarksStatus');
+    if (!catalog) { status.textContent = 'Mở kho từ trước khi nhập.'; return; }
+    try {
+      const records = B.WidgetBookmarks.decode($('#widgetBookmarksText').value, new Set(catalog.words.map(w => w.id)));
+      if (!window.confirm('Gộp từ đã lưu vào hồ sơ hiện tại? Trạng thái mới hơn sẽ được giữ.')) return;
+      const changed = store.importCatalogBookmarks(records);
+      renderCatalog(); updateCatalogDrillSave();
+      status.textContent = changed ? (store.isPersistent() ? 'Đã gộp ' + changed + ' trạng thái từ. Nếu đã đăng nhập, web sẽ đồng bộ theo cơ chế hiện có.' : 'Đã gộp trong phiên hiện tại, nhưng trình duyệt không lưu bền vững. Hãy giữ bản xuất.') : 'Không có thay đổi mới.';
+    } catch (e) { status.textContent = e.message || 'Không nhập được dữ liệu.'; }
+  };
   $('#loadCatalog').onclick = async () => {
     if (catalogLoading) return;
     if (catalog) { $('#catalogControls').hidden = false; $('#catalogSearch').focus(); return; }

@@ -6,9 +6,17 @@ struct Word: Codable, Identifiable {
 }
 
 enum Catalog {
+    #if PERSONAL_EDITION
+    static let pickerTitle = "Cấp HSK trong ứng dụng"
+    static let urlScheme = "buzzlingo-personal"
+    static var settings: UserDefaults { .standard }
+    #else
+    static let pickerTitle = "Cấp HSK trên widget"
+    static let urlScheme = "buzzlingo-widget"
     static let suite = "group.com.buzzlingo.widget"
-    static let bands = ["all", "1", "2", "3", "4", "5", "6", "7-9"]
     static var settings: UserDefaults { UserDefaults(suiteName: suite) ?? .standard }
+    #endif
+    static let bands = ["all", "1", "2", "3", "4", "5", "6", "7-9"]
     static var band: String { settings.string(forKey: "band") ?? "all" }
     static let words: [Word] = {
         guard let url = Bundle.main.url(forResource: "catalog", withExtension: "json", subdirectory: "shared"),
@@ -30,6 +38,6 @@ enum Catalog {
         return UIImage(contentsOfFile: url.path)
     }
     static func link(_ word: Word?, _ action: String = "open") -> URL {
-        URL(string: "buzzlingo-widget://word/\(word?.id ?? "current")/\(action)")!
+        URL(string: "\(urlScheme)://word/\(word?.id ?? "current")/\(action)")!
     }
 }

@@ -16,17 +16,28 @@ if platform == "android":
     assert {"AndroidManifest.xml", "classes.dex"}.issubset(names)
     read = lambda p: apk.read("assets/" + p)
     audio_names = {p.removeprefix("assets/audio/") for p in names if p.startswith("assets/audio/") and p.endswith(".mp3")}
-elif platform == "ios":
+elif platform in ("ios", "ios-personal"):
     assert output.is_dir()
     info = plistlib.loads((output / "Info.plist").read_bytes())
-    assert info["CFBundleIdentifier"] == "com.buzzlingo.widget"
+    expected_id = "com.buzzlingo.personal" if platform == "ios-personal" else "com.buzzlingo.widget"
+    assert info["CFBundleIdentifier"] == expected_id
+    if platform == "ios-personal":
+        assert info["CFBundleSupportedPlatforms"] == ["iPhoneOS"]
+        assert info["MinimumOSVersion"] == "17.0"
+        assert any("buzzlingo-personal" in item["CFBundleURLSchemes"] for item in info["CFBundleURLTypes"])
+        assert not (output / "embedded.mobileprovision").exists()
     assert (output / info["CFBundleExecutable"]).is_file()
     extensions = list((output / "PlugIns").glob("*.appex"))
     assert len(extensions) == 1, "Expected embedded WidgetKit extension"
     ext_info = plistlib.loads((extensions[0] / "Info.plist").read_bytes())
+    assert ext_info["CFBundleIdentifier"] == expected_id + ".hourly"
+    if platform == "ios-personal":
+        assert ext_info["CFBundleSupportedPlatforms"] == ["iPhoneOS"]
+        assert not (extensions[0] / "embedded.mobileprovision").exists()
     assert ext_info["NSExtension"]["NSExtensionPointIdentifier"] == "com.apple.widgetkit-extension"
     assert (extensions[0] / ext_info["CFBundleExecutable"]).is_file()
-    assert (extensions[0] / "shared/catalog.json").is_file(), "Missing widget catalogue"
+    for name in ("catalog.json", "bap.png", "blu.png"):
+        assert (extensions[0] / "shared" / name).read_bytes() == (output / "shared" / name).read_bytes(), f"Widget resource mismatch: {name}"
     assert not (extensions[0] / "audio").exists(), "Widget should not duplicate large audio bank"
     read = lambda p: (output / p).read_bytes()
     audio_names = {p.name for p in (output / "audio").glob("*.mp3")}

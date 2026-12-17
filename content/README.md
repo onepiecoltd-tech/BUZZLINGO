@@ -1,4 +1,12 @@
-# Nội dung HSK 3.0 (cấp 1–6)
+# Nội dung HSK 3.0 (cấp 1–9)
+
+## Kho từ và thẻ mỗi giờ
+
+Sửa thẻ theo mã gốc trong `cards/hsk1.tsv` đến `cards/hsk7.tsv`. Tệp cuối dùng chung cho HSK 7–9. Giữ nguyên mã kể cả khi chữ Hán trùng nhau. Mỗi thẻ cần có từ, cách đọc, nghĩa, ví dụ tối đa 16 ký tự có chứa từ, pinyin của câu, bản dịch và nguồn. Kiểm tra [nguồn dữ liệu](../dist/content/HSK-CARDS-CREDITS.txt) trước khi sửa cột `source` hoặc `gloss`.
+
+Chạy `npm run build:catalog`, `npm run build:advanced` rồi `npm test`. Lưu cả bảng đã sửa và `dist/content/hsk-catalog.json`. Xem [thông tin về kho từ](../docs/hsk9-journey.md) để biết cách phân cấp và tính giờ đổi thẻ.
+
+## Bài học HSK 1–6
 
 Mọi nội dung học nằm ở đây, tách khỏi giao diện. `tools/build-content.mjs` đọc các file này, kiểm tra, rồi sinh gói `dist/content/hsk{1..6}.js` mà app nạp.
 

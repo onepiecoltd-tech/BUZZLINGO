@@ -203,7 +203,7 @@
     if (id !== 'street') street.leave();
     if (id === 'review') reviewGame.enter(streetLevel || profile().hskLevel);
     else reviewGame.leave();
-    if (id !== 'path') closeCatalogDrill();
+    if (id !== 'path') { closeCatalogDrill(); clearTimeout(hourlyTimer); }
     screens.forEach((s) => s.classList.toggle('active', s.id === id));
     const navId = ['blueprint', 'connections'].includes(id) ? 'me' : ['sounds', 'speaking'].includes(id) ? 'home' : id === 'street' ? 'path' : id;
     navBtns.forEach((n) => { const on = n.dataset.screen === navId; n.classList.toggle('active', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
@@ -313,8 +313,9 @@
 
   let pathLevel = null; const openUnits = new Set();
   let mapVisible = true, catalog = null, catalogLimit = 40, catalogLoading = false;
-  let catalogDeck = null;
+  let catalogDeck = null, hourlyTimer, catalogAudio = null;
   const closeCatalogDrill = () => {
+    if (catalogAudio) { catalogAudio = null; B.Audio.stop(); }
     if (!catalogDeck) return;
     catalogDeck = null;
     $('#catalogDrill').hidden = true;
@@ -323,6 +324,10 @@
   async function selectJourney(level) {
     if (!B.Journey.canSelect(level)) return;
     closeCatalogDrill();
+    if (catalog && Math.min(pathLevel, 7) !== Math.min(level, 7)) {
+      $('#catalogSearch').value = '';
+      $('#catalogOnlySaved').checked = false;
+    }
     pathLevel = level;
     catalogLimit = 40;
     packErrors.delete(level);
@@ -351,52 +356,108 @@
     $('#toggleMap').setAttribute('aria-expanded', String(mapVisible));
     $('#toggleMap').textContent = mapVisible ? 'Ẩn bản đồ' : 'Hiện bản đồ';
   };
-  const catalogueExampleMarkup = (word) => word.examples?.length ? `<div class="catalog-examples">${word.examples.map((entry) => `<div><small>${esc(entry.lessonTitle)} · ${esc(entry.vi)}</small><p lang="zh-Hans">${esc(entry.zh)}</p><p>${esc(entry.translation)}</p></div>`).join('')}</div>` : '';
+  const listenButton = (text, caption, slow = false) => `<button type="button" class="linkbtn" ${slow ? 'data-slow ' : ''}data-model="${esc(text)}">${caption}</button>`;
+  function catalogueExampleMarkup(word, firstOnly = false) {
+    const entries = firstOnly ? word.examples.slice(0, 1) : word.examples;
+    return `<div class="catalog-examples">${entries.map((entry) => `<div>
+      ${entry.lessonId ? `<small>${esc(entry.lessonTitle)} · ${esc(entry.vi)}</small>` : ''}
+      <p lang="zh-Hans">${esc(entry.zh)}</p>
+      ${entry.py ? `<p class="catalog-py" lang="zh-Latn">${esc(entry.py)}</p>` : ''}
+      <p>${esc(entry.translation)}</p>
+      ${listenButton(entry.zh, 'Nghe câu')}${listenButton(entry.zh, 'Nghe chậm', true)}
+    </div>`).join('')}</div>`;
+  }
+  function showHour() {
+    clearTimeout(hourlyTimer);
+    if (!catalog || document.hidden || !$('#path').classList.contains('active')) return;
+    const now = new Date();
+    const card = B.Journey.hourlyCard(B.Journey.search(catalog.words, pathLevel, ''), now);
+    const area = $('#hourlyCard');
+    if (card && area.dataset.current !== card.id) {
+      area.dataset.current = card.id;
+      area.innerHTML = `<img width="56" height="56" src="assets/${now.getHours() % 2 ? 'bap' : 'blu'}-avatar-128.webp" alt="">
+        <span class="eyebrow">Mỗi giờ một từ · HSK ${card.band.replace('-', '–')}</span>
+        <div><b lang="zh-Hans">${esc(card.word)}</b> <span class="catalog-py">${esc(card.reading)}</span></div>
+        <p>${esc(card.vi)}</p>
+        ${listenButton(card.word, 'Nghe từ')}
+        <button type="button" class="linkbtn" data-bookmark="${card.id}"></button>
+        ${catalogueExampleMarkup(card, true)}
+        <small>Đổi từ mỗi giờ từ 7h đến 22h.</small>`;
+    }
+    if (card) {
+      const saved = isCatalogSaved(card.id), btn = area.querySelector('[data-bookmark]');
+      btn.setAttribute('aria-pressed', String(saved));
+      btn.textContent = saved ? 'Đã lưu' : 'Lưu từ';
+    }
+    const next = new Date(now);
+    next.setHours(now.getHours() + 1, 0, 0, 0);
+    hourlyTimer = setTimeout(showHour, next - now + 50);
+  }
+  document.addEventListener('visibilitychange', showHour);
   const savedCatalogIds = () => new Set(Object.entries(store.state.catalogBookmarks || {})
-    .filter(([, bookmark]) => bookmark.saved).map(([id]) => id));
+    .filter(([id, bookmark]) => bookmark.saved && id.startsWith(`L${Math.min(7, pathLevel || 1)}-`))
+    .map(([id]) => id));
   const isCatalogSaved = (id) => !!store.state.catalogBookmarks?.[id]?.saved;
   function catalogMatches(savedIds = savedCatalogIds()) {
     return B.Journey.search(catalog.words, pathLevel || 1, $('#catalogSearch').value, {
-      withMeaning: pathLevel >= 7 && $('#catalogHasMeaning').checked,
-      savedIds: pathLevel >= 7 && $('#catalogOnlySaved').checked ? savedIds : null,
+      savedIds: $('#catalogOnlySaved').checked ? savedIds : null,
     });
   }
   function renderCatalog() {
     if (!catalog) return;
-    const advanced = pathLevel >= 7, saved = savedCatalogIds();
-    $('#catalogMeaningFilter').hidden = !advanced;
-    $('#catalogSavedFilter').hidden = !advanced;
-    $('#catalogPracticeSaved').hidden = !advanced;
+    const saved = savedCatalogIds();
+    showHour();
+    $('#catalogSavedFilter').hidden = false;
+    $('#catalogPracticeSaved').hidden = false;
     $('#catalogPracticeSaved').disabled = !saved.size;
     $('#catalogPracticeSaved').textContent = saved.size ? `Ôn ${saved.size} từ đã lưu` : 'Ôn từ đã lưu';
     const matches = catalogMatches(saved);
     const shown = matches.slice(0, catalogLimit);
     $('#catalogCount').textContent = `${pathLevel >= 7 ? 'Kho chung HSK 7–9' : `HSK ${pathLevel}`} · ${matches.length.toLocaleString('vi-VN')} kết quả · đang xem ${shown.length}.`;
-    const empty = advanced && $('#catalogOnlySaved').checked && !saved.size
+    const empty = $('#catalogOnlySaved').checked && !saved.size
       ? 'Chưa có từ đã lưu. Bỏ bộ lọc rồi bấm Lưu từ ở mục bạn muốn ôn.'
       : 'Không có kết quả. Hãy đổi từ tìm kiếm hoặc điều chỉnh bộ lọc.';
     $('#catalogResults').innerHTML = shown.length ? shown.map((w) => `<li><div><b lang="zh-Hans">${esc(w.hanzi.replaceAll('|', ' / '))}</b><span>${esc(w.pinyin)}</span>
-      ${advanced ? `<button class="linkbtn" type="button" data-bookmark="${esc(w.id)}" aria-pressed="${saved.has(w.id)}" aria-label="Lưu từ ${esc(w.hanzi)}">${saved.has(w.id) ? 'Đã lưu' : 'Lưu từ'}</button>` : ''}</div>
-      <p>${w.vi ? esc(w.vi) : '<span class="hint">Chưa bổ sung nghĩa Việt</span>'}</p>
-      ${w.examples?.length ? `<details><summary>Ví dụ từ bài học</summary>${catalogueExampleMarkup(w)}</details>` : ''}</li>`).join('') : `<li>${empty}</li>`;
+      ${listenButton(w.word, 'Nghe từ')}
+      <button class="linkbtn" type="button" data-bookmark="${esc(w.id)}" aria-pressed="${saved.has(w.id)}" aria-label="Lưu từ ${esc(w.hanzi)}">${saved.has(w.id) ? 'Đã lưu' : 'Lưu từ'}</button></div>
+      <p>${esc(w.vi)}</p>
+      <details><summary>Ví dụ và phát âm</summary>${catalogueExampleMarkup(w)}</details></li>`).join('') : `<li>${empty}</li>`;
     $('#catalogMore').hidden = matches.length <= catalogLimit;
-    $('#catalogPractice').hidden = pathLevel < 7 || !matches.length;
+    $('#catalogPractice').hidden = !matches.length;
   }
   function toggleCatalogBookmark(id, opener) {
     const saved = !isCatalogSaved(id);
     if (!store.setCatalogBookmark(id, saved)) return;
     renderCatalog();
     updateCatalogDrillSave();
-    if (opener.dataset.bookmark) {
+    if (opener.dataset.bookmark && !opener.closest('#hourlyCard')) {
       const replacement = $('#catalogResults').querySelector(`[data-bookmark="${id}"]`);
       (replacement || $('#catalogOnlySaved')).focus({ preventScroll: true });
     }
     announce(saved ? 'Đã lưu từ.' : 'Đã bỏ lưu từ.');
   }
-  $('#catalogResults').onclick = (event) => {
+  $('#catalogControls').addEventListener('click', async (event) => {
+    const model = event.target.closest('[data-model]');
+    if (model) {
+      const task = { model };
+      catalogAudio = task;
+      const label = model.textContent;
+      model.disabled = true;
+      model.textContent = 'Đang phát…';
+      let ok = false;
+      try { ok = await B.Audio.play({ text: model.dataset.model }, model.hasAttribute('data-slow') ? .65 : .9, { wait: true }); }
+      catch (_) { /* show the same audio warning */ }
+      model.disabled = false;
+      model.textContent = label;
+      if (catalogAudio === task) {
+        catalogAudio = null;
+        if (!ok && model.isConnected) toast('Chưa phát được giọng Mandarin. Hãy thử lại.');
+      }
+      return;
+    }
     const button = event.target.closest('[data-bookmark]');
     if (button) toggleCatalogBookmark(button.dataset.bookmark, button);
-  };
+  });
   $('#loadCatalog').onclick = async () => {
     if (catalogLoading) return;
     if (catalog) { $('#catalogControls').hidden = false; $('#catalogSearch').focus(); return; }
@@ -407,11 +468,11 @@
       const response = await fetch('content/hsk-catalog.json');
       if (!response.ok) throw new Error('catalog');
       const data = await response.json();
-      if (!Array.isArray(data.words) || data.words.length !== 11092) throw new Error('catalog schema');
+      if (!Array.isArray(data.words) || data.words.length !== 11092 || !data.words.every(w => w.word && w.vi && w.examples?.[0]?.py)) throw new Error('catalog schema');
       catalog = data;
       $('#catalogControls').hidden = false;
       $('#loadCatalog').textContent = 'Tìm từ';
-      renderCatalog(); $('#catalogSearch').focus();
+      renderCatalog(); $('#hourlyCard').scrollIntoView({ block: 'nearest' });
     } catch (_) {
       $('#loadCatalog').textContent = 'Thử tải lại';
       toast('Chưa tải được kho từ. Kiểm tra kết nối và thử lại.');
@@ -419,6 +480,7 @@
   };
   function showCatalogCard(index) {
     if (!catalogDeck || index < 0 || index >= catalogDeck.words.length) return;
+    catalogAudio = null;
     B.Audio.stop();
     catalogDeck.index = index;
     catalogDeck.generation++;
@@ -426,7 +488,7 @@
     $('#catalogDrillPosition').textContent = `Từ ${index + 1}/${catalogDeck.words.length} · Nhớ cách đọc trước khi xem pinyin.`;
     $('#catalogDrillWord').textContent = word.hanzi.replaceAll('|', ' / ');
     $('#catalogDrillPinyin').textContent = word.pinyin.replaceAll('|', ' / ');
-    $('#catalogDrillMeaning').textContent = word.vi || 'Mục này chưa có nghĩa tiếng Việt.';
+    $('#catalogDrillMeaning').textContent = word.vi;
     $('#catalogDrillExamples').innerHTML = catalogueExampleMarkup(word);
     $('#catalogDrillAnswer').hidden = true;
     $('#catalogDrillReveal').disabled = false;
@@ -467,7 +529,8 @@
     const deck = catalogDeck;
     if (!deck) return;
     const index = deck.index, generation = deck.generation;
-    const text = deck.words[index].hanzi.split('|')[0];
+    catalogAudio = null;
+    const text = deck.words[index].word;
     const button = $('#catalogDrillAudio');
     button.disabled = true;
     let played = false;
@@ -485,7 +548,6 @@
   };
   const updateCatalogSearch = () => { closeCatalogDrill(); catalogLimit = 40; renderCatalog(); };
   $('#catalogSearch').oninput = updateCatalogSearch;
-  $('#catalogHasMeaning').onchange = updateCatalogSearch;
   $('#catalogOnlySaved').onchange = updateCatalogSearch;
   $('#catalogMore').onclick = () => { catalogLimit += 40; renderCatalog(); };
   const wordsSeen = (lv) => { const seen = new Set(store.state.attempts.map((a) => a.itemId)); store.allCards().forEach((c) => seen.add(c.itemId)); return Object.values(C.items).filter((it) => it.level === lv && it.kind !== 'sentence' && it.kind !== 'name' && !/^c:/.test(it.id) && seen.has(it.id)).length; };

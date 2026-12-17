@@ -1,0 +1,773 @@
+id	word	reading	vi	zh	py	translation	source	gloss
+L2-0001	啊	a	à, nhé, nhỉ (trợ từ cảm thán)	是啊，我去了很久了。	Shì a, wǒ qù le hěn jiǔ le.	Ừ, mình đến lâu rồi.	lesson	buzz
+L2-0002	爱情	àiqíng	tình yêu (đôi lứa)	王太太说你们的爱情很好。	Wáng tàitai shuō nǐmen de àiqíng hěn hǎo.	Bà Vương nói tình cảm hai người rất tốt.	lesson	buzz
+L2-0003	爱人	àiren	vợ / chồng	我爱人很关心我，她天天照顾家里。	Wǒ àiren hěn guānxīn wǒ, tā tiān tiān zhàogu jiālǐ.	Vợ mình rất quan tâm mình, ngày nào cô ấy cũng chăm lo nhà cửa.	lesson	buzz
+L2-0004	安静	ānjìng	yên tĩnh	那儿的乡下特别安静。	Nàr de xiāng xià tèbié ānjìng.	Vùng quê ở đó đặc biệt yên tĩnh.	lesson	buzz
+L2-0005	安全	ānquán	an toàn	请乘客们系好安全带。	Qǐng chéngkè men jì hǎo ānquán dài.	Xin các hành khách thắt dây an toàn.	lesson	buzz
+L2-0006	白色	báisè	màu trắng	黑色的没有了，白色的有。	Hēisè de méiyǒu le, báisè de yǒu.	Màu đen hết rồi, màu trắng thì có.	lesson	buzz
+L2-0007	班长	bānzhǎng	lớp trưởng	我们还要选一个班长。	Wǒmen hái yào xuǎn yí gè bānzhǎng.	Mình còn phải bầu một lớp trưởng nữa.	lesson	buzz
+L2-0008	办	bàn	làm, giải quyết	这件事情你办完了吗？	Zhè jiàn shìqing nǐ bàn wán le ma?	Việc này bạn làm xong chưa?	lesson	buzz
+L2-0009	办法	bànfǎ	cách, biện pháp	公司有没有应急的办法？	Gōngsī yǒu méiyǒu yìngjí de bànfǎ?	Công ty có cách ứng phó khẩn cấp không?	lesson	buzz
+L2-0010	办公室	bàngōngshì	văn phòng	我们的办公室在十层。	Wǒmen de bàngōngshì zài shí céng.	Văn phòng tụi mình ở tầng mười.	lesson	buzz
+L2-0011	半夜	bànyè	nửa đêm	他半夜回家。	Tā bànyè huíjiā.	Nửa đêm anh ấy mới về nhà.	lesson	buzz
+L2-0012	帮助	bāngzhù	giúp đỡ; sự giúp đỡ	同学们应该互相帮助。	Tóngxué men yīnggāi hùxiāng bāngzhù.	Bạn học nên giúp đỡ lẫn nhau.	lesson	buzz
+L2-0013	饱	bǎo	no	吃饱了！我吃了二十个饺子。	Chī bǎo le! Wǒ chī le èr shí gè jiǎozi.	No rồi! Mình ăn hai mươi cái sủi cảo.	lesson	buzz
+L2-0014	报名	bàomíng	đăng ký	明年我想报名高级班。	Míngnián wǒ xiǎng bàomíng gāojí bān.	Năm sau mình muốn đăng ký lớp cao cấp.	lesson	buzz
+L2-0015	报纸	bàozhǐ	báo (giấy)	在报纸上。还有，你有一封信。	Zài bàozhǐ shàng. Háiyǒu, nǐ yǒu yì fēng xìn.	Trên báo. Còn nữa, bạn có một bức thư.	lesson	buzz
+L2-0016	北方	běifāng	miền bắc, phương bắc	你喜欢北方还是南方？	Nǐ xǐhuan běifāng háishi nánfāng?	Bạn thích miền bắc hay miền nam?	lesson	buzz
+L2-0017	背	bèi	học thuộc lòng	我会背这首诗。	Wǒhuì bèi zhè shǒu shī.	Tôi thuộc bài thơ này.	original	buzz
+L2-0018	比如	bǐrú	ví dụ như	我喜欢中国菜，比如饺子。	Wǒ xǐhuan Zhōngguó cài, bǐrú jiǎozi.	Tôi thích món Trung Quốc, ví dụ như sủi cảo.	lesson	buzz
+L2-0019	比如说	bǐrú shuō	ví dụ như là	我爱吃水果，比如说苹果。	Wǒ ài chīshuǐguǒ, bǐrúshuō píngguǒ.	Mình thích ăn hoa quả, ví dụ như táo.	original	buzz
+L2-0020	笔	bǐ	bút	这个字的第一笔是横。	Zhè gè zì de dì yī bǐ shì héng.	Nét đầu tiên của chữ này là nét ngang.	lesson	buzz
+L2-0021	笔记	bǐjì	ghi chép, vở ghi	请看黑板，在笔记本上写笔记。	Qǐng kàn hēibǎn, zài bǐjìběn shàng xiě bǐjì.	Hãy nhìn bảng, ghi chép vào sổ.	lesson	buzz
+L2-0022	笔记本	bǐjìběn	sổ ghi chép; máy tính xách tay	请看黑板，在笔记本上写笔记。	Qǐng kàn hēibǎn, zài bǐjìběn shàng xiě bǐjì.	Hãy nhìn bảng, ghi chép vào sổ.	lesson	buzz
+L2-0023	必须	bìxū	phải, bắt buộc	明天有考试，你必须来。	Míngtiān yǒu kǎoshì, nǐ bìxū lái.	Mai có bài thi, em phải đến.	lesson	buzz
+L2-0024	边	biān	cạnh, bên	河边有很多沙子吧？	Hé biān yǒu hěn duō shāzi ba?	Bờ sông có nhiều cát nhỉ?	lesson	buzz
+L2-0025	变	biàn	thay đổi, biến	你变了！你的汉语好多了。	Nǐ biàn le! Nǐ de Hànyǔ hǎoduō le.	Bạn thay đổi rồi! Tiếng Trung của bạn tốt hơn nhiều.	lesson	buzz
+L2-0026	变成	biànchéng	biến thành, trở thành	展望未来，我们要把共识变成行动。	Zhǎnwàng wèilái, wǒmen yào bǎ gòngshí biàn chéng xíngdòng.	Hướng tới tương lai, chúng ta cần biến đồng thuận thành hành động.	lesson	buzz
+L2-0027	遍	biàn	lượt, lần (từ đầu đến cuối)	这个课文我读了三遍。	Zhè gè kèwén wǒ dú le sān biàn.	Bài khoá này tôi đã đọc ba lượt.	lesson	buzz
+L2-0028	表	biǎo	biểu, bảng; đồng hồ đeo tay	这是我们的时间表。	Zhè shì wǒmen de shíjiān biǎo.	Đây là thời gian biểu của chúng tôi.	lesson	buzz
+L2-0029	表示	biǎoshì	biểu thị, bày tỏ	他点头表示可以。	Tā diǎntóu biǎoshì kěyǐ.	Anh ấy gật đầu ý nói được.	lesson	buzz
+L2-0030	不错	bùcuò	không tệ, khá tốt	我尝尝……真的不错！	Wǒ cháng cháng…… Zhēnde búcuò!	Để mình nếm… ngon thật!	lesson	buzz
+L2-0031	不但	bùdàn	không những	这里不但菜好吃，而且不贵。	Zhèlǐ búdàn cài hǎochī, érqiě bú guì.	Ở đây không những ngon mà còn không đắt.	lesson	buzz
+L2-0032	不够	bùgòu	không đủ	我的袜子也不够暖和。	Wǒ de wàzi yě búgòu nuǎnhuo.	Tất của con cũng không đủ ấm.	lesson	buzz
+L2-0033	不过	bùguò	nhưng mà; chỉ	不过诗歌也值得欣赏。	Búguò shīgē yě zhíde xīnshǎng.	Nhưng thơ ca cũng đáng thưởng thức.	lesson	buzz
+L2-0034	不太	bù tài	không … lắm	不太重，已经出院了。	Bútài zhòng, yǐjīng chūyuàn le.	Không nặng lắm, đã ra viện rồi.	lesson	buzz
+L2-0035	不要	bùyào	đừng; không muốn	您要不要买一份保险？	Nín yào búyào mǎi yí fèn bǎoxiǎn?	Anh có muốn mua một gói bảo hiểm không?	lesson	buzz
+L2-0036	不好意思	bù hǎoyìsi	ngại quá, xin lỗi	我不好意思求你帮忙。	Wǒ bùhǎoyìsi qiú nǐ bāngmáng.	Mình ngại nhờ bạn giúp lắm.	lesson	buzz
+L2-0037	不久	bùjiǔ	không lâu	不久就能到北京了。	Bùjiǔ jiù néng dào Běijīng le.	Chẳng bao lâu nữa là đến Bắc Kinh rồi.	lesson	buzz
+L2-0038	不满	bùmǎn	bất mãn, không hài lòng	他对这个结果很不满。	Tā duì zhège jiéguǒ hěn bùmǎn.	Ông khá không hài lòng với kết quả.	hsk3-01053	buzz
+L2-0039	不如	bùrú	không bằng	我不如你，我只有八十分。	Wǒ bùrú nǐ, wǒ zhǐ yǒu bā shífēn.	Mình không bằng bạn, mình chỉ được tám mươi.	lesson	buzz
+L2-0040	不少	bù shǎo	không ít, nhiều	他有不少朋友。	Tā yǒu bùshǎo péngyou.	Anh ấy có không ít bạn bè.	lesson	buzz
+L2-0041	不同	bù tóng	khác nhau	不同的人站在不同的立场。	Bùtóng de rén zhàn zài bùtóng de lìchǎng.	Người khác nhau đứng ở lập trường khác nhau.	lesson	buzz
+L2-0042	不行	bùxíng	không được	可是什么理由都不行。	Kěshì shénme lǐyóu dōu bùxíng.	Nhưng lý do gì cũng không được.	lesson	buzz
+L2-0043	不一定	bùyīdìng	chưa chắc	不一定。汉字越学越难。	Bùyídìng. Hànzì yuè xué yuè nán.	Chưa chắc. Chữ Hán càng học càng khó.	lesson	buzz
+L2-0044	不一会儿	bù yīhuìr	chẳng mấy chốc	不一会儿，他就来了。	Bùyíhuìr, tā jiù lái le.	Chẳng mấy chốc anh ấy đã đến.	lesson	buzz
+L2-0045	部分	bùfen	phần, bộ phận	每部分都有含义吗？	Měi bùfen dōu yǒu hányì ma?	Mỗi phần đều có ý nghĩa ạ?	lesson	buzz
+L2-0046	才	cái	mới (muộn hơn dự kiến); chỉ	你才找到！快上车吧。	Nǐ cái zhǎodào! Kuài shàngchē ba.	Giờ bạn mới tìm thấy! Lên tàu nhanh đi.	lesson	buzz
+L2-0047	菜单	càidān	thực đơn	请给我们看一下儿菜单。	Qǐng gěi wǒmen kàn yíxiàr càidān.	Cho chúng tôi xem thực đơn.	lesson	buzz
+L2-0048	参观	cānguān	tham quan	明天我们去参观大学吧。	Míngtiān wǒmen qù cānguān dàxué ba.	Mai mình đi tham quan trường đại học nhé.	lesson	buzz
+L2-0049	参加	cānjiā	tham gia	我也想参加救灾活动。	Wǒ yě xiǎng cānjiā jiùzāi huódòng.	Mình cũng muốn tham gia hoạt động cứu trợ.	lesson	buzz
+L2-0050	草	cǎo	cỏ	天很蓝，草很绿。	Tiān hěn lán, cǎo hěn lǜ.	Trời rất xanh, cỏ rất xanh.	lesson	buzz
+L2-0051	草地	cǎodì	bãi cỏ	孩子们在草地上玩。	Háizimen zài cǎodì shàng wán.	Bọn trẻ đang chơi trên cỏ.	hsk3-00548	buzz
+L2-0052	层	céng	tầng, lớp	我们的办公室在十层。	Wǒmen de bàngōngshì zài shí céng.	Văn phòng tụi mình ở tầng mười.	lesson	buzz
+L2-0053	查	chá	tra, kiểm tra	我在手机上查一下路线。	Wǒ zài shǒujī shàng chá yí xià lùxiàn.	Mình tra lộ trình trên điện thoại.	lesson	buzz
+L2-0054	差不多	chàbuduō	gần như, xấp xỉ	加油！我们差不多到了！	Jiāyóu! Wǒmen chàbuduō dào le!	Cố lên! Mình gần đến rồi!	lesson	buzz
+L2-0055	长	cháng	dài	这条路很长。	Zhè tiáo lù hěn cháng.	Con đường này rất dài.	original	buzz
+L2-0056	常见	cháng jiàn	thường gặp	常见的词语我都想记住。	Chángjiàn de cíyǔ wǒ dōu xiǎng jìzhu.	Những từ ngữ thường gặp mình đều muốn nhớ.	lesson	buzz
+L2-0057	常用	cháng yòng	thường dùng	这个词有两个音节，很常用。	Zhè gè cí yǒu liǎng gè yīnjié, hěn chángyòng.	Từ này có hai âm tiết, rất thường dùng.	lesson	buzz
+L2-0058	场	chǎng	trận, buổi; sân, bãi	上半场我们领先两分。	Shàng bàn chǎng wǒmen lǐngxiān liǎng fēn.	Hiệp một bọn mình dẫn trước hai điểm.	lesson	buzz
+L2-0059	超过	chāoguò	vượt quá	我的分数超过了九十！	Wǒ de fēnshù chāoguò le jiǔ shí!	Điểm của mình vượt chín mươi rồi!	lesson	buzz
+L2-0060	超市	chāoshì	siêu thị	这个超市有各种商品。	Zhè gè chāoshì yǒu gèzhǒng shāngpǐn.	Siêu thị này có đủ loại hàng hoá.	lesson	buzz
+L2-0061	车辆	chēliàng	xe cộ	现在路上车辆太多，交通不好。	Xiànzài lùshang chēliàng tài duō, jiāotōng bù hǎo.	Bây giờ trên đường nhiều xe quá, giao thông không tốt.	lesson	buzz
+L2-0062	称	chēng	gọi là; cân	大家称它“汉语日”。	"Dàjiā chēng tā ""Hànyǔ rì""."	Mọi người gọi nó là “Ngày tiếng Trung”.	lesson	buzz
+L2-0063	成	chéng	thành, trở thành	困难也可以转化成机会。	Kùnnan yě kěyǐ zhuǎnhuà chéng jīhuì.	Khó khăn cũng có thể chuyển hoá thành cơ hội.	lesson	buzz
+L2-0064	成绩	chéngjì	thành tích, điểm số	你取得了很好的成绩。	Nǐ qǔdé le hěn hǎo de chéngjì.	Bạn đạt thành tích rất tốt.	lesson	buzz
+L2-0065	成为	chéngwéi	trở thành	我想成为一个汉语老师。	Wǒ xiǎng chéngwéi yí gè Hànyǔ lǎoshī.	Mình muốn trở thành giáo viên tiếng Trung.	lesson	buzz
+L2-0066	重复	chóngfù	lặp lại	你要多练习，多重复。	Nǐ yào duō liànxí, duō chóngfù.	Bạn phải luyện nhiều, lặp lại nhiều.	lesson	buzz
+L2-0067	重新	chóngxīn	lại từ đầu	这个练习我写错了，要重新写一下。	Zhè gè liànxí wǒ xiě cuò le, yào chóngxīn xiě yí xià.	Bài tập này mình viết sai rồi, phải viết lại một lần.	lesson	buzz
+L2-0068	出发	chūfā	xuất phát	你们什么时候出发？	Nǐmen shénme shíhou chūfā?	Khi nào các bạn xuất phát?	lesson	buzz
+L2-0069	出国	chūguó	ra nước ngoài	我要出国旅行，去中国。	Wǒ yào chūguó lǚxíng, qù Zhōngguó.	Mình sẽ ra nước ngoài du lịch, đi Trung Quốc.	lesson	buzz
+L2-0070	出口	chūkǒu	lối ra; xuất khẩu	入口在大门那边，这里是出口。	Rùkǒu zài dàmén nàbian, zhèlǐ shì chūkǒu.	Lối vào ở phía cổng chính, đây là lối ra.	lesson	buzz
+L2-0071	出门	chūmén	ra ngoài, ra khỏi nhà	今天刮大风，出门要小心。	Jīntiān guā dà fēng, chūmén yào xiǎoxīn.	Hôm nay gió to, ra ngoài phải cẩn thận.	lesson	buzz
+L2-0072	出生	chūshēng	sinh ra	你是在中国出生的吗？	Nǐ shì zài Zhōngguó chūshēng de ma?	Bạn sinh ra ở Trung Quốc à?	lesson	buzz
+L2-0073	出现	chūxiàn	xuất hiện	我的电脑出现了问题。	Wǒ de diànnǎo chūxiàn le wèntí.	Máy tính mình có vấn đề.	lesson	buzz
+L2-0074	出院	chūyuàn	ra viện	不太重，已经出院了。	Bútài zhòng, yǐjīng chūyuàn le.	Không nặng lắm, đã ra viện rồi.	lesson	buzz
+L2-0075	出租	chūzū	cho thuê	我想出租我的房子。	Wǒ xiǎng chūzū wǒ de fángzi.	Tôi muốn cho thuê nhà.	lesson	buzz
+L2-0076	出租车	chūzūchē	xe taxi	请记下出租车的车号。	Qǐng jì xià chūzūchē de chēhào.	Hãy ghi lại số xe taxi.	lesson	buzz
+L2-0077	船	chuán	thuyền, tàu thuỷ	最后从码头坐船返回。	Zuìhòu cóng mǎtóu zuò chuán fǎnhuí.	Cuối cùng đi thuyền từ bến tàu quay về.	lesson	buzz
+L2-0078	吹	chuī	thổi	衣服被风吹到地上了。	Yīfu bèi fēng chuī dào dìshang le.	Quần áo bị gió thổi xuống đất.	lesson	buzz
+L2-0079	春节	Chūnjié	Tết Nguyên đán	越南人也过春节吗？	Yuènán rén yě guò Chūnjié ma?	Người Việt Nam cũng ăn Tết à?	lesson	buzz
+L2-0080	春天	chūntiān	mùa xuân	这种植物春天开花。	Zhè zhǒng zhíwù chūntiān kāihuā.	Loài cây này nở hoa vào mùa xuân.	lesson	buzz
+L2-0081	词	cí	từ	这个词的读音是什么？	Zhè gè cí de dúyīn shì shénme?	Cách đọc của từ này là gì?	lesson	buzz
+L2-0082	词典	cídiǎn	từ điển	你可以查词典。	Nǐ kěyǐ chá cídiǎn.	Bạn có thể tra từ điển.	lesson	buzz
+L2-0083	词语	cíyǔ	từ ngữ	常见的词语我都想记住。	Chángjiàn de cíyǔ wǒ dōu xiǎng jìzhu.	Những từ ngữ thường gặp mình đều muốn nhớ.	lesson	buzz
+L2-0084	从小	cóngxiǎo	từ nhỏ	保护环境要从小事做起。	Bǎohù huánjìng yào cóngxiǎo shì zuò qǐ.	Bảo vệ môi trường phải bắt đầu từ việc nhỏ.	lesson	buzz
+L2-0085	答应	dāying	đồng ý, nhận lời	他答应了我的请求。	Tā dāying le wǒ de qǐngqiú.	Anh ấy đã đồng ý lời đề nghị của tôi.	lesson	buzz
+L2-0086	打工	dǎgōng	làm thêm	我以前在饭店打工。	Wǒ yǐqián zài fàndiàn dǎgōng.	Trước đây mình làm thêm ở nhà hàng.	lesson	buzz
+L2-0087	打算	dǎsuàn	dự định	他打算报考北京大学。	Tā dǎsuàn bàokǎo Běijīng dàxué.	Cậu ấy định đăng ký thi Đại học Bắc Kinh.	lesson	buzz
+L2-0088	打印	dǎyìn	in (tài liệu)	可以帮我打印这个吗？	Kěyǐ bāng wǒ dǎyìn zhè gè ma?	Bạn in giúp mình cái này được không?	lesson	buzz
+L2-0089	大部分	dàbùfen	phần lớn	大部分是农民。	Dàbùfen shì nóngmín.	Phần lớn là nông dân.	lesson	buzz
+L2-0090	大大	dàdà	rất nhiều, hết sức	他的帮助大大方便了我们。	Tā de bāngzhù dàdà fāngbiànle wǒmen.	Anh ấy đã giúp chúng ta rất nhiều.	hsk3-01124	buzz
+L2-0091	大多数	dàduōshù	đại đa số	大多数中小学都放假了。	Dàduōshù zhōngxiǎoxué dōu fàngjià le.	Hầu hết trường phổ thông đã nghỉ.	original	buzz
+L2-0092	大海	dàhǎi	biển cả	好！我最喜欢大海。	Hǎo! Wǒ zuì xǐhuan dàhǎi.	Được! Mình thích biển nhất.	lesson	buzz
+L2-0093	大家	dàjiā	mọi người	大家称它“汉语日”。	"Dàjiā chēng tā ""Hànyǔ rì""."	Mọi người gọi nó là “Ngày tiếng Trung”.	lesson	buzz
+L2-0094	大量	dàliàng	số lượng lớn	对！我要读大量的书。	Duì! Wǒ yào dú dàliàng de shū.	Đúng! Mình phải đọc thật nhiều sách.	lesson	buzz
+L2-0095	大门	dàmén	cổng chính	入口在大门那边，这里是出口。	Rùkǒu zài dàmén nàbian, zhèlǐ shì chūkǒu.	Lối vào ở phía cổng chính, đây là lối ra.	lesson	buzz
+L2-0096	大人	dàren	người lớn	孩子们和大人都很快乐。	Háizimen hé dàren dōu hěn kuàilè.	Cả trẻ em và người lớn đều rất hạnh phúc.	hsk3-00574	buzz
+L2-0097	大声	dà shēng	to tiếng	你别大声喊，我听得见。	Nǐ bié dàshēng hǎn, wǒ tīng de jiàn.	Bạn đừng hét to, mình nghe thấy mà.	lesson	buzz
+L2-0098	大小	dàxiǎo	cỡ, kích thước	……大小正好！	…… Dàxiǎo zhènghǎo!	… Vừa đúng cỡ!	lesson	buzz
+L2-0099	大衣	dàyī	áo khoác dài	我想买一件大衣。	Wǒ xiǎng mǎi yí jiàn dàyī.	Tôi muốn mua một chiếc áo khoác.	lesson	buzz
+L2-0100	大自然	dàzìrán	thiên nhiên	我爱大自然！	Wǒ ài dàzìrán!	Mình yêu thiên nhiên!	lesson	buzz
+L2-0101	带	dài	mang, dẫn	好的。您带了现金吗？	Hǎo de. Nín dài le xiànjīn ma?	Vâng. Anh có mang tiền mặt không?	lesson	buzz
+L2-0102	带来	dàilái	mang đến	他带来一个椅子。	Tā dàilái yí gè yǐzi.	Anh ấy mang đến một cái ghế.	lesson	buzz
+L2-0103	单位	dānwèi	đơn vị; cơ quan	你的单位在哪儿？	Nǐ de dānwèi zài nǎr?	Cơ quan bạn ở đâu?	lesson	buzz
+L2-0104	但	dàn	nhưng	好，但我请你吃饭！	Hǎo, dàn wǒ qǐng nǐ chīfàn!	Được, nhưng mình mời bạn nhé!	lesson	buzz
+L2-0105	但是	dànshì	nhưng mà	但是什么也挡不住我。	Dànshì shénme yě dǎng bu zhù wǒ.	Nhưng không gì cản được mình.	lesson	buzz
+L2-0106	蛋	dàn	trứng	公鸡早上叫，母鸡下蛋。	Gōngjī zǎoshang jiào, mǔjī xià dàn.	Gà trống gáy buổi sáng, gà mái đẻ trứng.	lesson	buzz
+L2-0107	当	dāng	làm, đảm nhận; khi	本来我想一直当老师。	Běnlái wǒ xiǎng yìzhí dāng lǎoshī.	Vốn dĩ mình định làm giáo viên mãi.	lesson	buzz
+L2-0108	当时	dāngshí	lúc đó	我很后悔当时没听你的话。	Wǒ hěn hòuhuǐ dāngshí méi tīng nǐ dehuà.	Mình rất hối hận lúc đó không nghe lời bạn.	lesson	buzz
+L2-0109	倒	dǎo	ngã, đổ	风把树吹倒了。	Fēng bǎ shù chuī dǎo le.	Gió thổi đổ cây.	original	buzz
+L2-0110	到处	dàochù	khắp nơi	广场上到处都是人！	Guǎngchǎng shàng dàochù dōu shì rén!	Trên quảng trường đâu đâu cũng là người!	lesson	buzz
+L2-0111	倒	dào	đổ (nước), rót; ngược lại	我给你倒杯茶。	Wǒ gěi nǐ dàobēichá.	Tôi rót cho bạn một chén trà.	original	buzz
+L2-0112	道	dào	con đường; lượng từ cho món ăn, đề bài	这道题怎么做才正确？	Zhè dào tí zěnme zuò cái zhèngquè?	Câu này làm thế nào mới đúng?	lesson	buzz
+L2-0113	道理	dàolǐ	đạo lý, lý lẽ	你的观点很有道理。	Nǐ de guāndiǎn hěn yǒu dàolǐ.	Quan điểm của bạn rất có lý.	lesson	buzz
+L2-0114	道路	dàolù	đường sá	这里的道路很好，骑车很方便。	Zhèlǐ de dàolù hěn hǎo, qíchē hěn fāngbiàn.	Đường sá ở đây tốt, đi xe đạp rất tiện.	lesson	buzz
+L2-0115	得	dé	được, đạt	她得了第一名。	Tā dé le dì yīmíng.	Cô ấy giành giải nhất.	original	buzz
+L2-0116	得出	déchū	rút ra (kết luận)	我们综合大家的意见，得出了结论。	Wǒmen zōnghé dàjiā de yìjiàn, déchū le jiélùn.	Chúng tôi tổng hợp ý kiến mọi người, rút ra kết luận.	lesson	buzz
+L2-0117	的话	dehuà	nếu … thì	他的话对我很有启发。	Tā dehuà duì wǒ hěn yǒu qǐfā.	Lời anh ấy rất gợi mở cho mình.	lesson	buzz
+L2-0118	得	de	trợ từ nối bổ ngữ cách thức hoặc mức độ	你跑得真快！	Nǐ pǎo de zhēn kuài!	Bạn chạy nhanh thật!	original	buzz
+L2-0119	灯	dēng	đèn	你是不是又闯红灯了？	Nǐ shìbúshì yòu chuǎng hóng dēng le?	Có phải bạn lại vượt đèn đỏ không?	lesson	buzz
+L2-0120	等	děng	vân vân, … (liệt kê)	他买了苹果、香蕉等水果。	Tā mǎi le píngguǒ, xiāngjiāo děng shuǐguǒ.	Anh mua các loại trái cây như táo, chuối.	original	buzz
+L2-0121	等到	děngdào	đợi đến khi	等到明年我再去。	Děngdào míngnián wǒ zài qù.	Đợi đến năm sau tôi sẽ đi.	lesson	buzz
+L2-0122	等于	děngyú	bằng	严谨不等于说得复杂。	Yánjǐn bù děngyú shuō de fùzá.	Chặt chẽ không có nghĩa là diễn đạt phức tạp.	lesson	buzz
+L2-0123	低	dī	thấp	夏天空调别开得太低。	Xiàtiān kōngtiáo bié kāi de tài dī.	Mùa hè đừng để điều hoà nhiệt độ thấp quá.	lesson	buzz
+L2-0124	地球	dìqiú	trái đất	太阳给地球很多能量。	Tàiyang gěi dìqiú hěn duō néngliàng.	Mặt trời cho Trái Đất rất nhiều năng lượng.	lesson	buzz
+L2-0125	地铁	dìtiě	tàu điện ngầm	那我们赶紧下车，坐地铁去。	Nà wǒmen gǎnjǐn xiàchē, zuò dìtiě qù.	Vậy mình xuống xe nhanh, đi tàu điện ngầm.	lesson	buzz
+L2-0126	地铁站	dìtiězhàn	ga tàu điện ngầm	地铁站在学校东边。	Dìtiězhàn zài xuéxiào dōngbiān.	Ga tàu điện ngầm ở phía đông trường học.	original	buzz
+L2-0127	点头	diǎntóu	gật đầu	他点头表示可以。	Tā diǎntóu biǎoshì kěyǐ.	Anh ấy gật đầu ý nói được.	lesson	buzz
+L2-0128	店	diàn	cửa hàng, tiệm	那你给店里打电话吧。	Nà nǐ gěi diàn lǐ dǎdiànhuà ba.	Vậy gọi cho cửa hàng đi.	lesson	buzz
+L2-0129	掉	diào	rơi; mất	杯子掉在地上，碎了。	Bēizi diào zài dìshang, suì le.	Cái cốc rơi xuống đất, vỡ rồi.	lesson	buzz
+L2-0130	东北	dōngběi	đông bắc	我的老家在中国东北。	Wǒ de lǎo jiā zài Zhōngguó dōngběi.	Quê mình ở đông bắc Trung Quốc.	lesson	buzz
+L2-0131	东方	dōngfāng	phương đông	东方人和西方人吃饭很不一样。	Dōngfāng rén hé xīfāng rén chīfàn hěn bù yíyàng.	Người phương Đông và phương Tây ăn uống rất khác nhau.	lesson	buzz
+L2-0132	东南	dōngnán	đông nam	这边是东南，那边是西北。	Zhèbiān shì dōngnán, nàbian shì xīběi.	Bên này là hướng đông nam, bên kia là tây bắc.	lesson	buzz
+L2-0133	冬天	dōngtiān	mùa đông	冬天有暖气，不会冷。	Dōngtiān yǒu nuǎnqì, bú huì lěng.	Mùa đông có sưởi, không lạnh đâu.	lesson	buzz
+L2-0134	懂	dǒng	hiểu	这个对话我只懂一半。	Zhè gè duìhuà wǒ zhǐ dǒng yíbàn.	Đoạn hội thoại này mình chỉ hiểu một nửa.	lesson	buzz
+L2-0135	懂得	dǒngde	hiểu, biết	他懂得照顾自己。	Tā dǒngde zhàogù zìjǐ.	Anh ta biết cách tự chăm sóc bản thân.	hsk3-00602	buzz
+L2-0136	动物	dòngwù	động vật	动物园里有很多动物。	Dòngwùyuán lǐ yǒu hěn duō dòngwù.	Vườn thú có nhiều con vật.	lesson	buzz
+L2-0137	动物园	dòngwùyuán	vườn bách thú	周末我们去动物园吧！	Zhōumò wǒmen qù dòngwùyuán ba!	Cuối tuần mình đi vườn thú nhé!	lesson	buzz
+L2-0138	读音	dúyīn	cách đọc	这个词的读音是什么？	Zhè gè cí de dúyīn shì shénme?	Cách đọc của từ này là gì?	lesson	buzz
+L2-0139	度	dù	độ	北京现在零下五度。	Běijīng xiànzài língxià wǔ dù.	Bắc Kinh bây giờ âm năm độ.	lesson	buzz
+L2-0140	短	duǎn	ngắn	人的一生很短，你去吧！	Rén de yìshēng hěn duǎn, nǐ qù ba!	Đời người ngắn lắm, bạn cứ đi đi!	lesson	buzz
+L2-0141	短信	duǎnxìn	tin nhắn	到家了给我发短信。	Dào jiā le gěi wǒ fā duǎnxìn.	Về đến nhà thì nhắn cho mình nhé.	lesson	buzz
+L2-0142	段	duàn	đoạn	那我把这一段重写吧。	Nà wǒ bǎ zhè yí duàn chóng xiě ba.	Vậy mình viết lại đoạn này.	lesson	buzz
+L2-0143	队	duì	đội	越南队要来北京比赛。	Yuènán duì yào lái Běijīng bǐsài.	Đội Việt Nam sắp đến Bắc Kinh thi đấu.	lesson	buzz
+L2-0144	队长	duìzhǎng	đội trưởng	他是我们队的队长。	Tā shì wǒmen duì de duìzhǎng.	Anh ấy là đội trưởng của đội chúng tôi.	lesson	buzz
+L2-0145	对	duì	với, đối với	他对我很好。	Tā duì wǒ hěn hǎo.	Anh ấy đối xử với tôi rất tốt.	lesson	buzz
+L2-0146	对话	duìhuà	đối thoại	这个对话我只懂一半。	Zhè gè duìhuà wǒ zhǐ dǒng yíbàn.	Đoạn hội thoại này mình chỉ hiểu một nửa.	lesson	buzz
+L2-0147	对面	duìmiàn	đối diện	你向东走，银行在超市对面。	Nǐ xiàng dōng zǒu, yínháng zài chāoshì duìmiàn.	Bạn đi về phía đông, ngân hàng ở đối diện siêu thị.	lesson	buzz
+L2-0148	多	duō	(bao nhiêu) …; biết bao	这条河有多深？	Zhè tiáo hé yǒuduōshēn?	Con sông này sâu bao nhiêu?	original	buzz
+L2-0149	多久	duōjiǔ	bao lâu	太好了！你申请了多久？	Tài hǎo le! Nǐ shēnqǐng le duōjiǔ?	Tuyệt quá! Bạn nộp đơn bao lâu rồi?	lesson	buzz
+L2-0150	多么	duōme	biết bao, thật là	有你这样的朋友多么好啊！	Yǒu nǐ zhèyàng de péngyou duōme hǎo a!	Có người bạn như bạn thật tốt biết bao!	lesson	buzz
+L2-0151	多数	duōshù	đa số	不，多数时间说汉语。	Bù, duōshù shíjiān shuō Hànyǔ.	Không, phần lớn thời gian nói tiếng Trung.	lesson	buzz
+L2-0152	多云	duōyún	nhiều mây	明天是晴天，不过下午多云。	Míngtiān shì qíngtiān, búguò xiàwǔ duōyún.	Mai trời nắng, nhưng buổi chiều nhiều mây.	lesson	buzz
+L2-0153	而且	érqiě	hơn nữa, mà còn	而且我胖了五公斤！	Érqiě wǒ pàng le wǔ gōngjīn!	Hơn nữa mình béo lên năm cân!	lesson	buzz
+L2-0154	发	fā	gửi; phát	你看，他的脸色发青。	Nǐ kàn, tā de liǎnsè fā qīng.	Bạn xem, mặt cậu ấy xanh xao.	lesson	buzz
+L2-0155	发现	fāxiàn	phát hiện	他发现了一个问题。	Tā fāxiàn le yí gè wèntí.	Anh ấy phát hiện ra một vấn đề.	lesson	buzz
+L2-0156	饭馆	fànguǎn	quán ăn	顾客投诉了这家饭馆。	Gùkè tóusù le zhè jiā fànguǎn.	Khách hàng đã khiếu nại nhà hàng này.	lesson	buzz
+L2-0157	方便	fāngbiàn	tiện, thuận tiện	每层都有厕所，很方便。	Měi céng dōu yǒu cèsuǒ, hěn fāngbiàn.	Tầng nào cũng có nhà vệ sinh, rất tiện.	lesson	buzz
+L2-0158	方便面	fāngbiànmiàn	mì ăn liền	我不想吃方便面。	Wǒ bù xiǎng chī fāngbiànmiàn.	Tôi không muốn ăn mì ăn liền.	lesson	buzz
+L2-0159	方法	fāngfǎ	phương pháp	我们采用了新的方法。	Wǒmen cǎiyòng le xīn de fāngfǎ.	Chúng tôi đã dùng phương pháp mới.	lesson	buzz
+L2-0160	方面	fāngmiàn	mặt, phương diện	您是这方面的专家。	Nín shì zhè fāngmiàn de zhuānjiā.	Ông là chuyên gia trong lĩnh vực này.	lesson	buzz
+L2-0161	方向	fāngxiàng	phương hướng	不过环保是主导方向。	Búguò huánbǎo shì zhǔdǎo fāngxiàng.	Nhưng bảo vệ môi trường là hướng chủ đạo.	lesson	buzz
+L2-0162	放下	fàngxia	đặt xuống	好，您先放下，我去找出一件小的。	Hǎo, nín xiān fàngxia, wǒ qù zhǎochū yí jiàn xiǎo de.	Vâng, chị cứ để xuống, tôi đi tìm một chiếc nhỏ.	lesson	buzz
+L2-0163	放心	fàngxīn	yên tâm	放心，我保证不说。	Fàngxīn, wǒ bǎozhèng bù shuō.	Yên tâm, mình đảm bảo không nói.	lesson	buzz
+L2-0164	分	fēn	chia	我们分成两组。	Wǒmen fēnchéng liǎngzǔ.	Chúng tôi chia thành hai nhóm.	original	buzz
+L2-0165	分开	fēnkāi	tách ra, chia ra	我们分开走吧。	Wǒmen fēnkāi zǒu ba.	Chúng ta tách ra đi riêng nhé.	lesson	buzz
+L2-0166	分数	fēnshù	điểm số	我的分数超过了九十！	Wǒ de fēnshù chāoguò le jiǔ shí!	Điểm của mình vượt chín mươi rồi!	lesson	buzz
+L2-0167	分钟	fēnzhōng	phút	明天请提前十分钟到。	Míngtiān qǐng tíqián shí fēnzhōng dào.	Mai xin đến sớm mười phút.	lesson	buzz
+L2-0168	份	fèn	phần, suất; tờ (báo)	您要不要买一份保险？	Nín yào búyào mǎi yí fèn bǎoxiǎn?	Anh có muốn mua một gói bảo hiểm không?	lesson	buzz
+L2-0169	封	fēng	bức (thư)	还有，你有一封信。	Háiyǒu, nǐ yǒu yì fēng xìn.	Còn nữa, bạn có một bức thư.	lesson	buzz
+L2-0170	服务	fúwù	phục vụ	我们要提高服务水平。	Wǒmen yào tígāo fúwù shuǐpíng.	Chúng ta cần nâng cao chất lượng phục vụ.	lesson	buzz
+L2-0171	复习	fùxí	ôn tập	下次我们一起复习吧。	Xiàcì wǒmen yìqǐ fùxí ba.	Lần sau mình cùng ôn bài nhé.	lesson	buzz
+L2-0172	该	gāi	nên; đến lượt	你的牙也该看看了！	Nǐ de yá yě gāi kàn kàn le!	Răng bạn cũng nên đi khám rồi!	lesson	buzz
+L2-0173	改	gǎi	sửa	请你改一下这个句子。	Qǐng nǐ gǎi yí xià zhè gè jùzi.	Bạn sửa câu này giúp nhé.	lesson	buzz
+L2-0174	改变	gǎibiàn	thay đổi	岁月改变了很多东西。	Suìyuè gǎibiàn le hěn duō dōngxi.	Năm tháng thay đổi nhiều thứ.	lesson	buzz
+L2-0175	干杯	gānbēi	cạn ly	干杯！这瓶酒很有名吧？	Gānbēi! Zhè píng jiǔ hěn yǒumíng ba?	Cạn ly! Chai rượu này nổi tiếng lắm nhỉ?	lesson	buzz
+L2-0176	感到	gǎndào	cảm thấy	我感到很高兴。	Wǒ gǎndào hěn gāoxìng.	Tôi cảm thấy rất vui.	lesson	buzz
+L2-0177	感动	gǎndòng	cảm động	我心里很感动。	Wǒ xīnli hěn gǎndòng.	Mình cảm động lắm.	lesson	buzz
+L2-0178	感觉	gǎnjué	cảm giác; cảm thấy	可是不难过，我感觉很好。	Kěshì bù nánguò, wǒ gǎnjué hěn hǎo.	Nhưng không buồn, mình thấy rất tốt.	lesson	buzz
+L2-0179	感谢	gǎnxiè	cảm tạ, cảm ơn	我代表全班同学感谢老师。	Wǒ dàibiǎo quán bān tóngxué gǎnxiè lǎoshī.	Em thay mặt cả lớp cảm ơn thầy.	lesson	buzz
+L2-0180	干活儿	gànhuór	làm việc (chân tay)	你也要多干活儿！	Nǐ yě yào duō gànhuór!	Bạn cũng phải làm việc nhà nhiều vào!	lesson	buzz
+L2-0181	刚	gāng	vừa mới	你刚来中国的时候，孤独吗？	Nǐ gāng lái Zhōngguó de shíhou, gūdú ma?	Lúc mới sang Trung Quốc, bạn có cô đơn không?	lesson	buzz
+L2-0182	刚才	gāngcái	vừa nãy	你刚才去哪儿了？	Nǐ gāngcái qù nǎr le?	Vừa nãy bạn đi đâu thế?	lesson	buzz
+L2-0183	刚刚	gānggāng	vừa mới	我去医院了。我刚刚回来。	Wǒ qù yīyuàn le. Wǒ gānggāng huílai.	Mình đi bệnh viện. Mình vừa mới về.	lesson	buzz
+L2-0184	高级	gāojí	cao cấp	明年我想报名高级班。	Míngnián wǒ xiǎng bàomíng gāojí bān.	Năm sau mình muốn đăng ký lớp cao cấp.	lesson	buzz
+L2-0185	高中	gāozhōng	trung học phổ thông	你和高中同学还有来往吗？	Nǐ hé gāozhōng tóngxué háiyǒu láiwǎng ma?	Bạn với bạn cấp ba còn qua lại không?	lesson	buzz
+L2-0186	个子	gèzi	vóc dáng, chiều cao	她爸爸个子很高，腿很长。	Tā bàba gèzi hěn gāo, tuǐ hěn cháng.	Bố bé người rất cao, chân rất dài.	lesson	buzz
+L2-0187	更	gèng	càng, hơn	没有，反而更难受了。	Méiyǒu, fǎn'ér gèng nánshòu le.	Chưa, trái lại còn nặng hơn.	lesson	buzz
+L2-0188	公共汽车	gōnggòng qìchē	xe buýt	是啊，坐公共汽车太慢了。	Shì a, zuò gōnggòngqìchē tài màn le.	Đúng vậy, đi xe buýt chậm quá.	lesson	buzz
+L2-0189	公交车	gōngjiāochē	xe buýt	在公交车上要给老人让座。	Zài gōngjiāochē shàng yào gěi lǎorén ràngzuò.	Trên xe buýt phải nhường chỗ cho người già.	lesson	buzz
+L2-0190	公斤	gōngjīn	kilôgam	两斤。还要一公斤肉。	Liǎng jīn. Hái yào yì gōngjīn ròu.	Hai cân. Lấy thêm một ký thịt nữa.	lesson	buzz
+L2-0191	公里	gōnglǐ	kilômét	前方两公里有一个水站。	Qiánfāng liǎng gōnglǐ yǒu yí gè shuǐ zhàn.	Phía trước hai cây số có một trạm nước.	lesson	buzz
+L2-0192	公路	gōnglù	đường quốc lộ	我在路边骑，不上大公路。	Wǒ zài lùbiān qí, bú shàng dà gōnglù.	Mình đi sát lề đường, không đi đường lớn.	lesson	buzz
+L2-0193	公平	gōngpíng	công bằng	有人说裁判不公平。	Yǒurén shuō cáipàn bù gōngpíng.	Có người nói trọng tài không công bằng.	lesson	buzz
+L2-0194	公司	gōngsī	công ty	公司采纳了他的建议。	Gōngsī cǎinà le tā de jiànyì.	Công ty tiếp thu đề xuất của anh ấy.	lesson	buzz
+L2-0195	公园	gōngyuán	công viên	吃饭以后，我们去公园。	Chīfàn yǐhòu, wǒmen qù gōngyuán.	Sau khi ăn cơm, chúng ta đi công viên.	lesson	buzz
+L2-0196	狗	gǒu	chó	养了，我家有狗和猫。	Yǎng le, wǒ jiā yǒu gǒu hé māo.	Có, nhà mình có chó và mèo.	lesson	buzz
+L2-0197	够	gòu	đủ	这么多！椅子够吗？	Zhème duō! Yǐzi gòu ma?	Nhiều thế! Ghế có đủ không?	lesson	buzz
+L2-0198	故事	gùshi	câu chuyện	这个故事很有意思。	Zhè gè gùshi hěn yǒuyìsi.	Câu chuyện này rất thú vị.	lesson	buzz
+L2-0199	故意	gùyì	cố ý	他故意气我。	Tā gùyì qì wǒ.	Anh ấy cố tình chọc tức tôi.	lesson	buzz
+L2-0200	顾客	gùkè	khách hàng	顾客投诉了这家饭馆。	Gùkè tóusù le zhè jiā fànguǎn.	Khách hàng đã khiếu nại nhà hàng này.	lesson	buzz
+L2-0201	关机	guānjī	tắt máy	我的手机早上关机了。	Wǒ de shǒujī zǎoshang guānjī le.	Điện thoại mình tắt từ sáng.	lesson	buzz
+L2-0202	关心	guānxīn	quan tâm	我们要关心残疾人。	Wǒmen yào guānxīn cánjírén.	Chúng ta phải quan tâm người khuyết tật.	lesson	buzz
+L2-0203	观点	guāndiǎn	quan điểm	你的观点很有道理。	Nǐ de guāndiǎn hěn yǒu dàoli.	Quan điểm của bạn rất có lý.	lesson	buzz
+L2-0204	广场	guǎngchǎng	quảng trường	广场上到处都是人！	Guǎngchǎng shàng dàochù dōu shì rén!	Trên quảng trường đâu đâu cũng là người!	lesson	buzz
+L2-0205	广告	guǎnggào	quảng cáo	电视上有太多广告。	Diànshì shàng yǒu tài duō guǎnggào.	Có quá nhiều quảng cáo trên TV.	hsk3-01276	buzz
+L2-0206	国际	guójì	quốc tế	三月八日是国际妇女节。	Sān yuè bā rì shì guójì fùnǚ jié.	Ngày 8 tháng 3 là Ngày Quốc tế Phụ nữ.	lesson	buzz
+L2-0207	过来	guòlái	qua đây, lại đây	我的小狗一看到我就扑过来。	Wǒ de xiǎo gǒu yí kàndào wǒ jiù pū guòlái.	Con chó nhỏ của mình cứ thấy mình là lao tới.	lesson	buzz
+L2-0208	过年	guònián	ăn Tết	过年是我们最重要的节日。	Guònián shì wǒmen zuì zhòngyào de jiérì.	Ăn Tết là ngày lễ quan trọng nhất của chúng mình.	lesson	buzz
+L2-0209	过去	guòqù	đi qua, đi sang (đó)	那你过去打个招呼吧。	Nà nǐ guòqù dǎ gè zhāohu ba.	Vậy bạn qua chào một tiếng đi.	lesson	buzz
+L2-0210	过	guo	đã từng (trợ từ)	他先后去过三个国家。	Tā xiānhòu qù guo sān gè guójiā.	Anh ấy lần lượt đã đến ba nước.	lesson	buzz
+L2-0211	海	hǎi	biển	他特地从上海来看我。	Tā tèdì cóng shàng hǎi lái kàn wǒ.	Anh ấy đặc biệt từ Thượng Hải đến thăm mình.	lesson	buzz
+L2-0212	海边	hǎi biān	bờ biển	周末我们去海边吧！	Zhōumò wǒmen qù hǎibiān ba!	Cuối tuần mình đi biển nhé!	lesson	buzz
+L2-0213	喊	hǎn	gọi to, hét	你别大声喊，我听得见。	Nǐ bié dàshēng hǎn, wǒ tīng de jiàn.	Bạn đừng hét to, mình nghe thấy mà.	lesson	buzz
+L2-0214	好	hǎo	thật, rất (phó từ)	今天天气好冷啊！	Jīntiāntiānqì hǎo lěng a!	Hôm nay trời lạnh quá!	original	buzz
+L2-0215	好处	hǎochù	lợi ích	运动有很多好处。	Yùndòng yǒu hěn duō hǎochù.	Vận động có nhiều lợi ích.	lesson	buzz
+L2-0216	好多	hǎoduō	rất nhiều	你的汉语好多了。	Nǐ de Hànyǔ hǎoduō le.	Tiếng Trung của bạn tốt hơn nhiều.	lesson	buzz
+L2-0217	好久	hǎojiǔ	lâu lắm	好久不见！	Hǎojiǔ bú jiàn!	Lâu rồi không gặp!	lesson	buzz
+L2-0218	好人	hǎorén	người tốt	你真是个好人！	Nǐ zhēn shì gè hǎorén!	Bạn đúng là người tốt!	lesson	buzz
+L2-0219	好事	hǎoshì	việc tốt	那可是好事！你别迟到了。	Nà kěshì hǎoshì! Nǐ bié chídào le.	Thế thì đúng là chuyện vui! Bạn đừng đến muộn nhé.	lesson	buzz
+L2-0220	好像	hǎoxiàng	hình như	你最近好像很累。	Nǐ zuìjìn hǎoxiàng hěn lèi.	Dạo này bạn có vẻ mệt.	lesson	buzz
+L2-0221	合适	héshì	phù hợp, vừa	如果不合适的话，可以退。	Rúguǒ bù héshì dehuà, kěyǐ tuì.	Nếu không vừa thì có thể trả.	lesson	buzz
+L2-0222	河	hé	sông	河两岸的风景也不错。	Hé liǎng'àn de fēngjǐng yě búcuò.	Phong cảnh hai bên bờ sông cũng đẹp.	lesson	buzz
+L2-0223	黑	hēi	đen; tối	天黑了，我们回去吧。	Tiān hēi le, wǒmen huíqu ba.	Trời tối rồi, mình về thôi.	lesson	buzz
+L2-0224	黑板	hēibǎn	bảng đen	请看黑板，在笔记本上写笔记。	Qǐng kàn hēibǎn, zài bǐjìběn shàng xiě bǐjì.	Hãy nhìn bảng, ghi chép vào sổ.	lesson	buzz
+L2-0225	黑色	hēisè	màu đen	黑色的没有了，白色的有。	Hēisè de méiyǒu le, báisè de yǒu.	Màu đen hết rồi, màu trắng thì có.	lesson	buzz
+L2-0226	红	hóng	đỏ	你是不是又闯红灯了？	Nǐ shìbúshì yòu chuǎng hóng dēng le?	Có phải bạn lại vượt đèn đỏ không?	lesson	buzz
+L2-0227	红色	hóngsè	màu đỏ	一般穿红色的衣服。	Yìbān chuān hóngsè de yīfu.	Thường mặc đồ màu đỏ.	lesson	buzz
+L2-0228	后来	hòulái	sau đó, về sau	后来他出国了，我们就没联系了。	Hòulái tā chūguó le, wǒmen jiù méi liánxì le.	Sau đó cậu ấy ra nước ngoài, bọn mình không liên lạc nữa.	lesson	buzz
+L2-0229	忽然	hūrán	bỗng nhiên	昨天早上我在跑，忽然下雨了！	Zuótiān zǎoshang wǒ zài pǎo, hūrán xiàyǔ le!	Sáng hôm qua mình đang chạy thì bỗng nhiên trời mưa!	lesson	buzz
+L2-0230	湖	hú	hồ	河内有很多湖，可是没有海。	Hénèi yǒu hěn duō hú, kěshì méiyǒu hǎi.	Hà Nội có nhiều hồ, nhưng không có biển.	lesson	buzz
+L2-0231	护照	hùzhào	hộ chiếu	我的护照下个月到期。	Wǒ de hùzhào xiàgèyuè dàoqī.	Hộ chiếu của mình tháng sau hết hạn.	lesson	buzz
+L2-0232	花	huā	tiêu (tiền, thời gian)	买衣服花了很多钱。	Mǎi yīfu huāle hěn duō qián.	Mua quần áo tốn rất nhiều tiền.	hsk3-00357	buzz
+L2-0233	花园	huāyuán	vườn hoa	树上有鸟，花园里有很多花。	Shù shàng yǒu niǎo, huāyuán lǐ yǒu hěn duō huā.	Trên cây có chim, trong vườn có nhiều hoa.	lesson	buzz
+L2-0234	画	huà	vẽ; bức tranh	画得真好！要价多少？	Huà de zhēn hǎo! Yào jià duōshao?	Vẽ đẹp thật! Bán giá bao nhiêu?	lesson	buzz
+L2-0235	画家	huàjiā	hoạ sĩ	作家和画家都是“家”！	"Zuòjiā hé huàjiā dōu shì ""jiā""!"	Nhà văn và hoạ sĩ đều là “nhà”!	lesson	buzz
+L2-0236	画儿	huàr	bức tranh	他画的画儿很漂亮。	Tā huà de huàr hěn piàoliang.	Tranh anh ấy vẽ rất đẹp.	lesson	buzz
+L2-0237	坏处	huàichù	tác hại	走夜路的坏处很多，你别一个人走。	Zǒu yè lù de huàichù hěn duō, nǐ bié yí gè rén zǒu.	Đi đêm có nhiều cái hại, bạn đừng đi một mình.	lesson	buzz
+L2-0238	坏人	huàirén	kẻ xấu	怕什么？路上有坏人吗？	Pà shénme? Lùshang yǒu huàirén ma?	Sợ gì? Trên đường có kẻ xấu à?	lesson	buzz
+L2-0239	欢迎	huānyíng	hoan nghênh, chào mừng	欢迎各位来我家做客！	Huānyíng gèwèi lái wǒ jiā zuòkè!	Chào mừng mọi người đến nhà tôi chơi!	lesson	buzz
+L2-0240	换	huàn	đổi	你可以先换一些外币。	Nǐ kěyǐ xiān huàn yìxiē wàibì.	Bạn có thể đổi trước một ít ngoại tệ.	lesson	buzz
+L2-0241	黄	huáng	vàng	他犯规了，裁判给了他黄牌。	Tā fànguī le, cáipàn gěi le tā huáng pái.	Anh ấy phạm luật, trọng tài rút thẻ vàng cho anh ấy.	lesson	buzz
+L2-0242	黄色	huángsè	màu vàng	我喜欢红色和黄色。	Wǒ xǐhuan hóngsè hé huángsè.	Tôi thích màu đỏ và màu vàng.	lesson	buzz
+L2-0243	回	huí	lần, hồi (lượng từ)	我去过一回。	Wǒ qù guo yì huí.	Tôi đã đi một lần.	lesson	buzz
+L2-0244	回国	huí guó	về nước	下星期一出发，十五号回国。	Xià xīngqī yì chūfā, shí wǔ hào huíguó.	Thứ hai tuần sau xuất phát, ngày mười lăm về nước.	lesson	buzz
+L2-0245	会	huì	cuộc họp, hội	这个会很重要。	Zhè gè huì hěn zhòngyào.	Cuộc họp này rất quan trọng.	lesson	buzz
+L2-0246	活动	huódòng	hoạt động	不，我喜欢户外活动。	Bù, wǒ xǐhuan hùwài huódòng.	Không, mình thích hoạt động ngoài trời.	lesson	buzz
+L2-0247	或	huò	hoặc	或者我们去图书馆，或去电影院？	Huòzhě wǒmen qù túshūguǎn, huò qù diànyǐngyuàn?	Hoặc mình đi thư viện, hoặc đi rạp chiếu phim?	lesson	buzz
+L2-0248	或者	huòzhě	hoặc là	或者我们去图书馆，或去电影院？	Huòzhě wǒmen qù túshūguǎn, huò qù diànyǐngyuàn?	Hoặc mình đi thư viện, hoặc đi rạp chiếu phim?	lesson	buzz
+L2-0249	机会	jīhuì	cơ hội	这么好的机会很难得。	Zhème hǎo de jīhuì hěn nándé.	Cơ hội tốt thế này rất hiếm có.	lesson	buzz
+L2-0250	鸡	jī	gà	我奶奶家养了很多鸡。	Wǒ nǎinai jiā yǎng le hěn duō jī.	Nhà bà nội mình nuôi nhiều gà.	lesson	buzz
+L2-0251	级	jí	cấp, lớp	我的汉语是二级。	Wǒ de Hànyǔ shì èr jí.	Tiếng Trung của tôi ở cấp hai.	lesson	buzz
+L2-0252	急	jí	vội, gấp; sốt ruột	别急，我会指导你。	Bié jí, wǒ huì zhǐdǎo nǐ.	Đừng vội, thầy sẽ hướng dẫn em.	lesson	buzz
+L2-0253	计划	jìhuà	kế hoạch	我们一起做个计划吧。	Wǒmen yìqǐ zuò gè jìhuà ba.	Mình cùng lên kế hoạch nhé.	lesson	buzz
+L2-0254	计算机	jìsuànjī	máy tính	我学计算机科学。	Wǒ xué jìsuànjī kēxué.	Mình học khoa học máy tính.	lesson	buzz
+L2-0255	加	jiā	cộng, thêm	这是纯牛奶，没有加糖。	Zhè shì chún niúnǎi, méiyǒu jiā táng.	Đây là sữa nguyên chất, không thêm đường.	lesson	buzz
+L2-0256	加油	jiāyóu	cố lên; đổ xăng	加油！我们差不多到了！	Jiāyóu! Wǒmen chàbuduō dào le!	Cố lên! Mình gần đến rồi!	lesson	buzz
+L2-0257	家	jiā	nhà (chuyên gia: 科学家)	姐姐想当科学家。	Jiějiě xiǎng dāng kēxuéjiā.	Chị mình muốn trở thành nhà khoa học.	original	buzz
+L2-0258	家庭	jiātíng	gia đình	你的家庭生活怎么样？	Nǐ de jiātíng shēnghuó zěnmeyàng?	Cuộc sống gia đình bạn thế nào?	lesson	buzz
+L2-0259	家长	jiāzhǎng	phụ huynh	明天学校开家长会。	Míngtiān xuéxiào kāi jiāzhǎng huì.	Mai trường họp phụ huynh.	lesson	buzz
+L2-0260	假	jiǎ	giả, không thật	这张票是假的。	Zhè zhāng piào shì jiǎ de.	Vé này là giả.	original	buzz
+L2-0261	假期	jiàqī	kỳ nghỉ	假期你打算干什么？	Jiàqī nǐ dǎsuàn gànshénme?	Kỳ nghỉ bạn định làm gì?	lesson	buzz
+L2-0262	检查	jiǎnchá	kiểm tra	检查了，没有大问题。	Jiǎnchá le, méiyǒu dà wèntí.	Khám rồi, không có vấn đề gì lớn.	lesson	buzz
+L2-0263	见到	jiàndào	gặp được, thấy	你见到他能转告他吗？	Nǐ jiàndào tā néng zhuǎngào tā ma?	Gặp cậu ấy bạn chuyển lời giúp mình được không?	lesson	buzz
+L2-0264	见过	jiànguo	đã gặp	真的吗？我没见过雪！	Zhēnde ma? Wǒ méi jiànguo xuě!	Thật à? Mình chưa thấy tuyết bao giờ!	lesson	buzz
+L2-0265	件	jiàn	chiếc, việc (lượng từ)	这件衣服有点儿脏了。	Zhè jiàn yīfu yǒudiǎnr zāng le.	Chiếc áo này hơi bẩn rồi.	lesson	buzz
+L2-0266	健康	jiànkāng	khoẻ mạnh; sức khoẻ	我想吃得健康一点儿。	Wǒ xiǎng chī de jiànkāng yìdiǎnr.	Mình muốn ăn uống lành mạnh hơn.	lesson	buzz
+L2-0267	讲	jiǎng	giảng, nói	请把论证过程讲清楚。	Qǐng bǎ lùnzhèng guòchéng jiǎng qīngchu.	Hãy trình bày rõ quá trình lập luận.	lesson	buzz
+L2-0268	讲话	jiǎnghuà	phát biểu, nói chuyện	校长在讲话。	Xiàozhǎng zài jiǎnghuà.	Thầy hiệu trưởng đang phát biểu.	lesson	buzz
+L2-0269	交	jiāo	nộp; kết (bạn)	租房子要先交一个月的押金。	Zū fángzi yào xiān jiāo yí gè yuè de yājīn.	Thuê nhà phải nộp trước tiền cọc một tháng.	lesson	buzz
+L2-0270	交给	jiāo gěi	giao cho	交给我吧，我交给老师。	Jiāogěi wǒ ba, wǒ jiāogěi lǎoshī.	Đưa cho mình, mình nộp cho thầy.	lesson	buzz
+L2-0271	交朋友	jiāo péngyou	kết bạn	你在这里交朋友了吗？	Nǐ zài zhèlǐ jiāopéngyou le ma?	Ở đây bạn có kết bạn không?	lesson	buzz
+L2-0272	交通	jiāotōng	giao thông	这里交通很方便。	Zhèlǐ jiāotōng hěn fāngbiàn.	Giao thông ở đây rất thuận tiện.	lesson	buzz
+L2-0273	角	jiǎo	góc; hào (tiền)	你好，一共五十六块五角。	Nǐ hǎo, yígòng wǔ shí liù kuài wǔ jiǎo.	Chào chị, tổng cộng năm mươi sáu đồng năm hào.	lesson	buzz
+L2-0274	角度	jiǎodù	góc độ	从学生的角度看，这个太贵了。	Cóng xuésheng de jiǎodù kàn, zhè gè tài guì le.	Nhìn từ góc độ sinh viên, cái này đắt quá.	lesson	buzz
+L2-0275	饺子	jiǎozi	sủi cảo	吃饺子要放一点儿醋。	Chī jiǎozi yào fàng yìdiǎnr cù.	Ăn sủi cảo phải chấm chút giấm.	lesson	buzz
+L2-0276	脚	jiǎo	chân (bàn chân)	他的脚肿了，很疼。	Tā de jiǎo zhǒng le, hěn téng.	Chân anh ấy sưng lên, rất đau.	lesson	buzz
+L2-0277	叫作	jiàozuò	gọi là	这个地方叫作河内。	Zhè gè dìfang jiàozuò Hénèi.	Nơi này gọi là Hà Nội.	lesson	buzz
+L2-0278	教师	jiàoshī	giáo viên	他是一位好教师。	Tā shì yí wèi hǎo jiàoshī.	Ông ấy là một giáo viên tốt.	lesson	buzz
+L2-0279	教室	jiàoshì	phòng học	我们的教室在哪儿？	Wǒmen de jiàoshì zài nǎr?	Phòng học của chúng mình ở đâu?	lesson	buzz
+L2-0280	教学	jiàoxué	dạy học	这个学校的教学很好。	Zhè gè xuéxiào de jiàoxué hěn hǎo.	Trường này dạy rất tốt.	lesson	buzz
+L2-0281	教育	jiàoyù	giáo dục	他从事教育工作二十年了。	Tā cóngshì jiàoyù gōngzuò èr shí nián le.	Ông ấy làm trong ngành giáo dục hai mươi năm rồi.	lesson	buzz
+L2-0282	接	jiē	đón; nghe (điện thoại)	我打了三次，你都没接。	Wǒ dǎ le sān cì, nǐ dōu méi jiē.	Mình gọi ba lần, bạn đều không nghe.	lesson	buzz
+L2-0283	接到	jiēdào	nhận được	我接到你的信息就给你打电话。	Wǒ jiēdào nǐ de xìnxī jiù gěi nǐ dǎdiànhuà.	Nhận được tin của bạn là mình gọi lại ngay.	lesson	buzz
+L2-0284	接受	jiēshòu	tiếp nhận, chấp nhận	他们会接受吗？	Tāmen huì jiēshòu ma?	Họ có tiếp nhận không?	lesson	buzz
+L2-0285	接下来	jiē xiàlái	tiếp theo	接下来我就回家了。	Jiēxiàlái wǒ jiù huíjiā le.	Tiếp theo mình về nhà.	lesson	buzz
+L2-0286	接着	jiēzhe	tiếp đó	先洗手，接着吃饭。	Xiān xǐshǒu, jiēzhe chīfàn.	Rửa tay trước rồi mới ăn.	hsk3-01380	buzz
+L2-0287	街	jiē	phố	这条街很长。	Zhè tiáo jiē hěn cháng.	Con phố này rất dài.	lesson	buzz
+L2-0288	节	jié	tiết; ngày lễ	三月八日是国际妇女节。	Sān yuè bā rì shì guójì fùnǚ jié.	Ngày 8 tháng 3 là Ngày Quốc tế Phụ nữ.	lesson	buzz
+L2-0289	节目	jiémù	tiết mục, chương trình	欢迎收看今天的节目。	Huānyíng shōukàn jīntiān de jiémù.	Chào mừng quý vị theo dõi chương trình hôm nay.	lesson	buzz
+L2-0290	节日	jiérì	ngày lễ	过年是我们最重要的节日。	Guònián shì wǒmen zuì zhòngyào de jiérì.	Ăn Tết là ngày lễ quan trọng nhất của chúng mình.	lesson	buzz
+L2-0291	结果	jiéguǒ	kết quả	他对考试结果很乐观。	Tā duì kǎoshì jiéguǒ hěn lèguān.	Anh ấy lạc quan về kết quả thi.	lesson	buzz
+L2-0292	借	jiè	mượn, cho mượn	我可以借你一点儿钱。	Wǒ kěyǐ jiè nǐ yìdiǎnr qián.	Mình có thể cho bạn mượn ít tiền.	lesson	buzz
+L2-0293	斤	jīn	cân (nửa ký)	五块一斤。你要几斤？	Wǔ kuài yì jīn. Nǐ yào jǐ jīn?	Năm đồng một cân. Chị lấy mấy cân?	lesson	buzz
+L2-0294	今后	jīnhòu	từ nay về sau	今后汉语以外，我还要学英语。	Jīnhòu Hànyǔ yǐwài, wǒ hái yào xué Yīngyǔ.	Từ nay ngoài tiếng Trung, mình còn phải học tiếng Anh.	lesson	buzz
+L2-0295	进入	jìnrù	đi vào	外人一律不能进入。	Wài rén yílǜ bù néng jìnrù.	Người ngoài đều không được vào.	lesson	buzz
+L2-0296	进行	jìnxíng	tiến hành	还没完。我们正在进行。	Hái méi wán. Wǒmen zhèngzài jìnxíng.	Chưa xong. Bọn mình đang tiến hành.	lesson	buzz
+L2-0297	近	jìn	gần	不远，很近，三百米。	Bù yuǎn, hěn jìn, sān bǎi mǐ.	Không xa, gần lắm, ba trăm mét.	lesson	buzz
+L2-0298	经常	jīngcháng	thường xuyên	我经常早上出去跑。	Wǒ jīngcháng zǎoshang chūqù pǎo.	Mình hay ra ngoài chạy vào buổi sáng.	lesson	buzz
+L2-0299	经过	jīngguò	đi qua; trải qua	经过抢救，他终于醒了。	Jīngguò qiǎngjiù, tā zhōngyú xǐng le.	Sau khi cấp cứu, anh ấy cuối cùng đã tỉnh.	lesson	buzz
+L2-0300	经理	jīnglǐ	giám đốc, quản lý	难道你没告诉经理吗？	Nándào nǐ méi gàosu jīnglǐ ma?	Lẽ nào bạn chưa báo giám đốc?	lesson	buzz
+L2-0301	酒	jiǔ	rượu	来，我给你们倒酒。	Lái, wǒ gěi nǐmen dào jiǔ.	Nào, để tôi rót rượu cho các bạn.	lesson	buzz
+L2-0302	酒店	jiǔdiàn	khách sạn	你好，我住这个酒店。	Nǐ hǎo, wǒ zhù zhè gè jiǔdiàn.	Chào anh, tôi ở khách sạn này.	lesson	buzz
+L2-0303	就要	jiùyào	sắp	旅客们，火车就要开了。	Lǚkè men, huǒchē jiùyào kāi le.	Thưa quý khách, tàu sắp chạy.	lesson	buzz
+L2-0304	举	jǔ	giơ, nâng	他举起手。	Tā jǔ qǐ shǒu.	Anh ấy giơ tay lên.	lesson	buzz
+L2-0305	举手	jǔshǒu	giơ tay	她率先举手回答问题。	Tā shuàixiān jǔ shǒu huídá wèntí.	Cô là người đầu tiên giơ tay và trả lời câu hỏi.	hsk3-04832	buzz
+L2-0306	举行	jǔxíng	tổ chức	他们在学校举行晚会。	Tāmen zài xuéxiào jǔxíng wǎnhuì.	Họ tổ chức dạ hội ở trường.	lesson	buzz
+L2-0307	句	jù	câu (lượng từ)	哪句话？是什么意思？	Nǎ jù huà? Shì shénme yìsi?	Câu nào? Nghĩa là gì?	lesson	buzz
+L2-0308	句子	jùzi	câu	请你改一下这个句子。	Qǐng nǐ gǎi yí xià zhè gè jùzi.	Bạn sửa câu này giúp nhé.	lesson	buzz
+L2-0309	卡	kǎ	thẻ	我的钱不够，可以用卡吗？	Wǒ de qián búgòu, kěyǐ yòng kǎ ma?	Tôi không đủ tiền mặt, dùng thẻ được không?	lesson	buzz
+L2-0310	开机	kāijī	bật máy	我的手机开机了。	Wǒ de shǒujī kāijī le.	Điện thoại tôi bật lên rồi.	lesson	buzz
+L2-0311	开心	kāixīn	vui vẻ	那你去吧，玩儿得开心！	Nà nǐ qù ba, wánr de kāixīn!	Vậy đi đi, chơi vui nhé!	lesson	buzz
+L2-0312	开学	kāixué	khai giảng	明天开学了！你上几年级？	Míngtiān kāixué le! Nǐ shàng jǐ niánjí?	Mai khai giảng rồi! Bạn học năm thứ mấy?	lesson	buzz
+L2-0313	看法	kànfǎ	cách nhìn, ý kiến	看完我们交换一下看法。	Kàn wán wǒmen jiāohuàn yí xià kànfǎ.	Đọc xong mình trao đổi suy nghĩ với nhau.	lesson	buzz
+L2-0314	考生	kǎoshēng	thí sinh	今天有很多考生。	Jīntiān yǒu hěn duō kǎoshēng.	Hôm nay có rất nhiều thí sinh.	lesson	buzz
+L2-0315	靠	kào	dựa vào	光靠记忆不行，要明白原理。	Guāng kào jìyì bùxíng, yào míngbai yuánlǐ.	Chỉ dựa vào trí nhớ không được, phải hiểu nguyên lý.	lesson	buzz
+L2-0316	科	kē	khoa, môn	你姐姐在哪个科工作？	Nǐ jiějie zài nǎ gè kē gōngzuò?	Chị bạn làm ở khoa nào?	lesson	buzz
+L2-0317	科学	kēxué	khoa học	你说得对！科学家也是。	Nǐ shuō de duì! Kēxué jiā yě shì.	Bạn nói đúng! Nhà khoa học cũng vậy.	lesson	buzz
+L2-0318	可爱	kě'ài	đáng yêu	你看，那个孩子真可爱！	Nǐ kàn, nà gè háizi zhēn kě'ài!	Bạn xem, đứa bé kia dễ thương quá!	lesson	buzz
+L2-0319	可能	kěnéng	có thể, có lẽ	天阴了，可能要下雨。	Tiān yīn le, kěnéng yào xiàyǔ.	Trời âm u rồi, có thể sắp mưa.	lesson	buzz
+L2-0320	可怕	kěpà	đáng sợ	太可怕了！抓到了吗？	Tài kěpà le! Zhuā dào le ma?	Đáng sợ quá! Bắt được chưa?	lesson	buzz
+L2-0321	可是	kěshì	nhưng mà	可是什么理由都不行。	Kěshì shénme lǐyóu dōu bùxíng.	Nhưng lý do gì cũng không được.	lesson	buzz
+L2-0322	可以	kěyǐ	có thể, được	当然可以。你提问吧。	Dāngrán kěyǐ. Nǐ tíwèn ba.	Đương nhiên được. Em hỏi đi.	lesson	buzz
+L2-0323	克	kè	gam	这个苹果重三百克。	Zhège píngguǒ zhòng sānbǎi kè.	Quả táo này nặng ba trăm gram.	hsk3-01430	buzz
+L2-0324	刻	kè	khắc (15 phút)	你的弟弟真顽皮，一刻也不停。	Nǐ de dìdi zhēn wánpí, yí kè yě bùtíng.	Em trai bạn nghịch thật, không lúc nào yên.	lesson	buzz
+L2-0325	客人	kèrén	khách	客人陆续到了。	Kèrén lùxù dào le.	Khách lần lượt đến.	lesson	buzz
+L2-0326	课堂	kètáng	lớp học, giờ học	课堂上不能用手机。	Kètáng shàng bù néng yòng shǒujī.	Trong giờ học không được dùng điện thoại.	lesson	buzz
+L2-0327	空气	kōngqì	không khí	很静，空气也很好。	Hěn jìng, kōngqì yě hěn hǎo.	Rất yên tĩnh, không khí cũng tốt.	lesson	buzz
+L2-0328	哭	kū	khóc	你的弟弟怎么哭了？	Nǐ de dìdi zěnme kū le?	Em trai bạn sao lại khóc?	lesson	buzz
+L2-0329	快餐	kuàicān	đồ ăn nhanh	我平时工作忙，常常吃快餐。	Wǒ píngshí gōngzuò máng, chángcháng chī kuàicān.	Thường ngày mình bận, hay ăn đồ ăn nhanh.	lesson	buzz
+L2-0330	快点儿	kuài diǎnr	nhanh lên	对，请快点儿，我要晚了！	Duì, qǐng kuàidiǎnr, wǒ yào wǎn le!	Đúng, làm ơn nhanh lên, tôi sắp muộn rồi!	lesson	buzz
+L2-0331	快乐	kuàilè	vui vẻ, hạnh phúc	那是我最快乐的时候。	Nà shì wǒ zuì kuàilè de shíhou.	Đó là thời gian vui nhất của mình.	lesson	buzz
+L2-0332	快要	kuàiyào	sắp	天快要下雨了。	Tiān kuàiyào xià yǔ le.	Trời sắp mưa rồi.	hsk3-00386	buzz
+L2-0333	筷子	kuàizi	đũa	你用筷子用得很好！	Nǐ yòng kuàizi yòng de hěn hǎo!	Bạn dùng đũa giỏi lắm!	lesson	buzz
+L2-0334	拉	lā	kéo	马拉松的起点在哪儿？	Mǎ lā sōng de qǐdiǎn zài nǎr?	Điểm xuất phát chạy marathon ở đâu?	lesson	buzz
+L2-0335	来自	láizì	đến từ	样本大多来自经常来活动室的人。	Yàngběn dàduō láizì jīngcháng lái huódòngshì de rén.	Mẫu chủ yếu lấy từ những người hay đến phòng sinh hoạt.	lesson	buzz
+L2-0336	蓝	lán	xanh lam	天很蓝，草很绿。	Tiān hěn lán, cǎo hěn lǜ.	Trời rất xanh, cỏ rất xanh.	lesson	buzz
+L2-0337	蓝色	lánsè	màu xanh lam	还有蓝色的、绿色的。	Háiyǒu lánsè de, lǜsè de.	Còn có màu xanh lam, xanh lá.	lesson	buzz
+L2-0338	篮球	lánqiú	bóng rổ	我喜欢篮球，我是学校篮球队的。	Wǒ xǐhuan lánqiú, wǒ shì xuéxiào lánqiú duì de.	Mình thích bóng rổ, mình ở đội bóng rổ của trường.	lesson	buzz
+L2-0339	老	lǎo	luôn, cứ	你怎么老不说话？	Nǐ zěnme lǎo bù shuōhuà?	Sao bạn cứ không nói gì vậy?	lesson	buzz
+L2-0340	老	lǎo	(tiền tố gọi thân mật: 老王)	老王正在等小王。	Lǎowáng zhèngzài děng xiǎo wáng.	Anh Vương đang đợi cậu Vương.	original	buzz
+L2-0341	老年	lǎonián	tuổi già	老年人也可以学。	Lǎonián rén yě kěyǐ xué.	Người già cũng học được.	lesson	buzz
+L2-0342	老朋友	lǎo péngyou	bạn cũ	她是我的老朋友！	Tā shì wǒ de lǎopéngyou!	Cô ấy là bạn cũ của mình!	lesson	buzz
+L2-0343	老是	lǎoshì	luôn luôn, cứ	我老是记不住生词。	Wǒ lǎoshì jì bu zhù shēngcí.	Mình cứ không nhớ được từ mới.	lesson	buzz
+L2-0344	离	lí	cách (xa)	机场离这儿有多远？	Jīchǎng lí zhèr yǒu duō yuǎn?	Sân bay cách đây bao xa?	lesson	buzz
+L2-0345	离开	líkāi	rời khỏi	我舍不得离开这个城市。	Wǒ shěbude líkāi zhè gè chéngshì.	Mình không nỡ rời xa thành phố này.	lesson	buzz
+L2-0346	礼物	lǐwù	quà	这是我送给你的礼物。	Zhè shì wǒ sònggěi nǐ de lǐwù.	Đây là quà mình tặng bạn.	lesson	buzz
+L2-0347	里头	lǐtou	bên trong	谢谢！里头人多吗？	Xièxie! Lǐtou rén duō ma?	Cảm ơn! Bên trong có đông người không?	lesson	buzz
+L2-0348	理想	lǐxiǎng	lý tưởng, ước mơ	你一定能实现你的理想！	Nǐ yídìng néng shíxiàn nǐ de lǐxiǎng!	Bạn nhất định sẽ thực hiện được ước mơ!	lesson	buzz
+L2-0349	例如	lìrú	ví dụ như	有很多水果，例如苹果。	Yǒu hěn duō shuǐguǒ, lìrú píngguǒ.	Có rất nhiều loại trái cây, ví dụ như táo.	hsk3-01466	buzz
+L2-0350	例子	lìzi	ví dụ	我给你一个例子。	Wǒ gěi nǐ yí gè lìzi.	Mình cho bạn một ví dụ.	lesson	buzz
+L2-0351	脸	liǎn	mặt	她脸上总是带着笑容。	Tā liǎn shàng zǒngshì dài zhe xiàoróng.	Trên mặt cô ấy luôn mang nụ cười.	lesson	buzz
+L2-0352	练	liàn	luyện	言语表达是练出来的。	Yányǔ biǎodá shì liàn chūlái de.	Khả năng diễn đạt bằng lời là do luyện mà ra.	lesson	buzz
+L2-0353	练习	liànxí	luyện tập; bài tập	你要多练习，多重复。	Nǐ yào duō liànxí, duō chóngfù.	Bạn phải luyện nhiều, lặp lại nhiều.	lesson	buzz
+L2-0354	凉	liáng	mát, lạnh	前天下大雨，我受凉了。	Qiántiān xià dà yǔ, wǒ shòu liáng le.	Hôm kia mưa to, em bị nhiễm lạnh.	lesson	buzz
+L2-0355	凉快	liángkuai	mát mẻ	这里的夏天很凉快。	Zhèlǐ de xiàtiān hěn liángkuai.	Mùa hè ở đây rất mát mẻ.	lesson	buzz
+L2-0356	两	liǎng	lạng Trung Quốc (50 gam)	我要三两茶叶。	Wǒ yào sānliǎng cháyè.	Tôi muốn mua ba lạng trà, tức 150 gam.	original	buzz
+L2-0357	亮	liàng	sáng	今天的月亮格外亮。	Jīntiān de yuèliang géwài liàng.	Trăng hôm nay sáng hơn hẳn mọi khi.	lesson	buzz
+L2-0358	辆	liàng	chiếc (lượng từ cho xe)	这些钱足以买一辆车。	Zhèxiē qián zúyǐ mǎi yí liàng chē.	Số tiền này đủ để mua một chiếc xe.	lesson	buzz
+L2-0359	零下	líng xià	dưới không độ	北京现在零下五度。	Běijīng xiànzài língxià wǔ dù.	Bắc Kinh bây giờ âm năm độ.	lesson	buzz
+L2-0360	留	liú	để lại, ở lại	请留下你的电话号码。	Qǐng liúxià nǐ de diànhuà hàomǎ.	Vui lòng để lại số điện thoại.	hsk3-01482	buzz
+L2-0361	留下	liúxia	để lại, ở lại	请留下你的名字。	Qǐng liúxia nǐ de míngzi.	Xin hãy để lại tên của bạn.	lesson	buzz
+L2-0362	留学生	liúxuéshēng	du học sinh	你是留学生吗？	Nǐ shì liúxuéshēng ma?	Bạn là du học sinh à?	lesson	buzz
+L2-0363	流	liú	chảy	有，河水流得很快。	Yǒu, hé shuǐ liú de hěn kuài.	Có, nước sông chảy rất xiết.	lesson	buzz
+L2-0364	流利	liúlì	trôi chảy, lưu loát	你的普通话很流利！	Nǐ de pǔtōnghuà hěn liúlì!	Tiếng phổ thông của bạn rất lưu loát!	lesson	buzz
+L2-0365	流行	liúxíng	thịnh hành	我喜欢流行音乐。	Wǒ xǐhuan liúxíng yīnyuè.	Mình thích nhạc pop.	lesson	buzz
+L2-0366	路边	lù biān	ven đường	路边都是电线杆。	Lùbiān dōu shì diàn xiàn gān.	Ven đường toàn cột điện.	lesson	buzz
+L2-0367	旅客	lǚkè	hành khách	旅客们，火车就要开了。	Lǚkè men, huǒchē jiùyào kāi le.	Thưa quý khách, tàu sắp chạy.	lesson	buzz
+L2-0368	旅行	lǚxíng	du lịch	我很期待下个月的旅行。	Wǒ hěn qīdài xiàgèyuè de lǚxíng.	Mình rất mong chuyến du lịch tháng sau.	lesson	buzz
+L2-0369	旅游	lǚyóu	du lịch	你下个月去哪儿旅游？	Nǐ xià gè yuè qù nǎr lǚyóu?	Tháng sau bạn đi du lịch ở đâu?	lesson	buzz
+L2-0370	绿	lǜ	xanh lá	河的两岸都是绿树。	Hé de liǎng'àn dōu shì lǜ shù.	Hai bên bờ sông toàn cây xanh.	lesson	buzz
+L2-0371	绿色	lǜsè	màu xanh lá	还有蓝色的、绿色的。	Háiyǒu lánsè de, lǜsè de.	Còn có màu xanh lam, xanh lá.	lesson	buzz
+L2-0372	卖	mài	bán	哪种产品卖得最好？	Nǎ zhǒng chǎnpǐn mài de zuìhǎo?	Sản phẩm nào bán chạy nhất?	lesson	buzz
+L2-0373	满	mǎn	đầy	你的包很满，重不重？	Nǐ de bāo hěn mǎn, zhòng bu zhòng?	Túi bạn đầy quá, có nặng không?	lesson	buzz
+L2-0374	满意	mǎnyì	hài lòng	不满意的话可以退。	Bù mǎnyì dehuà kěyǐ tuì.	Không hài lòng thì có thể trả.	lesson	buzz
+L2-0375	猫	māo	mèo	养了，我家有狗和猫。	Yǎng le, wǒ jiā yǒu gǒu hé māo.	Có, nhà mình có chó và mèo.	lesson	buzz
+L2-0376	米	mǐ	mét	不远，很近，三百米。	Bù yuǎn, hěn jìn, sān bǎi mǐ.	Không xa, gần lắm, ba trăm mét.	lesson	buzz
+L2-0377	面	miàn	mặt, phía; tấm (lượng từ)	墙上挂着一面镜子。	Qiángshàng guà zhe yímiànjìngzi.	Trên tường treo một tấm gương.	original	buzz
+L2-0378	面	miàn	mì	这碗面很好吃。	Zhè wǎnmiàn hěn hǎochī.	Bát mì này ngon lắm.	original	buzz
+L2-0379	面前	miànqián	trước mặt	老师在全班面前表扬了他。	Lǎoshī zài quán bān miànqián biǎoyáng le tā.	Thầy khen cậu ấy trước cả lớp.	lesson	buzz
+L2-0380	名	míng	tên; thứ hạng	第一名有什么奖励？	Dì yī míng yǒu shénme jiǎnglì?	Giải nhất được thưởng gì?	lesson	buzz
+L2-0381	名称	míngchēng	tên gọi	活动的名称是什么？	Huódòng de míngchēng shì shénme?	Tên hoạt động là gì?	lesson	buzz
+L2-0382	名单	míngdān	danh sách	参加活动的名单出来了吗？	Cānjiā huódòng de míngdān chūlái le ma?	Danh sách tham gia hoạt động có chưa?	lesson	buzz
+L2-0383	明星	míngxīng	ngôi sao	你看我像不像明星？	Nǐ kàn wǒ xiàng bu xiàng míngxīng?	Bạn xem mình có giống ngôi sao không?	lesson	buzz
+L2-0384	目的	mùdì	mục đích	我们的目的是学好汉语。	Wǒmen de mùdì shì xué hǎo Hànyǔ.	Mục đích của chúng ta là học tốt tiếng Trung.	lesson	buzz
+L2-0385	拿出	náchū	lấy ra	他从口袋里拿出一张纸。	Tā cóng kǒudài lǐ náchū yì zhāng zhǐ.	Anh ấy lấy ra một tờ giấy từ trong túi.	lesson	buzz
+L2-0386	拿到	nádào	lấy được	你拿到驾照了吗？	Nǐ nádào jiàzhào le ma?	Bạn lấy được bằng lái chưa?	lesson	buzz
+L2-0387	那	nà	vậy thì	那我们明天见。	Nà wǒmen míngtiān jiàn.	Vậy thì ngày mai gặp nhé.	original	buzz
+L2-0388	那会儿	nàhuìr	lúc đó	那会儿我还在上学。	Nàhuìr wǒ hái zài shàngxué.	Lúc ấy tôi còn đi học.	original	buzz
+L2-0389	那么	nàme	như vậy; vậy thì	你那么努力，必将成功。	Nǐ nàme nǔlì, bìjiāng chénggōng.	Bạn chăm chỉ như vậy, tất sẽ thành công.	lesson	buzz
+L2-0390	那时候	nà shíhou	lúc đó	下个月，那时候很暖和。	Xià gè yuè, nàshíhou hěn nuǎnhuo.	Tháng sau, lúc đó trời ấm.	lesson	buzz
+L2-0391	那样	nàyàng	như thế	那样营养不够！	Nàyàng yíngyǎng búgòu!	Như vậy không đủ dinh dưỡng!	lesson	buzz
+L2-0392	南方	nánfāng	miền nam, phương nam	南方太热了，一定要。	Nánfāng tài rè le, yídìng yào.	Miền Nam nóng quá, nhất định phải có.	lesson	buzz
+L2-0393	难过	nánguò	buồn	这件事使很多人很难过。	Zhè jiàn shì shǐ hěn duō rén hěn nánguò.	Việc này khiến nhiều người rất buồn.	lesson	buzz
+L2-0394	难看	nánkàn	xấu	这个颜色很难看。	Zhè gè yánsè hěn nánkàn.	Màu này rất xấu.	lesson	buzz
+L2-0395	难受	nánshòu	khó chịu	没有，反而更难受了。	Méiyǒu, fǎn'ér gèng nánshòu le.	Chưa, trái lại còn nặng hơn.	lesson	buzz
+L2-0396	难题	nántí	vấn đề khó	最后一道题是难题，我没做对。	Zuìhòu yí dào tí shì nántí, wǒ méi zuò duì.	Câu cuối là câu khó, mình làm không đúng.	lesson	buzz
+L2-0397	难听	nántīng	khó nghe	不过我唱歌很难听，只能自己听！	Búguò wǒ chànggē hěn nántīng, zhǐnéng zìjǐ tīng!	Có điều mình hát dở lắm, chỉ có thể tự nghe!	lesson	buzz
+L2-0398	能够	nénggòu	có thể	我相信你能够考好。	Wǒ xiāngxìn nǐ nénggòu kǎo hǎo.	Cô tin em có thể thi tốt.	lesson	buzz
+L2-0399	年级	niánjí	năm học, lớp	明天开学了！你上几年级？	Míngtiān kāixué le! Nǐ shàng jǐ niánjí?	Mai khai giảng rồi! Bạn học năm thứ mấy?	lesson	buzz
+L2-0400	年轻	niánqīng	trẻ	年轻人喜欢过圣诞节。	Niánqīng rén xǐhuan guo Shèngdànjié.	Người trẻ thích đón Giáng sinh.	lesson	buzz
+L2-0401	鸟	niǎo	chim	他每天观察小鸟的生活。	Tā měi tiān guānchá xiǎo niǎo de shēnghuó.	Ngày nào anh ấy cũng quan sát cuộc sống của chim.	lesson	buzz
+L2-0402	弄	nòng	làm (khẩu ngữ)	是不是被你弟弟弄坏了？	Shìbúshì bèi nǐ dìdi nòng huài le?	Có phải bị em trai bạn làm hỏng không?	lesson	buzz
+L2-0403	努力	nǔlì	cố gắng	即使很难，我也要努力。	Jíshǐ hěn nán, wǒ yě yào nǔlì.	Dù rất khó, mình vẫn phải cố.	lesson	buzz
+L2-0404	爬	pá	bò; leo	我爬不动了！	Wǒ pá bu dòng le!	Mình leo không nổi nữa rồi!	lesson	buzz
+L2-0405	爬山	pá shān	leo núi	我们一起去爬山吧！	Wǒmen yìqǐ qù páshān ba!	Mình cùng đi leo núi nhé!	lesson	buzz
+L2-0406	怕	pà	sợ	我最怕蛇，那边我不去。	Wǒ zuì pà shé, nàbian wǒ bú qù.	Mình sợ rắn nhất, chỗ đó mình không đi.	lesson	buzz
+L2-0407	排	pái	hàng; xếp	我坐在第一排。	Wǒ zuòzài dìyīpái.	Tôi ngồi hàng đầu tiên.	original	buzz
+L2-0408	排队	páiduì	xếp hàng	你看，买票的人在排队！	Nǐ kàn, mǎi piào de rén zài páiduì!	Bạn xem, người mua vé đang xếp hàng kìa!	lesson	buzz
+L2-0409	排球	páiqiú	bóng chuyền	我喜欢打排球和网球。	Wǒ xǐhuan dǎ páiqiú hé wǎngqiú.	Mình thích chơi bóng chuyền và quần vợt.	lesson	buzz
+L2-0410	碰	pèng	chạm, va	你看，那边的树有刺，别碰。	Nǐ kàn, nàbian de shù yǒu cì, bié pèng.	Cháu xem, cây đằng kia có gai, đừng chạm vào.	lesson	buzz
+L2-0411	碰到	pèngdào	gặp phải	不好意思，我碰到你了。	Bùhǎoyìsi, wǒ pèngdào nǐ le.	Ngại quá, mình va vào bạn rồi.	lesson	buzz
+L2-0412	碰见	pèngjiàn	tình cờ gặp	我在路上碰见一个老人。	Wǒ zài lùshang pèngjiàn yí gè lǎorén.	Mình gặp một ông cụ trên đường.	lesson	buzz
+L2-0413	篇	piān	bài (lượng từ cho văn bản)	这篇作文怎么写？	Zhè piān zuòwén zěnme xiě?	Bài văn này viết thế nào?	lesson	buzz
+L2-0414	便宜	piányi	rẻ	我想买便宜一点儿的。	Wǒ xiǎng mǎi piányi yìdiǎnr de.	Mình muốn mua cái rẻ hơn chút.	lesson	buzz
+L2-0415	片	piàn	miếng, mảnh; phim	可是农村晚上一片黑暗，我会害怕。	Kěshì nóngcūn wǎnshang yí piàn hēi'àn, wǒ huì hàipà.	Nhưng ban đêm ở quê tối om, mình sẽ sợ.	lesson	buzz
+L2-0416	漂亮	piàoliang	đẹp	校长说新校园很漂亮。	Xiàozhǎng shuō xīn xiàoyuán hěn piàoliang.	Thầy hiệu trưởng nói khuôn viên mới rất đẹp.	lesson	buzz
+L2-0417	平	píng	bằng phẳng	这条路很平。	Zhè tiáo lù hěn píng.	Con đường này rất bằng phẳng.	lesson	buzz
+L2-0418	平安	píng'ān	bình an	平安就好。	Píng'ān jiù hǎo.	Bình an là tốt rồi.	lesson	buzz
+L2-0419	平常	píngcháng	bình thường	我平常没有时间。	Wǒ píngcháng méiyǒu shíjiān.	Bình thường mình không có thời gian.	lesson	buzz
+L2-0420	平等	píngděng	bình đẳng	大家应该平等相处。	Dàjiā yīnggāi píngděng xiāngchǔ.	Mọi người nên bình đẳng với nhau.	hsk3-04597	buzz
+L2-0421	平时	píngshí	thường ngày	你弟弟平时也挺酷的。	Nǐ dìdi píngshí yě tǐng kù de.	Em bạn bình thường cũng ngầu lắm mà.	lesson	buzz
+L2-0422	瓶	píng	chai (lượng từ)	干杯！这瓶酒很有名吧？	Gānbēi! Zhè píng jiǔ hěn yǒumíng ba?	Cạn ly! Chai rượu này nổi tiếng lắm nhỉ?	lesson	buzz
+L2-0423	瓶子	píngzi	cái chai	瓶子里没有水了。	Píngzi lǐ méiyǒu shuǐ le.	Trong chai hết nước rồi.	lesson	buzz
+L2-0424	普通	pǔtōng	bình thường, phổ thông	这是普通的一天。	Zhè shì pǔtōng de yì tiān.	Đây là một ngày bình thường.	lesson	buzz
+L2-0425	普通话	pǔtōnghuà	tiếng phổ thông	你的普通话很流利！	Nǐ de pǔtōnghuà hěn liúlì!	Tiếng phổ thông của bạn rất lưu loát!	lesson	buzz
+L2-0426	其他	qítā	khác	其他问题明天再说。	Qítā wèntí míngtiān zài shuō.	Các vấn đề khác mai bàn tiếp.	lesson	buzz
+L2-0427	其中	qízhōng	trong đó	有很多学生，其中十个是外国人。	Yǒu hěn duō xuéshēng, qízhōng shí ge shì wàiguórén.	Có rất nhiều sinh viên, mười người trong số họ là người nước ngoài.	hsk3-01568	buzz
+L2-0428	骑	qí	cưỡi, đi (xe đạp, xe máy)	我最想去草原骑马。	Wǒ zuì xiǎng qù cǎoyuán qí mǎ.	Mình muốn đi thảo nguyên cưỡi ngựa nhất.	lesson	buzz
+L2-0429	骑车	qí chē	đi xe đạp	小心！骑车太快很危险。	Xiǎoxīn! Qíchē tài kuài hěn wēixiǎn.	Cẩn thận! Đi xe quá nhanh rất nguy hiểm.	lesson	buzz
+L2-0430	起飞	qǐfēi	cất cánh	飞机几点起飞？	Fēijī jǐ diǎn qǐfēi?	Máy bay mấy giờ cất cánh?	lesson	buzz
+L2-0431	气	qì	khí; tức giận	我还以为他在生我的气。	Wǒ hái yǐwéi tā zài shēng wǒ de qì.	Mình còn tưởng cậu ấy giận mình.	lesson	buzz
+L2-0432	气温	qìwēn	nhiệt độ không khí	今天气温多少度？	Jīntiān qìwēn duōshao dù?	Hôm nay nhiệt độ bao nhiêu độ?	lesson	buzz
+L2-0433	千	qiān	nghìn	这座塔有一千多年的历史。	Zhè zuò tǎ yǒu yì qiān duōnián de lìshǐ.	Ngọn tháp này có lịch sử hơn một nghìn năm.	lesson	buzz
+L2-0434	千克	qiānkè	kilôgam	好，肉是一千克，三十块。	Hǎo, ròu shì yì qiānkè, sān shí kuài.	Được, thịt một ký, ba mươi đồng.	lesson	buzz
+L2-0435	前年	qiánnián	năm kia	前年我在北京。	Qiánnián wǒ zài Běijīng.	Năm kia tôi ở Bắc Kinh.	lesson	buzz
+L2-0436	墙	qiáng	tường	墙上有一个地图。	Qiáng shàng yǒu yí gè dìtú.	Trên tường có một tấm bản đồ.	lesson	buzz
+L2-0437	青年	qīngnián	thanh niên	现在你是青年了，要有信心！	Xiànzài nǐ shì qīngnián le, yào yǒu xìnxīn!	Giờ bạn là thanh niên rồi, phải có niềm tin chứ!	lesson	buzz
+L2-0438	青少年	qīng-shàonián	thanh thiếu niên	你看，现在很多青少年都在学汉语。	Nǐ kàn, xiànzài hěn duō qīngshàonián dōu zài xué Hànyǔ.	Bạn xem, bây giờ nhiều thanh thiếu niên học tiếng Trung.	lesson	buzz
+L2-0439	轻	qīng	nhẹ	不重，很轻。里面装着衣服。	Bú zhòng, hěn qīng. Lǐ miàn zhuāng zhe yīfu.	Không nặng, nhẹ lắm. Bên trong đựng quần áo.	lesson	buzz
+L2-0440	清楚	qīngchu	rõ ràng	哈哈，你看得真清楚。	Hāhā, nǐ kàn de zhēn qīngchu.	Haha, bạn nhìn rõ thật.	lesson	buzz
+L2-0441	晴	qíng	nắng, quang	这几天天气时而晴，时而雨。	Zhè jǐ tiān tiānqì shí'ér qíng, shí'ér yǔ.	Mấy hôm nay thời tiết lúc nắng lúc mưa.	lesson	buzz
+L2-0442	晴天	qíngtiān	trời nắng	明天是晴天，不过下午多云。	Míngtiān shì qíngtiān, búguò xiàwǔ duōyún.	Mai trời nắng, nhưng buổi chiều nhiều mây.	lesson	buzz
+L2-0443	请客	qǐngkè	mời (ăn), khao	中午吃什么？我请客。	Zhōngwǔ chī shénme? Wǒ qǐngkè.	Trưa ăn gì? Mình mời.	lesson	buzz
+L2-0444	请求	qǐngqiú	thỉnh cầu, đề nghị	他答应了我的请求。	Tā dāying le wǒ de qǐngqiú.	Anh ấy đã đồng ý lời đề nghị của tôi.	lesson	buzz
+L2-0445	秋天	qiūtiān	mùa thu	秋天的天气不冷不热。	Qiūtiān de tiānqì bù lěng bú rè.	Thời tiết vào mùa thu không lạnh cũng không nóng.	hsk3-00810	buzz
+L2-0446	求	qiú	cầu xin, nhờ	我不好意思求你帮忙。	Wǒ bùhǎoyìsi qiú nǐ bāngmáng.	Mình ngại nhờ bạn giúp lắm.	lesson	buzz
+L2-0447	球场	qiúchǎng	sân bóng	体育场那边的球场也很大。	Tǐyùchǎng nàbian de qiúchǎng yě hěn dà.	Sân bóng bên sân vận động cũng rất rộng.	lesson	buzz
+L2-0448	球队	qiúduì	đội bóng	他是我们球队的。	Tā shì wǒmen qiúduì de.	Anh ấy thuộc đội bóng của chúng tôi.	lesson	buzz
+L2-0449	球鞋	qiúxié	giày thể thao	这件好！你们有球鞋吗？	Zhè jiàn hǎo! Nǐmen yǒu qiúxié ma?	Chiếc này được! Chỗ anh có giày thể thao không?	lesson	buzz
+L2-0450	取	qǔ	lấy, rút	我要去银行取钱。	Wǒ yào qù yínháng qǔ qián.	Mình phải ra ngân hàng rút tiền.	lesson	buzz
+L2-0451	取得	qǔdé	đạt được	你取得了很好的成绩。	Nǐ qǔdé le hěn hǎo de chéngjì.	Bạn đạt thành tích rất tốt.	lesson	buzz
+L2-0452	全	quán	toàn bộ	这次胜利是我们全队的。	Zhè cì shènglì shì wǒmen quán duì de.	Chiến thắng lần này là của cả đội.	lesson	buzz
+L2-0453	全部	quánbù	toàn bộ	我们全部吃完了。	Wǒmen quánbù chī wán le.	Bọn mình ăn hết sạch.	lesson	buzz
+L2-0454	全国	quánguó	cả nước	全国的人都过春节。	Quánguó de rén dōu guò Chūnjié.	Cả nước đều ăn Tết.	lesson	buzz
+L2-0455	全家	quánjiā	cả nhà	他是我们全家的恩人。	Tā shì wǒmen quánjiā de ēnrén.	Ông ấy là ân nhân của cả nhà mình.	lesson	buzz
+L2-0456	全年	quánnián	cả năm	这里全年都很热。	Zhèlǐ quánnián dōu hěn rè.	Ở đây quanh năm đều nóng.	lesson	buzz
+L2-0457	全身	quánshēn	toàn thân	我头疼，全身都很难受。	Wǒ tóu téng, quánshēn dōu hěn nánshòu.	Mình đau đầu, khắp người khó chịu.	lesson	buzz
+L2-0458	全体	quántǐ	toàn thể	全体家人都喜欢！	Quántǐ jiārén dōu xǐhuan!	Cả nhà đều thích!	lesson	buzz
+L2-0459	然后	ránhòu	sau đó	您先过海关，然后去二号门。	Nín xiān guò hǎiguān, ránhòu qù èr hào mén.	Anh qua hải quan trước, rồi đến cửa số hai.	lesson	buzz
+L2-0460	让	ràng	để, cho, bảo	真抱歉，让你久等了。	Zhēn bàoqiàn, ràng nǐ jiǔ děng le.	Thật xin lỗi, để bạn đợi lâu.	lesson	buzz
+L2-0461	热情	rèqíng	nhiệt tình	当地的老百姓都很热情。	Dāngdì de lǎobǎixìng dōu hěn rèqíng.	Người dân địa phương đều rất nhiệt tình.	lesson	buzz
+L2-0462	人口	rénkǒu	dân số	河内市的人口有多少？	Hénèi shì de rénkǒu yǒu duōshao?	Dân số thành phố Hà Nội bao nhiêu?	lesson	buzz
+L2-0463	人们	rénmen	mọi người	人们都很喜欢他。	Rénmen dōu hěn xǐhuan tā.	Mọi người đều rất thích anh ấy.	lesson	buzz
+L2-0464	人数	rénshù	số người	人数这么多！住房很难找吧？	Rénshù zhème duō! Zhùfáng hěn nán zhǎo ba?	Đông người thế! Nhà ở khó tìm lắm nhỉ?	lesson	buzz
+L2-0465	认为	rènwéi	cho rằng	我认为他的话是对的。	Wǒ rènwéi tā de huà shì duì de.	Tôi nghĩ những gì anh ta nói là đúng.	hsk3-00816	buzz
+L2-0466	日报	rìbào	nhật báo	你常看日报还是晚报？	Nǐ cháng kàn rìbào háishi wǎnbào?	Bạn hay đọc nhật báo hay báo chiều?	lesson	buzz
+L2-0467	日子	rìzi	ngày, cuộc sống	对，一般是同样的日子。	Duì, yìbān shì tóngyàng de rìzi.	Đúng, thường là cùng một ngày.	lesson	buzz
+L2-0468	如果	rúguǒ	nếu	如果查出是假的呢？	Rúguǒ cháchū shì jià de ne?	Nếu tra ra là giả thì sao?	lesson	buzz
+L2-0469	入口	rùkǒu	lối vào	请问，入口在哪儿？	Qǐngwèn, rùkǒu zài nǎr?	Xin hỏi, lối vào ở đâu?	lesson	buzz
+L2-0470	商量	shāngliang	bàn bạc	这件事我们先商量一下吧。	Zhè jiàn shì wǒmen xiān shāngliang yí xià ba.	Việc này mình bàn bạc trước một chút nhé.	lesson	buzz
+L2-0471	商人	shāngrén	thương nhân	我爸爸是商人，他想让我当经理。	Wǒ bàba shì shāngrén, tā xiǎng ràng wǒ dāng jīnglǐ.	Bố mình là doanh nhân, bố muốn mình làm giám đốc.	lesson	buzz
+L2-0472	上周	shàng zhōu	tuần trước	上周我也听说了。	Shàngzhōu wǒ yě tīngshuō le.	Tuần trước mình cũng nghe nói.	lesson	buzz
+L2-0473	少数	shǎoshù	số ít	只有少数人通过了考试。	Zhǐyǒu shǎoshù rén tōngguòle kǎoshì.	Chỉ có một thiểu số vượt qua kỳ thi.	hsk3-01637	buzz
+L2-0474	少年	shàonián	thiếu niên	他是一个快乐的少年。	Tā shì yí gè kuàilè de shàonián.	Cậu ấy là một thiếu niên vui vẻ.	lesson	buzz
+L2-0475	身边	shēnbiān	bên cạnh	皇帝身边还有很多将军。	Huángdì shēnbiān háiyǒu hěn duō jiāngjūn.	Bên cạnh hoàng đế còn có rất nhiều tướng quân.	lesson	buzz
+L2-0476	什么样	shénmeyàng	như thế nào	你的钱包是什么样的？	Nǐ de qiánbāo shì shénmeyàng de?	Ví của bạn trông thế nào?	lesson	buzz
+L2-0477	生	shēng	sinh, đẻ	小猫生了三只宝宝。	Xiǎomāo shēng le sānzhǐ bǎobǎo.	Mèo mẹ sinh được ba mèo con.	original	buzz
+L2-0478	生词	shēngcí	từ mới	我老是记不住生词。	Wǒ lǎoshi jì bu zhù shēngcí.	Mình cứ không nhớ được từ mới.	lesson	buzz
+L2-0479	生活	shēnghuó	cuộc sống; sống	我习惯了这里的生活。	Wǒ xíguàn le zhèlǐ de shēnghuó.	Tôi đã quen cuộc sống ở đây.	lesson	buzz
+L2-0480	声音	shēngyīn	âm thanh, giọng	你听，这是什么声音？	Nǐ tīng, zhè shì shénme shēngyīn?	Bạn nghe xem, đây là tiếng gì?	lesson	buzz
+L2-0481	省	shěng	tỉnh	你是哪个省的？	Nǐ shì nǎ gè shěng de?	Bạn người tỉnh nào?	lesson	buzz
+L2-0482	省	shěng	tiết kiệm	坐公交车能省钱。	Zuò gōngjiāochē néng shěngqián.	Đi xe buýt giúp tiết kiệm tiền.	original	buzz
+L2-0483	十分	shífēn	vô cùng	通过了！我得了九十分。	Tōngguò le! Wǒ dé le jiǔ shífēn.	Qua rồi! Mình được chín mươi điểm.	lesson	buzz
+L2-0484	实际	shíjì	thực tế	这个问题实际上很简单。	Zhège wèntí shíjì shàng hěn jiǎndān.	Thực tế, vấn đề này khá đơn giản.	hsk3-01660	buzz
+L2-0485	实习	shíxí	thực tập	我在一个中国公司实习。	Wǒ zài yí gè Zhōngguó gōngsī shíxí.	Mình thực tập ở một công ty Trung Quốc.	lesson	buzz
+L2-0486	实现	shíxiàn	thực hiện	你一定能实现你的理想！	Nǐ yídìng néng shíxiàn nǐ de lǐxiǎng!	Bạn nhất định sẽ thực hiện được ước mơ!	lesson	buzz
+L2-0487	实在	shízài	thật sự	他是个很实在的人。	Tā shì gè hěn shízài de rén.	Anh ấy là người rất thật thà.	lesson	buzz
+L2-0488	实在	shízai	thật thà, chân thực	他是个实在人。	Tā shì gè shízai rén.	Anh ấy là người thật thà.	original	buzz
+L2-0489	食物	shíwù	thức ăn	中国的食物很好吃。	Zhōngguó de shíwù hěn hǎochī.	Đồ ăn Trung Quốc rất ngon.	lesson	buzz
+L2-0490	使用	shǐyòng	sử dụng	水也可以循环使用。	Shuǐ yě kěyǐ xúnhuán shǐyòng.	Nước cũng có thể tuần hoàn sử dụng.	lesson	buzz
+L2-0491	市	shì	thành phố	河内市的人口有多少？	Hénèi shì de rénkǒu yǒu duōshao?	Dân số thành phố Hà Nội bao nhiêu?	lesson	buzz
+L2-0492	市长	shìzhǎng	thị trưởng	市长说要让人们的生活更好。	Shìzhǎng shuō yào ràng rénmen de shēnghuó gèng hǎo.	Thị trưởng nói sẽ làm cuộc sống người dân tốt hơn.	lesson	buzz
+L2-0493	事情	shìqing	sự việc	这件事情你办完了吗？	Zhè jiàn shìqing nǐ bàn wán le ma?	Việc này bạn làm xong chưa?	lesson	buzz
+L2-0494	收	shōu	nhận, thu	有，可是这个商店只收信用卡。	Yǒu, kěshì zhè gè shāngdiàn zhǐ shōu xìnyòngkǎ.	Có, nhưng cửa hàng này chỉ nhận thẻ tín dụng.	lesson	buzz
+L2-0495	收到	shōudào	nhận được	我收到录取通知书了！	Wǒ shōudào lùqǔ tōngzhīshū le!	Mình nhận được giấy báo trúng tuyển rồi!	lesson	buzz
+L2-0496	收入	shōurù	thu nhập	今年的收入增加了很多。	Jīnnián de shōurù zēngjiā le hěn duō.	Thu nhập năm nay tăng nhiều.	lesson	buzz
+L2-0497	手表	shǒubiǎo	đồng hồ đeo tay	这块手表值多少钱？	Zhè kuài shǒubiǎo zhí duōshao qián?	Chiếc đồng hồ này đáng giá bao nhiêu?	lesson	buzz
+L2-0498	受到	shòudào	nhận được, bị	犯罪的人一定要受到处罚。	Fànzuì de rén yídìng yào shòudào chǔfá.	Người phạm tội nhất định phải bị xử phạt.	lesson	buzz
+L2-0499	舒服	shūfu	dễ chịu, thoải mái	你怎么了？不舒服吗？	Nǐ zěnme le? Bù shūfu ma?	Bạn sao thế? Không khoẻ à?	lesson	buzz
+L2-0500	熟	shú	chín; quen	我跟他很熟。	Wǒ gēn tā hěn shú.	Tôi rất thân với anh ấy.	lesson	buzz
+L2-0501	数	shǔ	đếm	你确定吗？再数一下。	Nǐ quèdìng ma? Zài shǔ yí xià.	Bạn chắc không? Đếm lại xem.	lesson	buzz
+L2-0502	数字	shùzì	con số	数字的顺序不对。	Shùzì de shùnxù búduì.	Thứ tự số liệu không đúng.	lesson	buzz
+L2-0503	水平	shuǐpíng	trình độ	我们要提高服务水平。	Wǒmen yào tígāo fúwù shuǐpíng.	Chúng ta cần nâng cao chất lượng phục vụ.	lesson	buzz
+L2-0504	顺利	shùnlì	thuận lợi	今天的会谈顺利吗？	Jīntiān de huìtán shùnlì ma?	Cuộc hội đàm hôm nay thuận lợi không?	lesson	buzz
+L2-0505	说明	shuōmíng	giải thích, thuyết minh	这个说明你看懂了吗？	Zhè gè shuōmíng nǐ kàn dǒng le ma?	Tờ hướng dẫn này bạn đọc hiểu chưa?	lesson	buzz
+L2-0506	司机	sījī	tài xế	司机说了什么理由？	Sījī shuō le shénme lǐyóu?	Tài xế đưa ra lý do gì?	lesson	buzz
+L2-0507	送到	sòngdào	đưa đến	可以，明天就能送到。	Kěyǐ, míngtiān jiù néng sòngdào.	Được, mai là giao tới.	lesson	buzz
+L2-0508	送给	sòng gěi	tặng cho	这是我送给你的礼物。	Zhè shì wǒ sònggěi nǐ de lǐwù.	Đây là quà mình tặng bạn.	lesson	buzz
+L2-0509	算	suàn	tính	我再算一下……对。	Wǒ zài suàn yí xià…… Duì.	Để mình tính lại… Đúng.	lesson	buzz
+L2-0510	虽然	suīrán	tuy rằng	他虽然很忙，但是常常帮我。	Tā suīrán hěn máng, dànshì chángcháng bāng wǒ.	Tuy anh ấy rất bận nhưng thường giúp tôi.	lesson	buzz
+L2-0511	随便	suíbiàn	tuỳ ý	哈哈，我随便说说的。	Hāhā, wǒ suíbiàn shuō shuō de.	Haha, mình nói đùa thôi.	lesson	buzz
+L2-0512	随时	suíshí	bất cứ lúc nào	你随时可以给我打电话。	Nǐ suíshí kěyǐ gěi wǒ dǎdiànhuà.	Bạn có thể gọi cho tôi bất cứ lúc nào.	lesson	buzz
+L2-0513	所以	suǒyǐ	cho nên	我不富，所以要节约。	Wǒ bú fù, suǒyǐ yào jiéyuē.	Mình không giàu nên phải tiết kiệm.	lesson	buzz
+L2-0514	所有	suǒyǒu	tất cả	是，所有人都回去。	Shì, suǒyǒu rén dōu huíqu.	Đúng, tất cả mọi người đều về.	lesson	buzz
+L2-0515	它	tā	nó (đồ vật, con vật)	大家称它“汉语日”。	"Dàjiā chēng tā ""Hànyǔ rì""."	Mọi người gọi nó là “Ngày tiếng Trung”.	lesson	buzz
+L2-0516	它们	tāmen	chúng nó	它们可爱吗？	Tāmen kě'ài ma?	Chúng có dễ thương không?	lesson	buzz
+L2-0517	太太	tàitai	bà, vợ	王太太说你们的爱情很好。	Wáng tàitai shuō nǐmen de àiqíng hěn hǎo.	Bà Vương nói tình cảm hai người rất tốt.	lesson	buzz
+L2-0518	太阳	tàiyáng	mặt trời	太阳给地球很多能量。	Tàiyáng gěi dìqiú hěn duō néngliàng.	Mặt trời cho Trái Đất rất nhiều năng lượng.	lesson	buzz
+L2-0519	态度	tàidù	thái độ	说的时候态度要好。	Shuō de shíhou tàidù yào hǎo.	Lúc nói thái độ phải tốt.	lesson	buzz
+L2-0520	讨论	tǎolùn	thảo luận	经过讨论，大家的意见一致了。	Jīngguò tǎolùn, dàjiā de yìjiàn yízhì le.	Sau khi thảo luận, ý kiến mọi người đã thống nhất.	lesson	buzz
+L2-0521	套	tào	bộ (lượng từ)	这套房子的设计很好。	Zhè tào fángzi de shèjì hěn hǎo.	Thiết kế căn nhà này rất tốt.	lesson	buzz
+L2-0522	特别	tèbié	đặc biệt	那儿的乡下特别安静。	Nàr de xiāng xià tèbié ānjìng.	Vùng quê ở đó đặc biệt yên tĩnh.	lesson	buzz
+L2-0523	特点	tèdiǎn	đặc điểm	你觉得越南菜有什么特点？	Nǐ juéde Yuènán cài yǒu shénme tèdiǎn?	Bạn thấy món Việt có đặc điểm gì?	lesson	buzz
+L2-0524	疼	téng	đau	发烧、咳，头也很疼。	Fāshāo, ké, tóu yě hěn téng.	Sốt, ho, đầu cũng rất đau.	lesson	buzz
+L2-0525	提	tí	xách; nêu ra	这个办法是谁提出来的？	Zhè gè bànfǎ shì shéi tí chūlái de?	Cách này ai đề ra?	lesson	buzz
+L2-0526	提出	tíchū	đề xuất	你可以提出你的意见。	Nǐ kěyǐ tíchū nǐ de yìjiàn.	Bạn có thể nêu ý kiến của mình.	lesson	buzz
+L2-0527	提到	tídào	nhắc đến	他提到了你。	Tā tídào le nǐ.	Anh ấy có nhắc đến bạn.	lesson	buzz
+L2-0528	提高	tígāo	nâng cao	我们要提高服务水平。	Wǒmen yào tígāo fúwù shuǐpíng.	Chúng ta cần nâng cao chất lượng phục vụ.	lesson	buzz
+L2-0529	题	tí	đề, câu hỏi	这道题怎么做才正确？	Zhè dào tí zěnme zuò cái zhèngquè?	Câu này làm thế nào mới đúng?	lesson	buzz
+L2-0530	体育	tǐyù	thể thao, thể dục	你们也做体育解说吗？	Nǐmen yě zuò tǐyù jiěshuō ma?	Các bạn cũng bình luận thể thao à?	lesson	buzz
+L2-0531	体育场	tǐyùchǎng	sân vận động	体育场那边的球场也很大。	Tǐyùchǎng nàbian de qiúchǎng yě hěn dà.	Sân bóng bên sân vận động cũng rất rộng.	lesson	buzz
+L2-0532	体育馆	tǐyùguǎn	nhà thi đấu	体育馆里有很多人。	Tǐyùguǎn lǐ yǒu hěn duō rén.	Có rất nhiều người trong phòng tập thể dục.	hsk3-00854	buzz
+L2-0533	天上	tiānshàng	trên trời	你看，天上有很多星星！	Nǐ kàn, tiānshàng yǒu hěn duō xīngxing!	Bạn xem, trên trời có nhiều sao quá!	lesson	buzz
+L2-0534	条	tiáo	con, chiếc (lượng từ cho vật dài)	有，这条蓝色的裙子。	Yǒu, zhè tiáo lánsè de qúnzi.	Có, chiếc váy xanh này.	lesson	buzz
+L2-0535	条件	tiáojiàn	điều kiện	这里的条件也很好。	Zhèlǐ de tiáojiàn yě hěn hǎo.	Điều kiện ở đây cũng rất tốt.	lesson	buzz
+L2-0536	听讲	tīngjiǎng	nghe giảng	上课了，请大家认真听讲。	Shàngkè le, qǐng dàjiā rènzhēn tīngjiǎng.	Vào lớp rồi, mọi người chú ý nghe giảng nhé.	lesson	buzz
+L2-0537	听说	tīngshuō	nghe nói	你听说那个消息了吗？	Nǐ tīngshuō nà gè xiāoxi le ma?	Bạn nghe tin chưa?	lesson	buzz
+L2-0538	停	tíng	dừng	我们的车怎么停了？	Wǒmen de chē zěnme tíng le?	Xe của tụi mình sao lại dừng?	lesson	buzz
+L2-0539	停车	tíngchē	đỗ xe	机场到了！请在这儿停车。	Jīchǎng dào le! Qǐng zài zhèr tíngchē.	Đến sân bay rồi! Làm ơn dừng xe ở đây.	lesson	buzz
+L2-0540	停车场	tíngchēchǎng	bãi đỗ xe	这里不能停，前边有停车场。	Zhèlǐ bù néng tíng, qiánbian yǒu tíngchēchǎng.	Ở đây không được dừng, phía trước có bãi đỗ xe.	lesson	buzz
+L2-0541	挺	tǐng	khá, rất	你弟弟平时也挺酷的。	Nǐ dìdi píngshí yě tǐng kù de.	Em bạn bình thường cũng ngầu lắm mà.	lesson	buzz
+L2-0542	挺好	tǐng hǎo	khá tốt	挺好！她说想见你。	Tǐnghǎo! Tā shuō xiǎng jiàn nǐ.	Ổn lắm! Cô ấy bảo muốn gặp bạn.	lesson	buzz
+L2-0543	通	tōng	thông	电话打不通。	Diànhuà dǎ bù tōng.	Gọi điện không được.	lesson	buzz
+L2-0544	通过	tōngguò	thông qua; đi qua	小王居然通过了考试！	Xiǎo wáng jūrán tōngguò le kǎoshì!	Tiểu Vương vậy mà thi đỗ rồi!	lesson	buzz
+L2-0545	通知	tōngzhī	thông báo	你看到通知了吗？	Nǐ kàndào tōngzhī le ma?	Bạn thấy thông báo chưa?	lesson	buzz
+L2-0546	同时	tóngshí	đồng thời	我们同时过春节吗？	Wǒmen tóngshí guò Chūnjié ma?	Mình ăn Tết cùng lúc à?	lesson	buzz
+L2-0547	同事	tóngshì	đồng nghiệp	我的同事也很友好。	Wǒ de tóngshì yě hěn yǒuhǎo.	Đồng nghiệp mình cũng rất thân thiện.	lesson	buzz
+L2-0548	同样	tóngyàng	giống nhau, như nhau	对，一般是同样的日子。	Duì, yìbān shì tóngyàng de rìzi.	Đúng, thường là cùng một ngày.	lesson	buzz
+L2-0549	头	tóu	đầu	发烧、咳，头也很疼。	Fāshāo, ké, tóu yě hěn téng.	Sốt, ho, đầu cũng rất đau.	lesson	buzz
+L2-0550	头	tou	(hậu tố: 里头, 外头)	外头很冷。	Wài tou hěn lěng.	Bên ngoài rất lạnh.	lesson	buzz
+L2-0551	头发	tóufa	tóc	小王很瘦，头发是黑的。	Xiǎo wáng hěn shòu, tóufa shì hēi de.	Tiểu Vương gầy lắm, tóc màu đen.	lesson	buzz
+L2-0552	图片	túpiàn	hình ảnh	这里像不像网上的图片？	Zhèlǐ xiàng bu xiàng wǎngshàng de túpiàn?	Chỗ này có giống ảnh trên mạng không?	lesson	buzz
+L2-0553	推	tuī	đẩy	好，我推。你站在这儿等我。	Hǎo, wǒ tuī. Nǐ zhàn zài zhèr děng wǒ.	Được, mình đẩy. Bạn đứng đây đợi mình.	lesson	buzz
+L2-0554	腿	tuǐ	chân (cẳng chân)	她爸爸个子很高，腿很长。	Tā bàba gèzi hěn gāo, tuǐ hěn cháng.	Bố bé người rất cao, chân rất dài.	lesson	buzz
+L2-0555	外地	wàidì	nơi khác, tỉnh khác	他常年在外地工作。	Tā chángnián zài wàidì gōngzuò.	Anh ấy quanh năm làm việc ở nơi khác.	lesson	buzz
+L2-0556	外卖	wàimài	đồ ăn mang đi, giao đồ ăn	我也是，我经常叫外卖。	Wǒ yě shì, wǒ jīngcháng jiào wàimài.	Mình cũng vậy, mình hay gọi đồ ăn giao tận nơi.	lesson	buzz
+L2-0557	完	wán	xong, hết	这么多？你看得完吗？	Zhème duō? Nǐ kàn de wán ma?	Nhiều thế? Bạn đọc hết được không?	lesson	buzz
+L2-0558	完成	wánchéng	hoàn thành	这件事要大家共同完成。	Zhè jiàn shì yào dàjiā gòngtóng wánchéng.	Việc này cần mọi người cùng nhau hoàn thành.	lesson	buzz
+L2-0559	完全	wánquán	hoàn toàn	好，我完全相信你！	Hǎo, wǒ wánquán xiāngxìn nǐ!	Được, mình hoàn toàn tin bạn!	lesson	buzz
+L2-0560	晚安	wǎn'ān	chúc ngủ ngon	好！晚安！	Hǎo! Wǎn'ān!	Được! Chúc ngủ ngon!	lesson	buzz
+L2-0561	晚报	wǎnbào	báo buổi chiều	你常看日报还是晚报？	Nǐ cháng kàn rìbào háishi wǎnbào?	Bạn hay đọc nhật báo hay báo chiều?	lesson	buzz
+L2-0562	晚餐	wǎncān	bữa tối	早餐和晚餐我在家做。	Zǎocān hé wǎncān wǒ zàijiā zuò.	Bữa sáng và bữa tối mình nấu ở nhà.	lesson	buzz
+L2-0563	晚会	wǎnhuì	dạ hội	年底公司还有晚会呢。	Niándǐ gōngsī háiyǒu wǎnhuì ne.	Cuối năm công ty còn có dạ hội nữa.	lesson	buzz
+L2-0564	碗	wǎn	bát	早上我喜欢喝一碗粥。	Zǎoshang wǒ xǐhuan hē yì wǎn zhōu.	Buổi sáng mình thích ăn một bát cháo.	lesson	buzz
+L2-0565	万	wàn	vạn, mười nghìn	和平比战争好一万倍。	Hépíng bǐ zhànzhēng hǎo yí wàn bèi.	Hoà bình tốt hơn chiến tranh vạn lần.	lesson	buzz
+L2-0566	网	wǎng	mạng, lưới	这里的网很慢。	Zhèlǐ de wǎng hěn màn.	Mạng ở đây rất chậm.	lesson	buzz
+L2-0567	网球	wǎngqiú	quần vợt	我喜欢打排球和网球。	Wǒ xǐhuan dǎ páiqiú hé wǎngqiú.	Mình thích chơi bóng chuyền và quần vợt.	lesson	buzz
+L2-0568	网站	wǎngzhàn	trang web	这个网站的使用者很多。	Zhè gè wǎngzhàn de shǐyòng zhě hěn duō.	Trang web này có rất nhiều người dùng.	lesson	buzz
+L2-0569	往	wǎng	về phía	到了路口往右拐。	Dào le lùkǒu wǎng yòu guǎi.	Đến ngã tư thì rẽ phải.	lesson	buzz
+L2-0570	为	wèi	vì, cho	我也为我的工作学习。	Wǒ yě wèi wǒ de gōngzuò xuéxí.	Mình cũng học vì công việc.	lesson	buzz
+L2-0571	为什么	wèi shénme	tại sao	你最初为什么来中国？	Nǐ zuìchū wèishénme lái Zhōngguó?	Ban đầu sao bạn lại đến Trung Quốc?	lesson	buzz
+L2-0572	位	wèi	vị (lượng từ lịch sự cho người)	你最喜欢哪位设计师？	Nǐ zuì xǐhuan nǎ wèi shèjìshī?	Bạn thích nhà thiết kế nào nhất?	lesson	buzz
+L2-0573	味道	wèidào	mùi vị	这个菜的味道很好。	Zhè gè cài de wèidào hěn hǎo.	Món này rất ngon.	lesson	buzz
+L2-0574	喂	wèi	a lô (gọi điện)	每天早上我去喂鸡。	Měi tiān zǎoshang wǒ qù wèi jī.	Sáng nào tôi cũng cho gà ăn.	lesson	buzz
+L2-0575	温度	wēndù	nhiệt độ	今天的温度高于三十五度。	Jīntiān de wēndù gāoyú sān shí wǔ dù.	Nhiệt độ hôm nay cao hơn ba mươi lăm độ.	lesson	buzz
+L2-0576	闻	wén	ngửi	这个汤闻起来很香。	Zhè gè tāng wén qǐlái hěn xiāng.	Món canh này ngửi rất thơm.	lesson	buzz
+L2-0577	问路	wènlù	hỏi đường	我们找不到饭店了，去问路吧。	Wǒmen zhǎo bu dào fàndiàn le, qù wènlù ba.	Mình không tìm thấy nhà hàng rồi, đi hỏi đường thôi.	lesson	buzz
+L2-0578	问题	wèntí	câu hỏi, vấn đề	检查了，没有大问题。	Jiǎnchá le, méiyǒu dà wèntí.	Khám rồi, không có vấn đề gì lớn.	lesson	buzz
+L2-0579	午餐	wǔcān	bữa trưa	午餐在学校吃。	Wǔcān zài xuéxiào chī.	Bữa trưa ăn ở trường.	lesson	buzz
+L2-0580	午睡	wǔshuì	ngủ trưa	你太累了，中午应该午睡一下儿。	Nǐ tài lèi le, zhōngwǔ yīnggāi wǔshuì yíxiàr.	Bạn mệt quá rồi, buổi trưa nên ngủ một chút.	lesson	buzz
+L2-0581	西北	xīběi	tây bắc	西北的天气很干。	Xīběi de tiānqì hěn gān.	Thời tiết vùng tây bắc rất khô.	lesson	buzz
+L2-0582	西餐	xīcān	đồ ăn Tây	中餐吧，西餐太贵了。	Zhōngcān ba, xīcān tài guì le.	Đồ Trung đi, đồ Tây đắt quá.	lesson	buzz
+L2-0583	西方	xīfāng	phương Tây	东方人和西方人吃饭很不一样。	Dōngfāng rén hé xīfāng rén chīfàn hěn bù yíyàng.	Người phương Đông và phương Tây ăn uống rất khác nhau.	lesson	buzz
+L2-0584	西南	xīnán	tây nam	越南在中国的西南边，对吗？	Yuènán zài Zhōngguó de xīnán biān, duì ma?	Việt Nam ở phía tây nam Trung Quốc, đúng không?	lesson	buzz
+L2-0585	西医	xīyī	Tây y	他看中医还是西医？	Tā kàn zhōngyī háishi xīyī?	Ông khám Đông y hay Tây y?	lesson	buzz
+L2-0586	习惯	xíguàn	thói quen; quen	我习惯了这里的生活。	Wǒ xíguàn le zhèlǐ de shēnghuó.	Tôi đã quen cuộc sống ở đây.	lesson	buzz
+L2-0587	洗衣机	xǐyījī	máy giặt	回家我要洗澡，衣服放洗衣机里。	Huíjiā wǒ yào xǐzǎo, yīfu fàng xǐyījī lǐ.	Về nhà mình phải tắm, quần áo cho vào máy giặt.	lesson	buzz
+L2-0588	洗澡	xǐzǎo	tắm	我每天洗澡以后都用这条毛巾。	Wǒ měi tiān xǐzǎo yǐhòu dōu yòng zhè tiáo máojīn.	Ngày nào tắm xong mình cũng dùng chiếc khăn này.	lesson	buzz
+L2-0589	下	xià	lần, cái (lượng từ động tác)	他敲了两下门。	Tā qiāo le liǎngxià mén.	Anh ấy gõ cửa hai cái.	original	buzz
+L2-0590	下雪	xià xuě	tuyết rơi	你瞧，外边下雪了！	Nǐ qiáo, wàibian xiàxuě le!	Bạn nhìn kìa, bên ngoài tuyết rơi rồi!	lesson	buzz
+L2-0591	下周	xià zhōu	tuần sau	这周末不行，下周可以。	Zhè zhōumò bùxíng, xiàzhōu kěyǐ.	Cuối tuần này không được, tuần sau thì được.	lesson	buzz
+L2-0592	夏天	xiàtiān	mùa hè	夏天空调别开得太低。	Xiàtiān kōngtiáo bié kāi de tài dī.	Mùa hè đừng để điều hoà nhiệt độ thấp quá.	lesson	buzz
+L2-0593	相同	xiāngtóng	giống nhau	有的地方相同，有的地方不同。	Yǒude dìfang xiāngtóng, yǒude dìfang bùtóng.	Có chỗ giống, có chỗ khác.	lesson	buzz
+L2-0594	相信	xiāngxìn	tin	别轻易相信别人的话。	Bié qīngyì xiāngxìn biéren dehuà.	Đừng dễ dàng tin lời người khác.	lesson	buzz
+L2-0595	响	xiǎng	kêu, reo	你的手机也不停地响。	Nǐ de shǒujī yě bùtíng de xiǎng.	Điện thoại bạn cũng reo không ngừng.	lesson	buzz
+L2-0596	想到	xiǎngdào	nghĩ ra	我想到北京就很高兴！	Wǒ xiǎngdào Běijīng jiù hěn gāoxìng!	Cứ nghĩ đến Bắc Kinh là mình thấy vui!	lesson	buzz
+L2-0597	想法	xiǎngfǎ	suy nghĩ, ý tưởng	对，他想法很单纯。	Duì, tā xiǎngfǎ hěn dānchún.	Đúng, cậu ấy nghĩ đơn giản.	lesson	buzz
+L2-0598	想起	xiǎngqǐ	nhớ ra	你这么照顾我，我想起了小时候。	Nǐ zhème zhàogu wǒ, wǒ xiǎngqǐ le xiǎoshíhou.	Bạn chăm sóc mình thế này làm mình nhớ hồi nhỏ.	lesson	buzz
+L2-0599	向	xiàng	về phía, hướng về	请代我向你父母问好。	Qǐng dài wǒ xiàng nǐ fùmǔ wèn hǎo.	Cho mình gửi lời hỏi thăm bố mẹ bạn.	lesson	buzz
+L2-0600	相机	xiàngjī	máy ảnh	他买相机的眼光倒是不错！	Tā mǎi xiàngjī de yǎnguāng dào shì búcuò!	Nhưng con mắt chọn máy ảnh của bố thì lại khá!	lesson	buzz
+L2-0601	像	xiàng	giống	她的脸很像她妈妈。	Tā de liǎn hěn xiàng tā māma.	Mặt bé rất giống mẹ.	lesson	buzz
+L2-0602	小	xiǎo	(tiền tố gọi thân mật: 小王)	老王正在等小王。	Lǎowáng zhèngzài děng xiǎo wáng.	Anh Vương đang đợi cậu Vương.	original	buzz
+L2-0603	小声	xiǎo shēng	nhỏ tiếng	我们小声说吧。	Wǒmen xiǎoshēng shuō ba.	Mình nói nhỏ thôi.	lesson	buzz
+L2-0604	小时候	xiǎoshíhou	hồi nhỏ	我小时候想当飞行员。	Wǒ xiǎoshíhou xiǎng dāng fēixíngyuán.	Hồi nhỏ mình muốn làm phi công.	lesson	buzz
+L2-0605	小说	xiǎoshuō	tiểu thuyết	你看过这本小说吗？	Nǐ kàn guo zhè běn xiǎoshuō ma?	Bạn đọc cuốn tiểu thuyết này chưa?	lesson	buzz
+L2-0606	小心	xiǎoxīn	cẩn thận	路很滑，小心别摔倒。	Lù hěn huá, xiǎoxīn bié shuāidǎo.	Đường trơn, cẩn thận đừng ngã.	lesson	buzz
+L2-0607	小组	xiǎozǔ	nhóm	小组一共几个成员？	Xiǎozǔ yígòng jǐ gè chéngyuán?	Nhóm tổng cộng mấy thành viên?	lesson	buzz
+L2-0608	校园	xiàoyuán	khuôn viên trường	校长说新校园很漂亮。	Xiàozhǎng shuō xīn xiàoyuán hěn piàoliang.	Thầy hiệu trưởng nói khuôn viên mới rất đẹp.	lesson	buzz
+L2-0609	校长	xiàozhǎng	hiệu trưởng	校长说新校园很漂亮。	Xiàozhǎng shuō xīn xiàoyuán hěn piàoliang.	Thầy hiệu trưởng nói khuôn viên mới rất đẹp.	lesson	buzz
+L2-0610	笑话	xiàohua	truyện cười; cười chê	你的笑话都很有意思。	Nǐ de xiàohua dōu hěn yǒuyìsi.	Truyện cười của bạn đều rất thú vị.	lesson	buzz
+L2-0611	笑话儿	xiàohuar	truyện cười	我给你讲一个笑话儿吧！	Wǒ gěi nǐ jiǎng yí gè xiàohuar ba!	Để mình kể bạn nghe một truyện cười!	lesson	buzz
+L2-0612	鞋	xié	giày	我买了一双鞋和一束花。	Wǒ mǎi le yì shuāng xié hé yí shù huā.	Mình mua một đôi giày và một bó hoa.	lesson	buzz
+L2-0613	心里	xīnlǐ	trong lòng	她的心里充满了爱。	Tā de xīnlǐ chōngmǎn le ài.	Lòng cô ấy tràn đầy yêu thương.	lesson	buzz
+L2-0614	心情	xīnqíng	tâm trạng	你今天心情怎么样？	Nǐ jīntiān xīnqíng zěnmeyàng?	Hôm nay tâm trạng bạn thế nào?	lesson	buzz
+L2-0615	心中	xīnzhōng	trong lòng	她在我心中很重要。	Tā zài wǒ xīnzhōng hěn zhòngyào.	Cô ấy rất quan trọng trong lòng tôi.	lesson	buzz
+L2-0616	新闻	xīnwén	tin tức	很多人关注这个新闻。	Hěn duō rén guānzhù zhè gè xīnwén.	Nhiều người quan tâm tin này.	lesson	buzz
+L2-0617	信	xìn	thư; tin	还有，你有一封信。	Háiyǒu, nǐ yǒu yì fēng xìn.	Còn nữa, bạn có một bức thư.	lesson	buzz
+L2-0618	信号	xìnhào	tín hiệu	这里信号不好，手机也没响。	Zhèlǐ xìnhào bù hǎo, shǒujī yě méi xiǎng.	Ở đây sóng yếu, điện thoại cũng không đổ chuông.	lesson	buzz
+L2-0619	信息	xìnxī	thông tin	这个信息来源可靠吗？	Zhè gè xìnxī láiyuán kěkào ma?	Nguồn tin này có đáng tin không?	lesson	buzz
+L2-0620	信心	xìnxīn	niềm tin, tự tin	下次比赛我信心十足！	Xiàcì bǐsài wǒ xìnxīn shízú!	Lần thi sau mình đầy tự tin!	lesson	buzz
+L2-0621	信用卡	xìnyòngkǎ	thẻ tín dụng	有，可是这个商店只收信用卡。	Yǒu, kěshì zhè gè shāngdiàn zhǐ shōu xìnyòngkǎ.	Có, nhưng cửa hàng này chỉ nhận thẻ tín dụng.	lesson	buzz
+L2-0622	星星	xīngxing	ngôi sao	你看，天上有很多星星！	Nǐ kàn, tiānshàng yǒu hěn duō xīngxing!	Bạn xem, trên trời có nhiều sao quá!	lesson	buzz
+L2-0623	行动	xíngdòng	hành động	想好了就要行动！	Xiǎng hǎo le jiùyào xíngdòng!	Nghĩ kỹ rồi thì phải hành động!	lesson	buzz
+L2-0624	行人	xíngrén	người đi đường	路上的行人也很多吧？	Lùshang de xíngrén yě hěn duō ba?	Người đi đường cũng đông lắm nhỉ?	lesson	buzz
+L2-0625	行为	xíngwéi	hành vi	他的行为很好。	Tā de xíngwéi hěn hǎo.	Hành vi của anh ấy rất tốt.	lesson	buzz
+L2-0626	姓	xìng	họ; mang họ	请问这位同学姓什么？	Qǐngwèn zhè wèi tóngxué xìng shénme?	Xin hỏi bạn này họ gì?	lesson	buzz
+L2-0627	姓名	xìngmíng	họ tên	请写下你的姓名。	Qǐng xiě xià nǐ de xìngmíng.	Hãy viết họ tên của bạn.	lesson	buzz
+L2-0628	休假	xiūjià	nghỉ phép	我要离开河内，去海边休假。	Wǒ yào líkāi Hénèi, qù hǎibiān xiūjià.	Mình sẽ rời Hà Nội, ra biển nghỉ.	lesson	buzz
+L2-0629	许多	xǔduō	nhiều	图书馆里有许多中文书。	Túshūguǎn lǐ yǒu xǔduō Zhōngwén shū.	Trong thư viện có rất nhiều sách tiếng Trung.	lesson	buzz
+L2-0630	选	xuǎn	chọn	我们还要选一个班长。	Wǒmen hái yào xuǎn yí gè bānzhǎng.	Mình còn phải bầu một lớp trưởng nữa.	lesson	buzz
+L2-0631	学期	xuéqī	học kỳ	这个学期我是班长。	Zhè gè xuéqī wǒ shì bānzhǎng.	Học kỳ này mình là lớp trưởng.	lesson	buzz
+L2-0632	雪	xuě	tuyết	真的吗？我没见过雪！	Zhēnde ma? Wǒ méi jiànguò xuě!	Thật à? Mình chưa thấy tuyết bao giờ!	lesson	buzz
+L2-0633	颜色	yánsè	màu sắc	窗帘的颜色也很好看。	Chuānglián de yánsè yě hěn hǎokàn.	Màu rèm cửa cũng đẹp.	lesson	buzz
+L2-0634	眼	yǎn	mắt	他偷偷地看了我一眼。	Tā tōutōu de kàn le wǒ yì yǎn.	Anh ấy lén nhìn mình một cái.	lesson	buzz
+L2-0635	眼睛	yǎnjing	mắt	闭上眼睛休息一下吧。	Bì shàng yǎnjing xiūxi yí xià ba.	Nhắm mắt nghỉ một lát đi.	lesson	buzz
+L2-0636	养	yǎng	nuôi	养了，我家有狗和猫。	Yǎng le, wǒ jiā yǒu gǒu hé māo.	Có, nhà mình có chó và mèo.	lesson	buzz
+L2-0637	样子	yàngzi	dáng vẻ	他只是样子凶，心不狠。	Tā zhǐshì yàngzi xiōng, xīn bù hěn.	Bố chỉ trông dữ thôi, lòng không ác.	lesson	buzz
+L2-0638	要求	yāoqiú	yêu cầu	他们能满足你的要求吗？	Tāmen néng mǎnzú nǐ de yāoqiú ma?	Họ có đáp ứng được yêu cầu của bạn không?	lesson	buzz
+L2-0639	药	yào	thuốc	这个新药效果怎么样？	Zhè gè xīn yào xiàoguǒ zěnmeyàng?	Thuốc mới này hiệu quả thế nào?	lesson	buzz
+L2-0640	药店	yàodiàn	hiệu thuốc	什么时候能在药店买到？	Shénme shíhou néng zài yàodiàn mǎi dào?	Khi nào có thể mua ở hiệu thuốc?	lesson	buzz
+L2-0641	药片	yàopiàn	viên thuốc	药片吧。我有点儿冷。	Yàopiàn ba. Wǒ yǒudiǎnr lěng.	Thuốc viên đi. Mình thấy hơi lạnh.	lesson	buzz
+L2-0642	药水	yàoshuǐ	thuốc nước	你要药片还是药水？	Nǐ yào yàopiàn háishi yàoshuǐ?	Bạn cần thuốc viên hay thuốc nước?	lesson	buzz
+L2-0643	也许	yěxǔ	có lẽ	也许吧。可能你要多写。	Yěxǔ ba. Kěnéng nǐ yào duō xiě.	Có lẽ vậy. Có thể bạn cần viết nhiều hơn.	lesson	buzz
+L2-0644	夜	yè	đêm	夜很长。	Yè hěn zhǎng.	Đêm rất dài.	lesson	buzz
+L2-0645	夜里	yèlǐ	ban đêm	黑夜里下暴雨，真让人害怕。	Hēi yèlǐ xià bàoyǔ, zhēn ràng rén hàipà.	Mưa lớn trong đêm tối, thật khiến người ta sợ.	lesson	buzz
+L2-0646	一部分	yī bùfen	một phần	一部分人说汉语，一部分人说英语？	Yíbùfen rén shuō Hànyǔ, yíbùfen rén shuō Yīngyǔ?	Một phần nói tiếng Trung, một phần nói tiếng Anh à?	lesson	buzz
+L2-0647	一定	yīdìng	nhất định	南方太热了，一定要。	Nánfāng tài rè le, yídìng yào.	Miền Nam nóng quá, nhất định phải có.	lesson	buzz
+L2-0648	一共	yīgòng	tổng cộng	小组一共几个成员？	Xiǎozǔ yígòng jǐ gè chéngyuán?	Nhóm tổng cộng mấy thành viên?	lesson	buzz
+L2-0649	一会儿	yīhuìr	lúc thì …, lát nữa	他一会儿看书，一会儿看电视。	Tā yíhuìr kàn shū, yíhuìr kàn diànshì.	Anh ấy lúc thì đọc sách, lúc thì xem ti vi.	lesson	buzz
+L2-0650	一路平安	yīlù-píng'ān	thượng lộ bình an	祝你一路平安！	Zhù nǐ yílùpíng'ān!	Chúc bạn thượng lộ bình an!	lesson	buzz
+L2-0651	一路顺风	yīlù-shùnfēng	thuận buồm xuôi gió	一路顺风！	Yílùshùnfēng!	Thuận buồm xuôi gió!	lesson	buzz
+L2-0652	已经	yǐjīng	đã	不太重，已经出院了。	Bútài zhòng, yǐjīng chūyuàn le.	Không nặng lắm, đã ra viện rồi.	lesson	buzz
+L2-0653	以后	yǐhòu	sau này, sau khi	以后我们一起学习吧。	Yǐhòu wǒmen yìqǐ xuéxí ba.	Sau này mình cùng học nhé.	lesson	buzz
+L2-0654	以前	yǐqián	trước đây, trước khi	你们以前关系很好吧？	Nǐmen yǐqián guānxi hěn hǎo ba?	Trước đây quan hệ các bạn tốt nhỉ?	lesson	buzz
+L2-0655	以上	yǐshàng	trở lên; trên đây	考试八十分以上能通过吗？	Kǎoshì bā shífēn yǐshàng néng tōngguò ma?	Thi trên tám mươi điểm thì qua được à?	lesson	buzz
+L2-0656	以外	yǐwài	ngoài ra	除了头发以外，别的没变吧？	Chúle tóufa yǐwài, biéde méi biàn ba?	Ngoài tóc ra, cái khác không đổi chứ?	lesson	buzz
+L2-0657	以为	yǐwéi	tưởng là	我以为我说得不好。	Wǒ yǐwéi wǒ shuō de bù hǎo.	Mình tưởng mình nói không tốt.	lesson	buzz
+L2-0658	以下	yǐxià	trở xuống; dưới đây	对，六十分以下就不行了。	Duì, liù shífēn yǐxià jiù bùxíng le.	Đúng, dưới sáu mươi điểm là không được.	lesson	buzz
+L2-0659	椅子	yǐzi	cái ghế	这么多！椅子够吗？	Zhème duō! Yǐzi gòu ma?	Nhiều thế! Ghế có đủ không?	lesson	buzz
+L2-0660	一般	yībān	thông thường	一般穿红色的衣服。	Yìbān chuān hóngsè de yīfu.	Thường mặc đồ màu đỏ.	lesson	buzz
+L2-0661	一点点	yī diǎndiǎn	một chút xíu	我不太会喝酒，一点点就好。	Wǒ bútài huì hē jiǔ, yìdiǎndiǎn jiù hǎo.	Tôi không biết uống rượu lắm, một chút xíu thôi.	lesson	buzz
+L2-0662	一生	yīshēng	cả đời	人的一生很短，你去吧！	Rén de yìshēng hěn duǎn, nǐ qù ba!	Đời người ngắn lắm, bạn cứ đi đi!	lesson	buzz
+L2-0663	一直	yīzhí	luôn luôn; thẳng	本来我想一直当老师。	Běnlái wǒ xiǎng yìzhí dāng lǎoshī.	Vốn dĩ mình định làm giáo viên mãi.	lesson	buzz
+L2-0664	亿	yì	trăm triệu	中国有十四亿人。	Zhōngguó yǒu shí sì yì rén.	Trung Quốc có 1,4 tỷ người.	lesson	buzz
+L2-0665	意见	yìjiàn	ý kiến	你可以提出你的意见。	Nǐ kěyǐ tíchū nǐ de yìjiàn.	Bạn có thể nêu ý kiến của mình.	lesson	buzz
+L2-0666	意思	yìsi	ý nghĩa	哪句话？是什么意思？	Nǎ jù huà? Shì shénme yìsi?	Câu nào? Nghĩa là gì?	lesson	buzz
+L2-0667	因为	yīnwèi	bởi vì	对，因为房租太贵了。	Duì, yīnwèi fángzū tài guì le.	Đúng, vì tiền thuê quá đắt.	lesson	buzz
+L2-0668	阴	yīn	âm u	天阴了，可能要下雨。	Tiān yīn le, kěnéng yào xiàyǔ.	Trời âm u rồi, có thể sắp mưa.	lesson	buzz
+L2-0669	阴天	yīntiān	trời âm u	今天一直是阴天，我不太喜欢。	Jīntiān yìzhí shì yīntiān, wǒ bútài xǐhuan.	Hôm nay âm u suốt, mình không thích lắm.	lesson	buzz
+L2-0670	音节	yīnjié	âm tiết	这个词有两个音节，很常用。	Zhè gè cí yǒu liǎng gè yīnjié, hěn chángyòng.	Từ này có hai âm tiết, rất thường dùng.	lesson	buzz
+L2-0671	音乐	yīnyuè	âm nhạc	你喜欢什么音乐？	Nǐ xǐhuan shénme yīnyuè?	Bạn thích âm nhạc gì?	lesson	buzz
+L2-0672	音乐会	yīnyuèhuì	buổi hoà nhạc	明天有一个音乐会，有很多明星。	Míngtiān yǒu yí gè yīnyuèhuì, yǒu hěn duō míngxīng.	Mai có một buổi hoà nhạc, có nhiều ngôi sao.	lesson	buzz
+L2-0673	银行	yínháng	ngân hàng	我把钱存在银行里了。	Wǒ bǎ qián cún zài yínháng lǐ le.	Mình gửi tiền vào ngân hàng rồi.	lesson	buzz
+L2-0674	银行卡	yínhángkǎ	thẻ ngân hàng	你没有银行卡吗？	Nǐ méiyǒu yínhángkǎ ma?	Bạn không có thẻ ngân hàng à?	lesson	buzz
+L2-0675	应该	yīnggāi	nên	同学们应该互相帮助。	Tóngxué men yīnggāi hùxiāng bāngzhù.	Bạn học nên giúp đỡ lẫn nhau.	lesson	buzz
+L2-0676	英文	Yīngwén	tiếng Anh	这本书是英文的。	Zhè běn shū shì Yīngwén de.	Quyển sách này bằng tiếng Anh.	lesson	buzz
+L2-0677	英语	Yīngyǔ	tiếng Anh	他既会说英语，又会说汉语。	Tā jì huì shuō Yīngyǔ, yòu huì shuō Hànyǔ.	Anh ấy vừa nói được tiếng Anh, vừa nói được tiếng Trung.	lesson	buzz
+L2-0678	影片	yǐngpiàn	bộ phim	我们去看影片吧，听说新片很好看。	Wǒmen qù kàn yǐngpiàn ba, tīngshuō xīn piàn hěn hǎokàn.	Mình đi xem phim đi, nghe nói phim mới hay lắm.	lesson	buzz
+L2-0679	影响	yǐngxiǎng	ảnh hưởng	道教在越南也有影响。	Dàojiào zài Yuènán yě yǒu yǐngxiǎng.	Đạo giáo ở Việt Nam cũng có ảnh hưởng.	lesson	buzz
+L2-0680	永远	yǒngyuǎn	mãi mãi	我永远记得这一天。	Wǒ yǒngyuǎn jìde zhè yì tiān.	Tôi mãi mãi nhớ ngày này.	lesson	buzz
+L2-0681	油	yóu	dầu	不吃了，太油了。	Bù chī le, tài yóu le.	Thôi, ngấy quá.	lesson	buzz
+L2-0682	游客	yóukè	du khách	中国的游客很多，你要小心。	Zhōngguó de yóukè hěn duō, nǐ yào xiǎoxīn.	Ở Trung Quốc khách du lịch đông lắm, bạn phải cẩn thận.	lesson	buzz
+L2-0683	友好	yǒuhǎo	hữu nghị, thân thiện	我的同事也很友好。	Wǒ de tóngshì yě hěn yǒuhǎo.	Đồng nghiệp mình cũng rất thân thiện.	lesson	buzz
+L2-0684	有空儿	yǒukòngr	rảnh	今天下午有空儿吗？	Jīntiān xiàwǔ yǒukòngr ma?	Chiều nay rảnh không?	lesson	buzz
+L2-0685	有人	yǒu rén	có người	可惜有人摘了好几朵。	Kěxī yǒurén zhāi le hǎo jǐ duǒ.	Tiếc là có người hái mất mấy bông.	lesson	buzz
+L2-0686	有点儿	yǒudiǎnr	hơi	药片吧。我有点儿冷。	Yàopiàn ba. Wǒ yǒudiǎnr lěng.	Thuốc viên đi. Mình thấy hơi lạnh.	lesson	buzz
+L2-0687	有意思	yǒu yìsi	thú vị	汉字的构造真有意思。	Hànzì de gòuzào zhēn yǒuyìsi.	Cấu tạo chữ Hán thú vị thật.	lesson	buzz
+L2-0688	又	yòu	lại	你是不是又闯红灯了？	Nǐ shìbúshì yòu chuǎng hóng dēng le?	Có phải bạn lại vượt đèn đỏ không?	lesson	buzz
+L2-0689	鱼	yú	cá	塑料对鱼的伤害也很大。	Sùliào duì yú de shānghài yě hěn dà.	Nhựa gây hại cho cá cũng rất lớn.	lesson	buzz
+L2-0690	语言	yǔyán	ngôn ngữ	学语言要一步一步来。	Xué yǔyán yào yí bù yí bù lái.	Học ngôn ngữ phải từng bước một.	lesson	buzz
+L2-0691	原来	yuánlái	hoá ra; ban đầu	原来你也觉得汉字难！	Yuánlái nǐ yě juéde hànzì nán!	Hoá ra bạn cũng thấy chữ Hán khó!	lesson	buzz
+L2-0692	原因	yuányīn	nguyên nhân	成功的原因在于坚持。	Chénggōng de yuányīn zàiyú jiānchí.	Nguyên nhân thành công nằm ở sự kiên trì.	lesson	buzz
+L2-0693	院	yuàn	viện; sân	我们院里有很多树。	Wǒmen yuàn lǐ yǒu hěn duō shù.	Trong khu nhà chúng tôi có nhiều cây.	lesson	buzz
+L2-0694	院长	yuànzhǎng	viện trưởng	院长说他下周就能出院。	Yuànzhǎng shuō tā xiàzhōu jiù néng chūyuàn.	Viện trưởng nói tuần sau ông xuất viện được.	lesson	buzz
+L2-0695	院子	yuànzi	sân	我家也有一个小院子。	Wǒ jiā yě yǒu yí gè xiǎo yuànzi.	Nhà mình cũng có một cái sân nhỏ.	lesson	buzz
+L2-0696	愿意	yuànyì	bằng lòng, muốn	我愿意下次再考。	Wǒ yuànyì xiàcì zài kǎo.	Em sẵn sàng thi vào lần sau.	lesson	buzz
+L2-0697	月份	yuèfèn	tháng	十月份天气很好。	Shí yuèfèn tiānqì hěn hǎo.	Tháng mười thời tiết rất đẹp.	lesson	buzz
+L2-0698	月亮	yuèliang	mặt trăng	今天的月亮格外亮。	Jīntiān de yuèliang géwài liàng.	Trăng hôm nay sáng hơn hẳn mọi khi.	lesson	buzz
+L2-0699	越	yuè	càng	我越听越觉得有意思。	Wǒ yuè tīng yuè juéde yǒuyìsi.	Càng nghe mình càng thấy thú vị.	lesson	buzz
+L2-0700	越来越	yuè lái yuè	càng ngày càng	你的汉语越来越好了！	Nǐ de Hànyǔ yuèláiyuè hǎo le!	Tiếng Trung của bạn ngày càng tốt!	lesson	buzz
+L2-0701	云	yún	mây	明天一定是蓝天白云。	Míngtiān yídìng shì lántiān bái yún.	Ngày mai chắc chắn trời xanh mây trắng.	lesson	buzz
+L2-0702	运动	yùndòng	vận động, thể thao	运动可以缓解压力。	Yùndòng kěyǐ huǎnjiě yālì.	Vận động có thể giảm áp lực.	lesson	buzz
+L2-0703	咱	zán	ta, mình	咱俩一起去吧！	Zánliǎ yìqǐ qù ba!	Hai ta cùng đi nhé!	original	buzz
+L2-0704	咱们	zánmen	chúng ta	咱们班有很多外国学生。	Zánmen bān yǒu hěn duō wàiguó xuésheng.	Lớp chúng ta có nhiều học sinh nước ngoài.	lesson	buzz
+L2-0705	脏	zāng	bẩn	这件衣服有点儿脏了。	Zhè jiàn yīfu yǒudiǎnr zāng le.	Chiếc áo này hơi bẩn rồi.	lesson	buzz
+L2-0706	早餐	zǎocān	bữa sáng	早餐和晚餐我在家做。	Zǎocān hé wǎncān wǒ zàijiā zuò.	Bữa sáng và bữa tối mình nấu ở nhà.	lesson	buzz
+L2-0707	早晨	zǎochen	sáng sớm	早晨的空气很新鲜。	Zǎochen de kōngqì hěn xīnxiān.	Không khí rất trong lành vào buổi sáng sớm.	hsk3-01919	buzz
+L2-0708	早就	zǎo jiù	đã từ lâu	我早就放在书包里了。	Wǒ zǎojiù fàng zài shūbāo lǐ le.	Mình đã để trong cặp từ lâu rồi.	lesson	buzz
+L2-0709	怎么办	zěnme bàn	làm thế nào	要是下大雨怎么办？	Yàoshi xià dà yǔ zěnmebàn?	Lỡ mưa to thì làm sao?	lesson	buzz
+L2-0710	怎么样	zěnmeyàng	thế nào	新房屋的设计怎么样？	Xīn fángwū de shèjì zěnmeyàng?	Thiết kế căn nhà mới thế nào?	lesson	buzz
+L2-0711	怎样	zěnyàng	như thế nào	这个字怎样写？	Zhè gè zì zěnyàng xiě?	Chữ này viết thế nào?	lesson	buzz
+L2-0712	占	zhàn	chiếm	汉语课占一半时间。	Hànyǔ kè zhàn yíbàn shíjiān.	Giờ tiếng Trung chiếm một nửa thời gian.	lesson	buzz
+L2-0713	站	zhàn	đứng	他站在门口。	Tā zhàn zài ménkǒu.	Anh ấy đứng ở cửa.	lesson	buzz
+L2-0714	站住	zhànzhù	đứng lại	站住！	Zhànzhù!	Đứng lại!	lesson	buzz
+L2-0715	长	zhǎng	lớn lên, mọc	孩子长得很快。	Háizi zhǎng de hěn kuài.	Đứa trẻ lớn rất nhanh.	lesson	buzz
+L2-0716	长大	zhǎngdà	lớn lên	我是在那里长大的。	Wǒ shì zài nàli zhǎngdà de.	Mình lớn lên ở đó.	lesson	buzz
+L2-0717	找出	zhǎochū	tìm ra	好，您先放下，我去找出一件小的。	Hǎo, nín xiān fàngxià, wǒ qù zhǎochū yí jiàn xiǎo de.	Vâng, chị cứ để xuống, tôi đi tìm một chiếc nhỏ.	lesson	buzz
+L2-0718	照顾	zhàogù	chăm sóc	可以请人上门照顾她吗？	Kěyǐ qǐng rén shàngmén zhàogù tā ma?	Có thể thuê người đến tận nhà chăm sóc bà không?	lesson	buzz
+L2-0719	照片	zhàopiàn	ảnh	照片上这个宝宝是谁？	Zhàopiàn shàng zhè gè bǎobao shì shéi?	Em bé trong ảnh này là ai?	lesson	buzz
+L2-0720	照相	zhàoxiàng	chụp ảnh	这里真漂亮！我们照相吧。	Zhèlǐ zhēn piàoliang! Wǒmen zhàoxiàng ba.	Ở đây đẹp thật! Mình chụp ảnh đi.	lesson	buzz
+L2-0721	这么	zhème	như thế này	这么多？你看得完吗？	Zhème duō? Nǐ kàn de wán ma?	Nhiều thế? Bạn đọc hết được không?	lesson	buzz
+L2-0722	这时候	zhè shíhou	lúc này	这时候，他的手机响了。	Zhè shíhou, tā de shǒujī xiǎng le.	Đúng lúc này, điện thoại anh ấy reo.	lesson	buzz
+L2-0723	这样	zhèyàng	như thế này	这样有利于解决问题。	Zhèyàng yǒulìyú jiějué wèntí.	Như vậy có lợi cho giải quyết vấn đề.	lesson	buzz
+L2-0724	真正	zhēnzhèng	thật sự	我真正喜欢的是中国菜。	Wǒ zhēnzhèng xǐhuan de shì Zhōngguó cài.	Thứ tôi thật sự thích là món Trung Quốc.	lesson	buzz
+L2-0725	正常	zhèngcháng	bình thường	他身体正常。	Tā shēntǐ zhèngcháng.	Sức khoẻ anh ấy bình thường.	lesson	buzz
+L2-0726	正好	zhènghǎo	vừa đúng, vừa vặn	……大小正好！	…… Dàxiǎo zhènghǎo!	… Vừa đúng cỡ!	lesson	buzz
+L2-0727	正确	zhèngquè	chính xác	这道题怎么做才正确？	Zhè dào tí zěnme zuò cái zhèngquè?	Câu này làm thế nào mới đúng?	lesson	buzz
+L2-0728	正是	zhèngshì	chính là	这正是我的护照。	Zhè zhèngshì wǒ de hùzhào.	Đúng là hộ chiếu của mình.	lesson	buzz
+L2-0729	直接	zhíjiē	trực tiếp	好。直接去机场吗？	Hǎo. Zhíjiē qù jīchǎng ma?	Được. Đi thẳng ra sân bay luôn chứ?	lesson	buzz
+L2-0730	只	zhǐ	chỉ	这个对话我只懂一半。	Zhè gè duìhuà wǒ zhǐ dǒng yíbàn.	Đoạn hội thoại này mình chỉ hiểu một nửa.	lesson	buzz
+L2-0731	只能	zhǐ néng	chỉ có thể	我只能等一会儿。	Wǒ zhǐnéng děng yíhuìr.	Tôi chỉ có thể đợi một lát.	lesson	buzz
+L2-0732	只要	zhǐyào	chỉ cần	只要不下大雨，我们就去。	Zhǐyào bú xià dà yǔ, wǒmen jiù qù.	Chỉ cần không mưa to là mình đi.	lesson	buzz
+L2-0733	纸	zhǐ	giấy	他从口袋里拿出一张纸。	Tā cóng kǒudài lǐ náchū yì zhāng zhǐ.	Anh ấy lấy ra một tờ giấy từ trong túi.	lesson	buzz
+L2-0734	中餐	zhōngcān	món Trung	中餐吧，西餐太贵了。	Zhōngcān ba, xīcān tài guì le.	Đồ Trung đi, đồ Tây đắt quá.	lesson	buzz
+L2-0735	中级	zhōngjí	trung cấp	你学的是中级还是高级？	Nǐ xué de shì zhōngjí háishi gāojí?	Bạn học trung cấp hay cao cấp?	lesson	buzz
+L2-0736	中年	zhōngnián	trung niên	我爸爸是中年人，他也在学。	Wǒ bàba shì zhōngnián rén, tā yě zài xué.	Bố mình là người trung niên, bố cũng đang học.	lesson	buzz
+L2-0737	中小学	zhōng-xiǎoxué	trung tiểu học	大多数中小学都放假了。	Dàduōshù zhōngxiǎoxué dōu fàngjià le.	Hầu hết trường phổ thông đã nghỉ.	original	buzz
+L2-0738	中心	zhōngxīn	trung tâm	我家在河内中心。	Wǒ jiā zài Hénèi zhōngxīn.	Nhà tôi ở trung tâm Hà Nội.	lesson	buzz
+L2-0739	中医	zhōngyī	Đông y	他看中医还是西医？	Tā kàn zhōngyī háishi xīyī?	Ông khám Đông y hay Tây y?	lesson	buzz
+L2-0740	重点	zhòngdiǎn	trọng điểm	学习的重点是什么？	Xuéxí de zhòngdiǎn shì shénme?	Trọng điểm của việc học là gì?	lesson	buzz
+L2-0741	重视	zhòngshì	coi trọng	主要是很重视说汉语。	Zhǔyào shì hěn zhòngshì shuō Hànyǔ.	Chủ yếu là rất coi trọng việc nói tiếng Trung.	lesson	buzz
+L2-0742	周	zhōu	tuần	这个栏目每周六播出。	Zhè gè lánmù měi zhōu liù bōchū.	Chuyên mục này phát sóng mỗi thứ bảy.	lesson	buzz
+L2-0743	周末	zhōumò	cuối tuần	周末你想去哪儿玩儿？	Zhōumò nǐ xiǎng qù nǎr wánr?	Cuối tuần bạn muốn đi chơi đâu?	lesson	buzz
+L2-0744	周年	zhōunián	tròn năm, kỷ niệm năm	下周六是我们学校的二十周年。	Xiàzhōu liù shì wǒmen xuéxiào de èr shí zhōunián.	Thứ bảy tuần sau là kỷ niệm hai mươi năm trường mình.	lesson	buzz
+L2-0745	主人	zhǔrén	chủ nhân	谢谢主人！	Xièxie zhǔrén!	Cảm ơn chủ nhà!	lesson	buzz
+L2-0746	主要	zhǔyào	chủ yếu	你们企业主要做什么？	Nǐmen qǐyè zhǔyào zuò shénme?	Doanh nghiệp các anh chủ yếu làm gì?	lesson	buzz
+L2-0747	住房	zhùfáng	nhà ở	住房很难找吧？	Zhùfáng hěn nán zhǎo ba?	Nhà ở khó tìm lắm nhỉ?	lesson	buzz
+L2-0748	住院	zhùyuàn	nằm viện	我爷爷住院了。	Wǒ yéye zhùyuàn le.	Ông nội mình nằm viện rồi.	lesson	buzz
+L2-0749	装	zhuāng	lắp; đựng; giả vờ	你装杀毒软件了吗？	Nǐ zhuāng shādú ruǎnjiàn le ma?	Bạn cài phần mềm diệt virus chưa?	lesson	buzz
+L2-0750	准确	zhǔnquè	chính xác	他说得很准确。	Tā shuō de hěn zhǔnquè.	Anh ấy nói rất chính xác.	lesson	buzz
+L2-0751	自己	zìjǐ	tự mình	可靠，是他自己说的。	Kěkào, shì tā zìjǐ shuō de.	Đáng tin, chính ông ấy nói.	lesson	buzz
+L2-0752	自行车	zìxíngchē	xe đạp	我的自行车还在外边！	Wǒ de zìxíngchē hái zài wàibian!	Xe đạp của em còn ở ngoài!	lesson	buzz
+L2-0753	自由	zìyóu	tự do	你一个人住，真自由！	Nǐ yí gè rén zhù, zhēn zìyóu!	Bạn ở một mình, tự do thật!	lesson	buzz
+L2-0754	字典	zìdiǎn	từ điển chữ	我只有字典。	Wǒ zhǐ yǒu zìdiǎn.	Mình chỉ có từ điển chữ.	lesson	buzz
+L2-0755	走过	zǒuguò	đi qua	他端着一碗热饭走过来。	Tā duānzhe yì wǎn rè fàn zǒu guòlái.	Anh ta cầm một bát cơm nóng bước tới.	hsk3-03927	buzz
+L2-0756	走进	zǒujìn	đi vào	他慢慢走进了教室。	Tā mànmàn zǒu jìnle jiàoshì.	Ông bước chậm rãi vào lớp học.	hsk3-00495	buzz
+L2-0757	走开	zǒukāi	đi chỗ khác	你走开！	Nǐ zǒukāi!	Bạn tránh ra!	lesson	buzz
+L2-0758	租	zū	thuê	是啊，很多人租房子住。	Shì a, hěn duō rén zū fángzi zhù.	Đúng vậy, nhiều người thuê nhà để ở.	lesson	buzz
+L2-0759	组	zǔ	tổ, nhóm	比赛分甲、乙两组吗？	Bǐsài fēn jiǎ, yǐ liǎng zǔ ma?	Cuộc thi chia hai bảng A, B à?	lesson	buzz
+L2-0760	组成	zǔchéng	tạo thành	五个人组成一个组，我是组长。	Wǔ gè rén zǔchéng yí gè zǔ, wǒ shì zǔzhǎng.	Năm người lập thành một nhóm, mình là nhóm trưởng.	lesson	buzz
+L2-0761	组长	zǔzhǎng	tổ trưởng	五个人组成一个组，我是组长。	Wǔ gè rén zǔchéng yí gè zǔ, wǒ shì zǔzhǎng.	Năm người lập thành một nhóm, mình là nhóm trưởng.	lesson	buzz
+L2-0762	嘴	zuǐ	miệng	他用眼看，用嘴说。	Tā yòng yǎn kàn, yòng zuǐ shuō.	Anh ấy nhìn bằng mắt, nói bằng miệng.	lesson	buzz
+L2-0763	最近	zuìjìn	gần đây	你们最近一定很忙吧。	Nǐmen zuìjìn yídìng hěn máng ba.	Dạo này các bạn chắc bận lắm.	lesson	buzz
+L2-0764	作家	zuòjiā	nhà văn	作家和画家都是“家”！	"Zuòjiā hé huàjiā dōu shì ""jiā""!"	Nhà văn và hoạ sĩ đều là “nhà”!	lesson	buzz
+L2-0765	作文	zuòwén	bài văn	这篇作文怎么写？	Zhè piān zuòwén zěnme xiě?	Bài văn này viết thế nào?	lesson	buzz
+L2-0766	作业	zuòyè	bài tập về nhà	我的作业忘在家里了！	Wǒ de zuòyè wàng zài jiālǐ le!	Bài tập mình để quên ở nhà!	lesson	buzz
+L2-0767	作用	zuòyòng	tác dụng	谁知道心脏有什么作用？	Shéi zhīdào xīnzàng yǒu shénme zuòyòng?	Ai biết tim có tác dụng gì?	lesson	buzz
+L2-0768	座	zuò	toà, ngọn (lượng từ)	这座老楼要拆除了吗？	Zhè zuò lǎo lóu yào chāi chúle ma?	Toà nhà cũ này sắp bị dỡ bỏ à?	lesson	buzz
+L2-0769	座位	zuòwèi	chỗ ngồi	请问，这个座位有人吗？	Qǐngwèn, zhè gè zuòwèi yǒurén ma?	Xin hỏi, chỗ ngồi này có người chưa?	lesson	buzz
+L2-0770	做到	zuòdào	làm được	那你一定要说到做到。	Nà nǐ yídìng yào shuō dào zuòdào.	Vậy bạn phải nói được làm được nhé.	lesson	buzz
+L2-0771	做法	zuòfǎ	cách làm	你的方法不对，你可以换一个做法。	Nǐ de fāngfǎ búduì, nǐ kěyǐ huàn yí gè zuòfǎ.	Phương pháp của bạn chưa đúng, bạn có thể đổi cách làm.	lesson	buzz
+L2-0772	做饭	zuòfàn	nấu cơm	晚上我们自己做饭吧。	Wǎnshang wǒmen zìjǐ zuòfàn ba.	Tối nay mình tự nấu cơm đi.	lesson	buzz

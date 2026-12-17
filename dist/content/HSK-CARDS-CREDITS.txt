@@ -1,0 +1,24 @@
+BUZZLINGO · Thẻ từ HSK 1–9
+
+Mã gốc, chữ Hán, pinyin và cấp độ
+GF 0025-2021 qua https://github.com/ivankra/hsk30
+Bản 4ff9e3915ce87baaecd7ebe263085573a4ea3192. Xem HSK30-LICENSE.txt (MIT).
+BUZZLINGO tách cách đọc và dạng chữ dùng trên thẻ khỏi chú thích, số phân nghĩa và các dạng viết khác. HSK 7–9 dùng chung một danh sách.
+
+Nghĩa tiếng Việt
+Các mục có gloss = cvdict dùng nghĩa trích chọn, rút gọn hoặc hiệu chỉnh từ CVDICT của Phong Phan.
+https://github.com/ph0ngp/CVDICT
+CVDICT dựa trên CC-CEDICT, https://www.mdbg.net/chinese/dictionary?page=cc-cedict
+CEDICT · Copyright (C) 1997, 1998 Paul Andrew Denisowski.
+Phần từ điển phái sinh này giữ giấy phép Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+https://creativecommons.org/licenses/by-sa/4.0/
+Các mục có gloss = buzz sử dụng nghĩa do BUZZLINGO biên soạn.
+
+Câu minh họa
+Mã nguồn hsk3-xxxxx trong examples[0].source dẫn đến bản ghi tương ứng trong bộ sau.
+HSK 3.0 word data: hsk3-vocabulary by Yujay (https://hanzidrill.com/open-data), CC BY 4.0.
+https://github.com/itsyujay/hsk3-vocabulary · v2026.11.7
+https://creativecommons.org/licenses/by/4.0/
+BUZZLINGO chọn câu tương ứng với từ trong chuẩn 2021, chuẩn hóa dấu câu, chỉnh một số cách đọc và bổ sung bản dịch Việt có hỗ trợ máy. Không sử dụng tệp âm thanh của bộ này.
+Mã lesson chỉ câu trích hoặc rút gọn từ bài học BUZZLINGO. Mã original chỉ câu bổ sung của BUZZLINGO. Một phần pinyin được tạo với pypinyin và jieba.
+Các bản dịch máy được tạo cục bộ với VinAI Translate và OPUS-MT (Helsinki-NLP). Không gửi dữ liệu người học cho dịch vụ dịch thuật. Nghĩa và ví dụ vẫn có thể có lỗi, nhất là thành ngữ và từ nhiều nghĩa.

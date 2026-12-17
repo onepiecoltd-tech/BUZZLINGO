@@ -201,3 +201,10 @@ test('tomorrow counts only cards due on the next local calendar day', () => {
   }
   assert.equal(store.dueTomorrowCount(), 2);
 });
+
+test('catalogue bookmarks keep all bands independent across a reload', () => {
+  const storage = memStorage(), store = createStore({ storage, now: () => T0 });
+  for (let i = 1; i <= 7; i++) assert.ok(store.setCatalogBookmark('L' + i + '-0001', true));
+  assert.equal(store.setCatalogBookmark('L9-0001', true), false);
+  assert.equal(Object.keys(createStore({ storage }).state.catalogBookmarks).length, 7);
+});

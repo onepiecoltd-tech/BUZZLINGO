@@ -1,0 +1,974 @@
+id	word	reading	vi	zh	py	translation	source	gloss
+L3-0001	爱心	àixīn	lòng nhân ái, tấm lòng	他很有爱心，常帮助别人。	Tā hěn yǒu àixīn, cháng bāngzhù biérén.	Anh có một trái tim nhân hậu và thường giúp đỡ người khác.	hsk3-01003	buzz
+L3-0002	安排	ānpái	sắp xếp; sự sắp xếp	你写好了给我，我来安排。	Nǐ xiě hǎo le gěi wǒ, wǒ lái ānpái.	Anh viết xong đưa tôi, tôi sắp xếp.	lesson	buzz
+L3-0003	安装	ānzhuāng	lắp đặt, cài đặt	请帮我安装这个软件。	Qǐng bāng wǒ ānzhuāng zhège ruǎnjiàn.	Xin hãy giúp tôi cài đặt phần mềm này.	hsk3-02008	buzz
+L3-0004	按	àn	ấn, bấm; theo	老师，按什么划分？	Lǎoshī, àn shénme huàfēn?	Thưa thầy, chia theo gì ạ?	lesson	buzz
+L3-0005	按照	ànzhào	theo, dựa theo	请按照规定办理。	Qǐng ànzhào guīdìng bànlǐ.	Xin làm theo quy định.	lesson	buzz
+L3-0006	把	bǎ	(giới từ 把: đưa tân ngữ lên trước) 把门关上	你把东西都搬完了吗？	Nǐ bǎ dōngxi dōu bān wán le ma?	Bạn chuyển hết đồ chưa?	lesson	buzz
+L3-0007	把	bǎ	cái, chiếc (lượng từ cho vật có tay cầm: 一把椅子)	门口有一把椅子。	Ménkǒu yǒu yì bǎ yǐzi.	Ở cửa có một chiếc ghế.	original	buzz
+L3-0008	把握	bǎwò	nắm chắc; sự chắc chắn	这次考试我很有把握。	Zhè cì kǎoshì wǒ hěn yǒu bǎwò.	Kỳ thi này mình rất chắc chắn.	lesson	buzz
+L3-0009	白	bái	uổng công, không (白跑一趟 = đi không công)	商店关门了，我们白去了。	Shāngdiàn guān mén le, wǒmen bái qù le.	Cửa hàng đóng cửa rồi, bọn mình đi uổng công.	lesson	buzz
+L3-0010	白菜	báicài	cải thảo	白菜配猪肉很好吃。	Báicài pèi zhū ròu hěn hǎochī.	Cải thảo ăn với thịt lợn rất ngon.	lesson	buzz
+L3-0011	班级	bānjí	lớp học	你妹妹在哪个班级？	Nǐ mèimei zài nǎ gè bānjí?	Em gái bạn học lớp nào?	lesson	buzz
+L3-0012	搬	bān	dọn, khiêng, chuyển	你把东西都搬完了吗？	Nǐ bǎ dōngxi dōu bān wán le ma?	Bạn chuyển hết đồ chưa?	lesson	buzz
+L3-0013	搬家	bānjiā	chuyển nhà	听说你搬家了？	Tīngshuō nǐ bānjiā le?	Nghe nói bạn chuyển nhà rồi?	lesson	buzz
+L3-0014	板	bǎn	tấm, bảng, ván	这块板很重。	Zhè kuài bǎn hěn zhòng.	Tấm ván này rất nặng.	lesson	buzz
+L3-0015	办理	bànlǐ	làm (thủ tục), giải quyết	先办理手续，再过海关。	Xiān bànlǐ shǒuxù, zài guò hǎiguān.	Làm thủ tục trước, rồi qua hải quan.	lesson	buzz
+L3-0016	保	bǎo	giữ, bảo vệ, bảo đảm	我保你没问题。	Wǒ bǎo nǐ méi wèntí.	Mình đảm bảo bạn không sao.	lesson	buzz
+L3-0017	保安	bǎo'ān	bảo vệ (người gác)	当保安也不容易。	Dāng bǎo'ān yě bù róngyì.	Làm bảo vệ cũng không dễ.	lesson	buzz
+L3-0018	保持	bǎochí	giữ, duy trì	工作和生活要保持平衡。	Gōngzuò hé shēnghuó yào bǎochí pínghéng.	Công việc và cuộc sống phải giữ cân bằng.	lesson	buzz
+L3-0019	保存	bǎocún	lưu, bảo quản	这个文件我保存在电脑里了。	Zhè gè wénjiàn wǒ bǎocún zài diànnǎo lǐ le.	Tài liệu này mình lưu trong máy tính rồi.	lesson	buzz
+L3-0020	保护	bǎohù	bảo vệ	他得学会保护自我。	Tā děi xué huì bǎohù zìwǒ.	Nó phải học cách tự bảo vệ bản thân.	lesson	buzz
+L3-0021	保留	bǎoliú	giữ lại, bảo lưu	旧的文件要保留吗？	Jiù de wénjiàn yào bǎoliú ma?	Tài liệu cũ có cần giữ lại không ạ?	lesson	buzz
+L3-0022	保险	bǎoxiǎn	bảo hiểm; an toàn	您要不要买一份保险？	Nín yào búyào mǎi yí fèn bǎoxiǎn?	Anh có muốn mua một gói bảo hiểm không?	lesson	buzz
+L3-0023	保证	bǎozhèng	bảo đảm, cam kết	放心，我保证不说。	Fàngxīn, wǒ bǎozhèng bù shuō.	Yên tâm, mình đảm bảo không nói.	lesson	buzz
+L3-0024	报	bào	báo; báo cáo, đăng ký	报名下个星期截止。	Bàomíng xià gè xīngqī jiézhǐ.	Đăng ký tuần sau kết thúc.	lesson	buzz
+L3-0025	报到	bàodào	báo danh, có mặt (nhập học, nhận việc)	新同学也陆续来报到了。	Xīn tóngxué yě lùxù lái bàodào le.	Bạn mới cũng lần lượt đến nhập học.	lesson	buzz
+L3-0026	报道	bàodào	đưa tin; bản tin	很多媒体都报道了。	Hěn duō méitǐ dōu bàodào le.	Nhiều báo đài đã đưa tin.	lesson	buzz
+L3-0027	报告	bàogào	báo cáo; bài báo cáo	不过我的报告打动了大家。	Búguò wǒ de bàogào dǎdòng le dàjiā.	Nhưng báo cáo của mình làm mọi người cảm động.	lesson	buzz
+L3-0028	背	bēi	cõng, đeo (trên lưng)	他背着一个大包。	Tā bēi zhe yí gè dà bāo.	Anh ấy đeo một cái ba lô to.	lesson	buzz
+L3-0029	北部	běibù	phía bắc, miền Bắc	河内是越南的首都，在北部。	Hénèi shì Yuènán de shǒudū, zài běibù.	Hà Nội là thủ đô của Việt Nam, ở miền Bắc.	lesson	buzz
+L3-0030	背	bèi	lưng; mặt sau	他背对着我们坐着。	Tā bèi duìzhe wǒmen zuòzhe.	Anh ta đang ngồi quay lưng lại với chúng ta.	hsk3-02036	buzz
+L3-0031	背后	bèihòu	phía sau; sau lưng	他站在我背后。	Tā zhàn zài wǒ bèihòu.	Anh ấy đứng sau lưng mình.	lesson	buzz
+L3-0032	被	bèi	bị, được (câu bị động)	她被北京大学录取了。	Tā bèi Běijīng dàxué lùqǔ le.	Cô ấy được Đại học Bắc Kinh nhận rồi.	lesson	buzz
+L3-0033	被子	bèizi	chăn	沙发上放着一条被子。	Shāfā shàng fàng zhe yì tiáo bèizi.	Trên ghế sofa để một cái chăn.	lesson	buzz
+L3-0034	本来	běnlái	vốn dĩ, ban đầu	本来我想一直当老师。	Běnlái wǒ xiǎng yìzhí dāng lǎoshī.	Vốn dĩ mình định làm giáo viên mãi.	lesson	buzz
+L3-0035	本领	běnlǐng	bản lĩnh, khả năng	他的本领很大。	Tā de běnlǐng hěn dà.	Anh ấy rất có bản lĩnh.	lesson	buzz
+L3-0036	本事	běnshi	tài cán, bản lĩnh	你很有本事！	Nǐ hěn yǒu běnshi!	Anh giỏi đấy!	lesson	buzz
+L3-0037	比较	bǐjiào	so sánh; tương đối, khá	我比较理智，做事很踏实。	Wǒ bǐjiào lǐzhì, zuò shì hěn tāshi.	Mình khá lý trí, làm việc rất vững vàng.	lesson	buzz
+L3-0038	比例	bǐlì	tỉ lệ	男女的比例是多少？	Nán nǚ de bǐlì shì duōshao?	Tỉ lệ nam nữ là bao nhiêu?	lesson	buzz
+L3-0039	比赛	bǐsài	cuộc thi, trận đấu; thi đấu	下次比赛我信心十足！	Xiàcì bǐsài wǒ xìnxīn shízú!	Lần thi sau mình đầy tự tin!	lesson	buzz
+L3-0040	必然	bìrán	tất nhiên, tất yếu	这是事情发展的必然结果。	Zhè shì shìqing fāzhǎn de bìrán jiéguǒ.	Đây là kết quả tất yếu của cách mà mọi thứ phát triển.	hsk3-02050	buzz
+L3-0041	必要	bìyào	cần thiết	有必要跟他谈一谈。	Yǒu bìyào gēn tā tán yì tán.	Cần phải nói chuyện với cậu ấy.	lesson	buzz
+L3-0042	变化	biànhuà	thay đổi, biến đổi	这个城市变化真大！	Zhè gè chéngshì biànhuà zhēn dà!	Thành phố này thay đổi lớn thật!	lesson	buzz
+L3-0043	变为	biànwéi	biến thành	他从一个学生变为了一个老师。	Tā cóng yí gè xuésheng biànwéi le yí gè lǎoshī.	Anh ấy từ một học sinh trở thành giáo viên.	lesson	buzz
+L3-0044	标题	biāotí	tiêu đề	这篇文章的标题很长。	Zhè piān wénzhāng de biāotí hěn cháng.	Tiêu đề của bài viết này rất dài.	hsk3-02060	buzz
+L3-0045	标准	biāozhǔn	tiêu chuẩn; chuẩn	他的汉语很标准。	Tā de Hànyǔ hěn biāozhǔn.	Tiếng Trung Quốc của hắn rất chuẩn.	hsk3-01032	buzz
+L3-0046	表达	biǎodá	diễn đạt, bày tỏ	言语表达是练出来的。	Yányǔ biǎodá shì liàn chūlái de.	Khả năng diễn đạt bằng lời là do luyện mà ra.	lesson	buzz
+L3-0047	表格	biǎogé	bảng, biểu mẫu	这个表格也要复印吗？	Zhè gè biǎogé yě yào fùyìn ma?	Bảng này cũng phải photo ạ?	lesson	buzz
+L3-0048	表面	biǎomiàn	bề mặt; bề ngoài	桌子的表面很干净。	Zhuōzi de biǎomiàn hěn gānjìng.	Mặt bàn rất sạch.	lesson	buzz
+L3-0049	表明	biǎomíng	cho thấy, tỏ rõ	他的态度表明他也知道这是问题。	Tā de tàidu biǎomíng tā yě zhīdào zhè shì wèntí.	Thái độ của cậu ấy cho thấy cậu ấy cũng biết đây là vấn đề.	lesson	buzz
+L3-0050	表现	biǎoxiàn	thể hiện; biểu hiện	是啊，经理说我这个月表现很好。	Shì a, jīnglǐ shuō wǒ zhè gè yuè biǎoxiàn hěn hǎo.	Ừ, giám đốc nói tháng này mình thể hiện rất tốt.	lesson	buzz
+L3-0051	表演	biǎoyǎn	biểu diễn	我最喜欢看演员表演了。	Wǒ zuì xǐhuan kàn yǎnyuán biǎoyǎn le.	Mình thích nhất là xem diễn viên biểu diễn.	lesson	buzz
+L3-0052	并	bìng	và, đồng thời; (trước phủ định) hoàn toàn (không)	他把两张桌子并在一起。	Tā bǎ liǎng zhāng zhuōzi bìng zài yìqǐ.	Anh ấy ghép hai cái bàn lại với nhau.	lesson	buzz
+L3-0053	并且	bìngqiě	và, hơn nữa	他会说汉语，并且说得很好。	Tā huì shuō Hànyǔ, bìngqiě shuō de hěn hǎo.	Anh ta có thể nói tiếng Trung Quốc, và anh ta nói rất tốt.	hsk3-01040	buzz
+L3-0054	播出	bōchū	phát sóng	这个栏目每周六播出。	Zhè gè lánmù měi zhōu liù bōchū.	Chuyên mục này phát sóng mỗi thứ bảy.	lesson	buzz
+L3-0055	播放	bōfàng	phát (phim, nhạc)	电台也播放了吗？	Diàntái yě bōfàng le ma?	Đài phát thanh cũng phát à?	lesson	buzz
+L3-0056	不必	bùbì	không cần, khỏi phải	我们不必等他了，先开始吧。	Wǒmen búbì děng tā le, xiān kāishǐ ba.	Mình không cần đợi nữa, bắt đầu trước đi.	lesson	buzz
+L3-0057	不断	bùduàn	không ngừng	他的成绩不断提高。	Tā de chéngjì búduàn tígāo.	Thành tích của anh ấy không ngừng nâng cao.	lesson	buzz
+L3-0058	不论	bùlùn	bất kể, dù	不论多忙，他每天都运动。	Búlùn duō máng, tā měi tiān dōu yùndòng.	Dù bận đến mấy, ngày nào anh ấy cũng vận động.	lesson	buzz
+L3-0059	补	bǔ	bù, vá, bổ sung	我得补一颗牙。	Wǒ děi bǔ yì kē yá.	Tôi cần trám một chiếc răng.	original	buzz
+L3-0060	补充	bǔchōng	bổ sung	多吃水果可以补充维生素。	Duō chī shuǐguǒ kěyǐ bǔchōng wéishēngsù.	Ăn nhiều hoa quả có thể bổ sung vitamin.	lesson	buzz
+L3-0061	不安	bù'ān	bất an, lo lắng	考试成绩出来之前，她心里很不安。	Kǎoshì chéngjì chūlái zhīqián, tā xīn lǐ hěn bù'ān.	Trước khi có kết quả kiểm tra, cô cảm thấy rất khó chịu.	hsk3-03673	buzz
+L3-0062	不得不	bùdébù	đành phải, buộc phải	车坏了，我们不得不走路回家。	Chē huài le, wǒmen bùdébù zǒulù huíjiā.	Xe hỏng, bọn mình buộc phải đi bộ về.	lesson	buzz
+L3-0063	不光	bùguāng	không chỉ	学汉语不光要会说，还要会写。	Xué Hànyǔ bùguāng yào huì shuō, hái yào huì xiě.	Học tiếng Trung không chỉ phải biết nói, còn phải biết viết.	lesson	buzz
+L3-0064	不仅	bùjǐn	không chỉ, không những	他不仅会说汉语，而且会写汉字。	Tā bùjǐn huì shuō Hànyǔ, érqiě huì xiě hànzì.	Anh ấy không chỉ biết nói tiếng Trung mà còn biết viết chữ Hán.	lesson	buzz
+L3-0065	布	bù	vải; tuyên bố	布很好，穿起来很舒服。	Bù hěn hǎo, chuān qǐlái hěn shūfu.	Vải rất tốt, mặc rất thoải mái.	lesson	buzz
+L3-0066	步	bù	bước	学语言要一步一步来。	Xué yǔyán yào yí bù yí bù lái.	Học ngôn ngữ phải từng bước một.	lesson	buzz
+L3-0067	部	bù	bộ (phim), bộ phận; bộ (cơ quan)	你看过那部新电影吗？	Nǐ kàn guo nà bù xīn diànyǐng ma?	Bạn xem bộ phim mới đó chưa?	lesson	buzz
+L3-0068	部门	bùmén	phòng ban, bộ phận	我负责协调各个部门。	Wǒ fùzé xiétiáo gègè bùmén.	Tôi phụ trách điều phối các bộ phận.	lesson	buzz
+L3-0069	部长	bùzhǎng	bộ trưởng; trưởng phòng	小事找王主任，大事找部长。	Xiǎo shì zhǎo Wáng zhǔrèn, dà shì zhǎo bùzhǎng.	Việc nhỏ tìm chủ nhiệm Vương, việc lớn tìm trưởng ban.	lesson	buzz
+L3-0070	才能	cáinéng	tài năng	怎么样才能提高工作效率？	Zěnmeyàng cáinéng tígāo gōngzuò xiàolǜ?	Làm sao mới nâng cao được hiệu suất làm việc?	lesson	buzz
+L3-0071	采取	cǎiqǔ	áp dụng (biện pháp)	那我们应该采取什么方式？	Nà wǒmen yīnggāi cǎiqǔ shénme fāngshì?	Vậy chúng ta nên áp dụng cách nào?	lesson	buzz
+L3-0072	采用	cǎiyòng	sử dụng, áp dụng	我们采用了新的方法。	Wǒmen cǎiyòng le xīn de fāngfǎ.	Chúng tôi đã dùng phương pháp mới.	lesson	buzz
+L3-0073	彩色	cǎisè	màu (sắc), nhiều màu	他把这张图画成了彩色的。	Tā bǎ zhè zhāng tú huà chéng le cǎisè de.	Anh ấy vẽ bức hình này thành tranh màu.	lesson	buzz
+L3-0074	曾经	céngjīng	đã từng	我曾经在北京住过一年。	Wǒ céngjīng zài Běijīng zhù guo yì nián.	Mình từng sống ở Bắc Kinh một năm.	lesson	buzz
+L3-0075	产生	chǎnshēng	nảy sinh, sinh ra	这个现象是怎么产生的？	Zhè gè xiànxiàng shì zěnme chǎnshēng de?	Hiện tượng này nảy sinh thế nào?	lesson	buzz
+L3-0076	长城	Chángchéng	Vạn Lý Trường Thành	长城的景色美丽极了。	Chángchéng de jǐngsè měilì jíle.	Cảnh Trường Thành đẹp tuyệt.	lesson	buzz
+L3-0077	长处	chángchù	ưu điểm, sở trường	每个人都有自己的长处。	Měi ge rén dōu yǒu zìjǐ de chángchù.	Mỗi người đều có điểm mạnh riêng.	hsk3-02108	buzz
+L3-0078	长期	chángqī	dài hạn, lâu dài	城市发展需要长期规划。	Chéngshì fāzhǎn xūyào chángqī guīhuà.	Phát triển đô thị cần quy hoạch dài hạn.	lesson	buzz
+L3-0079	厂	chǎng	nhà máy, xưởng	你们厂生产什么？	Nǐmen chǎng shēngchǎn shénme?	Xưởng các anh sản xuất gì?	lesson	buzz
+L3-0080	场合	chǎnghé	trường hợp, dịp	在正式场合要穿正式的衣服。	Zài zhèngshì chǎnghé yào chuān zhèngshì de yīfu.	Trong dịp trang trọng phải mặc trang phục lịch sự.	lesson	buzz
+L3-0081	场所	chǎngsuǒ	nơi chốn, địa điểm	在公共场所不能大声说话。	Zài gōnggòng chǎngsuǒ bù néng dàshēng shuōhuà.	Ở nơi công cộng không được nói to.	lesson	buzz
+L3-0082	超级	chāojí	siêu	那边有超级便宜的皮包！	Nàbian yǒu chāojí piányi de píbāo!	Bên kia có túi da siêu rẻ!	lesson	buzz
+L3-0083	朝	cháo	hướng về, về phía	写的是清朝的故事。	Xiě de shì qīng cháo de gùshi.	Viết về câu chuyện thời nhà Thanh.	lesson	buzz
+L3-0084	吵	chǎo	ồn ào; cãi nhau	别害怕，吵一次没关系。	Bié hàipà, chǎo yí cì méiguānxi.	Đừng sợ, cãi một lần không sao.	lesson	buzz
+L3-0085	吵架	chǎojià	cãi nhau	我跟男朋友吵架了，很伤心。	Wǒ gēn nánpéngyou chǎojià le, hěn shāngxīn.	Mình cãi nhau với bạn trai, buồn lắm.	lesson	buzz
+L3-0086	衬衫	chènshān	áo sơ mi	有配这件衬衫的裙子吗？	Yǒu pèi zhè jiàn chènshān de qúnzi ma?	Có váy hợp với áo sơ mi này không?	lesson	buzz
+L3-0087	衬衣	chènyī	áo sơ mi	这件衬衣怎么样？	Zhè jiàn chènyī zěnmeyàng?	Chiếc này thế nào?	lesson	buzz
+L3-0088	称为	chēngwéi	gọi là	北京被称为中国的文化中心。	Běijīng bèi chēngwéi Zhōngguó de wénhuà zhōngxīn.	Bắc Kinh được gọi là trung tâm văn hoá của Trung Quốc.	lesson	buzz
+L3-0089	成功	chénggōng	thành công	成功的原因在于坚持。	Chénggōng de yuányīn zàiyú jiānchí.	Nguyên nhân thành công nằm ở sự kiên trì.	lesson	buzz
+L3-0090	成果	chéngguǒ	thành quả	这是全体员工努力的成果。	Zhè shì quántǐ yuángōng nǔlì de chéngguǒ.	Đây là thành quả nỗ lực của toàn thể nhân viên.	lesson	buzz
+L3-0091	成就	chéngjiù	thành tựu	这二十年公司有哪些成就？	Zhè èr shí nián gōngsī yǒu nǎxiē chéngjiù?	Hai mươi năm qua công ty có những thành tựu nào?	lesson	buzz
+L3-0092	成立	chénglì	thành lập	为了纪念公司成立二十年。	Wèile jìniàn gōngsī chénglì èr shí nián.	Để kỷ niệm hai mươi năm thành lập công ty.	lesson	buzz
+L3-0093	成熟	chéngshú	chín; trưởng thành	他的想法越来越成熟。	Tā de xiǎngfǎ yuèláiyuè chéngshú.	Ý tưởng của anh ấy ngày càng trưởng thành hơn.	hsk3-02143	buzz
+L3-0094	成员	chéngyuán	thành viên	小组一共几个成员？	Xiǎozǔ yígòng jǐ gè chéngyuán?	Nhóm tổng cộng mấy thành viên?	lesson	buzz
+L3-0095	成长	chéngzhǎng	trưởng thành, lớn lên	这个过程让我成长了。	Zhè gè guòchéng ràng wǒ chéngzhǎng le.	Quá trình này giúp mình trưởng thành.	lesson	buzz
+L3-0096	城	chéng	thành phố, thành	你是什么时候来城里的？	Nǐ shì shénme shíhou lái chéng lǐ de?	Bạn lên thành phố khi nào?	lesson	buzz
+L3-0097	城市	chéngshì	thành phố	你喜欢城市还是老家？	Nǐ xǐhuan chéngshì háishi lǎojiā?	Bạn thích thành phố hay quê?	lesson	buzz
+L3-0098	程度	chéngdù	mức độ, trình độ	难的程度不一样。	Nán de chéngdù bù yíyàng.	Mức độ khó khác nhau.	lesson	buzz
+L3-0099	持续	chíxù	liên tục, kéo dài	大雨持续了三天。	Dàyǔ chíxùle sān tiān.	Mưa lớn kéo dài ba ngày.	hsk3-02155	buzz
+L3-0100	充满	chōngmǎn	tràn đầy	她的心里充满了爱。	Tā de xīnli chōngmǎn le ài.	Lòng cô ấy tràn đầy yêu thương.	lesson	buzz
+L3-0101	重	chóng	lại, lần nữa (重写 = viết lại)	这篇文章写得不好，我要重写。	Zhè piān wénzhāng xiě de bù hǎo, wǒ yào chóng xiě.	Bài này viết chưa tốt, mình phải viết lại.	lesson	buzz
+L3-0102	初	chū	đầu (thời kỳ): 月初, 年初	大年初一，我们去爷爷家。	Dà nián chū yī, wǒmen qù yéye jiā.	Mùng một Tết, bọn mình đến nhà ông.	lesson	buzz
+L3-0103	初	chū	mùng, đầu tiên (初一 = mùng một)	今天是正月初一。	Jīntiān shì zhēngyuèchūyī.	Hôm nay là mùng một tháng Giêng.	original	buzz
+L3-0104	初步	chūbù	bước đầu	我们有了初步计划。	Wǒmen yǒu le chūbù jìhuà.	Chúng tôi đã có kế hoạch sơ bộ.	original	buzz
+L3-0105	初级	chūjí	sơ cấp	他的汉语还是初级水平，要多努力。	Tā de Hànyǔ háishi chūjí shuǐpíng, yào duō nǔlì.	Tiếng Trung của cậu ấy còn ở trình độ sơ cấp, phải cố gắng nhiều.	lesson	buzz
+L3-0106	初中	chūzhōng	trung học cơ sở (cấp 2)	我妹妹今年升初中了。	Wǒ mèimei jīnnián shēng chūzhōng le.	Em gái mình năm nay lên cấp hai rồi.	lesson	buzz
+L3-0107	除了	chúle	ngoài ra, trừ	这座老楼要拆除了吗？	Zhè zuò lǎo lóu yào chāi chúle ma?	Toà nhà cũ này sắp bị dỡ bỏ à?	lesson	buzz
+L3-0108	处理	chǔlǐ	xử lý	这件事由我们来处理。	Zhè jiàn shì yóu wǒmen lái chǔlǐ.	Việc này do chúng tôi xử lý.	lesson	buzz
+L3-0109	传	chuán	truyền, chuyền	好消息传得很快。	Hǎo xiāoxi chuán de hěn kuài.	Tin tốt lan rất nhanh.	lesson	buzz
+L3-0110	传播	chuánbō	truyền bá, lan truyền	她的歌在网上传播得很快。	Tā de gē zài wǎngshàng chuánbō de hěn kuài.	Bài hát của cô ấy lan truyền trên mạng rất nhanh.	lesson	buzz
+L3-0111	传来	chuánlái	vọng lại, truyền đến	你听，外面传来了她的歌声！	Nǐ tīng, wàimiàn chuánlái le tā de gēshēng!	Nghe kìa, bên ngoài vọng lại tiếng hát của cô ấy!	lesson	buzz
+L3-0112	传说	chuánshuō	truyền thuyết; nghe đồn	这是一个古老的传说。	Zhè shì yí ge gǔlǎo de chuánshuō.	Đây là một truyền thuyết cổ xưa.	hsk3-02186	buzz
+L3-0113	创新	chuàngxīn	đổi mới, sáng tạo	他们不断创新，技术越来越完善。	Tāmen búduàn chuàngxīn, jìshù yuèláiyuè wánshàn.	Họ không ngừng đổi mới, công nghệ ngày càng hoàn thiện.	lesson	buzz
+L3-0114	创业	chuàngyè	khởi nghiệp	创业的风险很大。	Chuàngyè de fēngxiǎn hěn dà.	Khởi nghiệp rủi ro lớn lắm.	lesson	buzz
+L3-0115	创造	chuàngzào	tạo ra, sáng tạo	劳动创造了美好生活。	Láodòng chuàngzàole měihǎo shēnghuó.	Lao động đã tạo ra một cuộc sống tốt đẹp.	hsk3-02192	buzz
+L3-0116	创作	chuàngzuò	sáng tác	他喜欢文学创作。	Tā xǐhuan wénxué chuàngzuò.	Ông thích sáng tạo văn học.	hsk3-02193	buzz
+L3-0117	从来	cónglái	từ trước đến nay (从来不 = chưa bao giờ)	他从来没去过国外。	Tā cónglái méi qù guo guówài.	Anh ấy chưa từng ra nước ngoài.	lesson	buzz
+L3-0118	从前	cóngqián	trước đây, ngày xưa	你从前是做什么的？	Nǐ cóngqián shì zuò shénme de?	Trước đây bạn làm gì?	lesson	buzz
+L3-0119	从事	cóngshì	làm (nghề), theo đuổi	他从事教育工作二十年了。	Tā cóngshì jiàoyù gōngzuò èr shí nián le.	Ông ấy làm trong ngành giáo dục hai mươi năm rồi.	lesson	buzz
+L3-0120	村	cūn	làng, thôn	大雨来了，村里的人被迫转移。	Dà yǔ lái le, cūn lǐ de rén bèipò zhuǎnyí.	Mưa lớn đến, người trong làng buộc phải sơ tán.	lesson	buzz
+L3-0121	存	cún	gửi (tiền), lưu, cất	我想存定期，一年的。	Wǒ xiǎng cún dìngqī, yì nián de.	Tôi muốn gửi có kỳ hạn, một năm.	lesson	buzz
+L3-0122	存在	cúnzài	tồn tại	在学习的过程中，问题总是存在的。	Zài xuéxí de guòchéng zhōng, wèntí zǒngshì cúnzài de.	Trong quá trình học, vấn đề luôn tồn tại.	lesson	buzz
+L3-0123	错误	cuòwù	sai lầm; lỗi	每个人都会犯错误。	Měi gè rén dōu huì fàn cuòwù.	Ai cũng có lúc phạm sai lầm.	lesson	buzz
+L3-0124	达到	dádào	đạt được, đạt tới	我终于达到了我的目标。	Wǒ zhōngyú dádào le wǒ de mùbiāo.	Cuối cùng mình đạt được mục tiêu rồi.	lesson	buzz
+L3-0125	打破	dǎpò	phá vỡ	你今天打破了纪录！	Nǐ jīntiān dǎpò le jìlù!	Hôm nay bạn đã phá kỷ lục thế giới!	lesson	buzz
+L3-0126	打听	dǎting	hỏi thăm, dò hỏi	他还跟我打听了很多老同学的事。	Tā hái gēn wǒ dǎting le hěn duō lǎo tóngxué de shì.	Cậu ấy còn hỏi thăm mình nhiều chuyện về bạn học cũ.	lesson	buzz
+L3-0127	大概	dàgài	đại khái, có lẽ, khoảng	去机场大概要一个小时。	Qù jīchǎng dàgài yào yí gè xiǎoshí.	Ra sân bay mất khoảng một tiếng.	lesson	buzz
+L3-0128	大使馆	dàshǐguǎn	đại sứ quán	大使馆有活动吗？	Dàshǐguǎn yǒu huódòng ma?	Đại sứ quán có hoạt động không?	lesson	buzz
+L3-0129	大约	dàyuē	khoảng, chừng	他大约八点回来。	Tā dàyuē bā diǎn huílái.	Nó sẽ quay lại lúc 8 giờ.	hsk3-01128	buzz
+L3-0130	大夫	dàifu	bác sĩ (khẩu ngữ)	好的，谢谢大夫。	Hǎo de, xièxie dàifu.	Vâng, cảm ơn bác sĩ.	lesson	buzz
+L3-0131	代	dài	thay, thay mặt; thế hệ	请代我向你父母问好。	Qǐng dài wǒ xiàng nǐ fùmǔ wèn hǎo.	Cho mình gửi lời hỏi thăm bố mẹ bạn.	lesson	buzz
+L3-0132	代表	dàibiǎo	đại biểu; đại diện	主席会见了各国代表。	Zhǔxí huìjiàn le gè guó dàibiǎo.	Chủ tịch tiếp kiến đại biểu các nước.	lesson	buzz
+L3-0133	代表团	dàibiǎotuán	đoàn đại biểu	听说有一个中国代表团也要来。	Tīngshuō yǒu yí gè Zhōngguó dàibiǎotuán yě yào lái.	Nghe nói có một đoàn đại biểu Trung Quốc cũng sẽ đến.	lesson	buzz
+L3-0134	带动	dàidòng	thúc đẩy, kéo theo	旅游可以带动当地的经济。	Lǚyóu kěyǐ dàidòng dāngdì de jīngjì.	Du lịch có thể kéo theo kinh tế địa phương.	lesson	buzz
+L3-0135	带领	dàilǐng	dẫn dắt	谁带领这个小组？	Shéi dàilǐng zhè gè xiǎozǔ?	Ai dẫn dắt nhóm này?	lesson	buzz
+L3-0136	单元	dānyuán	đơn nguyên; bài (trong sách)	教材有十二个单元，内容很多。	Jiàocái yǒu shí èr gè dānyuán, nèiróng hěn duō.	Giáo trình có mười hai bài, nội dung rất nhiều.	lesson	buzz
+L3-0137	当初	dāngchū	lúc đầu, hồi đó	那当初为什么换工作？	Nà dāngchū wèishénme huàn gōngzuò?	Thế hồi đó sao lại đổi việc?	lesson	buzz
+L3-0138	当地	dāngdì	địa phương, ở nơi đó	当地的老百姓都很热情。	Dāngdì de lǎobǎixìng dōu hěn rèqíng.	Người dân địa phương đều rất nhiệt tình.	lesson	buzz
+L3-0139	当然	dāngrán	đương nhiên	当然可以。你提问吧。	Dāngrán kěyǐ. Nǐ tíwèn ba.	Đương nhiên được. Em hỏi đi.	lesson	buzz
+L3-0140	当中	dāngzhōng	trong số, ở giữa	在我们当中，他的汉语最好。	Zài wǒmen dāngzhōng, tā de Hànyǔ zuìhǎo.	Trong số chúng ta, tiếng Trung của anh ấy giỏi nhất.	lesson	buzz
+L3-0141	刀	dāo	dao	太好了！要用刀吗？	Tài hǎo le! Yào yòng dāo ma?	Tuyệt! Có cần dùng dao không?	lesson	buzz
+L3-0142	导演	dǎoyǎn	đạo diễn	导演是一位知名的女导演。	Dǎoyǎn shì yí wèi zhīmíng de nǚ dǎoyǎn.	Đạo diễn là một nữ đạo diễn nổi tiếng.	lesson	buzz
+L3-0143	到达	dàodá	đến nơi	没关系，十点以前我们一定能到达。	Méiguānxi, shí diǎn yǐqián wǒmen yídìng néng dàodá.	Không sao, trước mười giờ chắc chắn mình đến nơi.	lesson	buzz
+L3-0144	到底	dàodǐ	rốt cuộc	你到底想去哪里旅游？	Nǐ dàodǐ xiǎng qù nǎlǐ lǚyóu?	Rốt cuộc bạn muốn đi du lịch ở đâu?	lesson	buzz
+L3-0145	得分	défēn	ghi điểm; điểm số	最后谁得分多谁赢。	Zuìhòu shéi défēn duō shéi yíng.	Cuối cùng ai ghi nhiều điểm hơn thì thắng.	lesson	buzz
+L3-0146	等待	děngdài	chờ đợi	我们在等待好消息。	Wǒmen zài děngdài hǎo xiāoxi.	Chúng tôi đang chờ tin tốt.	hsk3-02263	buzz
+L3-0147	底下	dǐxia	bên dưới	桌子底下有一只猫。	Zhuōzi dǐxia yǒu yì zhī māo.	Có một con mèo dưới gầm bàn.	hsk3-01154	buzz
+L3-0148	地区	dìqū	khu vực, vùng	请问，这个地区有银行吗？	Qǐngwèn, zhè gè dìqū yǒu yínháng ma?	Xin hỏi, khu này có ngân hàng không?	lesson	buzz
+L3-0149	电视剧	diànshìjù	phim truyền hình	这部电视剧很好看。	Zhè bù diànshìjù hěn hǎokàn.	Bộ phim truyền hình này rất hay.	lesson	buzz
+L3-0150	电视台	diànshìtái	đài truyền hình	他在电视台工作。	Tā zài diànshìtái gōngzuò.	Anh ta làm việc ở đài truyền hình.	hsk3-02282	buzz
+L3-0151	电台	diàntái	đài phát thanh	很多老人都喜欢电台。	Hěn duō lǎorén dōu xǐhuan diàntái.	Nhiều người già thích đài phát thanh.	lesson	buzz
+L3-0152	电子邮件	diànzǐ yóujiàn	thư điện tử, email	请查收电子邮件。	Qǐng cháshōu diànzǐ yóujiàn.	Vui lòng kiểm tra thư điện tử.	original	buzz
+L3-0153	调	diào	điều chuyển; giọng, điệu	他被调到了新部门。	Tā bèi diàodàole xīn bùmén.	Anh ta được chuyển đến một khoa mới.	hsk3-02284	buzz
+L3-0154	调查	diàochá	điều tra, khảo sát	我先做了一个调查。	Wǒ xiān zuò le yí gè diàochá.	Tôi đã làm khảo sát trước.	lesson	buzz
+L3-0155	订	dìng	đặt (vé, phòng)	好，我帮你们订好。	Hǎo, wǒ bāng nǐmen dìng hǎo.	Được, tôi đặt giúp anh chị.	lesson	buzz
+L3-0156	定期	dìngqī	định kỳ	我想存定期，一年的。	Wǒ xiǎng cún dìngqī, yì nián de.	Tôi muốn gửi có kỳ hạn, một năm.	lesson	buzz
+L3-0157	东部	dōngbù	phía đông, miền Đông	城市东部有一个公园。	Chéngshì dōngbù yǒu yì ge gōngyuán.	Có một công viên ở phía đông của thành phố.	hsk3-01165	buzz
+L3-0158	动力	dònglì	động lực	你有这么大的动力，一定能做到！	Nǐ yǒu zhème dà de dònglì, yídìng néng zuòdào!	Bạn có động lực lớn như vậy, nhất định sẽ làm được!	lesson	buzz
+L3-0159	动人	dòngrén	cảm động	这是一个动人的故事。	Zhè shì yí ge dòngrén de gùshi.	Đây là một câu chuyện cảm động.	hsk3-02289	buzz
+L3-0160	读者	dúzhě	độc giả	我想当你的第一个读者。	Wǒ xiǎng dāng nǐ de dì yī gè dúzhě.	Mình muốn làm độc giả đầu tiên của bạn.	lesson	buzz
+L3-0161	短处	duǎnchù	khuyết điểm, điểm yếu	每个人都有短处。	Měi gè rén dōu yǒu duǎnchù.	Ai cũng có sở đoản.	lesson	buzz
+L3-0162	短裤	duǎnkù	quần đùi, quần soóc	天气太热了，我买一条短裤就行。	Tiānqì tài rè le, wǒ mǎi yì tiáo duǎnkù jiù xíng.	Trời nóng quá, tôi mua một cái quần đùi là được.	lesson	buzz
+L3-0163	短期	duǎnqī	ngắn hạn	这是一份短期工作。	Zhè shì yí fèn duǎnqī gōngzuò.	Đây là một công việc ngắn hạn.	lesson	buzz
+L3-0164	断	duàn	đứt, gãy; cắt đứt	我小时候断过骨头，最怕医院了。	Wǒ xiǎoshíhou duàn guo gǔtou, zuì pà yīyuàn le.	Hồi nhỏ mình từng gãy xương, sợ bệnh viện nhất.	lesson	buzz
+L3-0165	队员	duìyuán	đội viên, thành viên đội	我们的队员也很好。	Wǒmen de duìyuán yě hěn hǎo.	Cầu thủ bên mình cũng rất giỏi.	lesson	buzz
+L3-0166	对待	duìdài	đối xử, đối đãi	要友好地对待客人。	Yào yǒuhǎo de duìdài kèrén.	Đối xử với khách một cách thân thiện.	hsk3-02307	buzz
+L3-0167	对方	duìfāng	đối phương, bên kia	对方回了吗？	Duìfāng huí le ma?	Phía bên kia trả lời chưa?	lesson	buzz
+L3-0168	对手	duìshǒu	đối thủ	越南队二比一赢了对手。	Yuènán duì èr bǐ yì yíng le duìshǒu.	Đội Việt Nam thắng đối thủ 2–1.	lesson	buzz
+L3-0169	对象	duìxiàng	đối tượng; người yêu	他还没有找对象。	Tā hái méiyǒu zhǎo duìxiàng.	Anh ấy vẫn chưa tìm kiếm một đối tác.	hsk3-02309	buzz
+L3-0170	顿	dùn	bữa, trận (lượng từ: 一顿饭)	一天三顿饭都要吃好。	Yì tiān sān dùn fàn dōu yào chī hǎo.	Ba bữa một ngày đều phải ăn đầy đủ.	lesson	buzz
+L3-0171	发表	fābiǎo	đăng, công bố, phát biểu	他在报上发表了一篇文章。	Tā zài bào shàng fābiǎo le yì piān wénzhāng.	Anh ấy đăng một bài viết trên báo.	lesson	buzz
+L3-0172	发出	fāchū	phát ra, gửi đi	发出了。	Fāchū le.	Gửi rồi ạ.	lesson	buzz
+L3-0173	发达	fādá	phát triển (giàu mạnh)	他每天锻炼，肌肉很发达。	Tā měi tiān duànliàn, jīròu hěn fādá.	Anh ấy tập luyện mỗi ngày, cơ bắp rất phát triển.	lesson	buzz
+L3-0174	发动	fādòng	khởi động, phát động	天太冷了，车怎么也发动不起来。	Tiān tài lěngle, chē zěnme yě fādòng bù qǐlái.	Lạnh đến nỗi xe không nổ máy được.	hsk3-03952	buzz
+L3-0175	发明	fāmíng	phát minh	这是谁发明的？	Zhè shì shéi fāmíng de?	Cái này ai phát minh vậy?	lesson	buzz
+L3-0176	发生	fāshēng	xảy ra	昨天发生了一件大事。	Zuótiān fāshēng le yí jiàn dà shì.	Hôm qua xảy ra một chuyện lớn.	lesson	buzz
+L3-0177	发送	fāsòng	gửi đi	请把文件发送给我。	Qǐng bǎ wénjiàn fāsòng gěi wǒ.	Xin vui lòng gửi tài liệu cho tôi.	hsk3-01186	buzz
+L3-0178	发言	fāyán	phát biểu	我需要发言吗？	Wǒ xūyào fāyán ma?	Tôi có cần phát biểu không?	lesson	buzz
+L3-0179	发展	fāzhǎn	phát triển	现在科技发展得真快！	Xiànzài kējì fāzhǎn de zhēn kuài!	Bây giờ khoa học công nghệ phát triển nhanh thật!	lesson	buzz
+L3-0180	反对	fǎnduì	phản đối	我们反对任何暴力。	Wǒmen fǎnduì rènhé bàolì.	Chúng tôi phản đối mọi hình thức bạo lực.	lesson	buzz
+L3-0181	反复	fǎnfù	lặp đi lặp lại	听力我反复听录音。	Tīnglì wǒ fǎnfù tīng lùyīn.	Phần nghe mình nghe đi nghe lại ghi âm.	lesson	buzz
+L3-0182	反应	fǎnyìng	phản ứng	我说了他几句，他的反应特别大。	Wǒ shuō le tā jǐ jù, tā de fǎnyìng tèbié dà.	Mình nói anh ấy mấy câu, anh ấy phản ứng rất mạnh.	lesson	buzz
+L3-0183	反正	fǎnzhèng	dù sao thì	反正我有十天假。	Fǎnzhèng wǒ yǒu shí tiān jià.	Dù sao mình có mười ngày nghỉ.	lesson	buzz
+L3-0184	范围	fànwéi	phạm vi	对，不远，就在这个范围里。	Duì, bù yuǎn, jiù zài zhè gè fànwéi lǐ.	Đúng, không xa, ngay trong khu vực này.	lesson	buzz
+L3-0185	方式	fāngshì	cách thức, phương thức	那我们应该采取什么方式？	Nà wǒmen yīnggāi cǎiqǔ shénme fāngshì?	Vậy chúng ta nên áp dụng cách nào?	lesson	buzz
+L3-0186	防	fáng	phòng, đề phòng	冬天要防感冒。	Dōngtiān yào fáng gǎnmào.	Mùa đông phải phòng cảm.	lesson	buzz
+L3-0187	防止	fángzhǐ	phòng ngừa, ngăn chặn	洗手可以防止生病。	Xǐshǒu kěyǐ fángzhǐ shēngbìng.	Rửa tay có thể ngăn ngừa bệnh tật.	hsk3-02341	buzz
+L3-0188	房东	fángdōng	chủ nhà (cho thuê)	房租不太贵，房东人也很好。	Fángzū bútài guì, fángdōng rén yě hěn hǎo.	Tiền thuê không đắt lắm, chủ nhà cũng tốt.	lesson	buzz
+L3-0189	房屋	fángwū	nhà cửa	新房屋的设计怎么样？	Xīn fángwū de shèjì zěnmeyàng?	Thiết kế căn nhà mới thế nào?	lesson	buzz
+L3-0190	房租	fángzū	tiền thuê nhà	对，因为房租太贵了。	Duì, yīnwèi fángzū tài guì le.	Đúng, vì tiền thuê quá đắt.	lesson	buzz
+L3-0191	访问	fǎngwèn	thăm, phỏng vấn	代表团访问了这所学校。	Dàibiǎotuán fǎngwènle zhè suǒ xuéxiào.	Đoàn đã đến thăm trường này.	hsk3-02344	buzz
+L3-0192	放到	fàngdào	đặt vào, để vào	请把书放到桌子上面。	Qǐng bǎ shū fàngdào zhuōzi shàngmiàn.	Hãy đặt sách lên trên bàn.	lesson	buzz
+L3-0193	飞行	fēixíng	bay, chuyến bay	一件。飞行时间多长？	Yí jiàn. Fēixíng shíjiān duō cháng?	Một kiện. Thời gian bay bao lâu?	lesson	buzz
+L3-0194	费	fèi	phí; tốn	费用高吗？	Fèiyòng gāo ma?	Chi phí có cao không?	lesson	buzz
+L3-0195	费用	fèiyong	chi phí	所以我们要降低做产品的费用。	Suǒyǐ wǒmen yào jiàngdī zuò chǎnpǐn de fèiyong.	Nên chúng ta phải giảm chi phí làm sản phẩm.	lesson	buzz
+L3-0196	分别	fēnbié	chia tay; lần lượt, riêng từng	他们在这里分别了。	Tāmen zài zhèlǐ fēnbié le.	Họ chia tay ở đây.	hsk3-02348	buzz
+L3-0197	分配	fēnpèi	phân phối, phân công	工作怎么分配？	Gōngzuò zěnme fēnpèi?	Công việc phân chia thế nào?	lesson	buzz
+L3-0198	分组	fēn zǔ	chia nhóm	这次活动我们先分组。	Zhè cì huódòng wǒmen xiān fēnzǔ.	Hoạt động lần này chúng ta chia nhóm trước.	lesson	buzz
+L3-0199	丰富	fēngfù	phong phú	两个国家的美食都很丰富。	Liǎng gè guójiā de měishí dōu hěn fēngfù.	Món ngon của hai nước đều phong phú.	lesson	buzz
+L3-0200	风险	fēngxiǎn	rủi ro	创业的风险很大。	Chuàngyè de fēngxiǎn hěn dà.	Khởi nghiệp rủi ro lớn lắm.	lesson	buzz
+L3-0201	否定	fǒudìng	phủ định	我们不能否定大家的想法。	Wǒmen bù néng fǒudìng dàjiā de xiǎngfǎ.	Chúng ta không thể gạt bỏ suy nghĩ của mọi người.	lesson	buzz
+L3-0202	否认	fǒurèn	phủ nhận	我不否认这个问题。	Wǒ bù fǒurèn zhè gè wèntí.	Tôi không phủ nhận vấn đề này.	lesson	buzz
+L3-0203	服装	fúzhuāng	trang phục, quần áo	我们店的服装都是新的。	Wǒmen diàn de fúzhuāng dōu shì xīn de.	Quần áo của cửa hàng chúng tôi đều là hàng mới.	lesson	buzz
+L3-0204	福	fú	phúc	门上的“福”字是小李写的。	"Mén shàng de ""fú"" zì shì xiǎo Lǐ xiě de."	"Chữ ""Phúc"" trên cửa là Tiểu Lý viết đấy."	lesson	buzz
+L3-0205	父母	fùmǔ	bố mẹ	你父母现在住在哪儿？	Nǐ fùmǔ xiànzài zhù zài nǎr?	Bố mẹ bạn bây giờ sống ở đâu?	lesson	buzz
+L3-0206	父亲	fùqīn	cha, bố	这个学校是他父亲创办的。	Zhè gè xuéxiào shì tā fùqīn chuàngbàn de.	Ngôi trường này do bố anh ấy sáng lập.	lesson	buzz
+L3-0207	付	fù	trả (tiền)	我只不过想自己付学费。	Wǒ zhǐbuguò xiǎng zìjǐ fù xuéfèi.	Mình chỉ muốn tự trả học phí thôi.	lesson	buzz
+L3-0208	负责	fùzé	phụ trách, chịu trách nhiệm	我负责协调各个部门。	Wǒ fùzé xiétiáo gègè bùmén.	Tôi phụ trách điều phối các bộ phận.	lesson	buzz
+L3-0209	复印	fùyìn	photo, sao chụp	这个表格也要复印吗？	Zhè gè biǎogé yě yào fùyìn ma?	Bảng này cũng phải photo ạ?	lesson	buzz
+L3-0210	复杂	fùzá	phức tạp	严谨不等于说得复杂。	Yánjǐn bù děngyú shuō de fùzá.	Chặt chẽ không có nghĩa là diễn đạt phức tạp.	lesson	buzz
+L3-0211	富	fù	giàu	我不富，所以要节约。	Wǒ bú fù, suǒyǐ yào jiéyuē.	Mình không giàu nên phải tiết kiệm.	lesson	buzz
+L3-0212	改进	gǎijìn	cải tiến	我会一边做一边改进。	Wǒ huì yìbiān zuò yìbiān gǎijìn.	Tôi sẽ vừa làm vừa cải tiến.	lesson	buzz
+L3-0213	改造	gǎizào	cải tạo	他们打算改造这座旧房子。	Tāmen dǎsuàn gǎizào zhè zuò jiù fángzi.	Họ dự định sửa sang lại ngôi nhà cũ này.	hsk3-04015	buzz
+L3-0214	概念	gàiniàn	khái niệm	基本的概念我都知道。	Jīběn de gàiniàn wǒ dōu zhīdào.	Khái niệm cơ bản mình đều biết.	lesson	buzz
+L3-0215	赶	gǎn	đuổi theo; vội, kịp	要是赶不到，就白买票了。	Yàoshi gǎn bu dào, jiù bái mǎi piào le.	Nếu không kịp thì mua vé uổng.	lesson	buzz
+L3-0216	赶到	gǎndào	vội đến	太好了，我们及时赶到了！	Tài hǎo le, wǒmen jíshí gǎndào le!	Tuyệt, mình đến kịp rồi!	lesson	buzz
+L3-0217	赶紧	gǎnjǐn	vội vàng, nhanh lên	那我们赶紧下车，坐地铁去。	Nà wǒmen gǎnjǐn xiàchē, zuò dìtiě qù.	Vậy mình xuống xe nhanh, đi tàu điện ngầm.	lesson	buzz
+L3-0218	赶快	gǎnkuài	nhanh lên, mau	我们赶快走吧！	Wǒmen gǎnkuài zǒu ba!	Mình đi nhanh lên!	lesson	buzz
+L3-0219	敢	gǎn	dám	白酒太厉害，我不敢喝。	Báijiǔ tài lìhai, wǒ bù gǎn hē.	Rượu trắng mạnh quá, mình không dám uống.	lesson	buzz
+L3-0220	感冒	gǎnmào	cảm cúm; bị cảm	多洗手可以预防感冒。	Duō xǐ shǒu kěyǐ yùfáng gǎnmào.	Rửa tay nhiều có thể phòng cảm.	lesson	buzz
+L3-0221	感情	gǎnqíng	tình cảm	我对这个城市很有感情。	Wǒ duì zhè gè chéngshì hěn yǒu gǎnqíng.	Mình rất có tình cảm với thành phố này.	lesson	buzz
+L3-0222	感受	gǎnshòu	cảm nhận	你现在有什么感受？	Nǐ xiànzài yǒu shénme gǎnshòu?	Bây giờ bạn cảm thấy thế nào?	lesson	buzz
+L3-0223	干吗	gànmá	làm gì vậy; sao lại	你干吗说这个？	Nǐ gànmá shuō zhè gè?	Sao lại nói thế?	lesson	buzz
+L3-0224	高速	gāosù	cao tốc	开车吧，走高速很快。	Kāichē ba, zǒu gāosù hěn kuài.	Lái xe đi, đi cao tốc nhanh lắm.	lesson	buzz
+L3-0225	高速公路	gāosù gōnglù	đường cao tốc	昨天高速公路上出事了？	Zuótiān gāosùgōnglù shàng chū shì le?	Hôm qua trên đường cao tốc xảy ra chuyện à?	lesson	buzz
+L3-0226	告别	gàobié	từ biệt	我们应该给他开一个告别会。	Wǒmen yīnggāi gěi tā kāi yí gè gàobié huì.	Chúng ta nên tổ chức buổi chia tay cho thầy.	lesson	buzz
+L3-0227	歌迷	gēmí	người hâm mộ ca sĩ, fan	我是她的歌迷。	Wǒ shì tā de gēmí.	Mình là fan của cô ấy.	lesson	buzz
+L3-0228	歌声	gēshēng	tiếng hát	你听，外面传来了她的歌声！	Nǐ tīng, wàimiàn chuánlái le tā de gēshēng!	Nghe kìa, bên ngoài vọng lại tiếng hát của cô ấy!	lesson	buzz
+L3-0229	歌手	gēshǒu	ca sĩ	歌手说观众太热烈了！	Gēshǒu shuō guānzhòng tài rèliè le!	Ca sĩ nói khán giả nhiệt tình quá!	lesson	buzz
+L3-0230	个人	gèrén	cá nhân	我个人喜欢安静，不太爱说话。	Wǒ gèrén xǐhuan ānjìng, bútài ài shuōhuà.	Cá nhân mình thích yên tĩnh, không thích nói nhiều lắm.	lesson	buzz
+L3-0231	个性	gèxìng	cá tính	我觉得你很有个性。	Wǒ juéde nǐ hěn yǒu gèxìng.	Mình thấy bạn rất có cá tính.	lesson	buzz
+L3-0232	各	gè	mỗi, các	主席会见了各国代表。	Zhǔxí huìjiàn le gè guó dàibiǎo.	Chủ tịch tiếp kiến đại biểu các nước.	lesson	buzz
+L3-0233	各地	gèdì	các nơi	各地游客都来这里。	Gèdì yóukè dōu lái zhèlǐ.	Khách du lịch từ khắp nơi đến đây.	hsk3-01245	buzz
+L3-0234	各位	gèwèi	các vị, mọi người	欢迎各位来我家做客！	Huānyíng gèwèi lái wǒ jiā zuòkè!	Chào mừng mọi người đến nhà tôi chơi!	lesson	buzz
+L3-0235	各种	gèzhǒng	các loại	这个超市有各种商品。	Zhè gè chāoshì yǒu gèzhǒng shāngpǐn.	Siêu thị này có đủ loại hàng hoá.	lesson	buzz
+L3-0236	各自	gèzì	mỗi người, tự mỗi	大家各自回家吧。	Dàjiā gèzì huíjiā ba.	Mọi người ai về nhà nấy nhé.	lesson	buzz
+L3-0237	根本	gēnběn	căn bản; hoàn toàn (không)	我根本不认识他。	Wǒ gēnběn bú rènshi tā.	Mình hoàn toàn không quen anh ấy.	lesson	buzz
+L3-0238	更加	gèngjiā	càng thêm	今天天气更加冷了。	Jīntiān tiānqì gèngjiā lěng le.	Hôm nay thời tiết còn lạnh hơn.	hsk3-01249	buzz
+L3-0239	工厂	gōngchǎng	nhà máy	工厂的设备怎么样？	Gōngchǎng de shèbèi zěnmeyàng?	Thiết bị nhà máy thế nào?	lesson	buzz
+L3-0240	工程师	gōngchéngshī	kỹ sư	我在一家公司当工程师。	Wǒ zài yì jiā gōngsī dāng gōngchéngshī.	Mình làm kỹ sư ở một công ty.	lesson	buzz
+L3-0241	工夫	gōngfu	thời gian; công sức	不用多少工夫，半个小时就好。	Búyòng duōshao gōngfu, bàn gè xiǎoshí jiù hǎo.	Không mất bao nhiêu thời gian, nửa tiếng là xong.	lesson	buzz
+L3-0242	工具	gōngjù	công cụ	我有工具，我来帮你修。	Wǒ yǒu gōngjù, wǒ lái bāng nǐ xiū.	Mình có dụng cụ, để mình sửa giúp.	lesson	buzz
+L3-0243	工业	gōngyè	công nghiệp	越南的工业现在需要很多新设备。	Yuènán de gōngyè xiànzài xūyào hěn duō xīn shèbèi.	Ngành công nghiệp Việt Nam hiện cần nhiều thiết bị mới.	lesson	buzz
+L3-0244	工资	gōngzī	lương	他的工资是我的两倍。	Tā de gōngzī shì wǒ de liǎng bèi.	Lương anh ấy gấp hai lần lương mình.	lesson	buzz
+L3-0245	公布	gōngbù	công bố	学校公布了考试时间。	Xuéxiào gōngbùle kǎoshì shíjiān.	Trường đã công bố lịch thi.	hsk3-02412	buzz
+L3-0246	公共	gōnggòng	công cộng	我们要爱护公共的东西。	Wǒmen yào àihù gōnggòng de dōngxi.	Chúng ta phải giữ gìn đồ dùng công cộng.	lesson	buzz
+L3-0247	公开	gōngkāi	công khai	这件事现在还不能公开。	Zhè jiàn shì xiànzài hái bù néng gōngkāi.	Vấn đề này chưa được công bố.	hsk3-04055	buzz
+L3-0248	公民	gōngmín	công dân	每个公民都有投票的权利。	Měi gè gōngmín dōu yǒu tóupiào de quánlì.	Mỗi công dân đều có quyền bỏ phiếu.	lesson	buzz
+L3-0249	公务员	gōngwùyuán	công chức	我爸爸是公务员，妈妈是医生。	Wǒ bàba shì gōngwùyuán, māma shì yīshēng.	Bố mình là công chức, mẹ là bác sĩ.	lesson	buzz
+L3-0250	功夫	gōngfu	công phu; kung fu	我现在学中国功夫。	Wǒ xiànzài xué Zhōngguó gōngfu.	Bây giờ mình học kung fu Trung Quốc.	lesson	buzz
+L3-0251	功课	gōngkè	bài tập, bài vở	他每天复习功课。	Tā měitiān fùxí gōngkè.	Anh ấy xem lại bài học mỗi ngày.	hsk3-01257	buzz
+L3-0252	功能	gōngnéng	chức năng	这个手机的功能很多。	Zhè gè shǒujī de gōngnéng hěn duō.	Chiếc điện thoại này có nhiều chức năng.	lesson	buzz
+L3-0253	共同	gòngtóng	chung, cùng nhau	这件事要大家共同完成。	Zhè jiàn shì yào dàjiā gòngtóng wánchéng.	Việc này cần mọi người cùng nhau hoàn thành.	lesson	buzz
+L3-0254	共有	gòngyǒu	tổng cộng có	总共有多少人及格？	Zǒng gòngyǒu duōshao rén jígé?	Tổng cộng có bao nhiêu người đạt ạ?	lesson	buzz
+L3-0255	姑娘	gūniang	cô gái	这位姑娘会唱歌。	Zhè wèi gūniang huì chàng gē.	Cô gái trẻ này có thể hát.	hsk3-01264	buzz
+L3-0256	古	gǔ	cổ, xưa	越南也有很多古书是用汉字写的。	Yuènán yě yǒu hěn duō gǔ shū shì yòng hànzì xiě de.	Việt Nam cũng có nhiều sách cổ viết bằng chữ Hán.	lesson	buzz
+L3-0257	古代	gǔdài	cổ đại	古代的皇帝住在宫里。	Gǔdài de huángdì zhù zài gōng lǐ.	Hoàng đế thời xưa sống trong cung.	lesson	buzz
+L3-0258	故乡	gùxiāng	quê hương	我的故乡是一个小村，在河内南边。	Wǒ de gùxiāng shì yí gè xiǎo cūn, zài Hénèi nánbian.	Quê mình là một làng nhỏ ở phía nam Hà Nội.	lesson	buzz
+L3-0259	挂	guà	treo; cúp máy	墙上挂着一幅画。	Qiáng shàng guà zhe yì fú huà.	Trên tường treo một bức tranh.	lesson	buzz
+L3-0260	关系	guānxì	quan hệ; liên quan	你们以前关系很好吧？	Nǐmen yǐqián guānxì hěn hǎo ba?	Trước đây quan hệ các bạn tốt nhỉ?	lesson	buzz
+L3-0261	关注	guānzhù	quan tâm, theo dõi	很多人关注这个新闻。	Hěn duō rén guānzhù zhè gè xīnwén.	Nhiều người quan tâm tin này.	lesson	buzz
+L3-0262	观察	guānchá	quan sát	他每天观察小鸟的生活。	Tā měi tiān guānchá xiǎo niǎo de shēnghuó.	Ngày nào anh ấy cũng quan sát cuộc sống của chim.	lesson	buzz
+L3-0263	观看	guānkàn	xem, theo dõi	也有很多人在网上观看吧？	Yě yǒu hěn duō rén zài wǎngshàng guānkàn ba?	Cũng có nhiều người xem trên mạng nhỉ?	lesson	buzz
+L3-0264	观念	guānniàn	quan niệm	老年人的消费观念不同。	Lǎoniánrén de xiāofèi guānniàn bùtóng.	Quan niệm tiêu dùng của người già thì khác.	hsk3-02434	buzz
+L3-0265	观众	guānzhòng	khán giả	观众怎么跟你们交流？	Guānzhòng zěnme gēn nǐmen jiāoliú?	Khán giả giao lưu với các bạn thế nào?	lesson	buzz
+L3-0266	管	guǎn	quản lý; ống	这件事谁管？	Zhè jiàn shì shéi guǎn?	Việc này ai lo?	lesson	buzz
+L3-0267	管理	guǎnlǐ	quản lý	他管理一家很大的公司。	Tā guǎnlǐ yì jiā hěn dà de gōngsī.	Ông ấy quản lý một công ty rất lớn.	lesson	buzz
+L3-0268	光	guāng	ánh sáng; hết sạch; chỉ	座位多，光线也很充足。	Zuòwèi duō, guāng xiàn yě hěn chōngzú.	Chỗ ngồi nhiều, ánh sáng cũng đầy đủ.	lesson	buzz
+L3-0269	光明	guāngmíng	ánh sáng; tươi sáng	未来的道路是光明的。	Wèilái de dàolù shì guāngmíng de.	Con đường phía trước sáng sủa.	hsk3-02437	buzz
+L3-0270	广播	guǎngbō	phát thanh	有，电视和广播都会直播。	Yǒu, diànshì hé guǎngbō dōu huì zhíbō.	Có, TV và đài phát thanh đều sẽ phát trực tiếp.	lesson	buzz
+L3-0271	广大	guǎngdà	rộng lớn; đông đảo	广大华人都很关心两个国家的关系。	Guǎngdà huárén dōu hěn guānxīn liǎng gè guójiā de guānxi.	Đông đảo người Hoa đều quan tâm quan hệ hai nước.	lesson	buzz
+L3-0272	规定	guīdìng	quy định	新规定将在本周试行。	Xīn guīdìng jiāng zài běn zhōu shìxíng.	Quy định mới sẽ được áp dụng thử trong tuần này.	lesson	buzz
+L3-0273	规范	guīfàn	quy chuẩn; chuẩn mực	我们要规范自己的书写。	Wǒmen yào guīfàn zìjǐ de shūxiě.	Chúng ta nên chuẩn hóa chữ viết tay.	hsk3-04100	buzz
+L3-0274	国内	guó nèi	trong nước	国内也有很多庆祝活动吧？	Guónèi yě yǒu hěn duō qìngzhù huódòng ba?	Trong nước cũng có nhiều hoạt động ăn mừng nhỉ?	lesson	buzz
+L3-0275	国庆	guóqìng	Quốc khánh	九月二号是越南的国庆。	Jiǔ yuè èr hào shì Yuènán de guóqìng.	Mồng 2 tháng 9 là Quốc khánh Việt Nam.	lesson	buzz
+L3-0276	果然	guǒrán	quả nhiên	你看，小王果然又来晚了。	Nǐ kàn, xiǎo Wáng guǒrán yòu lái wǎn le.	Nhìn kìa, Tiểu Vương quả nhiên lại đến muộn.	lesson	buzz
+L3-0277	果汁	guǒzhī	nước ép trái cây	有没有新鲜的果汁？	Yǒu méiyǒu xīnxiān de guǒzhī?	Có nước ép tươi không?	lesson	buzz
+L3-0278	过程	guòchéng	quá trình	这个过程让我成长了。	Zhè gè guòchéng ràng wǒ chéngzhǎng le.	Quá trình này giúp mình trưởng thành.	lesson	buzz
+L3-0279	过去	guòqù	quá khứ, trước đây	过去这里是一片森林。	Guòqù zhèlǐ shì yīpiàn sēnlín.	Trước đây nơi này là một khu rừng.	original	buzz
+L3-0280	哈哈	hāhā	ha ha	哈哈，你看得真清楚。	Hāhā, nǐ kàn de zhēn qīngchu.	Haha, bạn nhìn rõ thật.	lesson	buzz
+L3-0281	海关	hǎiguān	hải quan	先办理手续，再过海关。	Xiān bànlǐ shǒuxù, zài guò hǎiguān.	Làm thủ tục trước, rồi qua hải quan.	lesson	buzz
+L3-0282	害怕	hàipà	sợ hãi	别害怕，吵一次没关系。	Bié hàipà, chǎo yí cì méiguānxi.	Đừng sợ, cãi một lần không sao.	lesson	buzz
+L3-0283	行	háng	hàng, dòng; ngành nghề	第三行有一个错字。	Dì sān háng yǒu yí gè cuò zì.	Dòng thứ ba có một chữ sai.	lesson	buzz
+L3-0284	好好	hǎohǎo	tử tế, đàng hoàng, thật tốt	他累了，想好好睡一觉。	Tā lèi le, xiǎng hǎohǎo shuì yí jiào.	Anh ấy mệt rồi, muốn ngủ một giấc ngon.	lesson	buzz
+L3-0285	好奇	hàoqí	tò mò	孩子对什么都很好奇。	Háizi duì shénme dōu hěn hàoqí.	Trẻ con cái gì cũng tò mò.	lesson	buzz
+L3-0286	合	hé	đóng, gập; hợp	请把书合上，坐正。	Qǐng bǎ shū hé shàng, zuò zhèng.	Hãy gập sách lại, ngồi thẳng lưng.	lesson	buzz
+L3-0287	合法	héfǎ	hợp pháp	新店是合法经营的吗？	Xīn diàn shì héfǎ jīngyíng de ma?	Cửa hàng mới có kinh doanh hợp pháp không?	lesson	buzz
+L3-0288	合格	hégé	đạt chuẩn, đủ tiêu chuẩn	他的成绩合格了。	Tā de chéngjì hégé le.	Điểm số của cậu ta đã vượt qua.	hsk3-01293	buzz
+L3-0289	合理	hélǐ	hợp lý	价格合理吗？	Jiàgé hélǐ ma?	Giá có hợp lý không?	lesson	buzz
+L3-0290	合作	hézuò	hợp tác	合作的前提是互相信任。	Hézuò de qiántí shì hùxiāng xìnrèn.	Tiền đề của hợp tác là tin tưởng lẫn nhau.	lesson	buzz
+L3-0291	和平	hépíng	hòa bình	我们都希望世界和平。	Wǒmen dōu xīwàng shìjiè hépíng.	Chúng ta đều mong thế giới hoà bình.	lesson	buzz
+L3-0292	红茶	hóngchá	hồng trà, trà đen	你喝红茶还是绿茶？	Nǐ hē hóngchá háishi lǜchá?	Bạn uống hồng trà hay trà xanh?	lesson	buzz
+L3-0293	红酒	hóngjiǔ	rượu vang đỏ	晚上我们去喝啤酒还是红酒？	Wǎnshang wǒmen qù hē píjiǔ háishi hóngjiǔ?	Tối nay mình đi uống bia hay vang đỏ?	lesson	buzz
+L3-0294	后果	hòuguǒ	hậu quả	后果怎么样？	Hòuguǒ zěnmeyàng?	Hậu quả thế nào?	lesson	buzz
+L3-0295	后面	hòumiàn	phía sau	他把钱包放在了门后面。	Tā bǎ qiánbāo fàng zài le mén hòumiàn.	Anh ấy để ví ở sau cửa.	lesson	buzz
+L3-0296	后年	hòunián	năm sau nữa	后年我要去中国留学。	Hòunián wǒ yào qù Zhōngguó liúxué.	Tôi sẽ đi Trung Quốc để học tập vào năm sau.	hsk3-00672	buzz
+L3-0297	互联网	hùliánwǎng	Internet	报上还是互联网上？	Bào shàng háishi hùliánwǎng shàng?	Trên báo hay trên Internet?	lesson	buzz
+L3-0298	互相	hùxiāng	lẫn nhau	同学们应该互相帮助。	Tóngxué men yīnggāi hùxiāng bāngzhù.	Bạn học nên giúp đỡ lẫn nhau.	lesson	buzz
+L3-0299	划船	huáchuán	chèo thuyền	老头儿去湖上划船。	Lǎotouer qù húshàng huáchuán.	Ông lão đi chèo thuyền trên hồ.	original	buzz
+L3-0300	华人	huárén	người Hoa	全球有多少华人？	Quánqiú yǒu duōshao huárén?	Toàn cầu có bao nhiêu người Hoa?	lesson	buzz
+L3-0301	化	huà	hóa (现代化 = hiện đại hóa)	这个城市越来越现代化了。	Zhè gè chéngshì yuèláiyuè xiàndài huà le.	Thành phố này ngày càng hiện đại.	lesson	buzz
+L3-0302	话剧	huàjù	kịch nói	学校有一场话剧。	Xuéxiào yǒu yì chǎng huàjù.	Nhà trường đang tổ chức một vở kịch.	hsk3-01302	buzz
+L3-0303	话题	huàtí	chủ đề (câu chuyện)	会议的话题是跟中国公司的谈判。	Huìyì de huàtí shì gēn Zhōngguó gōngsī de tánpàn.	Chủ đề là cuộc đàm phán với công ty Trung Quốc.	lesson	buzz
+L3-0304	欢乐	huānlè	vui vẻ, hoan lạc	祝你们全家幸福，新年欢乐！	Zhù nǐmen quánjiā xìngfú, xīnnián huānlè!	Chúc cả nhà hạnh phúc, năm mới vui vẻ!	lesson	buzz
+L3-0305	环	huán	vòng; khâu	这是工作中最重要的一环。	Zhè shì gōngzuò zhōng zuì zhòngyào de yì huán.	Đây là khâu quan trọng nhất trong công việc.	lesson	buzz
+L3-0306	环保	huánbǎo	bảo vệ môi trường	一次性的东西不环保。	Yícìxìng de dōngxi bù huánbǎo.	Đồ dùng một lần không thân thiện môi trường.	lesson	buzz
+L3-0307	环境	huánjìng	môi trường	我们应该保护环境。	Wǒmen yīnggāi bǎohù huánjìng.	Chúng ta nên bảo vệ môi trường.	lesson	buzz
+L3-0308	会议	huìyì	cuộc họp, hội nghị	会议在大礼堂开吗？	Huìyì zài dà lǐtáng kāi ma?	Hội nghị họp ở hội trường lớn à?	lesson	buzz
+L3-0309	会员	huìyuán	hội viên, thành viên	我是这家商店的会员。	Wǒ shì zhè jiā shāngdiàn de huìyuán.	Tôi là một thành viên của cửa hàng này.	hsk3-01310	buzz
+L3-0310	活	huó	sống; việc (làm)	在田里干活很累吧？	Zài tián lǐ gàn huó hěn lèi ba?	Làm việc ngoài ruộng mệt lắm nhỉ?	lesson	buzz
+L3-0311	火	huǒ	lửa; hot, nổi tiếng	去机场要在火车站倒车。	Qù jīchǎng yào zài huǒ chēzhàn dǎochē.	Đi sân bay phải đổi xe ở ga tàu.	lesson	buzz
+L3-0312	机器	jīqì	máy móc	这台机器操作很简单。	Zhè tái jīqì cāozuò hěn jiǎndān.	Máy này thao tác rất đơn giản.	lesson	buzz
+L3-0313	积极	jījí	tích cực	他积极参加各种活动。	Tā jījí cānjiā gèzhǒng huódòng.	Ông tham gia tích cực vào tất cả các loại hoạt động.	hsk3-01319	buzz
+L3-0314	基本	jīběn	cơ bản	基本的概念我都知道。	Jīběn de gàiniàn wǒ dōu zhīdào.	Khái niệm cơ bản mình đều biết.	lesson	buzz
+L3-0315	基本上	jīběnshàng	về cơ bản	作业基本上做完了。	Zuòyè jīběnshàng zuò wán le.	Bài tập về cơ bản làm xong rồi.	lesson	buzz
+L3-0316	基础	jīchǔ	nền tảng, cơ sở	学外语要打下扎实的基础。	Xué wàiyǔ yào dǎ xià zhāshi de jīchǔ.	Học ngoại ngữ phải xây dựng nền tảng vững chắc.	lesson	buzz
+L3-0317	及时	jíshí	kịp thời	有问题要及时沟通。	Yǒu wèntí yào jíshí gōutōng.	Có vấn đề phải trao đổi kịp thời.	lesson	buzz
+L3-0318	极了	jí le	cực kỳ, vô cùng (好极了)	长城的景色美丽极了。	Chángchéng de jǐngsè měilì jíle.	Cảnh Trường Thành đẹp tuyệt.	lesson	buzz
+L3-0319	集体	jítǐ	tập thể	这是集体活动的照片。	Zhè shì jítǐ huódòng de zhàopiàn.	Đây là một bức ảnh của hoạt động nhóm.	hsk3-02536	buzz
+L3-0320	集中	jízhōng	tập trung	上课要集中，不要看手机。	Shàngkè yào jízhōng, búyào kàn shǒujī.	Lên lớp phải tập trung, đừng xem điện thoại.	lesson	buzz
+L3-0321	计算	jìsuàn	tính toán	电脑已经自动计算好了。	Diànnǎo yǐjīng zìdòng jìsuàn hǎo le.	Máy tính đã tự động tính xong.	lesson	buzz
+L3-0322	记录	jìlù	ghi lại; biên bản	请把他说的话记录下来。	Qǐng bǎ tā shuō de huà jìlù xiàlai.	Hãy ghi lại những gì anh ấy nói.	lesson	buzz
+L3-0323	记者	jìzhě	phóng viên	记者问了医生几个问题。	Jìzhě wènle yīshēng jǐ ge wèntí.	Người phóng viên hỏi bác sĩ vài câu.	hsk3-01328	buzz
+L3-0324	纪录	jìlù	kỷ lục	你今天打破了纪录！	Nǐ jīntiān dǎpò le jìlù!	Hôm nay bạn đã phá kỷ lục thế giới!	lesson	buzz
+L3-0325	纪念	jìniàn	kỷ niệm	学校举办了一个纪念活动。	Xuéxiào jǔbàn le yí gè jìniàn huódòng.	Trường tổ chức một hoạt động kỷ niệm.	lesson	buzz
+L3-0326	技术	jìshù	kỹ thuật, công nghệ	他在公司担任技术部经理。	Tā zài gōngsī dānrèn jìshù bù jīnglǐ.	Anh ấy làm trưởng phòng kỹ thuật ở công ty.	lesson	buzz
+L3-0327	继续	jìxù	tiếp tục	我们一起继续学下去吧！	Wǒmen yìqǐ jìxù xué xiàqù ba!	Bọn mình cùng tiếp tục học nhé!	lesson	buzz
+L3-0328	加工	jiāgōng	gia công, chế biến	我们生产衣服，也给别的公司加工。	Wǒmen shēngchǎn yīfu, yě gěi biéde gōngsī jiāgōng.	Chúng tôi sản xuất quần áo, cũng gia công cho công ty khác.	lesson	buzz
+L3-0329	加快	jiākuài	tăng tốc	最后一百米，你加快了速度。	Zuìhòu yì bǎi mǐ, nǐ jiākuài le sùdù.	Một trăm mét cuối bạn đã tăng tốc.	lesson	buzz
+L3-0330	加强	jiāqiáng	tăng cường	学校加强了安全管理。	Xuéxiào jiāqiáng le ānquán guǎnlǐ.	Nhà trường tăng cường quản lý an toàn.	hsk3-01336	buzz
+L3-0331	家具	jiājù	đồ nội thất	家具都是新买的吗？	Jiājù dōu shì xīn mǎi de ma?	Đồ nội thất đều mới mua à?	lesson	buzz
+L3-0332	家属	jiāshǔ	người nhà	病人的家属在外面等着。	Bìngrén de jiāshǔ zài wàimiàn děngzhe.	Các thành viên trong gia đình bệnh nhân đang chờ bên ngoài.	hsk3-04236	buzz
+L3-0333	家乡	jiāxiāng	quê nhà	你的家乡在哪儿？	Nǐ de jiāxiāng zài nǎr?	Quê bạn ở đâu?	lesson	buzz
+L3-0334	价格	jiàgé	giá cả	这个价格包括早饭。	Zhè gè jiàgé bāokuò zǎofàn.	Giá này bao gồm bữa sáng.	lesson	buzz
+L3-0335	价钱	jiàqián	giá tiền	价钱太高了！值得买吗？	Jiàqián tài gāo le! Zhíde mǎi ma?	Giá cao quá! Có đáng mua không?	lesson	buzz
+L3-0336	价值	jiàzhí	giá trị	而且东西的价值不在价钱。	Érqiě dōngxi de jiàzhí bú zài jiàqian.	Hơn nữa giá trị của đồ vật không nằm ở giá tiền.	lesson	buzz
+L3-0337	架	jià	giá, khung; chiếc (máy bay)	天上有一架飞机。	Tiānshàng yǒu yí jià fēijī.	Trên trời có một chiếc máy bay.	lesson	buzz
+L3-0338	坚持	jiānchí	kiên trì	你是怎么坚持下来的？	Nǐ shì zěnme jiānchí xiàlai de?	Làm sao bạn kiên trì được vậy?	lesson	buzz
+L3-0339	坚决	jiānjué	kiên quyết	我也坚决反对，大家的意见很强烈。	Wǒ yě jiānjué fǎnduì, dàjiā de yìjiàn hěn qiángliè.	Tôi cũng kiên quyết phản đối, ý kiến của mọi người rất mạnh mẽ.	lesson	buzz
+L3-0340	坚强	jiānqiáng	kiên cường	那时候我很痛苦，可是我很坚强。	Nàshíhou wǒ hěn tòngkǔ, kěshì wǒ hěn jiānqiáng.	Lúc đó tôi rất đau khổ, nhưng tôi kiên cường.	lesson	buzz
+L3-0341	简单	jiǎndān	đơn giản	这台机器操作很简单。	Zhè tái jīqì cāozuò hěn jiǎndān.	Máy này thao tác rất đơn giản.	lesson	buzz
+L3-0342	简直	jiǎnzhí	quả thực, đúng là	这个题目简直太难了！	Zhè gè tímù jiǎnzhí tài nán le!	Đề này đúng là khó quá trời!	lesson	buzz
+L3-0343	建	jiàn	xây	学校建了一个新图书馆。	Xuéxiào jiànle yí ge xīn túshūguǎn.	Trường đã xây dựng một thư viện mới.	hsk3-02572	buzz
+L3-0344	建成	jiànchéng	xây xong	这座桥是去年建成的。	Zhè zuò qiáo shì qùnián jiànchéng de.	Cây cầu này xây xong năm ngoái.	lesson	buzz
+L3-0345	建立	jiànlì	thiết lập, xây dựng	我们两个公司建立了很好的关系。	Wǒmen liǎng gè gōngsī jiànlì le hěn hǎo de guānxi.	Hai công ty chúng tôi đã xây dựng quan hệ rất tốt.	lesson	buzz
+L3-0346	建设	jiànshè	xây dựng	大家一起建设美丽的家园。	Dàjiā yìqǐ jiànshè měilì de jiāyuán.	Mọi người cùng xây dựng quê hương tươi đẹp.	lesson	buzz
+L3-0347	建议	jiànyì	đề nghị; gợi ý	公司采纳了他的建议。	Gōngsī cǎinà le tā de jiànyì.	Công ty tiếp thu đề xuất của anh ấy.	lesson	buzz
+L3-0348	将近	jiāngjìn	gần, sắp đến	据说会来将近两百个人。	Jùshuō huì lái jiāngjìn liǎng bǎi gè rén.	Nghe nói sẽ có gần hai trăm người đến.	lesson	buzz
+L3-0349	将来	jiānglái	tương lai	那你将来的志愿是什么？	Nà nǐ jiānglái de zhìyuàn shì shénme?	Thế nguyện vọng tương lai của bạn là gì?	lesson	buzz
+L3-0350	交费	jiāofèi	nộp phí	对，买东西、打车、交费都用。	Duì, mǎi dōngxi, dǎchē, jiāofèi dōu yòng.	Đúng, mua đồ, gọi xe, đóng phí đều dùng.	lesson	buzz
+L3-0351	交警	jiāojǐng	cảnh sát giao thông	前面有交警，开慢一点儿。	Qiánmiàn yǒu jiāojǐng, kāi màn yìdiǎnr.	Phía trước có cảnh sát giao thông, lái chậm một chút.	lesson	buzz
+L3-0352	交流	jiāoliú	giao lưu, trao đổi	观众怎么跟你们交流？	Guānzhòng zěnme gēn nǐmen jiāoliú?	Khán giả giao lưu với các bạn thế nào?	lesson	buzz
+L3-0353	交往	jiāowǎng	qua lại, giao tiếp	他们交往了三年。	Tāmen jiāowǎngle sān nián.	Họ đã hẹn hò được ba năm.	hsk3-02588	buzz
+L3-0354	交易	jiāoyì	giao dịch	两家公司完成了这笔交易。	Liǎng jiā gōngsī wánchéngle zhè bǐ jiāoyì.	Hai công ty đã hoàn thành thỏa thuận.	hsk3-02589	buzz
+L3-0355	叫	jiào	bị (khẩu ngữ, như 被)	我的自行车叫人骑走了。	Wǒ de zìxíngchē jiào rén qí zǒu le.	Xe đạp của mình bị người ta lấy mất rồi.	lesson	buzz
+L3-0356	较	jiào	khá, tương đối; so với	这条路比那条较近。	Zhè tiáo lù bǐ nà tiáo jiào jìn.	Con đường này tương đối gần hơn con đường kia.	hsk3-02593	buzz
+L3-0357	教材	jiàocái	giáo trình	教材有十二个单元，内容很多。	Jiàocái yǒu shí èr gè dānyuán, nèiróng hěn duō.	Giáo trình có mười hai bài, nội dung rất nhiều.	lesson	buzz
+L3-0358	教练	jiàoliàn	huấn luyện viên	教练教我们游泳。	Jiàoliàn jiāo wǒmen yóuyǒng.	Huấn luyện viên dạy chúng tôi bơi.	hsk3-01374	buzz
+L3-0359	结实	jiēshi	chắc chắn; khỏe mạnh	你看，我的身体多结实。	Nǐ kàn, wǒ de shēntǐ duō jiēshi.	Nhìn xem, cơ thể mình chắc khoẻ thế nào.	lesson	buzz
+L3-0360	接待	jiēdài	tiếp đón	谢谢你的接待！	Xièxie nǐ de jiēdài!	Cảm ơn bạn đã tiếp đón!	lesson	buzz
+L3-0361	接近	jiējìn	tiếp cận, gần	考试接近了，大家都很紧张。	Kǎoshì jiējìn le, dàjiā dōu hěn jǐnzhāng.	Bài kiểm tra đang đến gần, và mọi người đều lo lắng.	hsk3-02598	buzz
+L3-0362	节约	jiéyuē	tiết kiệm	我不富，所以要节约。	Wǒ bú fù, suǒyǐ yào jiéyuē.	Mình không giàu nên phải tiết kiệm.	lesson	buzz
+L3-0363	结合	jiéhé	kết hợp	不过理论还要和实践结合。	Búguò lǐlùn hái yào hé shíjiàn jiéhé.	Nhưng lý luận còn phải kết hợp với thực tiễn.	lesson	buzz
+L3-0364	结婚	jiéhūn	kết hôn	下个月她结婚吧？	Xiàgèyuè tā jiéhūn ba?	Tháng sau chị ấy cưới phải không?	lesson	buzz
+L3-0365	结束	jiéshù	kết thúc	毕业不意味着学习结束。	Bìyè bú yìwèizhe xuéxí jiéshù.	Tốt nghiệp không có nghĩa là việc học kết thúc.	lesson	buzz
+L3-0366	解决	jiějué	giải quyết	这样有利于解决问题。	Zhèyàng yǒulìyú jiějué wèntí.	Như vậy có lợi cho giải quyết vấn đề.	lesson	buzz
+L3-0367	解开	jiěkāi	cởi ra, giải	我把衣服扣子解开，躺一会儿。	Wǒ bǎ yīfu kòu zi jiěkāi, tǎng yíhuìr.	Mình cởi cúc áo ra nằm một lát.	lesson	buzz
+L3-0368	金	jīn	vàng	这块手表是金的，那块是银的。	Zhè kuài shǒubiǎo shì jīn de, nà kuài shì yín de.	Chiếc đồng hồ này bằng vàng, chiếc kia bằng bạc.	lesson	buzz
+L3-0369	金牌	jīnpái	huy chương vàng	希望他们能获得金牌！	Xīwàng tāmen néng huòdé jīnpái!	Mong họ giành được huy chương vàng!	lesson	buzz
+L3-0370	仅	jǐn	chỉ	这次仅有三个人通过了考试。	Zhè cì jǐn yǒu sān gè rén tōngguò le kǎoshì.	Lần này chỉ có ba người thi đỗ.	lesson	buzz
+L3-0371	仅仅	jǐnjǐn	chỉ, vẻn vẹn	这仅仅是一个开始。	Zhè jǐnjǐn shì yì ge kāishǐ.	Đây chỉ là khởi đầu.	hsk3-01389	buzz
+L3-0372	尽量	jǐnliàng	cố gắng hết mức	我慢慢看，尽量今天看完。	Wǒ mànmàn kàn, jǐnliàng jīntiān kàn wán.	Mình xem từ từ, cố gắng hôm nay xem xong.	lesson	buzz
+L3-0373	紧	jǐn	chặt; gấp	这双鞋太紧了。	Zhè shuāng xié tài jǐn le.	Đôi giày này chật quá.	lesson	buzz
+L3-0374	紧急	jǐnjí	khẩn cấp	这不是紧急的病，不用太急。	Zhè bú shì jǐnjí de bìng, búyòng tài jí.	Đây không phải bệnh khẩn cấp, không cần quá lo.	lesson	buzz
+L3-0375	紧张	jǐnzhāng	căng thẳng, hồi hộp	就是倒车的时候有点儿紧张。	Jiùshì dàochē de shíhou yǒudiǎnr jǐnzhāng.	Chỉ có lúc lùi xe là hơi run.	lesson	buzz
+L3-0376	进步	jìnbù	tiến bộ	我得承认，你的进步很快！	Wǒ děi chéngrèn, nǐ de jìnbù hěn kuài!	Thầy phải thừa nhận, em tiến bộ rất nhanh!	lesson	buzz
+L3-0377	进一步	jìnyībù	tiến thêm một bước	我们要进一步了解情况。	Wǒmen yào jìnyíbù liǎojiě qíngkuàng.	Chúng ta cần tìm hiểu thêm về tình hình.	hsk3-02616	buzz
+L3-0378	进展	jìnzhǎn	tiến triển	这个任务给你，有进展就告诉我。	Zhè gè rènwu gěi nǐ, yǒu jìnzhǎn jiù gàosu wǒ.	Nhiệm vụ này giao cho anh, có tiến triển thì báo tôi.	lesson	buzz
+L3-0379	近期	jìnqī	thời gian gần đây	你近期有什么计划？	Nǐ jìnqī yǒu shénme jìhuà?	Thời gian tới bạn có kế hoạch gì?	lesson	buzz
+L3-0380	京剧	jīngjù	Kinh kịch	京剧是中国的传统戏曲。	Jīngjù shì Zhōngguó de chuántǒng xìqǔ.	Kinh kịch là hí khúc truyền thống của Trung Quốc.	lesson	buzz
+L3-0381	经济	jīngjì	kinh tế	旅游推动了经济吗？	Lǚyóu tuīdòng le jīngjì ma?	Du lịch có thúc đẩy kinh tế không?	lesson	buzz
+L3-0382	经历	jīnglì	trải qua; trải nghiệm	生活的酸甜苦辣你都经历过了。	Shēnghuó de suāntiánkǔlà nǐ dōu jīnglì guo le.	Cuộc sống đủ chua ngọt đắng cay bạn đều trải qua rồi.	lesson	buzz
+L3-0383	经验	jīngyàn	kinh nghiệm	他缺乏经验，但是很努力。	Tā quēfá jīngyàn, dànshì hěn nǔlì.	Anh ấy thiếu kinh nghiệm nhưng rất cố gắng.	lesson	buzz
+L3-0384	经营	jīngyíng	kinh doanh	新店是合法经营的吗？	Xīn diàn shì héfǎ jīngyíng de ma?	Cửa hàng mới có kinh doanh hợp pháp không?	lesson	buzz
+L3-0385	精彩	jīngcǎi	đặc sắc, hấp dẫn	昨天的比赛太精彩了。	Zuótiān de bǐsài tài jīngcǎi le.	Trận đấu hôm qua quá hấp dẫn.	lesson	buzz
+L3-0386	精神	jīngshén	tinh thần	我们要有合作精神。	Wǒmen yào yǒu hézuò jīngshén.	Chúng ta cần có tinh thần hợp tác.	original	buzz
+L3-0387	精神	jīngshen	tỉnh táo, phấn chấn	你今天很精神！	Nǐ jīntiān hěn jīngshen!	Hôm nay trông bạn rất tỉnh táo!	lesson	buzz
+L3-0388	景色	jǐngsè	cảnh sắc	长城的景色美丽极了。	Chángchéng de jǐngsè měilì jíle.	Cảnh Trường Thành đẹp tuyệt.	lesson	buzz
+L3-0389	警察	jǐngchá	cảnh sát	他想跑，可是叫警察抓住了。	Tā xiǎng pǎo, kěshì jiào jǐngchá zhuāzhù le.	Anh ta định chạy nhưng bị cảnh sát bắt được.	lesson	buzz
+L3-0390	静	jìng	yên tĩnh	很静，空气也很好。	Hěn jìng, kōngqì yě hěn hǎo.	Rất yên tĩnh, không khí cũng tốt.	lesson	buzz
+L3-0391	久	jiǔ	lâu	是啊，我去了很久了。	Shì a, wǒ qù le hěn jiǔ le.	Ừ, mình đến lâu rồi.	lesson	buzz
+L3-0392	旧	jiù	cũ	旧的文件要保留吗？	Jiù de wénjiàn yào bǎoliú ma?	Tài liệu cũ có cần giữ lại không ạ?	lesson	buzz
+L3-0393	救	jiù	cứu	太危险了！谁救了他？	Tài wēixiǎn le! Shéi jiù le tā?	Nguy hiểm quá! Ai cứu anh ấy?	lesson	buzz
+L3-0394	就是	jiùshì	chính là; chỉ là	老师说，这就是民主。	Lǎoshī shuō, zhè jiùshì mínzhǔ.	Thầy nói đây chính là dân chủ.	lesson	buzz
+L3-0395	就业	jiùyè	có việc làm	大学毕业后他马上就业了。	Dàxué bìyè hòu tā mǎshàng jiùyè le.	Anh tìm được việc làm ngay sau khi tốt nghiệp đại học.	hsk3-02631	buzz
+L3-0396	举办	jǔbàn	tổ chức	学校举办了一个纪念活动。	Xuéxiào jǔbàn le yí gè jìniàn huódòng.	Trường tổ chức một hoạt động kỷ niệm.	lesson	buzz
+L3-0397	具体	jùtǐ	cụ thể	那你具体说说，哪里不懂？	Nà nǐ jùtǐ shuō shuō, nǎlǐ bù dǒng?	Vậy bạn nói cụ thể xem chỗ nào không hiểu?	lesson	buzz
+L3-0398	具有	jùyǒu	có (tính chất)	这对我们具有重大的意义。	Zhè duì wǒmen jùyǒu zhòngdà de yìyì.	Việc này có ý nghĩa trọng đại với chúng tôi.	lesson	buzz
+L3-0399	剧场	jùchǎng	nhà hát	今天晚上剧场有演出。	Jīntiān wǎnshang jùchǎng yǒu yǎnchū.	Tối nay nhà hát có buổi diễn.	lesson	buzz
+L3-0400	据说	jùshuō	nghe nói	据说会来将近两百个人。	Jùshuō huì lái jiāngjìn liǎng bǎi gè rén.	Nghe nói sẽ có gần hai trăm người đến.	lesson	buzz
+L3-0401	决定	juédìng	quyết định	公司决定扩大规模。	Gōngsī juédìng kuòdà guīmó.	Công ty quyết định mở rộng quy mô.	lesson	buzz
+L3-0402	决赛	juésài	trận chung kết	我们学校的球队进了决赛！	Wǒmen xuéxiào de qiúduì jìn le juésài!	Đội bóng trường mình vào chung kết!	lesson	buzz
+L3-0403	决心	juéxīn	quyết tâm	我们有决心把工作做得更好。	Wǒmen yǒu juéxīn bǎ gōngzuò zuò de gèng hǎo.	Chúng tôi quyết tâm làm việc tốt hơn.	lesson	buzz
+L3-0404	绝对	juéduì	tuyệt đối	我绝对不会忘。	Wǒ juéduì bú huì wàng.	Mình tuyệt đối sẽ không quên.	lesson	buzz
+L3-0405	咖啡	kāfēi	cà phê	今天我请你喝咖啡。	Jīntiān wǒ qǐng nǐ hē kāfēi.	Hôm nay mình mời bạn uống cà phê.	lesson	buzz
+L3-0406	开发	kāifā	khai thác, phát triển	这家公司在开发新软件。	Zhè jiā gōngsī zài kāifā xīn ruǎnjiàn.	Công ty đang phát triển phần mềm mới.	hsk3-02649	buzz
+L3-0407	开放	kāifàng	mở cửa	博物馆上午九点开放。	Bówùguǎn shàngwǔ jiǔ diǎn kāifàng.	Bảo tàng mở cửa lúc 9 giờ sáng.	hsk3-02650	buzz
+L3-0408	开始	kāishǐ	bắt đầu	今年的运动会开始了！	Jīnnián de yùndònghuì kāishǐ le!	Đại hội thể thao năm nay bắt đầu rồi!	lesson	buzz
+L3-0409	开业	kāiyè	khai trương	开业那天我一定去。	Kāiyè nà tiān wǒ yídìng qù.	Hôm khai trương mình nhất định đến.	lesson	buzz
+L3-0410	开展	kāizhǎn	triển khai	学校开展了很多活动。	Xuéxiào kāizhǎn le hěn duō huódòng.	Trường đã triển khai nhiều hoạt động.	lesson	buzz
+L3-0411	看起来	kàn qǐlái	trông có vẻ	你爸爸看起来很凶。	Nǐ bàba kàn qǐlái hěn xiōng.	Bố bạn trông dữ lắm.	lesson	buzz
+L3-0412	看上去	kàn shàngqù	nhìn có vẻ	你今天看上去很高兴！	Nǐ jīntiān kàn shàngqù hěn gāoxìng!	Hôm nay trông bạn có vẻ rất vui!	lesson	buzz
+L3-0413	考验	kǎoyàn	thử thách	下个月的考试对我是一个大考验。	Xià gè yuè de kǎoshì duì wǒ shì yí gè dà kǎoyàn.	Kỳ thi tháng sau là một thử thách lớn với em.	lesson	buzz
+L3-0414	科技	kējì	khoa học kỹ thuật	现在科技发展得真快！	Xiànzài kējì fāzhǎn de zhēn kuài!	Bây giờ khoa học công nghệ phát triển nhanh thật!	lesson	buzz
+L3-0415	可靠	kěkào	đáng tin cậy	可靠，是他自己说的。	Kěkào, shì tā zìjǐ shuō de.	Đáng tin, chính ông ấy nói.	lesson	buzz
+L3-0416	可乐	kělè	Coca, nước ngọt có ga	有绿茶和红茶，也有可乐。	Yǒu lǜchá hé hóngchá, yě yǒu kělè.	Có trà xanh và hồng trà, cũng có Coca.	lesson	buzz
+L3-0417	克服	kèfú	khắc phục	你是怎么克服的？	Nǐ shì zěnme kèfú de?	Bạn đã khắc phục thế nào?	lesson	buzz
+L3-0418	客观	kèguān	khách quan	报告要客观，也要说明研究的局限。	Bàogào yào kèguān, yě yào shuōmíng yánjiū de júxiàn.	Báo cáo cần khách quan và cũng cần nêu giới hạn nghiên cứu.	lesson	buzz
+L3-0419	课程	kèchéng	khóa học, chương trình học	这个学期的汉语课程难吗？	Zhè gè xuéqī de Hànyǔ kèchéng nán ma?	Chương trình tiếng Trung học kỳ này có khó không?	lesson	buzz
+L3-0420	空	kōng	trống, rỗng; bầu trời	这个箱子是空的。	Zhège xiāngzi shì kōng de.	Chiếc hộp này trống rỗng.	original	buzz
+L3-0421	空调	kōngtiáo	điều hòa	夏天空调别开得太低。	Xiàtiān kōngtiáo bié kāi de tài dī.	Mùa hè đừng để điều hoà nhiệt độ thấp quá.	lesson	buzz
+L3-0422	恐怕	kǒngpà	e rằng	恐怕不够。	Kǒngpà búgòu.	E là không đủ.	lesson	buzz
+L3-0423	空儿	kòngr	thời gian rảnh	我这几天没空儿。	Wǒ zhè jǐ tiān méi kòngr.	Mấy hôm nay mình không rảnh.	lesson	buzz
+L3-0424	裤子	kùzi	quần	您先生要不要看看裤子？	Nín xiānsheng yào búyào kàn kàn kùzi?	Chồng chị có muốn xem quần không?	lesson	buzz
+L3-0425	快速	kuàisù	nhanh chóng	越南经济处于快速发展的阶段。	Yuènán jīngjì chǔyú kuàisù fāzhǎn de jiēduàn.	Kinh tế Việt Nam đang ở giai đoạn phát triển nhanh.	lesson	buzz
+L3-0426	困	kùn	buồn ngủ; vây khốn	他困了，想睡觉。	Tā kùn le, xiǎng shuìjiào.	Nó buồn ngủ và muốn ngủ.	hsk3-01445	buzz
+L3-0427	困难	kùnnan	khó khăn	学习中有什么困难吗？	Xuéxí zhōng yǒu shénme kùnnan ma?	Trong lúc học có khó khăn gì không?	lesson	buzz
+L3-0428	浪费	làngfèi	lãng phí	一滴水也不要浪费。	Yì dī shuǐ yě búyào làngfèi.	Một giọt nước cũng đừng lãng phí.	lesson	buzz
+L3-0429	老百姓	lǎobǎixìng	dân thường	当地的老百姓都很热情。	Dāngdì de lǎobǎixìng dōu hěn rèqíng.	Người dân địa phương đều rất nhiệt tình.	lesson	buzz
+L3-0430	老板	lǎobǎn	ông chủ, sếp	我们公司的老板是谁？	Wǒmen gōngsī de lǎobǎn shì shéi?	Ông chủ công ty mình là ai?	lesson	buzz
+L3-0431	老太太	lǎotàitai	bà cụ	那位老太太每天都来公园散步。	Nà wèi lǎotàitai měi tiān dōu lái gōngyuán sànbù.	Bà già đó đến công viên để đi dạo mỗi ngày.	hsk3-04426	buzz
+L3-0432	老头儿	lǎotóur	ông cụ	老头儿去湖上划船。	Lǎotóur qù hú shang huáchuán.	Ông lão đi chèo thuyền trên hồ.	original	buzz
+L3-0433	乐	lè	vui	他听了这个笑话，乐了。	Tā tīng le zhè gè xiàohua, lè le.	Nghe chuyện cười đó, anh ấy bật cười.	lesson	buzz
+L3-0434	乐观	lèguān	lạc quan	他对考试结果很乐观。	Tā duì kǎoshì jiéguǒ hěn lèguān.	Anh ấy lạc quan về kết quả thi.	lesson	buzz
+L3-0435	类	lèi	loại	是啊，每一类东西都在不同的地方。	Shì a, měi yí lèi dōngxi dōu zài bùtóng de dìfang.	Đúng vậy, mỗi loại đồ ở một khu khác nhau.	lesson	buzz
+L3-0436	类似	lèisì	tương tự	真的？听起来相当类似！	Zhēnde? Tīng qǐlái xiāngdāng lèisì!	Thật à? Nghe khá giống đấy!	lesson	buzz
+L3-0437	离婚	líhūn	ly hôn	他们去年离婚了。	Tāmen qùnián líhūn le.	Họ đã ly dị năm ngoái.	hsk3-02698	buzz
+L3-0438	里面	lǐmiàn	bên trong	你可以从这些里面挑选一个。	Nǐ kěyǐ cóng zhèxiē lǐmiàn tiāoxuǎn yí gè.	Bạn có thể chọn một cái trong số này.	lesson	buzz
+L3-0439	理发	lǐfà	cắt tóc	我一会儿还要去理发。	Wǒ yíhuìr hái yào qù lǐfà.	Lát nữa mình còn phải đi cắt tóc.	lesson	buzz
+L3-0440	理解	lǐjiě	hiểu	我们要兼顾原意和听众的理解。	Wǒmen yào jiāngù yuányì hé tīngzhòng de lǐjiě.	Mình cần chú ý cả ý gốc lẫn cách người nghe hiểu.	lesson	buzz
+L3-0441	理论	lǐlùn	lý luận	不过理论还要和实践结合。	Búguò lǐlùn hái yào hé shíjiàn jiéhé.	Nhưng lý luận còn phải kết hợp với thực tiễn.	lesson	buzz
+L3-0442	理由	lǐyóu	lý do	可是什么理由都不行。	Kěshì shénme lǐyóu dōu bùxíng.	Nhưng lý do gì cũng không được.	lesson	buzz
+L3-0443	力	lì	sức, lực	政府机关会大力支持。	Zhèngfǔ jīguān huì dà lì zhīchí.	Các cơ quan chính phủ sẽ ra sức ủng hộ.	lesson	buzz
+L3-0444	力量	lìliàng	sức mạnh	不累，我的力量很大！	Bú lèi, wǒ de lìliàng hěn dà!	Không mệt, sức mình lớn lắm!	lesson	buzz
+L3-0445	立刻	lìkè	lập tức	听到消息，他立刻出发了。	Tīngdào xiāoxi, tā lìkè chūfā le.	Khi nghe tin tức, ông đặt ra cùng một lúc.	hsk3-02707	buzz
+L3-0446	利用	lìyòng	tận dụng, lợi dụng	要好好利用上课的时间。	Yào hǎohǎo lìyòng shàngkè de shíjiān.	Tận dụng tốt thời gian trên lớp.	hsk3-02710	buzz
+L3-0447	连	lián	ngay cả; nối liền	他忙得连饭都没吃。	Tā máng de lián fàn dōu méi chī.	Anh ấy bận đến mức cơm cũng chưa ăn.	lesson	buzz
+L3-0448	连忙	liánmáng	vội vàng	听到电话，他连忙跑了出去。	Tīngdào diànhuà, tā liánmáng pǎo le chūqù.	Nghe thấy điện thoại, anh ấy vội chạy ra.	lesson	buzz
+L3-0449	连续	liánxù	liên tục	已经连续下了三天雨。	Yǐjīng liánxù xià le sān tiān yǔ.	Đã mưa liên tục ba ngày rồi.	lesson	buzz
+L3-0450	连续剧	liánxùjù	phim bộ	我爱看连续剧。	Wǒ àikàn liánxùjù.	Tôi thích xem phim dài tập.	original	buzz
+L3-0451	联合	liánhé	liên hợp	两个公司联合起来了。	Liǎng gè gōngsī liánhé qǐlái le.	Hai công ty đã liên kết với nhau.	lesson	buzz
+L3-0452	联合国	Liánhéguó	Liên Hợp Quốc	联合国的工作人员来自很多国家。	Liánhéguó de gōngzuò rényuán láizì hěn duō guójiā.	Nhân viên Liên Hiệp Quốc đến từ nhiều quốc gia.	hsk3-04443	buzz
+L3-0453	联系	liánxì	liên lạc; mối liên hệ	我们常常在网上联系。	Wǒmen chángcháng zài wǎngshàng liánxì.	Bọn mình thường liên lạc trên mạng.	lesson	buzz
+L3-0454	凉水	liángshuǐ	nước lạnh	来一杯绿茶吧，再来一杯凉水。	Lái yì bēi lǜchá ba, zài lái yì bēi liángshuǐ.	Cho một ly trà xanh, thêm một ly nước lạnh.	lesson	buzz
+L3-0455	了	liǎo	xong, nổi (受不了 = không chịu nổi)	这么多菜，我一个人吃不了。	Zhème duō cài, wǒ yí gè rén chī bu liǎo.	Nhiều món thế này, một mình mình ăn không hết.	lesson	buzz
+L3-0456	领	lǐng	lĩnh, nhận; dẫn	明天来我办公室领机票。	Míngtiān lái wǒ bàngōngshì lǐng jīpiào.	Mai đến văn phòng tôi nhận vé máy bay.	lesson	buzz
+L3-0457	领导	lǐngdǎo	lãnh đạo	我们部门的领导是王主任吧？	Wǒmen bùmén de lǐngdǎo shì Wáng zhǔrèn ba?	Lãnh đạo bộ phận mình là chủ nhiệm Vương nhỉ?	lesson	buzz
+L3-0458	领先	lǐngxiān	dẫn đầu	上半场我们领先两分。	Shàng bàn chǎng wǒmen lǐngxiān liǎng fēn.	Hiệp một bọn mình dẫn trước hai điểm.	lesson	buzz
+L3-0459	另外	lìngwài	ngoài ra	另外，你还可以多看中文书。	Lìngwài, nǐ hái kěyǐ duō kàn Zhōngwén shū.	Ngoài ra, bạn còn có thể đọc nhiều sách tiếng Trung.	lesson	buzz
+L3-0460	另一方面	lìng yīfāngmiàn	mặt khác	一方面省钱，另一方面省时。	Yìfāngmiàn shěngqián, lìngyìfāngmiàn shěng shí.	Một mặt tiết kiệm tiền, mặt khác tiết kiệm thời gian.	original	buzz
+L3-0461	留学	liúxué	du học	你想去那里留学吗？	Nǐ xiǎng qù nàli liúxué ma?	Bạn có muốn du học ở đó không?	lesson	buzz
+L3-0462	龙	lóng	rồng	我属马，我妈妈属龙。	Wǒ shǔ mǎ, wǒ māma shǔ lóng.	Mình tuổi Ngọ, mẹ mình tuổi Thìn.	lesson	buzz
+L3-0463	录	lù	ghi (âm, hình)	请把这段话录下来。	Qǐng bǎ zhè duàn huà lù xiàlai.	Hãy ghi âm đoạn này lại.	lesson	buzz
+L3-0464	录音	lùyīn	ghi âm	听力我反复听录音。	Tīnglì wǒ fǎnfù tīng lùyīn.	Phần nghe mình nghe đi nghe lại ghi âm.	lesson	buzz
+L3-0465	路线	lùxiàn	tuyến đường, lộ trình	我在手机上查一下路线。	Wǒ zài shǒujī shàng chá yí xià lùxiàn.	Mình tra lộ trình trên điện thoại.	lesson	buzz
+L3-0466	旅馆	lǚguǎn	nhà nghỉ, khách sạn	我们住在一家小旅馆。	Wǒmen zhù zài yì jiā xiǎo lǚguǎn.	Chúng tôi đang ở một khách sạn nhỏ.	hsk3-01488	buzz
+L3-0467	旅行社	lǚxíngshè	công ty du lịch	我们去旅行社问问去北京的票价吧。	Wǒmen qù lǚxíngshè wèn wèn qù Běijīng de piàojià ba.	Mình đến công ty du lịch hỏi giá vé đi Bắc Kinh nhé.	lesson	buzz
+L3-0468	绿茶	lǜchá	trà xanh	给我们泡一壶绿茶吧。	Gěi wǒmen pào yì hú lǜchá ba.	Pha cho chúng tôi một ấm trà xanh nhé.	lesson	buzz
+L3-0469	乱	luàn	lộn xộn; bừa	我的屋子总是很乱。	Wǒ de wūzi zǒngshì hěn luàn.	Phòng mình lúc nào cũng bừa.	lesson	buzz
+L3-0470	落后	luòhòu	lạc hậu, tụt lại	比赛开始的时候，你落后了很多。	Bǐsài kāishǐ de shíhou, nǐ luòhòu le hěn duō.	Lúc bắt đầu thi, bạn bị bỏ lại khá xa.	lesson	buzz
+L3-0471	麻烦	máfan	phiền; làm phiền	麻烦你帮我拿一下。	Máfan nǐ bāng wǒ ná yí xià.	Phiền bạn cầm giúp mình một chút.	lesson	buzz
+L3-0472	马	mǎ	ngựa	我属马，我妈妈属龙。	Wǒ shǔ mǎ, wǒ māma shǔ lóng.	Mình tuổi Ngọ, mẹ mình tuổi Thìn.	lesson	buzz
+L3-0473	满足	mǎnzú	thỏa mãn, đáp ứng	他们能满足你的要求吗？	Tāmen néng mǎnzú nǐ de yāoqiú ma?	Họ có đáp ứng được yêu cầu của bạn không?	lesson	buzz
+L3-0474	慢慢	mànmàn	từ từ	他扶着奶奶慢慢走。	Tā fú zhe nǎinai mànmàn zǒu.	Cậu ấy dìu bà đi chậm rãi.	lesson	buzz
+L3-0475	毛	máo	lông; len	这件上衣是羊毛的。	Zhè jiàn shàngyī shì yáng máo de.	Chiếc áo này bằng len cừu.	lesson	buzz
+L3-0476	毛病	máobìng	tật xấu; hỏng hóc	我的电脑出毛病了。	Wǒ de diànnǎo chū máobìng le.	Máy tính của mình bị hỏng rồi.	lesson	buzz
+L3-0477	没用	méiyòng	vô dụng	没用的东西都扔了。	Méiyòng de dōngxi dōu rēng le.	Đồ vô dụng vứt hết rồi.	lesson	buzz
+L3-0478	媒体	méitǐ	truyền thông	很多媒体都报道了。	Hěn duō méitǐ dōu bàodào le.	Nhiều báo đài đã đưa tin.	lesson	buzz
+L3-0479	每	měi	mỗi	我每个月给家里汇款。	Wǒ měi gè yuè gěi jiālǐ huìkuǎn.	Tháng nào mình cũng chuyển tiền về nhà.	lesson	buzz
+L3-0480	美	měi	đẹp; nước Mỹ	这首民歌的歌词很美。	Zhè shǒu míngē de gēcí hěn měi.	Lời bài dân ca này rất đẹp.	lesson	buzz
+L3-0481	美好	měihǎo	tốt đẹp	每个人都有美好的梦想。	Měi ge rén dōu yǒu měihǎo de mèngxiǎng.	Ai cũng có những giấc mơ đẹp.	hsk3-01501	buzz
+L3-0482	美丽	měilì	xinh đẹp	长城的景色美丽极了。	Chángchéng de jǐngsè měilì jíle.	Cảnh Trường Thành đẹp tuyệt.	lesson	buzz
+L3-0483	美食	měishí	món ngon, ẩm thực	两个国家的美食都很丰富。	Liǎng gè guójiā de měishí dōu hěn fēngfù.	Món ngon của hai nước đều phong phú.	lesson	buzz
+L3-0484	美术	měishù	mỹ thuật	他每个星期上一次美术课。	Tā měi gè xīngqī shàng yí cì měishù kè.	Mỗi tuần nó học một buổi mỹ thuật.	lesson	buzz
+L3-0485	美元	měiyuán	đô la Mỹ	票价是十美元。	Piàojià shì shíměiyuán.	Giá vé là mười đô la Mỹ.	original	buzz
+L3-0486	迷	mí	mê; fan	我弟弟是一个电影迷。	Wǒ dìdi shì yí gè diànyǐng mí.	Em trai mình là người mê phim.	lesson	buzz
+L3-0487	米	mǐ	gạo	我买了两袋米。	Wǒ mǎi le liǎngdài mǐ.	Tôi mua hai túi gạo.	original	buzz
+L3-0488	面对	miànduì	đối mặt	我们要勇敢面对困难。	Wǒmen yào yǒnggǎn miànduì kùnnan.	Chúng ta nên dũng cảm đối mặt với khó khăn.	hsk3-01509	buzz
+L3-0489	面积	miànjī	diện tích	面积大吗？房租贵不贵？	Miànjī dà ma? Fángzū guì bu guì?	Diện tích lớn không? Tiền thuê đắt không?	lesson	buzz
+L3-0490	民间	mínjiān	dân gian	这是一个民间故事。	Zhè shì yí ge mínjiān gùshi.	Đây là chuyện dân gian.	hsk3-04519	buzz
+L3-0491	民族	mínzú	dân tộc	越南有多少个民族？	Yuènán yǒu duōshao gè mínzú?	Việt Nam có bao nhiêu dân tộc?	lesson	buzz
+L3-0492	明确	míngquè	rõ ràng, minh xác	老师明确说了考试时间。	Lǎoshī míngquè shuōle kǎoshì shíjiān.	Thầy giáo đã nói rõ thời gian thi.	hsk3-02776	buzz
+L3-0493	明显	míngxiǎn	rõ rệt	他最近明显不太认真。	Tā zuìjìn míngxiǎn bútài rènzhēn.	Gần đây cậu ấy rõ ràng không chăm chỉ lắm.	lesson	buzz
+L3-0494	命运	mìngyùn	số phận	人生很长，命运在自己手里。	Rénshēng hěn cháng, mìngyùn zài zìjǐ shǒu lǐ.	Đời người rất dài, số phận nằm trong tay mình.	lesson	buzz
+L3-0495	某	mǒu	nào đó	某天我在路上碰见了他。	Mǒu tiān wǒ zài lùshang pèngjiàn le tā.	Một hôm nọ mình gặp anh ấy trên đường.	lesson	buzz
+L3-0496	母亲	mǔqīn	mẹ	我父亲是医生，母亲是老师。	Wǒ fùqīn shì yīshēng, mǔqīn shì lǎoshī.	Bố mình là bác sĩ, mẹ là giáo viên.	lesson	buzz
+L3-0497	木头	mùtou	gỗ	这张桌子是用木头做的。	Zhè zhāng zhuōzi shì yòng mùtou zuò de.	Cái bàn này làm bằng gỗ.	lesson	buzz
+L3-0498	目标	mùbiāo	mục tiêu	我终于达到了我的目标。	Wǒ zhōngyú dádào le wǒ de mùbiāo.	Cuối cùng mình đạt được mục tiêu rồi.	lesson	buzz
+L3-0499	目前	mùqián	hiện nay	目前很好。	Mùqián hěn hǎo.	Hiện giờ ổn.	lesson	buzz
+L3-0500	奶茶	nǎichá	trà sữa	你看，这家奶茶店好火呀！	Nǐ kàn, zhè jiā nǎichá diàn hǎo huǒ ya!	Bạn xem, quán trà sữa này đông khách quá!	lesson	buzz
+L3-0501	男子	nánzǐ	nam giới	这位男子是新的教练。	Zhè wèi nánzǐ shì xīn de jiàoliàn.	Người này là huấn luyện viên mới.	hsk3-02789	buzz
+L3-0502	南部	nánbù	phía nam, miền Nam	越南南部的菜也放很多糖！	Yuènán nánbù de cài yě fàng hěn duō táng!	Món miền Nam Việt Nam cũng cho nhiều đường!	lesson	buzz
+L3-0503	难道	nándào	lẽ nào	难道你没告诉经理吗？	Nándào nǐ méi gàosu jīnglǐ ma?	Lẽ nào bạn chưa báo giám đốc?	lesson	buzz
+L3-0504	难度	nándù	độ khó	生词太多，难度太大了。	Shēngcí tài duō, nándù tài dà le.	Từ mới nhiều quá, độ khó cao quá.	lesson	buzz
+L3-0505	内	nèi	trong	要在十分钟内获取信息，回答问题。	Yào zài shí fēnzhōng nèi huòqǔ xìnxī, huídá wèntí.	Phải thu thập thông tin trong mười phút, trả lời câu hỏi.	lesson	buzz
+L3-0506	内容	nèiróng	nội dung	我是编辑，编辑书的内容。	Wǒ shì biānjí, biānjí shū de nèiróng.	Mình là biên tập viên, biên tập nội dung sách.	lesson	buzz
+L3-0507	内心	nèixīn	nội tâm	我内心也希望有一个充满爱的家。	Wǒ nèixīn yě xīwàng yǒu yí gè chōngmǎn ài de jiā.	Trong lòng con cũng mong có một gia đình tràn đầy yêu thương.	lesson	buzz
+L3-0508	能不能	néng bu néng	có thể … không	你能不能帮我一下？	Nǐ néng bu néng bāng wǒ yí xià?	Bạn có thể giúp mình một chút không?	lesson	buzz
+L3-0509	能力	nénglì	năng lực	这样可以提高交际能力。	Zhèyàng kěyǐ tígāo jiāojì nénglì.	Như vậy có thể nâng cao khả năng giao tiếp.	lesson	buzz
+L3-0510	年初	niánchū	đầu năm	年初我定下了学习计划。	Niánchū wǒ dìngxiàle xuéxí jìhuà.	Vào đầu năm, tôi đã lên kế hoạch học tập.	hsk3-02797	buzz
+L3-0511	年代	niándài	thập niên	对，九十年代初期，他刚开始工作。	Duì, jiǔ shí niándài chūqī, tā gāng kāishǐ gōngzuò.	Đúng, đầu những năm chín mươi, bố mới bắt đầu đi làm.	lesson	buzz
+L3-0512	年底	niándǐ	cuối năm	年底公司还有晚会呢。	Niándǐ gōngsī háiyǒu wǎnhuì ne.	Cuối năm công ty còn có dạ hội nữa.	lesson	buzz
+L3-0513	年纪	niánjì	tuổi tác	年纪大了，眼睛也花了。	Niánjì dà le, yǎnjing yě huā le.	Lớn tuổi rồi, mắt cũng mờ.	lesson	buzz
+L3-0514	念	niàn	đọc; nhớ	我念课文的时候总是念错，怎么办？	Wǒ niàn kèwén de shíhou zǒngshì niàn cuò, zěnmebàn?	Lúc đọc bài khoá em hay đọc sai, làm sao ạ?	lesson	buzz
+L3-0515	牛	niú	bò; giỏi (khẩu ngữ)	草地上有三头牛。	Cǎodì shàng yǒu sān tóuniú.	Trên bãi cỏ có ba con bò.	original	buzz
+L3-0516	农村	nóngcūn	nông thôn	农村的生活怎么样？	Nóngcūn de shēnghuó zěnmeyàng?	Cuộc sống nông thôn thế nào?	lesson	buzz
+L3-0517	农民	nóngmín	nông dân	农民丰收了，生活也好了。	Nóngmín fēngshōu le, shēnghuó yěhǎo le.	Nông dân được mùa, cuộc sống cũng khá lên.	lesson	buzz
+L3-0518	农业	nóngyè	nông nghiệp	这里的土很好，适合农业。	Zhèlǐ de tǔ hěn hǎo, shìhé nóngyè.	Đất ở đây rất tốt, thích hợp cho nông nghiệp.	lesson	buzz
+L3-0519	女子	nǚzǐ	nữ giới	那位女子是我们的老师。	Nà wèi nǚzǐ shì wǒmen de lǎoshī.	Người phụ nữ đó là giáo viên của chúng ta.	hsk3-02806	buzz
+L3-0520	暖和	nuǎnhuo	ấm áp	我的袜子也不够暖和。	Wǒ de wàzi yě búgòu nuǎnhuo.	Tất của con cũng không đủ ấm.	lesson	buzz
+L3-0521	怕	pà	e là, chắc là	天这么黑，他怕是不来了。	Tiān zhème hēi, tā pà shì bù lái le.	Trời tối thế này, e là anh ấy không đến nữa.	lesson	buzz
+L3-0522	拍	pāi	vỗ; chụp (ảnh), quay	我拍的总是很模糊。	Wǒ pāi de zǒngshì hěn móhu.	Ảnh mình chụp lúc nào cũng mờ.	lesson	buzz
+L3-0523	排	pái	xếp, sắp xếp	请大家排好。	Qǐng dàjiā pái hǎo.	Mời mọi người xếp hàng ngay ngắn.	lesson	buzz
+L3-0524	排名	páimíng	xếp hạng	他的成绩排名很靠前。	Tā de chéngjì páimíng hěn kàoqián.	Điểm số của ông xếp hạng gần đầu bảng.	hsk3-04569	buzz
+L3-0525	牌子	páizi	nhãn hiệu; biển hiệu	这种牌子很有名，皮很好。	Zhè zhǒng páizi hěn yǒumíng, pí hěn hǎo.	Hãng này rất nổi tiếng, da rất tốt.	lesson	buzz
+L3-0526	派	pài	cử, phái	公司派他去北京工作。	Gōngsī pài tā qù Běijīng gōngzuò.	Công ty cử anh ấy sang Bắc Kinh làm việc.	lesson	buzz
+L3-0527	判断	pànduàn	phán đoán	你判断一下这个答案对不对。	Nǐ pànduàn yíxià zhège dá'àn duì bú duì.	Đánh giá xem câu trả lời này có đúng hay không.	hsk3-01548	buzz
+L3-0528	胖	pàng	béo, mập	而且我胖了五公斤！	Érqiě wǒ pàng le wǔ gōngjīn!	Hơn nữa mình béo lên năm cân!	lesson	buzz
+L3-0529	跑步	pǎobù	chạy bộ	打明天起，我每天跑步。	Dǎ míngtiān qǐ, wǒ měi tiān pǎobù.	Từ mai trở đi, ngày nào mình cũng chạy bộ.	lesson	buzz
+L3-0530	配	pèi	phối, kết hợp	白菜配猪肉很好吃。	Báicài pèi zhū ròu hěn hǎochī.	Cải thảo ăn với thịt lợn rất ngon.	lesson	buzz
+L3-0531	配合	pèihé	phối hợp	大家要互相配合。	Dàjiā yào hùxiāng pèihé.	Mọi người phải phối hợp với nhau.	lesson	buzz
+L3-0532	批评	pīpíng	phê bình	报了，可是遭到了家人的批评。	Bào le, kěshì zāodào le jiārén de pīpíng.	Báo rồi, nhưng bị người nhà phê bình.	lesson	buzz
+L3-0533	批准	pīzhǔn	phê duyệt	学校批准了他的请假申请。	Xuéxiào pīzhǔnle tā de qǐngjià shēnqǐng.	Trường đã chấp thuận yêu cầu nghỉ phép của ông.	hsk3-02827	buzz
+L3-0534	皮	pí	da, vỏ	这种牌子很有名，皮很好。	Zhè zhǒng páizi hěn yǒumíng, pí hěn hǎo.	Hãng này rất nổi tiếng, da rất tốt.	lesson	buzz
+L3-0535	皮包	píbāo	túi da	那边有超级便宜的皮包！	Nàbian yǒu chāojí piányi de píbāo!	Bên kia có túi da siêu rẻ!	lesson	buzz
+L3-0536	啤酒	píjiǔ	bia	晚上我们去喝啤酒还是红酒？	Wǎnshang wǒmen qù hē píjiǔ háishi hóngjiǔ?	Tối nay mình đi uống bia hay vang đỏ?	lesson	buzz
+L3-0537	票价	piàojià	giá vé	我们去旅行社问问去北京的票价吧。	Wǒmen qù lǚxíngshè wèn wèn qù Běijīng de piàojià ba.	Mình đến công ty du lịch hỏi giá vé đi Bắc Kinh nhé.	lesson	buzz
+L3-0538	评价	píngjià	đánh giá	大家来评价一下小李的报告。	Dàjiā lái píngjià yí xià xiǎo Lǐ de bàogào.	Mọi người cùng đánh giá báo cáo của Tiểu Lý nhé.	lesson	buzz
+L3-0539	苹果	píngguǒ	táo	请帮我称一下这些苹果。	Qǐng bāng wǒ chēng yí xià zhèxiē píngguǒ.	Xin cân giúp tôi chỗ táo này.	lesson	buzz
+L3-0540	破	pò	rách, vỡ	我的衣服破了一个洞。	Wǒ de yīfu pò le yí gè dòng.	Áo của mình bị thủng một lỗ.	lesson	buzz
+L3-0541	破坏	pòhuài	phá hoại	地震破坏了很多房子。	Dìzhèn pòhuàile hěn duō fángzi.	Trận động đất đã phá hủy nhiều ngôi nhà.	hsk3-02848	buzz
+L3-0542	普遍	pǔbiàn	phổ biến	手机的使用现在很普遍。	Shǒujī de shǐyòng xiànzài hěn pǔbiàn.	Việc sử dụng điện thoại di động hiện nay rất phổ biến.	hsk3-01561	buzz
+L3-0543	普及	pǔjí	phổ cập	电脑已经普及到普通家庭。	Diànnǎo yǐjīng pǔjí dào pǔtōng jiātíng.	Máy tính đã lan rộng đến các gia đình bình thường.	hsk3-02849	buzz
+L3-0544	期	qī	kỳ, thời kỳ	这个月初我给她交了这一期的学费。	Zhè gè yuè chū wǒ gěi tā jiāo le zhè yì qī de xuéfèi.	Đầu tháng này mình đóng học phí kỳ này cho em.	lesson	buzz
+L3-0545	齐	qí	đủ, đều	东西都买齐了吗？	Dōngxi dōu mǎi qí le ma?	Đồ đã mua đủ chưa?	lesson	buzz
+L3-0546	其次	qícì	thứ hai là, tiếp theo	首先要注意安全，其次要节约时间。	Shǒuxiān yào zhùyì ānquán, qícì yào jiéyuē shíjiān.	Đầu tiên chú ý đến sự an toàn; thứ hai, tiết kiệm thời gian.	hsk3-01567	buzz
+L3-0547	其实	qíshí	thực ra	其实不完全是。	Qíshí bù wánquán shì.	Thật ra không hoàn toàn.	lesson	buzz
+L3-0548	奇怪	qíguài	lạ, kỳ lạ	……奇怪，铃声又停了。	…… Qíguài, língshēng yòu tíng le.	…Lạ thật, tiếng chuông lại tắt rồi.	lesson	buzz
+L3-0549	气候	qìhòu	khí hậu	气候也变了，夏天越来越热。	Qìhòu yě biàn le, xiàtiān yuèláiyuè rè.	Khí hậu cũng thay đổi, mùa hè ngày càng nóng.	lesson	buzz
+L3-0550	千万	qiānwàn	nhất định (phải/đừng)	你千万别告诉别人。	Nǐ qiānwàn bié gàosu biéren.	Bạn nhất định đừng nói với người khác.	lesson	buzz
+L3-0551	前后	qiánhòu	trước sau	有很多商店，银行前后都有停车场。	Yǒu hěn duō shāngdiàn, yínháng qiánhòu dōu yǒu tíngchēchǎng.	Có nhiều cửa hàng, trước và sau ngân hàng đều có bãi đỗ xe.	lesson	buzz
+L3-0552	前进	qiánjìn	tiến lên	我们继续前进！	Wǒmen jìxù qiánjìn!	Mình tiếp tục tiến lên!	lesson	buzz
+L3-0553	前面	qiánmiàn	phía trước	你看，前面车太多了。	Nǐ kàn, qiánmiàn chē tài duō le.	Nhìn kìa, phía trước nhiều xe quá.	lesson	buzz
+L3-0554	前往	qiánwǎng	đi đến	前往北京的旅客请注意。	Qiánwǎng Běijīng de lǚkè qǐng zhùyì.	Hành khách đi Bắc Kinh xin chú ý.	lesson	buzz
+L3-0555	强	qiáng	mạnh	我每天运动，身体越来越强。	Wǒ měi tiān yùndòng, shēntǐ yuèláiyuè qiáng.	Ngày nào mình cũng vận động, cơ thể ngày càng khoẻ.	lesson	buzz
+L3-0556	强大	qiángdà	lớn mạnh	敌人很强大吗？	Dírén hěn qiángdà ma?	Kẻ thù có mạnh không?	lesson	buzz
+L3-0557	强调	qiángdiào	nhấn mạnh	老师强调了三次：考试不能晚到。	Lǎoshī qiángdiào le sān cì: kǎoshì bù néng wǎn dào.	Thầy nhấn mạnh ba lần: thi không được đến muộn.	lesson	buzz
+L3-0558	强烈	qiángliè	mãnh liệt	我也坚决反对，大家的意见很强烈。	Wǒ yě jiānjué fǎnduì, dàjiā de yìjiàn hěn qiángliè.	Tôi cũng kiên quyết phản đối, ý kiến của mọi người rất mạnh mẽ.	lesson	buzz
+L3-0559	桥	qiáo	cây cầu	这座桥是去年建成的。	Zhè zuò qiáo shì qùnián jiànchéng de.	Cây cầu này xây xong năm ngoái.	lesson	buzz
+L3-0560	巧	qiǎo	khéo; thật trùng hợp	真巧！他不是在北京吗？	Zhēn qiǎo! Tā bú shì zài Běijīng ma?	Trùng hợp thật! Thầy không phải đang ở Bắc Kinh sao?	lesson	buzz
+L3-0561	亲	qīn	thân; hôn	他把我当作亲妹妹。	Tā bǎ wǒ dàngzuò qīn mèimei.	Anh ấy coi mình như em gái ruột.	lesson	buzz
+L3-0562	亲切	qīnqiè	thân thiết, thân thiện	在国外遇到老乡，特别亲切。	Zài guówài yùdào lǎoxiāng, tèbié qīnqiè.	Ở nước ngoài gặp đồng hương, thấy đặc biệt thân thiết.	lesson	buzz
+L3-0563	亲人	qīnrén	người thân	放假的时候，亲人们都回家了。	Fàngjià de shíhou, qīnrénmen dōu huí jiā le.	Trong những ngày nghỉ, tất cả các thành viên trong gia đình đều về nhà.	hsk3-02883	buzz
+L3-0564	亲自	qīnzì	tự mình, đích thân	经理要你亲自交给他吧？	Jīnglǐ yào nǐ qīnzì jiāogěi tā ba?	Giám đốc muốn bạn tự tay nộp cho ông ấy nhỉ?	lesson	buzz
+L3-0565	情感	qínggǎn	tình cảm, cảm xúc	她的歌充满了情感。	Tā de gē chōngmǎn le qínggǎn.	Bài hát của cô ấy tràn đầy cảm xúc.	lesson	buzz
+L3-0566	情况	qíngkuàng	tình hình	请您介绍一下情况。	Qǐng nín jièshào yí xià qíngkuàng.	Xin ông giới thiệu tình hình.	lesson	buzz
+L3-0567	请教	qǐngjiào	thỉnh giáo, xin chỉ bảo	我有一个问题想向您请教。	Wǒ yǒu yí gè wèntí xiǎng xiàng nín qǐngjiào.	Em có một câu hỏi muốn xin thầy chỉ giáo.	lesson	buzz
+L3-0568	庆祝	qìngzhù	chúc mừng, ăn mừng	国内也有很多庆祝活动吧？	Guónèi yě yǒu hěn duō qìngzhù huódòng ba?	Trong nước cũng có nhiều hoạt động ăn mừng nhỉ?	lesson	buzz
+L3-0569	球迷	qiúmí	fan bóng đá	我最喜欢足球，我是一个大球迷。	Wǒ zuì xǐhuan zúqiú, wǒ shì yí gè dà qiúmí.	Mình thích nhất bóng đá, mình là fan cuồng.	lesson	buzz
+L3-0570	区	qū	khu, quận	是在这个区里吗？	Shì zài zhè gè qū lǐ ma?	Có ở trong quận này không?	lesson	buzz
+L3-0571	区别	qūbié	khác biệt; phân biệt	越南话跟汉语有什么区别？	Yuènán huà gēn Hànyǔ yǒu shénme qūbié?	Tiếng Việt khác tiếng Trung chỗ nào?	lesson	buzz
+L3-0572	取消	qǔxiāo	hủy bỏ	由于下大雨，因此比赛取消了。	Yóuyú xià dà yǔ, yīncǐ bǐsài qǔxiāo le.	Do mưa to nên trận đấu bị huỷ.	lesson	buzz
+L3-0573	去世	qùshì	qua đời	清明节也有，大家去看去世的家人。	Qīngmíngjié yě yǒu, dàjiā qù kàn qùshì de jiārén.	Tết Thanh minh cũng có, mọi người đi viếng người thân đã khuất.	lesson	buzz
+L3-0574	全场	quánchǎng	toàn bộ khán phòng	全场都认出了他。	Quánchǎng dōu rènchū le tā.	Cả hội trường đều nhận ra anh ấy.	original	buzz
+L3-0575	全面	quánmiàn	toàn diện	我们要全面考虑问题。	Wǒmen yào quánmiàn kǎolǜ wèntí.	Chúng ta nên xem xét vấn đề một cách toàn diện.	hsk3-02901	buzz
+L3-0576	全球	quánqiú	toàn cầu	全球有多少华人？	Quánqiú yǒu duōshao huárén?	Toàn cầu có bao nhiêu người Hoa?	lesson	buzz
+L3-0577	缺	quē	thiếu	他还缺一本书。	Tā hái quē yì běn shū.	Anh ta vẫn còn thiếu sách.	hsk3-01603	buzz
+L3-0578	缺点	quēdiǎn	khuyết điểm	我的缺点是有时候太急。	Wǒ de quēdiǎn shì yǒushíhou tài jí.	Khuyết điểm của tôi là đôi khi quá nóng vội.	lesson	buzz
+L3-0579	缺少	quēshǎo	thiếu	问题的本质是缺少沟通。	Wèntí de běnzhì shì quēshǎo gōutōng.	Bản chất vấn đề là thiếu giao tiếp.	lesson	buzz
+L3-0580	确保	quèbǎo	bảo đảm	你先确保新工作没问题，再跟他说。	Nǐ xiān quèbǎo xīn gōngzuò méi wèntí, zài gēn tā shuō.	Cậu đảm bảo công việc mới không có vấn đề trước, rồi hẵng nói với ông ấy.	lesson	buzz
+L3-0581	确定	quèdìng	xác định, chắc chắn	你确定吗？再数一下。	Nǐ quèdìng ma? Zài shǔ yí xià.	Bạn chắc không? Đếm lại xem.	lesson	buzz
+L3-0582	确实	quèshí	quả thật	这件事确实是我的错。	Zhè jiàn shì quèshí shì wǒ de cuò.	Việc này quả thật là lỗi của mình.	lesson	buzz
+L3-0583	裙子	qúnzi	váy	有，这条蓝色的裙子。	Yǒu, zhè tiáo lánsè de qúnzi.	Có, chiếc váy xanh này.	lesson	buzz
+L3-0584	群	qún	đàn, nhóm	一只猫比一群孩子还忙！	Yì zhī māo bǐ yì qún háizi hái máng!	Một con mèo còn bận hơn cả một đám trẻ!	lesson	buzz
+L3-0585	热爱	rè'ài	yêu tha thiết	他热爱自己的工作。	Tā rè'ài zìjǐ de gōngzuò.	Anh ấy yêu công việc của mình sâu sắc.	hsk3-02913	buzz
+L3-0586	热烈	rèliè	nhiệt liệt	歌手说观众太热烈了！	Gēshǒu shuō guānzhòng tài rèliè le!	Ca sĩ nói khán giả nhiệt tình quá!	lesson	buzz
+L3-0587	人才	réncái	nhân tài	公司需要更多的人才。	Gōngsī xūyào gèng duō de réncái.	Công ty cần nhiều người tài năng hơn.	hsk3-02917	buzz
+L3-0588	人工	réngōng	nhân tạo	这座公园里的人工湖很美。	Zhè zuò gōngyuán lǐ de réngōnghú hěn měi.	Hồ nhân tạo trong công viên này rất đẹp.	hsk3-02918	buzz
+L3-0589	人类	rénlèi	nhân loại	语言是人类最重要的交流工具。	Yǔyán shì rénlèi zuì zhòngyào de jiāoliú gōngjù.	Ngôn ngữ là công cụ giao tiếp quan trọng nhất của loài người.	hsk3-02921	buzz
+L3-0590	人民	rénmín	nhân dân	各民族的人民一起生活。	Gè mínzú de rénmín yìqǐ shēnghuó.	Nhân dân các dân tộc sống cùng nhau.	lesson	buzz
+L3-0591	人民币	rénmínbì	nhân dân tệ	今天美金和人民币的汇率是多少？	Jīntiān Měijīn hé rénmínbì de huìlǜ shì duōshao?	Tỷ giá đô la Mỹ với nhân dân tệ hôm nay là bao nhiêu?	lesson	buzz
+L3-0592	人群	rénqún	đám đông	广场上的人群越来越多。	Guǎngchǎng shang de rénqún yuèláiyuè duō.	Đám đông trong quảng trường tiếp tục tăng lên.	hsk3-02925	buzz
+L3-0593	人生	rénshēng	đời người	人生很长，命运在自己手里。	Rénshēng hěn cháng, mìngyùn zài zìjǐ shǒu lǐ.	Đời người rất dài, số phận nằm trong tay mình.	lesson	buzz
+L3-0594	人员	rényuán	nhân viên	这次地震没有人员伤亡。	Zhè cì dìzhèn méiyǒu rényuán shāngwáng.	Trận động đất lần này không có thương vong.	lesson	buzz
+L3-0595	认出	rènchū	nhận ra	全场都认出了他。	Quánchǎng dōu rènchū le tā.	Cả hội trường đều nhận ra anh ấy.	original	buzz
+L3-0596	认得	rènde	nhận ra, biết	他还认得你吗？	Tā hái rènde nǐ ma?	Cậu ấy còn nhận ra bạn không?	lesson	buzz
+L3-0597	认可	rènkě	công nhận	这个建议不错，我认可。	Zhè gè jiànyì búcuò, wǒ rènkě.	Đề xuất này không tệ, tôi công nhận.	lesson	buzz
+L3-0598	任	rèn	đảm nhiệm	他任班长已有两年。	Tā rèn bānzhǎng yǐyǒu liǎngnián.	Anh ấy làm lớp trưởng đã hai năm.	original	buzz
+L3-0599	任	rèn	mặc cho, dù	任你怎么说，我都不信。	Rèn nǐ zěnme shuō, wǒ dōu bù xìn.	Dù bạn nói thế nào tôi cũng không tin.	original	buzz
+L3-0600	任何	rènhé	bất kỳ	我们反对任何暴力。	Wǒmen fǎnduì rènhé bàolì.	Chúng tôi phản đối mọi hình thức bạo lực.	lesson	buzz
+L3-0601	任务	rènwu	nhiệm vụ	这个任务给你，有进展就告诉我。	Zhè gè rènwu gěi nǐ, yǒu jìnzhǎn jiù gàosu wǒ.	Nhiệm vụ này giao cho anh, có tiến triển thì báo tôi.	lesson	buzz
+L3-0602	仍	réng	vẫn	他七十岁了，仍每天工作。	Tā qī shí suì le, réng měi tiān gōngzuò.	Ông ấy bảy mươi tuổi rồi, vẫn làm việc mỗi ngày.	lesson	buzz
+L3-0603	仍然	réngrán	vẫn	下了大雨，他仍然去上班了。	Xià le dà yǔ, tā réngrán qù shàngbān le.	Trời mưa to mà anh ấy vẫn đi làm.	lesson	buzz
+L3-0604	日常	rìcháng	thường ngày	你的日常生活是什么样的？	Nǐ de rìcháng shēnghuó shì shénmeyàng de?	Cuộc sống thường ngày của bạn thế nào?	lesson	buzz
+L3-0605	容易	róngyì	dễ	执行起来不容易吧？	Zhíxíng qǐlái bù róngyì ba?	Thi hành chắc không dễ nhỉ?	lesson	buzz
+L3-0606	如何	rúhé	như thế nào	那你说，我应该如何学习？	Nà nǐ shuō, wǒ yīnggāi rúhé xuéxí?	Vậy bạn nói xem, mình nên học thế nào?	lesson	buzz
+L3-0607	散步	sànbù	đi dạo	你牵着它去散步吧。	Nǐ qiān zhe tā qù sànbù ba.	Bạn dắt nó đi dạo đi.	lesson	buzz
+L3-0608	沙发	shāfā	ghế sofa	沙发上放着一条被子。	Shāfā shàng fàng zhe yì tiáo bèizi.	Trên ghế sofa để một cái chăn.	lesson	buzz
+L3-0609	沙子	shāzi	cát	河边有很多沙子吧？	Hé biān yǒu hěn duō shāzi ba?	Bờ sông có nhiều cát nhỉ?	lesson	buzz
+L3-0610	伤	shāng	thương; làm tổn thương	伤口每天都要消毒。	Shāng kǒu měi tiān dōu yào xiāodú.	Vết thương ngày nào cũng phải sát trùng.	lesson	buzz
+L3-0611	伤心	shāngxīn	đau lòng	我跟男朋友吵架了，很伤心。	Wǒ gēn nánpéngyou chǎojià le, hěn shāngxīn.	Mình cãi nhau với bạn trai, buồn lắm.	lesson	buzz
+L3-0612	商品	shāngpǐn	hàng hóa	这个超市有各种商品。	Zhè gè chāoshì yǒu gèzhǒng shāngpǐn.	Siêu thị này có đủ loại hàng hoá.	lesson	buzz
+L3-0613	商业	shāngyè	thương mại	您的公司在商业界很有名。	Nín de gōngsī zài shāngyè jiè hěn yǒumíng.	Công ty của ông rất nổi tiếng trong giới kinh doanh.	lesson	buzz
+L3-0614	上来	shànglái	lên đây	好……我上来了！	Hǎo…… Wǒ shànglái le!	Được… mình lên rồi!	lesson	buzz
+L3-0615	上面	shàngmiàn	phía trên	请把书放到桌子上面。	Qǐng bǎ shū fàngdào zhuōzi shàngmiàn.	Hãy đặt sách lên trên bàn.	lesson	buzz
+L3-0616	上去	shàngqù	lên đó	我累极了，走不上去了。	Wǒ lèi jíle, zǒu bu shàngqù le.	Mình mệt cực, không đi lên nổi nữa.	lesson	buzz
+L3-0617	上升	shàngshēng	tăng lên	也在上升。	Yě zài shàngshēng.	Cũng đang tăng.	lesson	buzz
+L3-0618	上衣	shàngyī	áo	这件上衣是羊毛的。	Zhè jiàn shàngyī shì yáng máo de.	Chiếc áo này bằng len cừu.	lesson	buzz
+L3-0619	设备	shèbèi	thiết bị	工厂的设备怎么样？	Gōngchǎng de shèbèi zěnmeyàng?	Thiết bị nhà máy thế nào?	lesson	buzz
+L3-0620	设计	shèjì	thiết kế	新房屋的设计怎么样？	Xīn fángwū de shèjì zěnmeyàng?	Thiết kế căn nhà mới thế nào?	lesson	buzz
+L3-0621	设立	shèlì	thành lập	设立了。	Shèlì le.	Có rồi.	lesson	buzz
+L3-0622	社会	shèhuì	xã hội	法制社会，大家都要守法。	Fǎzhì shèhuì, dàjiā dōu yào shǒu fǎ.	Xã hội pháp chế, mọi người đều phải giữ luật.	lesson	buzz
+L3-0623	身份证	shēnfènzhèng	chứng minh thư, căn cước	好的。身份证也要吗？	Hǎo de. Shēnfènzhèng yě yào ma?	Vâng. Có cần chứng minh thư không?	lesson	buzz
+L3-0624	深	shēn	sâu; đậm	这条河很深，不能游泳。	Zhè tiáo hé hěn shēn, bù néng yóuyǒng.	Con sông này rất sâu, không được bơi.	lesson	buzz
+L3-0625	深刻	shēnkè	sâu sắc	你的话给我留下了深刻的印象。	Nǐ de huà gěi wǒ liúxià le shēnkè de yìnxiàng.	Lời bạn để lại cho mình ấn tượng sâu sắc.	lesson	buzz
+L3-0626	深入	shēnrù	đi sâu	我们要深入地了解学生的需要。	Wǒmen yào shēnrù de liǎojiě xuéshēng de xūyào.	Chúng ta nên hiểu rõ nhu cầu của học sinh.	hsk3-02985	buzz
+L3-0627	升	shēng	lên, tăng; lít	我妹妹今年升初中了。	Wǒ mèimei jīnnián shēng chūzhōng le.	Em gái mình năm nay lên cấp hai rồi.	lesson	buzz
+L3-0628	生	shēng	sống, chưa chín; lạ (生词)	这块肉还是生的。	Zhèkuài ròu háishì shēng de.	Miếng thịt này vẫn còn sống.	original	buzz
+L3-0629	生产	shēngchǎn	sản xuất	你们厂生产什么？	Nǐmen chǎng shēngchǎn shénme?	Xưởng các anh sản xuất gì?	lesson	buzz
+L3-0630	生存	shēngcún	sinh tồn	没有阳光，花和草都不能生存。	Méiyǒu yángguāng, huā hé cǎo dōu bù néng shēngcún.	Không có ánh nắng, hoa và cỏ đều không sống được.	lesson	buzz
+L3-0631	生动	shēngdòng	sinh động	老师说我的作文描写得不够生动。	Lǎoshī shuō wǒ de zuòwén miáoxiě de búgòu shēngdòng.	Cô bảo bài văn của mình miêu tả chưa đủ sinh động.	lesson	buzz
+L3-0632	生命	shēngmìng	sinh mệnh	生命真的很重要。	Shēngmìng zhēnde hěn zhòngyào.	Sự sống thật quan trọng.	lesson	buzz
+L3-0633	生意	shēngyi	buôn bán, làm ăn	做生意总要付出代价。	Zuò shēngyi zǒng yào fùchū dàijià.	Làm ăn bao giờ cũng phải trả giá.	lesson	buzz
+L3-0634	生长	shēngzhǎng	sinh trưởng	学语言就像树的生长，要慢慢来。	Xué yǔyán jiù xiàng shù de shēngzhǎng, yào mànmàn lái.	Học ngôn ngữ giống như cây lớn lên, phải từ từ.	lesson	buzz
+L3-0635	声明	shēngmíng	tuyên bố	公司发表声明，说这件事跟它无关。	Gōngsī fābiǎo shēngmíng, shuō zhè jiàn shì gēn tā wúguān.	Công ty đã đưa ra một tuyên bố nói rằng vấn đề này không liên quan gì đến nó.	hsk3-09022	buzz
+L3-0636	胜	shèng	thắng	越南队这个月三胜一负。	Yuènán duì zhè gè yuè sān shèng yí fù.	Đội Việt Nam tháng này ba thắng một thua.	lesson	buzz
+L3-0637	胜利	shènglì	thắng lợi	希望他们能夺取胜利！	Xīwàng tāmen néng duóqǔ shènglì!	Mong họ giành được chiến thắng!	lesson	buzz
+L3-0638	失去	shīqù	mất đi	我只是怕你太忙，失去好机会。	Wǒ zhǐshì pà nǐ tài máng, shīqù hǎo jīhuì.	Mẹ chỉ sợ con bận quá, lỡ mất cơ hội tốt.	lesson	buzz
+L3-0639	石头	shítou	đá	地上还有几颗红色的小石头。	Dìshang háiyǒu jǐ kē hóngsè de xiǎo shítou.	Dưới đất còn có mấy viên đá nhỏ màu đỏ.	lesson	buzz
+L3-0640	石油	shíyóu	dầu mỏ	这个国家的石油很多。	Zhège guójiā de shíyóu hěn duō.	Đất nước này có rất nhiều dầu.	hsk3-04782	buzz
+L3-0641	时	shí	giờ, lúc	此时他已经到家了。	Cǐ shí tā yǐjīng dào jiā le.	Lúc này anh ấy đã về đến nhà rồi.	lesson	buzz
+L3-0642	时代	shídài	thời đại	这是一个新的时代。	Zhè shì yí gè xīn de shídài.	Đây là một thời đại mới.	lesson	buzz
+L3-0643	时刻	shíkè	thời khắc; luôn luôn	希望你时刻记住这个计划。	Xīwàng nǐ shíkè jìzhu zhè gè jìhuà.	Mong bạn luôn ghi nhớ kế hoạch này.	lesson	buzz
+L3-0644	实际上	shíjìshàng	thực tế là	实际上他很会做饭。	Shíjìshàng tā hěn huì zuòfàn.	Thật ra, ông ấy là một đầu bếp rất giỏi.	hsk3-01661	buzz
+L3-0645	实力	shílì	thực lực	有实力、有才能的人，我们都欢迎。	Yǒu shílì, yǒu cáinéng de rén, wǒmen dōu huānyíng.	Người có thực lực, có tài năng chúng tôi đều hoan nghênh.	lesson	buzz
+L3-0646	实行	shíxíng	thực hiện	这个学校实行新的学习方法。	Zhège xuéxiào shíxíng xīn de xuéxí fāngfǎ.	Trường này đã áp dụng một cách học mới.	hsk3-03021	buzz
+L3-0647	实验	shíyàn	thí nghiệm	实验证明，这个药很有效。	Shíyàn zhèngmíng, zhè gè yào hěn yǒuxiào.	Thí nghiệm chứng minh thuốc này rất hiệu quả.	lesson	buzz
+L3-0648	实验室	shíyànshì	phòng thí nghiệm	你们实验室在研究什么？	Nǐmen shíyànshì zài yánjiū shénme?	Phòng thí nghiệm các bạn đang nghiên cứu gì?	lesson	buzz
+L3-0649	食品	shípǐn	thực phẩm	我也买了很多健康食品，还有新米。	Wǒ yě mǎi le hěn duō jiànkāng shípǐn, háiyǒu xīn mǐ.	Mình cũng mua nhiều thực phẩm lành mạnh, còn có gạo mới.	lesson	buzz
+L3-0650	使	shǐ	khiến	这个消息使大家很高兴。	Zhè gè xiāoxi shǐ dàjiā hěn gāoxìng.	Tin này khiến mọi người rất vui.	lesson	buzz
+L3-0651	始终	shǐzhōng	từ đầu đến cuối, luôn	他始终没有放弃学习。	Tā shǐzhōng méiyǒu fàngqì xuéxí.	Ông không bao giờ từ bỏ việc học từ đầu đến cuối.	hsk3-03027	buzz
+L3-0652	世纪	shìjì	thế kỷ	二十一世纪以来，越南的变化真大！	Èr shí yī shìjì yǐlái, Yuènán de biànhuà zhēn dà!	Từ đầu thế kỷ 21 đến nay, Việt Nam thay đổi nhiều thật!	lesson	buzz
+L3-0653	世界	shìjiè	thế giới	我们都希望世界和平。	Wǒmen dōu xīwàng shìjiè hépíng.	Chúng ta đều mong thế giới hoà bình.	lesson	buzz
+L3-0654	世界杯	shìjièbēi	World Cup	世界杯的每一场比赛我都看。	Shìjièbēi de měi yì chǎng bǐsài wǒ dōu kàn.	Trận nào ở World Cup mình cũng xem.	lesson	buzz
+L3-0655	市场	shìchǎng	thị trường; chợ	要扩展到越南，扩大市场。	Yào kuòzhǎn dào Yuènán, kuòdà shìchǎng.	Phải mở rộng sang Việt Nam, mở rộng thị trường.	lesson	buzz
+L3-0656	事故	shìgù	sự cố, tai nạn	听说你叔叔出了事故？	Tīngshuō nǐ shūshu chū le shìgù?	Nghe nói chú bạn gặp tai nạn?	lesson	buzz
+L3-0657	事件	shìjiàn	sự kiện	以前有过类似的事件吗？	Yǐqián yǒu guo lèisì de shìjiàn ma?	Trước đây từng có sự kiện tương tự chưa?	lesson	buzz
+L3-0658	事实	shìshí	sự thật	是啊，这是事实。	Shì a, zhè shì shìshí.	Đúng vậy, đó là sự thật.	lesson	buzz
+L3-0659	事实上	shìshíshang	thực tế là	事实上，我看不懂外文。	Shìshíshang, wǒ kànbùdǒng wàiwén.	Thực ra tôi đọc không hiểu tiếng nước ngoài.	original	buzz
+L3-0660	事业	shìyè	sự nghiệp	这是你事业的开始！	Zhè shì nǐ shìyè de kāishǐ!	Đây là khởi đầu sự nghiệp của bạn!	lesson	buzz
+L3-0661	试题	shìtí	đề thi	这次的试题有点儿难。	Zhè cì de shìtí yǒudiǎnr nán.	Lần này các câu hỏi kiểm tra hơi khó.	hsk3-01672	buzz
+L3-0662	试验	shìyàn	thử nghiệm	还要再试验一年。	Hái yào zài shìyàn yì nián.	Còn phải thử nghiệm thêm một năm.	lesson	buzz
+L3-0663	适合	shìhé	phù hợp	这里的土很好，适合农业。	Zhèlǐ de tǔ hěn hǎo, shìhé nóngyè.	Đất ở đây rất tốt, thích hợp cho nông nghiệp.	lesson	buzz
+L3-0664	适应	shìyìng	thích nghi	我刚来新公司，还不太适应。	Wǒ gāng lái xīn gōngsī, hái bútài shìyìng.	Mình mới đến công ty mới, chưa quen lắm.	lesson	buzz
+L3-0665	适用	shìyòng	áp dụng được	这个方法别的店也适用吗？	Zhè gè fāngfǎ biéde diàn yě shìyòng ma?	Phương pháp này cửa hàng khác có áp dụng được không?	lesson	buzz
+L3-0666	室	shì	phòng	这是王老师的工作室。	Zhè shì Wáng lǎoshī de gōngzuò shì.	Đây là phòng làm việc của thầy Vương.	lesson	buzz
+L3-0667	收费	shōufèi	thu phí	没问题，存定期不收费。	Méi wèntí, cún dìngqī bù shōufèi.	Không vấn đề, gửi có kỳ hạn không thu phí.	lesson	buzz
+L3-0668	收看	shōukàn	xem (TV)	欢迎收看今天的节目。	Huānyíng shōukàn jīntiān de jiémù.	Chào mừng quý vị theo dõi chương trình hôm nay.	lesson	buzz
+L3-0669	收听	shōutīng	nghe (đài)	他早上收听广播。	Tā zǎoshang shōutīng guǎngbō.	Anh ấy nghe radio vào buổi sáng.	hsk3-01680	buzz
+L3-0670	收音机	shōuyīnjī	đài radio	爷爷每天早上都听收音机。	Yéye měi tiān zǎoshang dōu tīng shōuyīnjī.	Ông ngoại nghe radio mỗi sáng.	hsk3-09126	buzz
+L3-0671	手续	shǒuxù	thủ tục	请到三号窗口办手续。	Qǐng dào sān hào chuāngkǒu bàn shǒuxù.	Xin đến quầy số ba làm thủ tục.	lesson	buzz
+L3-0672	手指	shǒuzhǐ	ngón tay	那你的手指怎么了？	Nà nǐ de shǒuzhǐ zěnme le?	Thế ngón tay bạn bị sao?	lesson	buzz
+L3-0673	首都	shǒudū	thủ đô	越南的首都是河内吧？	Yuènán de shǒudū shì Hénèi ba?	Thủ đô Việt Nam là Hà Nội nhỉ?	lesson	buzz
+L3-0674	首先	shǒuxiān	trước tiên	首先要把作业写完。	Shǒuxiān yào bǎ zuòyè xiě wán.	Trước hết, hãy hoàn thành bài tập về nhà.	hsk3-01683	buzz
+L3-0675	受	shòu	chịu, nhận	他是不是受了什么刺激？	Tā shìbúshì shòu le shénme cìjī?	Có phải anh ấy bị cú sốc gì không?	lesson	buzz
+L3-0676	受伤	shòushāng	bị thương	政府会救助受伤的人。	Zhèngfǔ huì jiùzhù shòushāng de rén.	Chính phủ sẽ cứu trợ người bị thương.	lesson	buzz
+L3-0677	书架	shūjià	giá sách	沙发和书架是新的，别的是房东的。	Shāfā hé shūjià shì xīn de, biéde shì fángdōng de.	Sofa và giá sách là mới, còn lại là của chủ nhà.	lesson	buzz
+L3-0678	输	shū	thua; nhập	他们输给了中国队。	Tāmen shū gěi le Zhōngguó duì.	Họ thua đội Trung Quốc.	lesson	buzz
+L3-0679	输入	shūrù	nhập (dữ liệu)	然后把表格里的数字输入电脑。	Ránhòu bǎ biǎogé lǐ de shùzì shūrù diànnǎo.	Sau đó nhập các con số trong bảng vào máy tính.	lesson	buzz
+L3-0680	熟人	shúrén	người quen	那个人很像我的一个熟人。	Nà gè rén hěn xiàng wǒ de yí gè shúrén.	Người kia rất giống một người quen của mình.	lesson	buzz
+L3-0681	属	shǔ	thuộc; cầm tinh (tuổi)	我属马，我妈妈属龙。	Wǒ shǔ mǎ, wǒ māma shǔ lóng.	Mình tuổi Ngọ, mẹ mình tuổi Thìn.	lesson	buzz
+L3-0682	属于	shǔyú	thuộc về	这个房间属于学校。	Zhè gè fángjiān shǔyú xuéxiào.	Phòng này thuộc về nhà trường.	lesson	buzz
+L3-0683	束	shù	bó (hoa)	我买了一双鞋和一束花。	Wǒ mǎi le yì shuāng xié hé yí shù huā.	Mình mua một đôi giày và một bó hoa.	lesson	buzz
+L3-0684	数量	shùliàng	số lượng	学校的图书数量很多。	Xuéxiào de túshū shùliàng hěn duō.	Trường có một số lượng lớn sách.	hsk3-01693	buzz
+L3-0685	双	shuāng	đôi	我买了一双鞋和一束花。	Wǒ mǎi le yì shuāng xié hé yí shù huā.	Mình mua một đôi giày và một bó hoa.	lesson	buzz
+L3-0686	双方	shuāngfāng	hai bên	双方达成了协议。	Shuāngfāng dáchéng le xiéyì.	Hai bên đã đạt được thoả thuận.	lesson	buzz
+L3-0687	思想	sīxiǎng	tư tưởng	这本书的思想很深刻。	Zhè běn shū de sīxiǎng hěn shēnkè.	Những ý tưởng trong cuốn sách này rất sâu sắc.	hsk3-03080	buzz
+L3-0688	死	sǐ	chết	你家的花怎么死了？	Nǐ jiā de huā zěnme sǐ le?	Hoa nhà bạn sao chết rồi?	lesson	buzz
+L3-0689	速度	sùdù	tốc độ	你的速度是怎么提高的？	Nǐ de sùdù shì zěnme tígāo de?	Bạn nâng tốc độ lên thế nào?	lesson	buzz
+L3-0690	随	suí	theo	去不去随你。	Qù bu qù suí nǐ.	Đi hay không tuỳ bạn.	lesson	buzz
+L3-0691	所	suǒ	(trợ từ 所); cái (trường, bệnh viện)	这是一所小学。	Zhè shì yì suǒ xiǎoxué.	Đây là một trường tiểu học.	original	buzz
+L3-0692	所长	suǒzhǎng	viện trưởng, sở trưởng	所长正在开会。	Suǒzhǎng zhèngzài kāihuì.	Viện trưởng đang họp.	original	buzz
+L3-0693	台	tái	cái (máy); sân khấu	这台机器操作很简单。	Zhè tái jīqì cāozuò hěn jiǎndān.	Máy này thao tác rất đơn giản.	lesson	buzz
+L3-0694	谈	tán	nói chuyện, bàn	有问题最好面对面谈。	Yǒu wèntí zuìhǎo miànduìmiàn tán.	Có vấn đề tốt nhất nói chuyện trực tiếp.	lesson	buzz
+L3-0695	谈话	tánhuà	nói chuyện	他们正在谈话，别打扰他们。	Tāmen zhèngzài tánhuà, bié dǎrǎo tāmen.	Họ đang nói chuyện, đừng làm phiền họ.	hsk3-03104	buzz
+L3-0696	谈判	tánpàn	đàm phán	会议的话题是跟中国公司的谈判。	Huìyì de huàtí shì gēn Zhōngguó gōngsī de tánpàn.	Chủ đề là cuộc đàm phán với công ty Trung Quốc.	lesson	buzz
+L3-0697	汤	tāng	canh, súp	汤很香，肉也很多。	Tāng hěn xiāng, ròu yě hěn duō.	Nước dùng rất thơm, thịt cũng nhiều.	lesson	buzz
+L3-0698	糖	táng	đường; kẹo	这种水果含有很多糖。	Zhè zhǒng shuǐguǒ hányǒu hěn duō táng.	Loại quả này chứa nhiều đường.	lesson	buzz
+L3-0699	特色	tèsè	đặc sắc, nét riêng	这家餐厅有什么特色菜？	Zhè jiā cāntīng yǒu shénme tèsè cài?	Nhà hàng này có món đặc sắc gì?	lesson	buzz
+L3-0700	提前	tíqián	trước thời hạn, sớm hơn	明天请提前十分钟到。	Míngtiān qǐng tíqián shí fēnzhōng dào.	Mai xin đến sớm mười phút.	lesson	buzz
+L3-0701	提问	tíwèn	đặt câu hỏi	当然可以。你提问吧。	Dāngrán kěyǐ. Nǐ tíwèn ba.	Đương nhiên được. Em hỏi đi.	lesson	buzz
+L3-0702	题目	tímù	đề bài, đầu đề	这个题目简直太难了！	Zhè gè tímù jiǎnzhí tài nán le!	Đề này đúng là khó quá trời!	lesson	buzz
+L3-0703	体会	tǐhuì	cảm nhận, thấm thía	我体会到，努力就会有结果。	Wǒ tǐhuì dào, nǔlì jiù huì yǒu jiéguǒ.	Mình thấm thía rằng cố gắng thì sẽ có kết quả.	lesson	buzz
+L3-0704	体现	tǐxiàn	thể hiện	这幅画体现了作者的想法。	Zhè fú huà tǐxiànle zuòzhě de xiǎngfǎ.	Bức tranh này thể hiện ý tưởng của nghệ sĩ.	hsk3-03121	buzz
+L3-0705	体验	tǐyàn	trải nghiệm	我还体验了北京人的生活。	Wǒ hái tǐyàn le Běijīng rén de shēnghuó.	Mình còn trải nghiệm cuộc sống của người Bắc Kinh.	lesson	buzz
+L3-0706	天空	tiānkōng	bầu trời	天空好像无限大。	Tiānkōng hǎoxiàng wúxiàn dà.	Bầu trời như rộng vô hạn.	lesson	buzz
+L3-0707	甜	tián	ngọt	这个好吃，酸酸甜甜的。	Zhè gè hǎochī, suān suān tián tián de.	Món này ngon, chua chua ngọt ngọt.	lesson	buzz
+L3-0708	调	tiáo	điều chỉnh	电视的声音调低一点儿。	Diànshì de shēngyīn tiáo dī yìdiǎnr.	Giảm âm thanh TV xuống một chút.	hsk3-03130	buzz
+L3-0709	调整	tiáozhěng	điều chỉnh	工作压力太大，要学会调整。	Gōngzuò yālì tài dà, yào xué huì tiáozhěng.	Áp lực công việc quá lớn, phải biết điều chỉnh.	lesson	buzz
+L3-0710	跳	tiào	nhảy	你突然出来，吓了我一跳！	Nǐ tūrán chūlái, xià le wǒ yí tiào!	Bạn đột nhiên xuất hiện, làm mình giật cả mình!	lesson	buzz
+L3-0711	跳高	tiàogāo	nhảy cao	你在学校参加过跳高、跳远吗？	Nǐ zài xuéxiào cānjiā guo tiàogāo, tiàoyuǎn ma?	Ở trường bạn từng thi nhảy cao, nhảy xa chưa?	lesson	buzz
+L3-0712	跳舞	tiàowǔ	nhảy múa	她一边唱歌一边跳舞。	Tā yìbiān chànggē yìbiān tiàowǔ.	Cô ấy vừa hát vừa nhảy.	lesson	buzz
+L3-0713	跳远	tiàoyuǎn	nhảy xa	你在学校参加过跳高、跳远吗？	Nǐ zài xuéxiào cānjiā guo tiàogāo, tiàoyuǎn ma?	Ở trường bạn từng thi nhảy cao, nhảy xa chưa?	lesson	buzz
+L3-0714	铁	tiě	sắt	这个门是铁的。	Zhè gè mén shì tiě de.	Cánh cửa này bằng sắt.	lesson	buzz
+L3-0715	铁路	tiělù	đường sắt	这条新铁路什么时候建成？	Zhè tiáo xīn tiělù shénme shíhou jiànchéng?	Tuyến đường sắt mới này khi nào xây xong?	lesson	buzz
+L3-0716	听力	tīnglì	nghe hiểu	听力我反复听录音。	Tīnglì wǒ fǎnfù tīng lùyīn.	Phần nghe mình nghe đi nghe lại ghi âm.	lesson	buzz
+L3-0717	听众	tīngzhòng	thính giả	我们要兼顾原意和听众的理解。	Wǒmen yào jiāngù yuányì hé tīngzhòng de lǐjiě.	Mình cần chú ý cả ý gốc lẫn cách người nghe hiểu.	lesson	buzz
+L3-0718	停止	tíngzhǐ	ngừng	请大家停止说话。	Qǐng dàjiā tíngzhǐ shuōhuà.	Mọi người, đừng nói nữa.	hsk3-01742	buzz
+L3-0719	通常	tōngcháng	thông thường	我通常晚上十一点睡觉。	Wǒ tōngcháng wǎnshang shí yī diǎn shuìjiào.	Mình thường ngủ lúc mười một giờ tối.	lesson	buzz
+L3-0720	通信	tōngxìn	liên lạc	现在大家都用邮件通信，很方便。	Xiànzài dàjiā dōu yòng yóujiàn tōngxìn, hěn fāngbiàn.	Bây giờ mọi người đều liên lạc bằng email, rất tiện.	lesson	buzz
+L3-0721	同意	tóngyì	đồng ý	我同意你的看法。	Wǒ tóngyì nǐ de kànfǎ.	Tôi đồng ý với quan điểm của bạn.	lesson	buzz
+L3-0722	痛	tòng	đau	大夫，我头很痛，好像感冒了。	Dàifu, wǒ tóu hěn tòng, hǎoxiàng gǎnmào le.	Bác sĩ, đầu em rất đau, hình như bị cảm.	lesson	buzz
+L3-0723	痛苦	tòngkǔ	đau khổ	吃一点儿药可以减轻痛苦。	Chī yìdiǎnr yào kěyǐ jiǎnqīng tòngkǔ.	Uống chút thuốc có thể đỡ đau.	lesson	buzz
+L3-0724	头	tóu	đầu tiên (头一次)	这是我头一次去中国。	Zhè shì wǒ tóu yí cì qù Zhōngguó.	Đây là lần đầu mình đến Trung Quốc.	lesson	buzz
+L3-0725	头脑	tóunǎo	đầu óc	不过没关系，头脑没受伤就行！	Búguò méiguānxi, tóunǎo méi shòushāng jiù xíng!	Nhưng không sao, đầu óc không bị thương là được!	lesson	buzz
+L3-0726	突出	tūchū	nổi bật	他在班里表现突出。	Tā zài bān lǐ biǎoxiàn tūchū.	Anh ấy nổi bật trong lớp.	hsk3-03150	buzz
+L3-0727	突然	tūrán	đột nhiên	你突然出来，吓了我一跳！	Nǐ tūrán chūlái, xià le wǒ yí tiào!	Bạn đột nhiên xuất hiện, làm mình giật cả mình!	lesson	buzz
+L3-0728	图	tú	hình, bản đồ	他把这张图画成了彩色的。	Tā bǎ zhè zhāng tú huà chéng le cǎisè de.	Anh ấy vẽ bức hình này thành tranh màu.	lesson	buzz
+L3-0729	图画	túhuà	tranh vẽ	墙上画着一幅美丽的图画。	Qiáng shang huàzhe yì fú měilì de túhuà.	Một bức tranh đẹp được vẽ trên tường.	hsk3-03151	buzz
+L3-0730	土	tǔ	đất	以前是土路，还有马车。	Yǐqián shì tǔ lù, háiyǒu mǎchē.	Trước là đường đất, còn có xe ngựa.	lesson	buzz
+L3-0731	团	tuán	đoàn, nhóm	我们是一个旅游团。	Wǒmen shì yí gè lǚyóu tuán.	Chúng tôi là một đoàn du lịch.	lesson	buzz
+L3-0732	团结	tuánjié	đoàn kết	大家团结起来，问题就好解决了。	Dàjiā tuánjié qǐlái, wèntí jiù hǎo jiějuéle.	Nếu mọi người đoàn kết, vấn đề sẽ dễ giải quyết.	hsk3-04936	buzz
+L3-0733	团体	tuántǐ	tập thể, đoàn thể	我们这个团体一定会合作得很好。	Wǒmen zhè gè tuántǐ yídìng huì hézuò de hěn hǎo.	Tập thể chúng ta nhất định sẽ hợp tác rất tốt.	lesson	buzz
+L3-0734	推动	tuīdòng	thúc đẩy	旅游推动了经济吗？	Lǚyóu tuīdòng le jīngjì ma?	Du lịch có thúc đẩy kinh tế không?	lesson	buzz
+L3-0735	推广	tuīguǎng	mở rộng, quảng bá	你们是怎么推广的？	Nǐmen shì zěnme tuīguǎng de?	Các ông quảng bá thế nào?	lesson	buzz
+L3-0736	推进	tuījìn	đẩy mạnh	下一步要继续推进这个计划。	Xià yí bù yào jìxù tuījìn zhè gè jìhuà.	Bước tiếp theo sẽ tiếp tục đẩy mạnh kế hoạch này.	lesson	buzz
+L3-0737	推开	tuīkāi	đẩy ra	他推开门走了进来。	Tā tuīkāi mén zǒu le jìnlái.	Anh ấy đẩy cửa bước vào.	lesson	buzz
+L3-0738	退	tuì	lùi; trả lại	不满意的话可以退。	Bù mǎnyì dehuà kěyǐ tuì.	Không hài lòng thì có thể trả.	lesson	buzz
+L3-0739	退出	tuìchū	rút khỏi	受伤以后，他退出了比赛。	Shòushāng yǐhòu, tā tuìchūle bǐsài.	Sau khi bị chấn thương, anh đã rút lui khỏi cuộc thi.	hsk3-03163	buzz
+L3-0740	退休	tuìxiū	nghỉ hưu	王老师明年就要退休了。	Wáng lǎoshī míngnián jiùyào tuìxiū le.	Thầy Vương sang năm sẽ nghỉ hưu rồi.	lesson	buzz
+L3-0741	外交	wàijiāo	ngoại giao	他在大学学习外交。	Tā zài dàxué xuéxí wàijiāo.	Anh học ngành ngoại giao tại trường đại học.	hsk3-04952	buzz
+L3-0742	外面	wàimiàn	bên ngoài	你听，外面什么响声？	Nǐ tīng, wàimiàn shénme xiǎngshēng?	Bạn nghe xem, bên ngoài có tiếng động gì?	lesson	buzz
+L3-0743	外文	wàiwén	ngoại ngữ	事实上，我看不懂外文。	Shìshíshàng, wǒ kànbùdǒng wàiwén.	Thực ra tôi đọc không hiểu tiếng nước ngoài.	original	buzz
+L3-0744	完美	wánměi	hoàn hảo	小王说想要一个完美的日子。	Xiǎo Wáng shuō xiǎng yào yí gè wánměi de rìzi.	Tiểu Vương nói muốn có một ngày hoàn hảo.	lesson	buzz
+L3-0745	完善	wánshàn	hoàn thiện	他们不断创新，技术越来越完善。	Tāmen búduàn chuàngxīn, jìshù yuèláiyuè wánshàn.	Họ không ngừng đổi mới, công nghệ ngày càng hoàn thiện.	lesson	buzz
+L3-0746	完整	wánzhěng	hoàn chỉnh	这个故事不完整。	Zhè gè gùshi bù wánzhěng.	Câu chuyện này không hoàn chỉnh.	lesson	buzz
+L3-0747	玩具	wánjù	đồ chơi	这个玩具是什么形状的？	Zhè gè wánjù shì shénme xíngzhuàng de?	Đồ chơi này hình gì?	lesson	buzz
+L3-0748	往往	wǎngwǎng	thường thường	周末我往往整天在家，整理屋子。	Zhōumò wǒ wǎngwǎng zhěngtiān zàijiā, zhěnglǐ wūzi.	Cuối tuần mình thường ở nhà cả ngày, dọn dẹp phòng.	lesson	buzz
+L3-0749	危害	wēihài	gây hại	这样会危害大家的健康。	Zhèyàng huì wēihài dàjiā de jiànkāng.	Như vậy sẽ gây hại cho sức khoẻ mọi người.	lesson	buzz
+L3-0750	危险	wēixiǎn	nguy hiểm	太危险了！谁救了他？	Tài wēixiǎn le! Shéi jiù le tā?	Nguy hiểm quá! Ai cứu anh ấy?	lesson	buzz
+L3-0751	为	wéi	làm, là (成为, 以…为)	我们选他为班长。	Wǒmen xuǎn tā wéi bānzhǎng.	Chúng tôi bầu anh ấy làm lớp trưởng.	lesson	buzz
+L3-0752	为	wéi	bị, được (trong kết cấu 为…所…)	这个村子四面为山所围。	Zhège cūnzi sìmiàn wéi shān suǒ wéi.	Ngôi làng này được núi bao quanh bốn phía.	original	buzz
+L3-0753	围	wéi	vây quanh	孩子们围着老师听故事。	Háizimen wéizhe lǎoshī tīng gùshi.	Lũ trẻ tụ tập xung quanh giáo viên để nghe một câu chuyện.	hsk3-03186	buzz
+L3-0754	伟大	wěidà	vĩ đại	和平才是最伟大的。	Hépíng cái shì zuì wěidà de.	Hoà bình mới là điều vĩ đại nhất.	lesson	buzz
+L3-0755	卫生	wèishēng	vệ sinh	吃一点儿药，多喝水，注意卫生。	Chī yìdiǎnr yào, duō hē shuǐ, zhùyì wèishēng.	Uống một ít thuốc, uống nhiều nước, chú ý vệ sinh.	lesson	buzz
+L3-0756	卫生间	wèishēngjiān	nhà vệ sinh	新房子有两个屋子和一个卫生间。	Xīn fángzi yǒu liǎng gè wūzi hé yí gè wèishēngjiān.	Nhà mới có hai phòng và một nhà vệ sinh.	lesson	buzz
+L3-0757	为了	wèile	để, vì	他们为了房子打官司。	Tāmen wèile fángzi dǎguānsi.	Họ kiện nhau vì căn nhà.	lesson	buzz
+L3-0758	温暖	wēnnuǎn	ấm áp	春天的阳光让人感到温暖。	Chūntiān de yángguāng ràng rén gǎndào wēnnuǎn.	Ánh nắng mùa xuân làm cho mọi người cảm thấy ấm áp.	hsk3-03199	buzz
+L3-0759	文化	wénhuà	văn hóa	两国文化有很多关联。	Liǎng guó wénhuà yǒu hěn duō guānlián.	Văn hoá hai nước có nhiều liên hệ.	lesson	buzz
+L3-0760	文件	wénjiàn	văn bản, tài liệu	旧的文件要保留吗？	Jiù de wénjiàn yào bǎoliú ma?	Tài liệu cũ có cần giữ lại không ạ?	lesson	buzz
+L3-0761	文明	wénmíng	văn minh	中华民族的文明有五千多年。	Zhōnghuá mínzú de wénmíng yǒu wǔ qiān duō nián.	Nền văn minh của dân tộc Trung Hoa hơn năm nghìn năm.	lesson	buzz
+L3-0762	文学	wénxué	văn học	我很喜欢中国古代的文学。	Wǒ hěn xǐhuan Zhōngguó gǔdài de wénxué.	Em rất thích văn học cổ đại Trung Quốc.	lesson	buzz
+L3-0763	文章	wénzhāng	bài văn, bài viết	他在报上发表了一篇文章。	Tā zài bào shàng fābiǎo le yì piān wénzhāng.	Anh ấy đăng một bài viết trên báo.	lesson	buzz
+L3-0764	文字	wénzì	chữ viết	文字很美！	Wénzì hěn měi!	Câu chữ rất đẹp!	lesson	buzz
+L3-0765	握手	wòshǒu	bắt tay	来，我们握手！	Lái, wǒmen wòshǒu!	Nào, bắt tay nào.	lesson	buzz
+L3-0766	屋子	wūzi	căn phòng	我的屋子总是很乱。	Wǒ de wūzi zǒngshì hěn luàn.	Phòng mình lúc nào cũng bừa.	lesson	buzz
+L3-0767	武器	wǔqì	vũ khí	博物馆里放着古代的武器。	Bówùguǎn lǐ fàngzhe gǔdài de wǔqì.	Vũ khí cổ đại được trưng bày trong bảo tàng.	hsk3-04998	buzz
+L3-0768	武术	wǔshù	võ thuật	武术很难吧？我只会跑步。	Wǔshù hěn nán ba? Wǒ zhǐ huì pǎobù.	Võ thuật khó lắm nhỉ? Mình chỉ biết chạy bộ.	lesson	buzz
+L3-0769	舞台	wǔtái	sân khấu	导演也很有名，听说舞台特别漂亮。	Dǎoyǎn yě hěn yǒumíng, tīngshuō wǔtái tèbié piàoliang.	Đạo diễn cũng rất nổi tiếng, nghe nói sân khấu đặc biệt đẹp.	lesson	buzz
+L3-0770	西部	xībù	phía tây, miền Tây	城市的西部有很多工厂。	Chéngshì de xībù yǒu hěn duō gōngchǎng.	Có rất nhiều nhà máy ở phía tây của thành phố.	hsk3-01787	buzz
+L3-0771	希望	xīwàng	hy vọng	希望他快一点儿恢复。	Xīwàng tā kuài yìdiǎnr huīfù.	Mong chú mau hồi phục.	lesson	buzz
+L3-0772	系	xì	khoa (đại học)	她在中文系读书。	Tā zài Zhōngwén xì dúshū.	Cô ấy học ở khoa tiếng Trung.	original	buzz
+L3-0773	下来	xiàlái	xuống đây	你是怎么坚持下来的？	Nǐ shì zěnme jiānchí xiàlái de?	Làm sao bạn kiên trì được vậy?	lesson	buzz
+L3-0774	下面	xiàmiàn	phía dưới	上面没有。下面呢？	Shàngmiàn méiyǒu. Xiàmiàn ne?	Trên không có. Dưới thì sao?	lesson	buzz
+L3-0775	下去	xiàqù	xuống; tiếp tục	我们一起继续学下去吧！	Wǒmen yìqǐ jìxù xué xiàqù ba!	Bọn mình cùng tiếp tục học nhé!	lesson	buzz
+L3-0776	先进	xiānjìn	tiên tiến	这个工厂的设备很先进。	Zhège gōngchǎng de shèbèi hěn xiānjìn.	Các thiết bị trong nhà máy này là rất tiên tiến.	hsk3-03232	buzz
+L3-0777	显得	xiǎnde	trông có vẻ	所以你今天显得这么开心！	Suǒyǐ nǐ jīntiān xiǎnde zhème kāixīn!	Thảo nào hôm nay bạn trông vui thế!	lesson	buzz
+L3-0778	显然	xiǎnrán	rõ ràng	显然他起得很晚。	Xiǎnrán tā qǐ de hěn wǎn.	Rõ ràng cậu ấy dậy muộn.	lesson	buzz
+L3-0779	显示	xiǎnshì	hiển thị	屏幕上显示着明天的天气。	Píngmù shang xiǎnshìzhe míngtiān de tiānqì.	Thời tiết ngày mai sẽ được hiển thị trên màn hình.	hsk3-03236	buzz
+L3-0780	现场	xiànchǎng	hiện trường	现场有一万多个观众。	Xiànchǎng yǒu yí wàn duō gè guānzhòng.	Tại chỗ có hơn một vạn khán giả.	lesson	buzz
+L3-0781	现代	xiàndài	hiện đại	这个城市越来越现代化了。	Zhè gè chéngshì yuèláiyuè xiàndài huà le.	Thành phố này ngày càng hiện đại.	lesson	buzz
+L3-0782	现金	xiànjīn	tiền mặt	好的。您带了现金吗？	Hǎo de. Nín dài le xiànjīn ma?	Vâng. Anh có mang tiền mặt không?	lesson	buzz
+L3-0783	现实	xiànshí	hiện thực	不过电影跟现实不一样。	Búguò diànyǐng gēn xiànshí bù yíyàng.	Nhưng phim khác với hiện thực.	lesson	buzz
+L3-0784	现象	xiànxiàng	hiện tượng	这个现象是怎么产生的？	Zhè gè xiànxiàng shì zěnme chǎnshēng de?	Hiện tượng này nảy sinh thế nào?	lesson	buzz
+L3-0785	线	xiàn	sợi, dây; tuyến	座位多，光线也很充足。	Zuòwèi duō, guāng xiàn yě hěn chōngzú.	Chỗ ngồi nhiều, ánh sáng cũng đầy đủ.	lesson	buzz
+L3-0786	相比	xiāngbǐ	so với	跟去年相比，今年冷多了。	Gēn qùnián xiāngbǐ, jīnnián lěng duō le.	So với năm ngoái, năm nay lạnh hơn nhiều.	lesson	buzz
+L3-0787	相当	xiāngdāng	khá, tương đương	真的？听起来相当类似！	Zhēnde? Tīng qǐlái xiāngdāng lèisì!	Thật à? Nghe khá giống đấy!	lesson	buzz
+L3-0788	相关	xiāngguān	liên quan	我们可以把它应用到所有相关的店。	Wǒmen kěyǐ bǎ tā yìngyòng dào suǒyǒu xiāngguān de diàn.	Chúng ta có thể ứng dụng nó cho tất cả các cửa hàng liên quan.	lesson	buzz
+L3-0789	相互	xiānghù	lẫn nhau	我们要相互帮助。	Wǒmen yào xiānghù bāngzhù.	Chúng ta phải giúp đỡ lẫn nhau.	lesson	buzz
+L3-0790	相似	xiāngsì	tương tự	越南话和汉语有很多相似的地方。	Yuènán huà hé Hànyǔ yǒu hěn duō xiāngsì de dìfang.	Tiếng Việt và tiếng Trung có nhiều điểm giống nhau.	lesson	buzz
+L3-0791	香	xiāng	thơm	汤很香，肉也很多。	Tāng hěn xiāng, ròu yě hěn duō.	Nước dùng rất thơm, thịt cũng nhiều.	lesson	buzz
+L3-0792	香蕉	xiāngjiāo	chuối	早上只吃一个苹果和一个香蕉。	Zǎoshang zhǐ chī yí gè píngguǒ hé yí gè xiāngjiāo.	Sáng chỉ ăn một quả táo và một quả chuối.	lesson	buzz
+L3-0793	消费	xiāofèi	tiêu dùng	探讨年轻人的消费习惯。	Tàntǎo niánqīng rén de xiāofèi xíguàn.	Nghiên cứu thói quen tiêu dùng của người trẻ.	lesson	buzz
+L3-0794	消失	xiāoshī	biến mất	太阳一出来，雾就慢慢消失了。	Tàiyáng yì chūlái, wù jiù mànmàn xiāoshī le.	Ngay khi mặt trời ló dạng, sương mù từ từ biến mất.	hsk3-03266	buzz
+L3-0795	消息	xiāoxi	tin tức	你听说那个消息了吗？	Nǐ tīngshuō nà gè xiāoxi le ma?	Bạn nghe tin chưa?	lesson	buzz
+L3-0796	效果	xiàoguǒ	hiệu quả	这个新药效果怎么样？	Zhè gè xīn yào xiàoguǒ zěnmeyàng?	Thuốc mới này hiệu quả thế nào?	lesson	buzz
+L3-0797	写作	xiězuò	viết văn	这是写作课的作业。	Zhè shì xiězuò kè de zuòyè.	Đây là bài tập lớp viết văn.	lesson	buzz
+L3-0798	血	xiě	máu	他的手上有一点儿血。	Tā de shǒu shàng yǒu yìdiǎnr xiě.	Có một chút máu trên tay anh ta.	hsk3-01818	buzz
+L3-0799	心	xīn	tim, lòng	你做事要用心一点儿！	Nǐ zuò shì yào yòng xīn yìdiǎnr!	Bạn làm gì cũng phải để tâm hơn chút!	lesson	buzz
+L3-0800	信	xìn	tin	我信你说的话。	Wǒ xìn nǐ shuō dehuà.	Tôi tin lời bạn nói.	original	buzz
+L3-0801	信封	xìnfēng	phong bì	信封上没有邮票。	Xìnfēng shàng méiyǒu yóupiào.	Trên phong bì không có tem.	lesson	buzz
+L3-0802	信任	xìnrèn	tin tưởng	合作的前提是互相信任。	Hézuò de qiántí shì hùxiāng xìnrèn.	Tiền đề của hợp tác là tin tưởng lẫn nhau.	lesson	buzz
+L3-0803	行李	xíngli	hành lý	您有几件行李？	Nín yǒu jǐ jiàn xíngli?	Anh có mấy kiện hành lý?	lesson	buzz
+L3-0804	形成	xíngchéng	hình thành	只有充分沟通，才能形成共识。	Zhǐyǒu chōngfèn gōutōng, cái néng xíngchéng gòngshí.	Chỉ khi trao đổi đầy đủ mới hình thành được đồng thuận.	lesson	buzz
+L3-0805	形式	xíngshì	hình thức	庆祝的形式有很多种。	Qìngzhù de xíngshì yǒu hěn duō zhǒng.	Có rất nhiều cách để ăn mừng.	hsk3-03294	buzz
+L3-0806	形象	xíngxiàng	hình tượng, hình ảnh	这家公司的形象一直很好。	Zhè jiā gōngsī de xíngxiàng yìzhí hěn hǎo.	Công ty này luôn có một hình ảnh tốt.	hsk3-03296	buzz
+L3-0807	形状	xíngzhuàng	hình dạng	这个玩具是什么形状的？	Zhè gè wánjù shì shénme xíngzhuàng de?	Đồ chơi này hình gì?	lesson	buzz
+L3-0808	幸福	xìngfú	hạnh phúc	他们在一起很幸福。	Tāmen zài yìqǐ hěn xìngfú.	Họ ở bên nhau rất hạnh phúc.	lesson	buzz
+L3-0809	幸运	xìngyùn	may mắn	是啊，他真幸运。	Shì a, tā zhēn xìngyùn.	Đúng vậy, cậu ấy thật may mắn.	lesson	buzz
+L3-0810	性	xìng	tính	你知道这件事的重要性吗？	Nǐ zhīdào zhè jiàn shì de zhòngyào xìng ma?	Bạn có biết tầm quan trọng của việc này không?	lesson	buzz
+L3-0811	性别	xìngbié	giới tính	请填写姓名和性别。	Qǐng tiánxiě xìngmíng hé xìngbié.	Vui lòng điền tên và giới tính của bạn.	hsk3-01830	buzz
+L3-0812	性格	xìnggé	tính cách	他的性格很活泼。	Tā de xìnggé hěn huópō.	Anh ấy có một tính cách rất sống động.	hsk3-01831	buzz
+L3-0813	修	xiū	sửa	我有工具，我来帮你修。	Wǒ yǒu gōngjù, wǒ lái bāng nǐ xiū.	Mình có dụng cụ, để mình sửa giúp.	lesson	buzz
+L3-0814	修改	xiūgǎi	sửa đổi	你帮我修改一下吧。	Nǐ bāng wǒ xiūgǎi yí xià ba.	Bạn sửa giúp mình một chút nhé.	lesson	buzz
+L3-0815	需求	xūqiú	nhu cầu	市场上什么东西的需求最大？	Shìchǎng shàng shénme dōngxi de xūqiú zuì dà?	Trên thị trường mặt hàng nào có nhu cầu lớn nhất?	lesson	buzz
+L3-0816	需要	xūyào	cần	城市发展需要长期规划。	Chéngshì fāzhǎn xūyào chángqī guīhuà.	Phát triển đô thị cần quy hoạch dài hạn.	lesson	buzz
+L3-0817	宣布	xuānbù	tuyên bố	听说公司今天要宣布一个大消息？	Tīngshuō gōngsī jīntiān yào xuānbù yí gè dà xiāoxi?	Nghe nói hôm nay công ty sẽ tuyên bố một tin lớn?	lesson	buzz
+L3-0818	宣传	xuānchuán	tuyên truyền, quảng bá	我们还会在公共场所做宣传。	Wǒmen hái huì zài gōnggòng chǎngsuǒ zuò xuānchuán.	Chúng tôi còn quảng bá ở nơi công cộng.	lesson	buzz
+L3-0819	选手	xuǎnshǒu	tuyển thủ	这位选手跑得特别快。	Zhè wèi xuǎnshǒu pǎo de tèbié kuài.	Đối thủ cạnh tranh này chạy đặc biệt nhanh.	hsk3-03308	buzz
+L3-0820	学费	xuéfèi	học phí	我只不过想自己付学费。	Wǒ zhǐbuguò xiǎng zìjǐ fù xuéfèi.	Mình chỉ muốn tự trả học phí thôi.	lesson	buzz
+L3-0821	训练	xùnliàn	huấn luyện	队员们每天训练两个小时。	Duìyuán men měi tiān xùnliàn liǎng gè xiǎoshí.	Các thành viên trong nhóm tập luyện trong hai giờ mỗi ngày.	hsk3-03318	buzz
+L3-0822	压	yā	ép, đè	别压着这些书。	Bié yā zhe zhèxiē shū.	Đừng đè lên những cuốn sách này.	lesson	buzz
+L3-0823	压力	yālì	áp lực	运动可以缓解压力。	Yùndòng kěyǐ huǎnjiě yālì.	Vận động có thể giảm áp lực.	lesson	buzz
+L3-0824	烟	yān	khói; thuốc lá	医生让我爸爸戒烟。	Yīshēng ràng wǒ bàba jiè yān.	Bác sĩ bảo bố mình cai thuốc lá.	lesson	buzz
+L3-0825	眼前	yǎnqián	trước mắt	把握好眼前的每一天就行了。	Bǎwò hǎo yǎnqián de měi yì tiān jiù xíng le.	Nắm chắc từng ngày trước mắt là được.	lesson	buzz
+L3-0826	演	yǎn	diễn	他在电影里演一个医生。	Tā zài diànyǐng lǐ yǎn yí gè yīshēng.	Anh ấy đóng vai bác sĩ trong phim.	lesson	buzz
+L3-0827	演唱	yǎnchàng	biểu diễn hát	她一边演唱一边跳舞吗？	Tā yìbiān yǎnchàng yìbiān tiàowǔ ma?	Cô ấy vừa hát vừa nhảy à?	lesson	buzz
+L3-0828	演唱会	yǎnchànghuì	buổi hòa nhạc	昨天的演唱会怎么样？	Zuótiān de yǎnchànghuì zěnmeyàng?	Buổi hoà nhạc hôm qua thế nào?	lesson	buzz
+L3-0829	演出	yǎnchū	biểu diễn	今天晚上剧场有演出。	Jīntiān wǎnshang jùchǎng yǒu yǎnchū.	Tối nay nhà hát có buổi diễn.	lesson	buzz
+L3-0830	演员	yǎnyuán	diễn viên	我最喜欢看演员表演了。	Wǒ zuì xǐhuan kàn yǎnyuán biǎoyǎn le.	Mình thích nhất là xem diễn viên biểu diễn.	lesson	buzz
+L3-0831	羊	yáng	dê, cừu	北方人爱吃羊肉吧？	Běifāng rén ài chī yáng ròu ba?	Người miền bắc thích ăn thịt dê nhỉ?	lesson	buzz
+L3-0832	阳光	yángguāng	ánh nắng	没有阳光，花和草都不能生存。	Méiyǒu yángguāng, huā hé cǎo dōu bù néng shēngcún.	Không có ánh nắng, hoa và cỏ đều không sống được.	lesson	buzz
+L3-0833	要是	yàoshi	nếu	要是下大雨怎么办？	Yàoshi xià dà yǔ zěnmebàn?	Lỡ mưa to thì làm sao?	lesson	buzz
+L3-0834	衣架	yījià	móc áo	屋子里有衣架。	Wūzi lǐ yǒu yījià.	Trong phòng có giá treo đồ.	lesson	buzz
+L3-0835	一切	yīqiè	tất cả	那一切都准备好了吗？	Nà yíqiè dōu zhǔnbèi hǎo le ma?	Thế mọi thứ chuẩn bị xong chưa?	lesson	buzz
+L3-0836	已	yǐ	đã	会议已结束，大家回家。	Huìyì yǐ jiéshù, dàjiā huí jiā.	Cuộc họp kết thúc; mọi người về nhà.	hsk3-01867	buzz
+L3-0837	以来	yǐlái	từ… đến nay	自从去年以来，他一直在学汉语。	Zìcóng qùnián yǐlái, tā yìzhí zài xué Hànyǔ.	Từ năm ngoái đến nay, anh ấy vẫn luôn học tiếng Trung.	lesson	buzz
+L3-0838	一方面	yīfāngmiàn	một mặt	一方面省钱，另一方面省时。	Yìfāngmiàn shěngqián, lìngyìfāngmiàn shěng shí.	Một mặt tiết kiệm tiền, mặt khác tiết kiệm thời gian.	original	buzz
+L3-0839	艺术	yìshù	nghệ thuật	真好！以后可以学艺术。	Zhēn hǎo! Yǐhòu kěyǐ xué yìshù.	Hay thật! Sau này có thể học nghệ thuật.	lesson	buzz
+L3-0840	意外	yìwài	bất ngờ; tai nạn	这真是一个意外。	Zhè zhēn shì yí gè yìwài.	Đúng là chuyện bất ngờ.	lesson	buzz
+L3-0841	意义	yìyì	ý nghĩa	这对我们具有重大的意义。	Zhè duì wǒmen jùyǒu zhòngdà de yìyì.	Việc này có ý nghĩa trọng đại với chúng tôi.	lesson	buzz
+L3-0842	因此	yīncǐ	vì vậy	由于下大雨，因此比赛取消了。	Yóuyú xià dà yǔ, yīncǐ bǐsài qǔxiāo le.	Do mưa to nên trận đấu bị huỷ.	lesson	buzz
+L3-0843	银	yín	bạc	这块手表是金的，那块是银的。	Zhè kuài shǒubiǎo shì jīn de, nà kuài shì yín de.	Chiếc đồng hồ này bằng vàng, chiếc kia bằng bạc.	lesson	buzz
+L3-0844	银牌	yínpái	huy chương bạc	他在这次比赛中得了银牌。	Tā zài zhè cì bǐsài zhōng dele yínpái.	Anh đã giành huy chương bạc trong cuộc thi này.	hsk3-05177	buzz
+L3-0845	印象	yìnxiàng	ấn tượng	北京给我留下了很好的印象。	Běijīng gěi wǒ liúxià le hěn hǎo de yìnxiàng.	Bắc Kinh để lại ấn tượng rất tốt.	lesson	buzz
+L3-0846	应当	yīngdāng	nên	这件事你应当早点告诉妈妈。	Zhè jiàn shì nǐ yīngdāng zǎo diǎn gàosu māma.	Con nên nói với mẹ con sớm hơn.	hsk3-03377	buzz
+L3-0847	迎接	yíngjiē	đón	我爸爸妈妈也在门口迎接你们呢。	Wǒ bàba māma yě zài ménkǒu yíngjiē nǐmen ne.	Bố mẹ tôi cũng ra cửa đón các bạn đấy.	lesson	buzz
+L3-0848	营养	yíngyǎng	dinh dưỡng	那样营养不够！	Nàyàng yíngyǎng búgòu!	Như vậy không đủ dinh dưỡng!	lesson	buzz
+L3-0849	赢	yíng	thắng	最后谁得分多谁赢。	Zuìhòu shéi défēn duō shéi yíng.	Cuối cùng ai ghi nhiều điểm hơn thì thắng.	lesson	buzz
+L3-0850	影视	yǐngshì	điện ảnh và truyền hình	他说长大了想当影视导演。	Tā shuō zhǎngdà le xiǎng dāng yǐngshì dǎoyǎn.	Nó nói lớn lên muốn làm đạo diễn phim ảnh.	lesson	buzz
+L3-0851	应用	yìngyòng	ứng dụng	我们可以把它应用到所有相关的店。	Wǒmen kěyǐ bǎ tā yìngyòng dào suǒyǒu xiāngguān de diàn.	Chúng ta có thể ứng dụng nó cho tất cả các cửa hàng liên quan.	lesson	buzz
+L3-0852	优点	yōudiǎn	ưu điểm	你最大的优点是什么？	Nǐ zuì dà de yōudiǎn shì shénme?	Ưu điểm lớn nhất của bạn là gì?	lesson	buzz
+L3-0853	优势	yōushì	ưu thế	你觉得你自身的优势是什么？	Nǐ juéde nǐ zìshēn de yōushì shì shénme?	Anh thấy ưu thế của bản thân là gì?	lesson	buzz
+L3-0854	由	yóu	do, từ	可是什么理由都不行。	Kěshì shénme lǐyóu dōu bùxíng.	Nhưng lý do gì cũng không được.	lesson	buzz
+L3-0855	由于	yóuyú	do, bởi vì	由于下大雨，因此比赛取消了。	Yóuyú xià dà yǔ, yīncǐ bǐsài qǔxiāo le.	Do mưa to nên trận đấu bị huỷ.	lesson	buzz
+L3-0856	邮件	yóujiàn	thư	我已经给你发了一封邮件。	Wǒ yǐjīng gěi nǐ fā le yì fēng yóujiàn.	Mình đã gửi cho bạn một email rồi.	lesson	buzz
+L3-0857	邮票	yóupiào	tem	信封上没有邮票。	Xìnfēng shàng méiyǒu yóupiào.	Trên phong bì không có tem.	lesson	buzz
+L3-0858	邮箱	yóuxiāng	hộp thư	我刚才看了邮箱，没有新邮件。	Wǒ gāngcái kàn le yóuxiāng, méiyǒu xīn yóujiàn.	Tôi vừa xem hộp thư, không có email mới.	lesson	buzz
+L3-0859	游	yóu	bơi; đi chơi	他游泳游得很快。	Tā yóuyǒng yóu de hěn kuài.	Anh ấy bơi rất nhanh.	lesson	buzz
+L3-0860	游戏	yóuxì	trò chơi	孩子们喜欢玩电脑游戏。	Háizimen xǐhuan wán diànnǎo yóuxì.	Bọn trẻ thích chơi trò chơi điện tử.	hsk3-00945	buzz
+L3-0861	游泳	yóuyǒng	bơi lội	这条河很深，不能游泳。	Zhè tiáo hé hěn shēn, bù néng yóuyǒng.	Con sông này rất sâu, không được bơi.	lesson	buzz
+L3-0862	有的是	yǒudeshì	thiếu gì, có rất nhiều	没问题，我有的是时间。	Méi wèntí, wǒ yǒudeshì shíjiān.	Không vấn đề, mình có thiếu gì thời gian.	lesson	buzz
+L3-0863	有利	yǒulì	có lợi	这对大家都有利。	Zhè duì dàjiā dōu yǒulì.	Việc này có lợi cho mọi người.	lesson	buzz
+L3-0864	有效	yǒuxiào	có hiệu quả	实验证明，这个药很有效。	Shíyàn zhèngmíng, zhè gè yào hěn yǒuxiào.	Thí nghiệm chứng minh thuốc này rất hiệu quả.	lesson	buzz
+L3-0865	预报	yùbào	dự báo	天气预报说明天有雨。	Tiānqì yùbào shuō míngtiān yǒu yǔ.	Dự báo thời tiết nói mai có mưa.	lesson	buzz
+L3-0866	预防	yùfáng	phòng ngừa	多洗手可以预防感冒。	Duō xǐ shǒu kěyǐ yùfáng gǎnmào.	Rửa tay nhiều có thể phòng cảm.	lesson	buzz
+L3-0867	预计	yùjì	dự kiến	我们预计下午三点到。	Wǒmen yùjì xiàwǔ sān diǎn dào.	Chúng tôi dự kiến sẽ đến lúc 3 giờ chiều.	hsk3-03426	buzz
+L3-0868	预习	yùxí	chuẩn bị bài trước	上课以前要先预习课文。	Shàngkè yǐqián yào xiān yùxí kèwén.	Trước giờ học phải chuẩn bị bài khoá trước.	lesson	buzz
+L3-0869	员	yuán	nhân viên	这家饭馆的服务员很热情。	Zhè jiā fànguǎn de fúwù yuán hěn rèqíng.	Nhân viên phục vụ quán này rất nhiệt tình.	lesson	buzz
+L3-0870	员工	yuángōng	nhân viên	我们公司有五百多个员工。	Wǒmen gōngsī yǒu wǔ bǎi duō gè yuángōng.	Công ty mình có hơn năm trăm nhân viên.	lesson	buzz
+L3-0871	愿望	yuànwàng	mong muốn	这是他的愿望吧。	Zhè shì tā de yuànwàng ba.	Đó là mong ước của thầy nhỉ.	lesson	buzz
+L3-0872	约	yuē	hẹn; khoảng	我想约你出去玩儿。	Wǒ xiǎng yuē nǐ chūqù wánr.	Mình muốn hẹn bạn đi chơi.	lesson	buzz
+L3-0873	乐队	yuèduì	ban nhạc	乐队为大家演奏了一首乐曲。	Yuèduì wèi dàjiā yǎnzòu le yì shǒu yuèqǔ.	Ban nhạc diễn tấu một bản nhạc cho mọi người.	lesson	buzz
+L3-0874	运输	yùnshū	vận chuyển	公司用火车运输这些货物。	Gōngsī yòng huǒchē yùnshū zhèxiē huòwù.	Công ty sử dụng tàu hỏa để vận chuyển những hàng hóa này.	hsk3-03440	buzz
+L3-0875	杂志	zázhì	tạp chí	他每月买两本杂志。	Tā měi yuè mǎi liǎng běn zázhì.	Anh ấy mua hai tạp chí mỗi tháng.	hsk3-01913	buzz
+L3-0876	早已	zǎoyǐ	đã từ lâu	那家店早已关门了。	Nà jiā diàn zǎoyǐ guān ménle.	Cửa hàng đó đóng cửa lâu rồi.	hsk3-03452	buzz
+L3-0877	造	zào	làm, chế tạo	你造几个句子，我帮你确认。	Nǐ zào jǐ gè jùzi, wǒ bāng nǐ quèrèn.	Em đặt vài câu, thầy xác nhận giúp.	lesson	buzz
+L3-0878	造成	zàochéng	gây ra	昨天的交通事故是什么造成的？	Zuótiān de jiāotōng shìgù shì shénme zàochéng de?	Vụ tai nạn giao thông hôm qua do đâu gây ra?	lesson	buzz
+L3-0879	责任	zérèn	trách nhiệm	这件事我来承担责任。	Zhè jiàn shì wǒ lái chéngdān zérèn.	Việc này để tôi chịu trách nhiệm.	lesson	buzz
+L3-0880	增加	zēngjiā	tăng thêm	今年的收入增加了很多。	Jīnnián de shōurù zēngjiā le hěn duō.	Thu nhập năm nay tăng nhiều.	lesson	buzz
+L3-0881	增长	zēngzhǎng	tăng trưởng	城市的汽车数量在增长。	Chéngshì de qìchē shùliàng zài zēngzhǎng.	Số lượng xe hơi trong thành phố đang tăng lên.	hsk3-01922	buzz
+L3-0882	展开	zhǎnkāi	mở ra, triển khai	他把地图展开放在桌子上。	Tā bǎ dìtú zhǎnkāi fàng zài zhuōzi shàng.	Ông mở tấm bản đồ ra và đặt nó lên bàn.	hsk3-03464	buzz
+L3-0883	张	zhāng	mở ra; tờ, chiếc (lượng từ)	好，再买一张儿童票。	Hǎo, zài mǎi yì zhāng értóng piào.	Vâng, mua thêm một vé trẻ em nữa.	lesson	buzz
+L3-0884	照	zhào	chiếu; chụp	这里禁止拍照。	Zhèlǐ jìnzhǐ pāi zhào.	Ở đây cấm chụp ảnh.	lesson	buzz
+L3-0885	者	zhě	người (作者 = tác giả)	这个网站的使用者很多。	Zhè gè wǎngzhàn de shǐyòng zhě hěn duō.	Trang web này có rất nhiều người dùng.	lesson	buzz
+L3-0886	真实	zhēnshí	chân thực	大家都说这部电影的故事是真实的。	Dàjiā dōu shuō zhè bù diànyǐng de gùshi shì zhēnshí de.	Mọi người đều nói câu chuyện của bộ phim này là có thật.	lesson	buzz
+L3-0887	争	zhēng	tranh	这次要争第一！	Zhè cì yào zhēng dì yī!	Lần này phải tranh hạng nhất!	lesson	buzz
+L3-0888	争取	zhēngqǔ	tranh thủ, phấn đấu	明年我还要参加，争取拿一等奖！	Míngnián wǒ hái yào cānjiā, zhēngqǔ ná yì děng jiǎng!	Năm sau mình còn tham gia, cố giành giải nhất!	lesson	buzz
+L3-0889	整	zhěng	nguyên, đúng	现在是八点整。	Xiànzài shì bā diǎn zhěng.	Bây giờ là tám giờ đúng.	lesson	buzz
+L3-0890	整个	zhěnggè	toàn bộ	整个城市都在庆祝节日。	Zhěnggè chéngshì dōu zài qìngzhù jiérì.	Cả thành phố đang ăn mừng lễ hội.	hsk3-01929	buzz
+L3-0891	整理	zhěnglǐ	sắp xếp, dọn dẹp	整理完了就整齐了！	Zhěnglǐ wán le jiù zhěngqí le!	Dọn xong là gọn ngay!	lesson	buzz
+L3-0892	整齐	zhěngqí	ngăn nắp	整理完了就整齐了！	Zhěnglǐ wán le jiù zhěngqí le!	Dọn xong là gọn ngay!	lesson	buzz
+L3-0893	整体	zhěngtǐ	tổng thể	整体来看，女顾客多一些。	Zhěngtǐ lái kàn, nǚ gùkè duō yìxiē.	Nhìn tổng thể, khách nữ nhiều hơn.	lesson	buzz
+L3-0894	整天	zhěngtiān	cả ngày	刮了一整天的风。	Guā le yì zhěngtiān de fēng.	Gió thổi cả ngày.	lesson	buzz
+L3-0895	整整	zhěngzhěng	tròn, trọn	他整整学了一天。	Tā zhěngzhěng xuéle yì tiān.	Anh ấy đã học cả ngày.	hsk3-03492	buzz
+L3-0896	正	zhèng	thẳng; chính	请把书合上，坐正。	Qǐng bǎ shū hé shàng, zuò zhèng.	Hãy gập sách lại, ngồi thẳng lưng.	lesson	buzz
+L3-0897	正式	zhèngshì	chính thức	在正式场合要穿正式的衣服。	Zài zhèngshì chǎnghé yào chuān zhèngshì de yīfu.	Trong dịp trang trọng phải mặc trang phục lịch sự.	lesson	buzz
+L3-0898	证	zhèng	giấy chứng nhận	你带学生证了吗？	Nǐ dài xuésheng zhèng le ma?	Bạn mang thẻ sinh viên chưa?	lesson	buzz
+L3-0899	证件	zhèngjiàn	giấy tờ	出国只要护照，不要别的证件。	Chūguó zhǐyào hùzhào, búyào biéde zhèngjiàn.	Ra nước ngoài chỉ cần hộ chiếu, không cần giấy tờ khác.	lesson	buzz
+L3-0900	证据	zhèngjù	chứng cứ	这个推断还需要更多证据。	Zhège tuīduàn hái xūyào gèng duō zhèngjù.	Suy luận này còn cần thêm bằng chứng.	lesson	buzz
+L3-0901	证明	zhèngmíng	chứng minh	实验证明，这个药很有效。	Shíyàn zhèngmíng, zhè gè yào hěn yǒuxiào.	Thí nghiệm chứng minh thuốc này rất hiệu quả.	lesson	buzz
+L3-0902	支	zhī	cây (bút); ủng hộ	我送她一支好笔和一张画儿吧。	Wǒ sòng tā yì zhī hǎo bǐ hé yì zhāng huàr ba.	Mình tặng mẹ một cây bút tốt và một bức tranh nhé.	lesson	buzz
+L3-0903	支持	zhīchí	ủng hộ	政府机关会大力支持。	Zhèngfǔ jīguān huì dà lì zhīchí.	Các cơ quan chính phủ sẽ ra sức ủng hộ.	lesson	buzz
+L3-0904	支付	zhīfù	thanh toán	现在很多人用手机支付。	Xiànzài hěn duō rén yòng shǒujī zhīfù.	Bây giờ nhiều người thanh toán bằng điện thoại.	lesson	buzz
+L3-0905	只	zhī	con (lượng từ: 一只猫)	小猫抓了一只鸟。	Xiǎo māo zhuā le yì zhī niǎo.	Con mèo con bắt được một con chim.	lesson	buzz
+L3-0906	直	zhí	thẳng	我们挺直身体站好，等您检查！	Wǒmen tǐng zhí shēntǐ zhàn hǎo, děng nín jiǎnchá!	Bọn em đứng ngay ngắn, thẳng lưng, chờ cô kiểm tra!	lesson	buzz
+L3-0907	直播	zhíbō	phát trực tiếp, livestream	有，电视和广播都会直播。	Yǒu, diànshì hé guǎngbō dōu huì zhíbō.	Có, TV và đài phát thanh đều sẽ phát trực tiếp.	lesson	buzz
+L3-0908	直到	zhídào	cho đến	他直到十二点才睡觉。	Tā zhídào shí èr diǎn cái shuìjiào.	Anh ấy đến tận mười hai giờ mới ngủ.	lesson	buzz
+L3-0909	值	zhí	đáng; giá trị	这块手表值多少钱？	Zhè kuài shǒubiǎo zhí duōshao qián?	Chiếc đồng hồ này đáng giá bao nhiêu?	lesson	buzz
+L3-0910	值得	zhídé	đáng	不过诗歌也值得欣赏。	Búguò shīgē yě zhídé xīnshǎng.	Nhưng thơ ca cũng đáng thưởng thức.	lesson	buzz
+L3-0911	职工	zhígōng	công nhân viên	我是长期职工，每年都会加工资。	Wǒ shì chángqī zhígōng, měi nián dōu huì jiā gōngzī.	Mình là nhân viên dài hạn, năm nào cũng được tăng lương.	lesson	buzz
+L3-0912	职业	zhíyè	nghề nghiệp	你父母是什么职业？	Nǐ fùmǔ shì shénme zhíyè?	Bố mẹ bạn làm nghề gì?	lesson	buzz
+L3-0913	只好	zhǐhǎo	đành phải	要是下雨，我们只好去看电影了。	Yàoshi xiàyǔ, wǒmen zhǐhǎo qù kàn diànyǐng le.	Nếu mưa thì bọn mình đành đi xem phim vậy.	lesson	buzz
+L3-0914	只是	zhǐshì	chỉ là	或许他只是起晚了。	Huòxǔ tā zhǐshì qǐ wǎn le.	Có lẽ cậu ấy chỉ dậy muộn thôi.	lesson	buzz
+L3-0915	只有	zhǐyǒu	chỉ có	没有汽车，只有电动车。	Méiyǒu qìchē, zhǐyǒu diàndòngchē.	Không có ô tô, chỉ có xe điện.	lesson	buzz
+L3-0916	指	zhǐ	ngón tay; chỉ	他用手指着前面。	Tā yòng shǒu zhǐ zhe qiánmiàn.	Anh ấy chỉ tay về phía trước.	lesson	buzz
+L3-0917	指出	zhǐchū	chỉ ra	老师指出了我的错误。	Lǎoshī zhǐchūle wǒ de cuòwù.	Thầy giáo đã chỉ ra những sai lầm của tôi.	hsk3-01954	buzz
+L3-0918	指导	zhǐdǎo	hướng dẫn	别急，我会指导你。	Bié jí, wǒ huì zhǐdǎo nǐ.	Đừng vội, thầy sẽ hướng dẫn em.	lesson	buzz
+L3-0919	至今	zhìjīn	đến nay	他至今还是一个人住。	Tā zhìjīn háishi yí gè rén zhù.	Cho đến bây giờ, ông vẫn sống một mình.	hsk3-03509	buzz
+L3-0920	至少	zhìshǎo	ít nhất	我们至少还要一百把椅子。	Wǒmen zhìshǎo hái yào yì bǎi bǎ yǐzi.	Ít nhất còn cần một trăm cái ghế.	lesson	buzz
+L3-0921	志愿	zhìyuàn	tình nguyện; nguyện vọng	那你将来的志愿是什么？	Nà nǐ jiānglái de zhìyuàn shì shénme?	Thế nguyện vọng tương lai của bạn là gì?	lesson	buzz
+L3-0922	志愿者	zhìyuànzhě	tình nguyện viên	周末我去医院做志愿者。	Zhōumò wǒ qù yīyuàn zuò zhìyuànzhě.	Cuối tuần tôi đến bệnh viện để làm tình nguyện viên.	hsk3-03510	buzz
+L3-0923	制定	zhìdìng	đặt ra (kế hoạch)	这个制度是什么时候制定的？	Zhè gè zhìdù shì shénme shíhou zhìdìng de?	Chế độ này đặt ra khi nào vậy?	lesson	buzz
+L3-0924	制度	zhìdù	chế độ	图书馆的制度也很健全。	Túshūguǎn de zhìdù yě hěn jiànquán.	Chế độ của thư viện cũng rất hoàn thiện.	lesson	buzz
+L3-0925	制造	zhìzào	chế tạo	机器是哪里制造的？	Jīqì shì nǎlǐ zhìzào de?	Máy móc chế tạo ở đâu?	lesson	buzz
+L3-0926	制作	zhìzuò	chế tác, làm	这件衣服是你们制作的吗？	Zhè jiàn yīfu shì nǐmen zhìzuò de ma?	Chiếc áo này là các anh làm à?	lesson	buzz
+L3-0927	中部	zhōngbù	miền Trung	越南也有高原，在中部。	Yuènán yě yǒu gāoyuán, zài zhōngbù.	Việt Nam cũng có cao nguyên, ở miền Trung.	lesson	buzz
+L3-0928	中华民族	Zhōnghuá Mínzú	dân tộc Trung Hoa	中华民族的文明有五千多年。	Zhōnghuá mínzú de wénmíng yǒu wǔ qiān duō nián.	Nền văn minh của dân tộc Trung Hoa hơn năm nghìn năm.	lesson	buzz
+L3-0929	终于	zhōngyú	cuối cùng	我终于达到了我的目标。	Wǒ zhōngyú dádào le wǒ de mùbiāo.	Cuối cùng mình đạt được mục tiêu rồi.	lesson	buzz
+L3-0930	钟	zhōng	chuông; đồng hồ	墙上挂着一个钟。	Qiáng shàng guà zhe yí gè zhōng.	Trên tường treo một cái đồng hồ.	lesson	buzz
+L3-0931	种	zhǒng	loại	这种药用于治疗感冒。	Zhè zhǒng yào yòngyú zhìliáo gǎnmào.	Loại thuốc này dùng để chữa cảm.	lesson	buzz
+L3-0932	种子	zhǒngzi	hạt giống	他们从哪里买种子？	Tāmen cóng nǎlǐ mǎi zhǒngzi?	Họ mua hạt giống ở đâu?	lesson	buzz
+L3-0933	重大	zhòngdà	trọng đại	这对我们具有重大的意义。	Zhè duì wǒmen jùyǒu zhòngdà de yìyì.	Việc này có ý nghĩa trọng đại với chúng tôi.	lesson	buzz
+L3-0934	周围	zhōuwéi	xung quanh	银行周围有什么？	Yínháng zhōuwéi yǒu shénme?	Xung quanh ngân hàng có gì?	lesson	buzz
+L3-0935	猪	zhū	lợn	白菜配猪肉很好吃。	Báicài pèi zhū ròu hěn hǎochī.	Cải thảo ăn với thịt lợn rất ngon.	lesson	buzz
+L3-0936	主持	zhǔchí	chủ trì, dẫn chương trình	明天的会议谁主持？	Míngtiān de huìyì shéi zhǔchí?	Ai chủ trì cuộc họp ngày mai?	lesson	buzz
+L3-0937	主动	zhǔdòng	chủ động	下次你有事，我一定主动帮你。	Xiàcì nǐ yǒu shì, wǒ yídìng zhǔdòng bāng nǐ.	Lần sau bạn có việc, mình nhất định chủ động giúp bạn.	lesson	buzz
+L3-0938	主任	zhǔrèn	chủ nhiệm	我们部门的领导是王主任吧？	Wǒmen bùmén de lǐngdǎo shì Wáng zhǔrèn ba?	Lãnh đạo bộ phận mình là chủ nhiệm Vương nhỉ?	lesson	buzz
+L3-0939	主意	zhǔyi	ý kiến, chủ ý	你有什么好主意？	Nǐ yǒu shénme hǎo zhǔyi?	Bạn có ý gì hay không?	lesson	buzz
+L3-0940	主张	zhǔzhāng	chủ trương	他主张每天早点睡觉。	Tā zhǔzhāng měi tiān zǎo diǎn shuìjiào.	Ông ủng hộ việc đi ngủ sớm hơn mỗi ngày.	hsk3-05351	buzz
+L3-0941	注意	zhùyì	chú ý	下次我会注意时间。	Xiàcì wǒ huì zhùyì shíjiān.	Lần sau mình sẽ chú ý thời gian.	lesson	buzz
+L3-0942	祝	zhù	chúc	祝你家人身体健康。	Zhù nǐ jiārén shēntǐ jiànkāng.	Chúc gia đình em mạnh khoẻ.	lesson	buzz
+L3-0943	抓	zhuā	bắt, nắm	太可怕了！抓到了吗？	Tài kěpà le! Zhuā dào le ma?	Đáng sợ quá! Bắt được chưa?	lesson	buzz
+L3-0944	抓住	zhuāzhù	nắm lấy	他想跑，可是叫警察抓住了。	Tā xiǎng pǎo, kěshì jiào jǐngchá zhuāzhù le.	Anh ta định chạy nhưng bị cảnh sát bắt được.	lesson	buzz
+L3-0945	专家	zhuānjiā	chuyên gia	您是这方面的专家。	Nín shì zhè fāngmiàn de zhuānjiā.	Ông là chuyên gia trong lĩnh vực này.	lesson	buzz
+L3-0946	专门	zhuānmén	chuyên, riêng	他专门学做中国菜。	Tā zhuānmén xué zuò Zhōngguó cài.	Ông chuyên nấu các món ăn Trung Quốc.	hsk3-01968	buzz
+L3-0947	专题	zhuāntí	chuyên đề	电视上有一个健康专题节目。	Diànshì shàng yǒu yí gè jiànkāng zhuāntí jiémù.	Có một chương trình sức khỏe đặc biệt trên TV.	hsk3-05360	buzz
+L3-0948	专业	zhuānyè	chuyên ngành	他是哪个系的？学什么专业？	Tā shì nǎ gè xì de? Xué shénme zhuānyè?	Cậu ấy học khoa nào? Chuyên ngành gì?	lesson	buzz
+L3-0949	转	zhuǎn	chuyển, rẽ	请在路口向左转。	Qǐng zài lùkǒu xiàngzuǒzhuǎn.	Vui lòng rẽ trái ở giao lộ.	original	buzz
+L3-0950	转变	zhuǎnbiàn	chuyển biến	他的想法慢慢转变了。	Tā de xiǎngfǎ màn màn zhuǎnbiànle.	Ý tưởng của ông dần thay đổi.	hsk3-03558	buzz
+L3-0951	状况	zhuàngkuàng	tình trạng	身体状况也很重要。	Shēntǐ zhuàngkuàng yě hěn zhòngyào.	Tình trạng sức khoẻ cũng quan trọng.	lesson	buzz
+L3-0952	状态	zhuàngtài	trạng thái	你最近状态不太好，怎么了？	Nǐ zuìjìn zhuàngtài bútài hǎo, zěnme le?	Dạo này trạng thái bạn không tốt lắm, sao vậy?	lesson	buzz
+L3-0953	追	zhuī	đuổi theo	他追了她两年。	Tā zhuī le tā liǎng nián.	Anh ấy theo đuổi cô ấy hai năm.	lesson	buzz
+L3-0954	准	zhǔn	chuẩn, chính xác; cho phép	飞机上准不准用手机？	Fēijī shàng zhǔn bu zhǔn yòng shǒujī?	Trên máy bay có được dùng điện thoại không?	lesson	buzz
+L3-0955	资格	zīgé	tư cách	他还没有参加比赛的资格。	Tā hái méiyǒu cānjiā bǐsài de zīgé.	Anh ấy chưa đủ điều kiện để tham gia cuộc thi.	hsk3-03569	buzz
+L3-0956	资金	zījīn	vốn	你有资金吗？	Nǐ yǒu zījīn ma?	Bạn có vốn không?	lesson	buzz
+L3-0957	子女	zǐnǚ	con cái	他们有几个子女？	Tāmen yǒu jǐ gè zǐnǚ?	Họ có mấy người con?	lesson	buzz
+L3-0958	自从	zìcóng	từ khi	自从去年以来，他一直在学汉语。	Zìcóng qùnián yǐlái, tā yìzhí zài xué Hànyǔ.	Từ năm ngoái đến nay, anh ấy vẫn luôn học tiếng Trung.	lesson	buzz
+L3-0959	自动	zìdòng	tự động	电脑已经自动计算好了。	Diànnǎo yǐjīng zìdòng jìsuàn hǎo le.	Máy tính đã tự động tính xong.	lesson	buzz
+L3-0960	自觉	zìjué	tự giác	大家要自觉排队。	Dàjiā yào zìjué páiduì.	Mọi người phải tự giác xếp hàng.	lesson	buzz
+L3-0961	自然	zìrán	tự nhiên	大家都喜欢大自然。	Dàjiā dōu xǐhuan dàzìrán.	Ai cũng yêu thiên nhiên.	hsk3-01981	buzz
+L3-0962	自身	zìshēn	bản thân	你觉得你自身的优势是什么？	Nǐ juéde nǐ zìshēn de yōushì shì shénme?	Anh thấy ưu thế của bản thân là gì?	lesson	buzz
+L3-0963	自主	zìzhǔ	tự chủ	我想自主创业。	Wǒ xiǎng zìzhǔ chuàngyè.	Mình muốn tự khởi nghiệp.	lesson	buzz
+L3-0964	总	zǒng	luôn luôn; tổng	做生意总要付出代价。	Zuò shēngyi zǒng yào fùchū dàijià.	Làm ăn bao giờ cũng phải trả giá.	lesson	buzz
+L3-0965	总结	zǒngjié	tổng kết	最后我总结一下。	Zuìhòu wǒ zǒngjié yí xià.	Cuối cùng thầy tổng kết.	lesson	buzz
+L3-0966	总是	zǒngshì	luôn luôn	她脸上总是带着笑容。	Tā liǎn shàng zǒngshì dài zhe xiàoróng.	Trên mặt cô ấy luôn mang nụ cười.	lesson	buzz
+L3-0967	足够	zúgòu	đủ	那我们再借二十把，就足够了。	Nà wǒmen zài jiè èr shí bǎ, jiù zúgòu le.	Vậy mình mượn thêm hai mươi cái nữa là đủ.	lesson	buzz
+L3-0968	足球	zúqiú	bóng đá	下个星期还有足球赛。	Xià gè xīngqī háiyǒu zúqiú sài.	Tuần sau còn có trận bóng đá.	lesson	buzz
+L3-0969	组合	zǔhé	tổ hợp	这个组合很好，我支持！	Zhè gè zǔhé hěn hǎo, wǒ zhīchí!	Cách kết hợp này rất tốt, tôi ủng hộ!	lesson	buzz
+L3-0970	左右	zuǒyòu	khoảng; trái phải	七点左右。	Qī diǎn zuǒyòu.	Khoảng bảy giờ.	lesson	buzz
+L3-0971	作品	zuòpǐn	tác phẩm	她的作品获了一等奖。	Tā de zuòpǐn huò le yì děng jiǎng.	Tác phẩm của cô ấy đoạt giải nhất.	lesson	buzz
+L3-0972	作者	zuòzhě	tác giả	这位作者写了很多小说。	Zhè wèi zuòzhě xiěle hěn duō xiǎoshuō.	Tác giả này đã viết nhiều tiểu thuyết.	hsk3-01996	buzz
+L3-0973	做客	zuòkè	làm khách	欢迎各位来我家做客！	Huānyíng gèwèi lái wǒ jiā zuòkè!	Chào mừng mọi người đến nhà tôi chơi!	lesson	buzz

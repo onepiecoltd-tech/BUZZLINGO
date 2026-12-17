@@ -22,7 +22,7 @@
     "serve:mcp": "node tools/serve-learning-mcp.mjs",
     "build:advanced": "node tools/build-advanced.mjs",
     "build:catalog": "python3 tools/build-hsk-catalog.py",
-    "test:widget": "node mobile-widget/prepare.mjs && node --test mobile-widget/tests/assets.test.mjs tests/widget-bookmarks.test.js",
+    "test:widget": "node mobile-widget/prepare.mjs && node --test mobile-widget/tests/assets.test.mjs tests/widget-bookmarks.test.js mobile-widget/tests/cloud-config.test.mjs",
     "test:e2e:widget": "node tests/e2e-widget-bookmarks.cjs"
   },
   "dependencies": {

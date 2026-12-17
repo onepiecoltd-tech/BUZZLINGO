@@ -1,6 +1,6 @@
 # BUZZLINGO – Bắp & Blu Liquid Glass Widget
 
-Prototype native companion app and home-screen widgets for Android and iPhone. No API keys, network permission, hosted service or TTS subscription needed. All 11,092 vocabulary entries derive from the existing HSK catalogue; HSK 7–9 is a combined band, as in the source catalogue. No separate maintained dictionary or synthetic replacement mascot. Original standing frame from each game sprite is extracted losslessly apart from scaling to widget size.
+Prototype native companion app and home-screen widgets for Android and iPhone. Offline vocabulary/audio needs no API key or network. Android account sync uses the existing public Supabase configuration and authentication only when signed in; no new paid service or TTS subscription. All 11,092 vocabulary entries derive from the existing HSK catalogue; HSK 7–9 is a combined band, as in the source catalogue. No separate maintained dictionary or synthetic replacement mascot. Original standing frame from each game sprite is extracted losslessly apart from scaling to widget size.
 
 ## Build assets and verify
 
@@ -20,7 +20,7 @@ cd mobile-widget/android
 gradle :app:assembleDebug
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
-The Gradle pre-build task runs asset preparation. Alternatively open the Android project in Android Studio and run app. The app is a separate native companion (not a wrapper for the web app). Choose HSK band in app, then long-press the launcher home screen → Widgets → BUZZLINGO Widget. Three providers: 2×2, 4×2 and 4×4. Launcher sizes vary. Tapping card or audio action opens the companion with the exact displayed entry, at normal or 0.65× speed. Selection and favorites are local; see manual exchange below. Widget refresh requested every 60 minutes; Android may defer updates. Glass is a translucent gradient with reflective border; Android RemoteViews cannot blur arbitrary launcher wallpaper. UI follows available system night configuration.
+The Gradle pre-build task runs asset preparation. Alternatively open the Android project in Android Studio and run app. The app is a separate native companion (not a wrapper for the web app). Choose HSK band in app, then long-press the launcher home screen → Widgets → BUZZLINGO Widget. Three providers: 2×2, 4×2 and 4×4. Launcher sizes vary. Tapping card or audio action opens the companion with the exact displayed entry, at normal or 0.65× speed. Selection stays device-local. Favorites sync automatically for signed-in Android accounts after the Supabase migration; guest favorites are separate. See account sync and manual exchange below. Widget refresh requested every 60 minutes; Android may defer updates. Glass is a translucent gradient with reflective border; Android RemoteViews cannot blur arbitrary launcher wallpaper. UI follows available system night configuration.
 
 ## iPhone (iOS 17+)
 
@@ -40,15 +40,66 @@ Use a suitable signing team and register the app group `group.com.buzzlingo.widg
 - Tap normal and slow on both platforms in airplane mode; verify the word on the widget, including if hour changed, is exactly the one played; save a word and reopen the app.
 - Test cold start, reboot, device sleep, time zone changes (rotation based on epoch hours); iOS accent/tinted modes and signing/App Group.
 - No native build or screenshot validation was possible in this Linux environment: no Android SDK, Gradle, Swift or Xcode installed. The automated coverage tests exercise data, audio integrity, source assets and rotation contract, not native rendering or timeline execution.
-- Automatic native account/progress sync and store distribution are not implemented. Bookmark exchange is manual; no native credentials or remote data are accessed. No deployment to web hosting or app stores is included.
+- Android account sync source is implemented (bookmark-only); iOS remains manual. Live account/SDK validation, database migration and store distribution are outstanding. No deployment to web hosting or app stores is included.
 
 Credits and source licenses are present alongside native catalogue and readable from the companion app. See original HSK-CARDS-CREDITS.txt and HSK30-LICENSE.txt.
 
 
 ## Manual bookmark exchange (web ↔ native)
 
-The companion app now lists saved words, allows reopening them for practice, and has a "Đồng bộ từ đã lưu" screen. On web, open Kho từ HSK → Đồng bộ từ đã lưu với widget. Export on either side, copy the JSON text, paste on the other side and select "Nhập và gộp dữ liệu". The web confirms before import. If logged in on web, its existing account sync is invoked as for other local bookmarks. This is not automatic native account sync.
+The companion app now lists saved words, allows reopening them for practice, and has a "Đồng bộ từ đã lưu" screen. On web, open Kho từ HSK → Đồng bộ từ đã lưu với widget. Export on either side, copy the JSON text, paste on the other side and select "Nhập và gộp dữ liệu". The web confirms before import. If logged in on web, its existing account sync is invoked as for other local bookmarks. This remains available as a manual fallback; Android additionally supports signed-in automatic bookmark sync after migration.
 
-Only stable catalogue ID, timestamp (milliseconds) and saved/removed flag are exchanged. Latest timestamp wins; removal wins ties; saved native records from the first widget release without timestamps are migrated with timestamp 0. No attempts, XP, session, account or password are transferred. Invalid, duplicate or unknown IDs and oversized or malformed payloads are rejected before mutation. Imports affect the currently chosen local/web profile; check the active account before pasting. No additional backend, permission, paid API, or network call from native.
+Only stable catalogue ID, timestamp (milliseconds) and saved/removed flag are exchanged. Latest timestamp wins; removal wins ties; saved native records from the first widget release without timestamps are migrated with timestamp 0. No attempts, XP, session, account or password are transferred. Invalid, duplicate or unknown IDs and oversized or malformed payloads are rejected before mutation. Imports affect the currently chosen local/web profile; check the active account before pasting. Manual exchange itself requires no network. Android signed-in auto-sync uses the existing Supabase project only.
 
 Run `npm run test:widget` (asset + exchange tests) and `npm run test:e2e:widget` with Playwright and installed Chromium for local web browser acceptance. The latter has a local HTTP server and aborts all external requests. Native UI/build requires the SDKs described above.
+
+
+## Android account sync (existing BUZZLINGO Supabase)
+
+Before enabling live sync, the Supabase project owner must apply
+`supabase/migrations/20261217000000_widget_bookmarks.sql` using SQL Editor
+after the base schema. Review and test it in staging first; acceptance SQL:
+`supabase/tests/widget_bookmarks_acceptance.sql`. No migration has been
+applied by this development environment.
+
+- Uses project URL and public anon/publishable key from `dist/js/config.js`;
+  build rejects secret/service-role keys, invalid URLs and non-HTTPS endpoints.
+- Email/password sign-in uses existing Supabase Auth. Password is not persisted.
+  Access/refresh tokens are encrypted with an Android Keystore AES-GCM key.
+  HTTP redirects/cleartext are disabled. No tokens are logged.
+- Account bookmarks/pending edits are scoped by authenticated user UUID.
+  Sign-out switches back to guest and clears tokens; unsent account edits remain
+  in private app storage until that same account signs in again.
+- Guest saves are never silently attached to a different account: export them
+  first and import after signing in if desired.
+- Sync runs on sign-in, app foreground, bookmark edits/import, manual refresh,
+  and every five minutes while the companion app is visible. Offline saves queue
+  locally and retry when the app is opened; no background network worker or
+  exact-hour sync guarantee. Reads don't touch the server's updated_at.
+- RPC merges only catalogBookmarks under existing RLS and derives user id from
+  auth.uid(), not from request data. Newer timestamp wins; removal wins ties;
+  stale web writes preserve newer bookmark states via a trigger. Other progress
+  fields are untouched by the native RPC.
+- The migration requires a real Supabase staging integration test, including
+  two users, offline retry, account switches and concurrent web/native edits.
+  No live Auth/DB calls were made during development. iOS account sync is still
+  pending; it uses the existing manual exchange.
+
+### Windows APK (local)
+
+Install Android Studio SDK Platform 35, JDK 17, Gradle 8.9, Node.js 20+, Python
+3 plus Pillow. In a PowerShell terminal at the repository root:
+```powershell
+python -m pip install Pillow
+powershell -NoProfile -ExecutionPolicy Bypass -File ./mobile-widget/build-android.ps1
+```
+Or with prerequisites on PATH:
+```powershell
+cd mobile-widget/android
+gradle :app:assembleDebug --no-daemon
+```
+Expected APK: `mobile-widget/android/app/build/outputs/apk/debug/app-debug.apk`.
+The script checks the toolchain and prints size and SHA256 only if APK exists.
+Install using adb (USB debugging enabled) or transfer the debug APK to a test
+phone. Release signing and store distribution are distinct steps. Not tested
+on the Linux environment, which has no JDK compiler, Gradle or Android SDK.

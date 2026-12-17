@@ -13,12 +13,20 @@ import org.json.JSONObject;
 public final class MainActivity extends Activity {
     private JSONObject word;
     private Bookmarks bookmarks;
+    private AccountSync cloud;
+    private TextView cloudStatus;
+    private Button account;
+    private final android.os.Handler syncTimer=new android.os.Handler(android.os.Looper.getMainLooper());
+    private final Runnable periodic=new Runnable(){public void run(){if(cloud!=null)cloud.sync();syncTimer.postDelayed(this,300000);}};
+    private final AccountSync.Listener cloudListener=(message,signedIn)->{
+        cloudStatus.setText(message);account.setText(signedIn?"Đăng xuất BUZZLINGO":"Đăng nhập BUZZLINGO");render();
+    };
     private MediaPlayer player;
     private TextView detail, status;
     private Button favorite;
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
-        bookmarks=new Bookmarks(this);
+        cloud=AccountSync.get(this);bookmarks=cloud.bookmarks;
         ScrollView scroll=new ScrollView(this); LinearLayout body=new LinearLayout(this);
         body.setOrientation(LinearLayout.VERTICAL); body.setPadding(36,48,36,48); scroll.setFillViewport(true); scroll.addView(body);
         body.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(36,48+insets.getSystemWindowInsetTop(),36,48+insets.getSystemWindowInsetBottom()); return insets;});
@@ -32,8 +40,14 @@ public final class MainActivity extends Activity {
         detail=new TextView(this); detail.setTextSize(24); body.addView(detail);
         Button listen=new Button(this); listen.setText("Nghe phát âm"); body.addView(listen); listen.setOnClickListener(v->play(1f));
         Button slow=new Button(this); slow.setText("Nghe chậm"); body.addView(slow); slow.setOnClickListener(v->play(.65f));
-        favorite=new Button(this); body.addView(favorite); favorite.setOnClickListener(v->{if(word!=null)try{bookmarks.toggle(word.getString("id"));render();}catch(Exception e){status.setText("Không lưu được từ.");}});
+        favorite=new Button(this); body.addView(favorite); favorite.setOnClickListener(v->{if(word!=null)try{bookmarks.toggle(word.getString("id"));render();cloud.sync();}catch(Exception e){status.setText("Không lưu được từ.");}});
         status=new TextView(this); body.addView(status);
+        cloudStatus=new TextView(this);body.addView(cloudStatus);
+        account=new Button(this);body.addView(account);account.setOnClickListener(v->{
+            if(cloud.signedIn())new android.app.AlertDialog.Builder(this).setTitle("Đăng xuất BUZZLINGO").setMessage("Từ chưa đồng bộ sẽ được giữ riêng cho tài khoản này.").setPositiveButton("Đăng xuất",(d,i)->cloud.signOut()).setNegativeButton("Hủy",null).show();
+            else showSignIn();
+        });
+        Button sync=new Button(this);sync.setText("Đồng bộ ngay");body.addView(sync);sync.setOnClickListener(v->{if(cloud.signedIn())cloud.sync();else showSignIn();});
         Button list=new Button(this);list.setText("Ôn từ đã lưu");body.addView(list);list.setOnClickListener(v->showSaved());
         Button exchange=new Button(this);exchange.setText("Đồng bộ từ đã lưu");body.addView(exchange);exchange.setOnClickListener(v->showExchange());
         TextView hint=new TextView(this); hint.setText("Nhấn giữ màn hình chính → Widget → BUZZLINGO.\nBản ghi có sẵn offline. Giờ làm mới do Android quản lý."); body.addView(hint);
@@ -62,6 +76,17 @@ public final class MainActivity extends Activity {
         detail.setText(word.optString("hanzi")+"\n"+word.optString("pinyin")+"\n"+word.optString("vi")+"\n\n"+word.optString("example")+"\n"+word.optString("translation"));
         try{favorite.setText(bookmarks.saved(word.getString("id"))?"★ Đã lưu từ":"☆ Lưu từ");}catch(Exception e){favorite.setText("☆ Lưu từ");}
     }
+    private void showSignIn(){
+        LinearLayout fields=new LinearLayout(this);fields.setOrientation(LinearLayout.VERTICAL);fields.setPadding(28,0,28,0);
+        EditText email=new EditText(this);email.setHint("Email BUZZLINGO");email.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);email.setAutofillHints(View.AUTOFILL_HINT_EMAIL_ADDRESS);fields.addView(email);
+        EditText password=new EditText(this);password.setHint("Mật khẩu");password.setInputType(android.text.InputType.TYPE_CLASS_TEXT|android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD);password.setAutofillHints(View.AUTOFILL_HINT_PASSWORD);fields.addView(password);
+        android.app.AlertDialog dialog=new android.app.AlertDialog.Builder(this).setTitle("Đăng nhập tài khoản BUZZLINGO").setMessage("Dùng tài khoản web hiện tại. Từ đã lưu của khách được giữ riêng; nếu muốn gộp, xuất dữ liệu khách trước khi đăng nhập rồi nhập vào tài khoản.").setView(fields).setPositiveButton("Đăng nhập",null).setNegativeButton("Hủy",null).create();
+        dialog.setOnShowListener(d->dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{
+            String e=email.getText().toString().trim(),p=password.getText().toString();
+            if(e.isEmpty()||p.isEmpty()){email.setError("Nhập email và mật khẩu.");return;}
+            password.setText("");cloud.signIn(e,p);dialog.dismiss();
+        }));dialog.show();
+    }
     private void showSaved(){
         try{
             java.util.List<JSONObject> saved=bookmarks.savedWords();
@@ -78,7 +103,7 @@ public final class MainActivity extends Activity {
         dialog.setOnShowListener(v->{
             dialog.getButton(android.app.AlertDialog.BUTTON_NEUTRAL).setOnClickListener(b->{try{input.setText(bookmarks.exportText());input.selectAll();}catch(Exception e){input.setError("Không xuất được dữ liệu.");}});
             dialog.getButton(android.app.AlertDialog.BUTTON_POSITIVE).setOnClickListener(b->{
-                try{int count=bookmarks.importText(input.getText().toString());render();status.setText("Đã gộp "+count+" trạng thái từ.");dialog.dismiss();}
+                try{int count=bookmarks.importText(input.getText().toString());render();cloud.sync();status.setText("Đã gộp "+count+" trạng thái từ.");dialog.dismiss();}
                 catch(Exception e){input.setError("Dữ liệu không hợp lệ. Không có thay đổi.");}
             });
         });dialog.show();
@@ -94,5 +119,6 @@ public final class MainActivity extends Activity {
         }catch(Exception e){stop();status.setText("Không phát được bản ghi offline.");}
     }
     private void stop(){if(player!=null){player.release();player=null;}}
-    @Override protected void onStop(){stop();super.onStop();}
+    @Override protected void onStart(){super.onStart();cloud.listen(cloudListener);syncTimer.removeCallbacks(periodic);syncTimer.post(periodic);}
+    @Override protected void onStop(){syncTimer.removeCallbacks(periodic);cloud.unlisten(cloudListener);stop();super.onStop();}
 }

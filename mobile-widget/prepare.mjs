@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
 import { createHash } from 'node:crypto';
+import { publicCloudConfig } from './cloud-config.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = dirname(here), dist = join(root, 'dist');
 for (const script of ['build-rescue-assets.mjs', 'build-word-audio.mjs'])
@@ -31,8 +32,9 @@ rmSync(out,{recursive:true,force:true});
 const shared = join(out,'shared'), audio = join(out,'audio');
 mkdirSync(shared,{recursive:true}); mkdirSync(audio,{recursive:true});
 writeFileSync(join(shared,'catalog.json'),JSON.stringify(catalog));
+writeFileSync(join(shared,'cloud.json'),JSON.stringify(publicCloudConfig(read('js/config.js'))));
 for (const name of files) copyFileSync(join(dist,'assets/audio/words',name+'.mp3'),join(audio,name+'.mp3'));
 for (const file of ['HSK-CARDS-CREDITS.txt','HSK30-LICENSE.txt']) copyFileSync(join(dist,'content',file),join(shared,file));
 // Standing frame from each original lossless rescue sprite; no redrawing.
-execFileSync('python3',[join(here,'crop-mascots.py'),dist,shared],{stdio:'inherit'});
+execFileSync(process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3'),[join(here,'crop-mascots.py'),dist,shared],{stdio:'inherit'});
 console.log(`Prepared ${catalog.length} HSK entries / ${files.size} distinct offline recordings.`);

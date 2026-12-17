@@ -169,6 +169,15 @@
         <label for="catalogSearch">Tìm chữ Hán, pinyin hoặc nghĩa tiếng Việt</label><input id="catalogSearch" type="search" placeholder="Ví dụ: 共识 hoặc gongshi" autocomplete="off"><p id="catalogCount" class="hint" role="status"></p><button id="catalogPractice" class="secondary" type="button" hidden>Luyện nhớ pinyin</button>
         <label id="catalogSavedFilter" hidden><input id="catalogOnlySaved" type="checkbox"> Chỉ xem từ đã lưu</label>
         <button id="catalogPracticeSaved" class="secondary" type="button" hidden>Ôn từ đã lưu</button>
+        <details id="widgetBookmarksExchange">
+          <summary>Đồng bộ từ đã lưu với widget</summary>
+          <p class="hint">Sao chép dữ liệu giữa ứng dụng điện thoại và web. Chỉ gồm mã từ, trạng thái lưu và thời điểm; không chứa tài khoản hay tiến độ bài học.</p>
+          <label for="widgetBookmarksText">Dữ liệu từ đã lưu</label>
+          <textarea id="widgetBookmarksText" rows="5" spellcheck="false" autocomplete="off"></textarea>
+          <button id="widgetBookmarksExport" type="button" class="secondary">Xuất dữ liệu</button>
+          <button id="widgetBookmarksImport" type="button" class="secondary">Nhập và gộp dữ liệu</button>
+          <p id="widgetBookmarksStatus" role="status" class="hint"></p>
+        </details>
         <section id="catalogDrill" class="catalog-drill" aria-labelledby="catalogDrillTitle" hidden>
           <h3 id="catalogDrillTitle" tabindex="-1">Luyện nhớ cách đọc</h3>
           <p id="catalogDrillPosition" class="hint" role="status"></p>
@@ -375,6 +384,7 @@
   <script src="js/config.js"></script>
   <script src="js/srs.js"></script>
   <script src="js/store.js"></script>
+  <script src="js/widget-bookmarks.js"></script>
   <script src="js/plan.js"></script>
   <script src="js/cloud.js"></script>
   <script src="js/content.js"></script>

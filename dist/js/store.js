@@ -152,6 +152,19 @@
         return true;
       },
 
+      /** Widget exchange: touch only bookmarks, preserve removal tombstones and trigger normal cloud sync. */
+      importCatalogBookmarks(records) {
+        const next = { ...state.catalogBookmarks };
+        let changed = 0;
+        for (const [id, e] of Object.entries(records || {})) {
+          if (!/^L[1-7]-\d{4}$/.test(id) || !e || typeof e.saved !== 'boolean' || !Number.isSafeInteger(e.at) || e.at < 0 || e.at > 4102444800000) throw new Error('Invalid bookmark');
+          const old = next[id];
+          if (!old || e.at > old.at || (e.at === old.at && !e.saved && old.saved)) { next[id] = { at: e.at, saved: e.saved }; changed++; }
+        }
+        if (changed) { state.catalogBookmarks = next; save({ source: 'widget' }); }
+        return changed;
+      },
+
       /** Ghi một lượt làm bài thật. xp chỉ được cộng ở đây. */
       recordAttempt(a) {
         const t = now();
